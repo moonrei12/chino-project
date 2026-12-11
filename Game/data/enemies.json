@@ -1,0 +1,41 @@
+{
+  "_meta": {"table": "enemies", "version": 1, "note": "더미. limbs: 부위별 체력과 잘렸을 때 효과"},
+  "enemies": [
+    {
+      "id": "enemy_zombie_walker",
+      "name": "좀비 (워커)",
+      "mass_kg": 70,
+      "hp": 100,
+      "move_speed_mps": 1.4,
+      "chase_speed_mps": 2.6,
+      "attack": {"damage": 12, "interval_s": 1.2, "range_m": 1.2},
+      "senses": {"sight_m": 14, "sight_angle_deg": 120, "hearing_m": 30, "light_attraction_m": 20},
+      "limbs": [
+        {"id": "head", "hp": 30, "damage_mult": 2.0, "on_sever": "death"},
+        {"id": "arm_l", "hp": 35, "damage_mult": 0.6, "on_sever": "attack_damage_x0.5"},
+        {"id": "arm_r", "hp": 35, "damage_mult": 0.6, "on_sever": "attack_damage_x0.5"},
+        {"id": "leg_l", "hp": 40, "damage_mult": 0.7, "on_sever": "crawl"},
+        {"id": "leg_r", "hp": 40, "damage_mult": 0.7, "on_sever": "crawl"}
+      ],
+      "crawl_speed_mps": 0.5,
+      "on_crushed": {"explode": true, "radius_m": 2.0, "damage": 15, "impulse": 600, "gib_count": 8}
+    },
+    {
+      "id": "enemy_zombie_runner",
+      "name": "좀비 (러너)",
+      "mass_kg": 65,
+      "hp": 70,
+      "move_speed_mps": 2.0,
+      "chase_speed_mps": 5.0,
+      "attack": {"damage": 9, "interval_s": 0.8, "range_m": 1.1},
+      "senses": {"sight_m": 18, "sight_angle_deg": 140, "hearing_m": 35, "light_attraction_m": 25},
+      "limbs": "same_as:enemy_zombie_walker",
+      "crawl_speed_mps": 0.8,
+      "on_crushed": {"explode": true, "radius_m": 2.0, "damage": 15, "impulse": 600, "gib_count": 8}
+    }
+  ],
+  "destructible_props": [
+    {"id": "prop_barricade_wood", "name": "나무 바리케이드", "hp": 150, "mass_kg": 120, "pieces": 6, "crushable": true},
+    {"id": "prop_car_wreck", "name": "폐차", "hp": 600, "mass_kg": 1200, "pieces": 4, "crushable": true, "on_destroyed": {"explode": true, "radius_m": 4, "damage": 60, "impulse": 5000, "fire_light": true}}
+  ]
+}

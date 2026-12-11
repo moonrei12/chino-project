@@ -1,0 +1,163 @@
+{
+  "_meta": {
+    "table": "tanks",
+    "version": 2,
+    "note": "더미 수치. 단위: 미터, 초, kg, 도"
+  },
+  "tanks": [
+    {
+      "id": "tank_tiger_test",
+      "name": "타이거 (테스트)",
+      "model": "res://assets/tanks/tiger/tiger.glb",
+      "mass_kg": 57000,
+      "hull": {
+        "max_speed_mps": 12.61,
+        "reverse_speed_mps": 2.22,
+        "accel_mps2": 1.742,
+        "brake_mps2": 6.0,
+        "turn_rate_dps": 26.0,
+        "pivot_turn": true,
+        "_note": "도로 45.4 km/h, 후진 8 km/h, 가속·선회가속은 TigerI.asset 값. brake는 더미",
+        "yaw_accel": 2.2
+      },
+      "turret": {
+        "turn_rate_dps": 19.0,
+        "elevation_min": -8,
+        "elevation_max": 15,
+        "_note": "TigerI.asset 값",
+        "elevation_rate_dps": 12.0
+      },
+      "armor": {
+        "hull": {
+          "front": 100,
+          "side": 80,
+          "rear": 80,
+          "roof": 25
+        },
+        "turret": {
+          "front": 110,
+          "side": 80,
+          "rear": 80,
+          "roof": 25
+        },
+        "slope_deg": {
+          "hull_front": 9,
+          "hull_rear": 9
+        },
+        "_note": "TankArmorMm.json tank_heavy 프로필. 경사각은 원본에서 UNVERIFIED"
+      },
+      "hp": 1200,
+      "modules": [
+        {
+          "id": "engine",
+          "hp": 300
+        },
+        {
+          "id": "turret_ring",
+          "hp": 250
+        },
+        {
+          "id": "track_left",
+          "hp": 200
+        },
+        {
+          "id": "track_right",
+          "hp": 200
+        },
+        {
+          "id": "main_gun",
+          "hp": 250
+        }
+      ],
+      "weapons": [
+        {
+          "slot": "main",
+          "weapon_id": "wpn_88mm_kwk36",
+          "ammo": [
+            "ammo_88_he",
+            "ammo_88_ap"
+          ],
+          "ammo_capacity": 92
+        },
+        {
+          "slot": "coax",
+          "weapon_id": "wpn_mg34_coax",
+          "ammo_capacity": 4500
+        },
+        {
+          "slot": "hull_mg",
+          "weapon_id": "wpn_mg34_hull",
+          "ammo_capacity": 1200
+        }
+      ],
+      "seats": [
+        {
+          "id": "commander",
+          "role": "crew_role_commander",
+          "hatch": "turret_top"
+        },
+        {
+          "id": "gunner",
+          "role": "crew_role_gunner",
+          "hatch": "turret_left"
+        },
+        {
+          "id": "loader",
+          "role": "crew_role_loader",
+          "hatch": "turret_right"
+        },
+        {
+          "id": "driver",
+          "role": "crew_role_driver",
+          "hatch": "hull_front"
+        }
+      ],
+      "crush": {
+        "min_speed_mps": 1.5,
+        "max_victim_mass_kg": 2000
+      },
+      "fuel_capacity_l": 540,
+      "fuel_per_km_l": 3.5,
+      "lights": [
+        {
+          "id": "headlight_l",
+          "range_m": 25,
+          "angle_deg": 40
+        },
+        {
+          "id": "headlight_r",
+          "range_m": 25,
+          "angle_deg": 40
+        }
+      ],
+      "source": "셔먼 게임(Unity) Sherman/Definitions/TigerI.asset 수치 이식. 원본에 UNVERIFIED 추정값 포함",
+      "engine_hp": 700,
+      "armor_profile": "tank_heavy",
+      "hit_side_damage_mult": {
+        "front": 0.7,
+        "side": 1.0,
+        "rear": 1.4
+      },
+      "main_gun": {
+        "reload_s": 6.0,
+        "recoil_m": 0.23,
+        "muzzle_velocity_mps": 773
+      },
+      "fire_control": {
+        "stationary_cone_deg": 2.46,
+        "moving_cone_deg": 25,
+        "turret_turning_cone_deg": 3.44,
+        "shrink_dps": 105,
+        "grow_dps": 150,
+        "_note": "TigerI.asset FireControl 일부"
+      },
+      "audio": {
+        "cannon": "res://assets/tanks/tiger/audio/TigerCannon_Fire_Synced.wav",
+        "engine_idle": "res://assets/tanks/tiger/audio/TigerEngine_Idle.wav",
+        "engine_load": "res://assets/tanks/tiger/audio/TigerEngine_Load.wav",
+        "tracks": "res://assets/tanks/tiger/audio/TigerTracks_Roll.wav"
+      },
+      "_crew_note": "실제 티거는 5인(무전수 포함). 이 게임은 4인 소분대라 무전수 좌석은 빼고 차체 기관총은 운전수 좌석 효과로 처리 예정"
+    }
+  ]
+}

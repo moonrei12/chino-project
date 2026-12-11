@@ -1,0 +1,103 @@
+{
+  "_meta": {
+    "table": "weapons",
+    "version": 1,
+    "note": "더미. damage는 1발당, penetration은 mm, rpm은 분당 발사 수"
+  },
+  "weapons": [
+    {
+      "id": "wpn_88mm_kwk36",
+      "name": "88mm 주포",
+      "type": "cannon",
+      "reload_s": 6.0,
+      "range_m": 120,
+      "spread_deg": 0.5,
+      "muzzle_velocity_mps": 773
+    },
+    {
+      "id": "wpn_mg34_coax",
+      "name": "동축 기관총",
+      "type": "mg",
+      "rpm": 800,
+      "damage": 18,
+      "penetration": 8,
+      "range_m": 60,
+      "spread_deg": 2.5,
+      "magazine": 150,
+      "reload_s": 4.0
+    },
+    {
+      "id": "wpn_mg34_hull",
+      "name": "차체 기관총",
+      "type": "mg",
+      "rpm": 800,
+      "damage": 18,
+      "penetration": 8,
+      "range_m": 50,
+      "spread_deg": 3.0,
+      "magazine": 150,
+      "reload_s": 4.0,
+      "arc_deg": 30
+    },
+    {
+      "id": "wpn_mp40",
+      "name": "기관단총",
+      "type": "smg",
+      "rpm": 500,
+      "damage": 14,
+      "penetration": 3,
+      "range_m": 25,
+      "spread_deg": 4.0,
+      "magazine": 32,
+      "reload_s": 2.5
+    },
+    {
+      "id": "wpn_kar98k",
+      "name": "소총",
+      "type": "rifle",
+      "rpm": 40,
+      "damage": 55,
+      "penetration": 10,
+      "range_m": 60,
+      "spread_deg": 0.8,
+      "magazine": 5,
+      "reload_s": 3.5
+    },
+    {
+      "id": "wpn_pistol_p38",
+      "name": "권총",
+      "type": "pistol",
+      "rpm": 200,
+      "damage": 20,
+      "penetration": 2,
+      "range_m": 15,
+      "spread_deg": 3.0,
+      "magazine": 8,
+      "reload_s": 1.8
+    }
+  ],
+  "ammo": [
+    {
+      "id": "ammo_88_he",
+      "name": "88mm 고폭탄",
+      "damage": 250,
+      "penetration": 20,
+      "explosion": {
+        "radius_m": 6,
+        "damage": 180,
+        "impulse": 9000
+      }
+    },
+    {
+      "id": "ammo_88_ap",
+      "name": "88mm 철갑탄",
+      "damage": 450,
+      "penetration": 160,
+      "explosion": {
+        "radius_m": 1.5,
+        "damage": 60,
+        "impulse": 3000
+      }
+    }
+  ]
+}

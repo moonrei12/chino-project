@@ -1,0 +1,54 @@
+# AGENTS.md — Codex·Claude 공동 작업 규칙
+
+이 저장소는 사람(백명규), OpenAI Codex, Claude가 함께 작업합니다. Codex는 이 파일을, Claude는 `CLAUDE.md`를 통해 이 파일을 읽습니다. 규칙은 여기 한 곳에서만 관리합니다.
+
+## 프로젝트 요약
+- 「최후의 티거」: 탑다운 로그라이크. 전차와 승무원 4인이 좀비로 가득한 절차적 도시에서 탈출합니다.
+- 핵심 기능: 전차 기동, 승하차(일부 잔류 가능), 4인 소분대 전투, 지원사격, 물리 파괴, 동적 조명, 좀비 절단, 깔아뭉개기 폭발, 지하/지상 층 구조.
+- 구현 목표: `System/GOALS.md` / 작업 목록과 상태: `System/PROGRESS.md`
+- 엔진: **Godot 4.7** (4.6 이상, 3D + 탑다운 카메라, Jolt 물리). 언어는 GDScript. 프로젝트 폴더는 `Game/`.
+
+## 작업 고르기
+1. `System/PROGRESS.md`에서 상태가 `대기`이고 `의존` 칸의 작업이 모두 `완료`(또는 `검토`)인 작업을 고릅니다.
+2. 담당 칸의 `Claude`/`Codex`는 추천입니다. 다른 에이전트가 `진행` 중인 작업은 건드리지 않습니다.
+3. 작업을 맡으면 브랜치 첫 커밋에서 해당 행의 담당을 자기 이름으로, 상태를 `진행`으로, 시작일을 적습니다.
+4. 한 브랜치·한 PR에는 작업 하나(작게 묶인 경우 같은 시스템 두세 개까지)만 담습니다.
+
+## 브랜치와 커밋
+- 브랜치: `codex/<작업ID>-<짧은설명>`, `claude/<작업ID>-<짧은설명>` (예: `codex/TANK-002-turret-aim`)
+  - 실행 환경이 브랜치 이름을 지정하면 그 이름을 쓰고 PR 제목에 작업 ID를 넣습니다.
+- 커밋 메시지 첫 줄: `[작업ID] 무엇을 했는지` (한국어 가능)
+- `main`에 직접 푸시하지 않습니다. 병합은 사람이 합니다.
+- PR 본문: 작업 ID, 바뀐 것, 확인 방법(테스트/실행 결과), 남은 일.
+- PR을 올릴 때 PROGRESS.md 상태를 `검토`로 바꿉니다. 병합 후 사람이 `완료`로 바꿉니다.
+
+## 코드 규칙
+- 폴더 구조 (`Game/` 기준):
+  - `systems/<코드 소문자>/` 시스템 코드 (예: `systems/tank/`, `systems/combat/`). 오토로드는 `systems/core/`.
+  - `scenes/` 씬, `assets/` 모델·텍스처·사운드, `data/` 더미 JSON, `tests/` 테스트, `tools/` 변환 스크립트.
+- 순수 로직은 `class_name` 붙은 `RefCounted` 스크립트로 만들고, 노드 스크립트는 그걸 감싸기만 합니다 (예: `GameStateMachine` ↔ `GameState`).
+- 들여쓰기는 탭, 함수와 변수는 `snake_case`, 클래스는 `PascalCase`, 타입 힌트를 붙입니다.
+- `.tscn`, `.tres`, `.import`, `.uid` 파일도 커밋합니다 (`.godot/`만 무시).
+- 수치는 코드에 하드코딩하지 않고 `Game/data/`의 JSON(형식은 `System/17_Data_Table/DATA_Schema.md`)에서 읽습니다. 새 수치가 필요하면 JSON에 필드를 추가하고 `DATA_Schema.md`도 함께 고칩니다.
+- 데이터 ID는 `snake_case`, 접두어로 종류를 표시합니다 (`tank_`, `crew_`, `wpn_`, `enemy_`, `bld_`).
+- 시스템 간 호출은 이벤트/시그널 또는 명시적 인터페이스로 합니다. 다른 시스템 내부 상태를 직접 고치지 않습니다.
+- 난수는 반드시 CORE 시드 서비스(CORE-005)를 거칩니다. 같은 시드 → 같은 맵.
+- 순수 로직(피해 계산, 맵 생성, 좌석 규칙 등)은 엔진 노드와 분리해 단위 테스트를 붙입니다.
+
+## 충돌 줄이기
+- 공유 파일(`PROGRESS.md`, 데이터 JSON)은 자기 작업 행·자기 필드만 고칩니다. 표 전체를 재정렬하지 않습니다.
+- 씬/프리팹 같은 에디터 파일은 한 PR에서 한 에이전트만 수정합니다.
+- 다른 시스템 수정이 필요하면 PR 본문 "남은 일"에 적고 새 작업 ID를 PROGRESS.md에 추가합니다 (ID는 해당 시스템의 다음 번호).
+
+## 빌드·실행
+- Godot 4.7 이상 설치 후 `Game/project.godot`를 열고 F5. 메인 씬은 `scenes/main/main.tscn`.
+- 처음 받았거나 에셋이 바뀌면: `godot --headless --path Game --import`
+- 테스트: `godot --headless --path Game --script res://tests/run_tests.gd` (종료 코드 0이면 통과)
+  - 새 테스트는 `Game/tests/test_*.gd`에 `extends TestCase`로 만들고 `test_`로 시작하는 함수를 씁니다.
+- PR 전에 테스트를 돌리고 결과를 PR 본문에 적습니다.
+
+## 오토로드 (전역)
+| 이름 | 파일 | 용도 |
+|---|---|---|
+| `Rng` | `systems/core/rng_service.gd` | 시드 난수. `Rng.stream("map")`처럼 시스템별 스트림 사용 |
+| `GameState` | `systems/core/game_state.gd` | 런 시작/종료, 일시정지, 상태 시그널 |

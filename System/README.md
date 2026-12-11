@@ -28,6 +28,10 @@
 | `15_Event/` | 이벤트 | `EVENT` | 랜덤 이벤트, 선택지, 결과 처리 |
 | `16_UI/` | UI | `SUI` | HUD, 인벤토리 화면, 지도, 승무원 관리 화면 등 UI 로직 |
 | `17_Data_Table/` | 데이터 테이블 | `DATA` | 더미 데이터, 밸런스 수치 테이블(CSV/JSON), 데이터 로더 |
+| `18_Destruction/` | 물리 파괴 | `DEST` | 건물·구조물·적 오브젝트의 물리 기반 파괴, 파편, 구조 붕괴 |
+| `19_Lighting/` | 조명 | `LIGHT` | 동적 광원, 그림자, 낮/밤, 실내·지하 조명 |
+
+구현 목표와 마일스톤은 [GOALS.md](GOALS.md), Codex·Claude 협업 규칙은 [AGENTS.md](../AGENTS.md)에 있습니다.
 
 ## 공통 규칙
 - 문서 파일 이름: `코드_주제.md` (예: `TANK_Fuel.md`)
