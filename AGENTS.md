@@ -6,7 +6,7 @@
 - 「최후의 티거」: 탑다운 로그라이크. 전차와 승무원 4인이 좀비로 가득한 절차적 도시에서 탈출합니다.
 - 핵심 기능: 전차 기동, 승하차(일부 잔류 가능), 4인 소분대 전투, 지원사격, 물리 파괴, 동적 조명, 좀비 절단, 깔아뭉개기 폭발, 지하/지상 층 구조.
 - 구현 목표: `System/GOALS.md` / 작업 목록과 상태: `System/PROGRESS.md`
-- 엔진: **미정** (확정되면 이 줄과 아래 "빌드·실행" 절을 갱신)
+- 엔진: **Godot 4.7** (4.6 이상, 3D + 탑다운 카메라, Jolt 물리). 언어는 GDScript. 프로젝트 폴더는 `Game/`.
 
 ## 작업 고르기
 1. `System/PROGRESS.md`에서 상태가 `대기`이고 `의존` 칸의 작업이 모두 `완료`(또는 `검토`)인 작업을 고릅니다.
@@ -23,8 +23,13 @@
 - PR을 올릴 때 PROGRESS.md 상태를 `검토`로 바꿉니다. 병합 후 사람이 `완료`로 바꿉니다.
 
 ## 코드 규칙
-- 시스템 코드는 시스템 폴더 코드(`TANK`, `CREW` …)별로 나눕니다. 엔진 폴더 구조는 엔진 확정 후 여기에 적습니다.
-- 수치는 코드에 하드코딩하지 않고 `System/17_Data_Table/dummy/`의 데이터에서 읽습니다. 새 수치가 필요하면 JSON에 필드를 추가하고 `DATA_Schema.md`도 함께 고칩니다.
+- 폴더 구조 (`Game/` 기준):
+  - `systems/<코드 소문자>/` 시스템 코드 (예: `systems/tank/`, `systems/combat/`). 오토로드는 `systems/core/`.
+  - `scenes/` 씬, `assets/` 모델·텍스처·사운드, `data/` 더미 JSON, `tests/` 테스트, `tools/` 변환 스크립트.
+- 순수 로직은 `class_name` 붙은 `RefCounted` 스크립트로 만들고, 노드 스크립트는 그걸 감싸기만 합니다 (예: `GameStateMachine` ↔ `GameState`).
+- 들여쓰기는 탭, 함수와 변수는 `snake_case`, 클래스는 `PascalCase`, 타입 힌트를 붙입니다.
+- `.tscn`, `.tres`, `.import`, `.uid` 파일도 커밋합니다 (`.godot/`만 무시).
+- 수치는 코드에 하드코딩하지 않고 `Game/data/`의 JSON(형식은 `System/17_Data_Table/DATA_Schema.md`)에서 읽습니다. 새 수치가 필요하면 JSON에 필드를 추가하고 `DATA_Schema.md`도 함께 고칩니다.
 - 데이터 ID는 `snake_case`, 접두어로 종류를 표시합니다 (`tank_`, `crew_`, `wpn_`, `enemy_`, `bld_`).
 - 시스템 간 호출은 이벤트/시그널 또는 명시적 인터페이스로 합니다. 다른 시스템 내부 상태를 직접 고치지 않습니다.
 - 난수는 반드시 CORE 시드 서비스(CORE-005)를 거칩니다. 같은 시드 → 같은 맵.
@@ -36,4 +41,14 @@
 - 다른 시스템 수정이 필요하면 PR 본문 "남은 일"에 적고 새 작업 ID를 PROGRESS.md에 추가합니다 (ID는 해당 시스템의 다음 번호).
 
 ## 빌드·실행
-엔진 확정 후 작성 (CORE-001).
+- Godot 4.7 이상 설치 후 `Game/project.godot`를 열고 F5. 메인 씬은 `scenes/main/main.tscn`.
+- 처음 받았거나 에셋이 바뀌면: `godot --headless --path Game --import`
+- 테스트: `godot --headless --path Game --script res://tests/run_tests.gd` (종료 코드 0이면 통과)
+  - 새 테스트는 `Game/tests/test_*.gd`에 `extends TestCase`로 만들고 `test_`로 시작하는 함수를 씁니다.
+- PR 전에 테스트를 돌리고 결과를 PR 본문에 적습니다.
+
+## 오토로드 (전역)
+| 이름 | 파일 | 용도 |
+|---|---|---|
+| `Rng` | `systems/core/rng_service.gd` | 시드 난수. `Rng.stream("map")`처럼 시스템별 스트림 사용 |
+| `GameState` | `systems/core/game_state.gd` | 런 시작/종료, 일시정지, 상태 시그널 |

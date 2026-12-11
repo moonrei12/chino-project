@@ -19,7 +19,7 @@
 | 전차로 깔아뭉개면 폭발 | TANK-004, COMBAT-003, COMBAT-006 |
 | 절차적 생성 도시 맵 | MAP-002, MAP-003, MAP-005 |
 | 지하·지상 층 구조 탐색 | MAP-003, MAP-004, WORLD-001, EXPL-001, EXPL-002 |
-| 테스트 전차: 셔먼 게임의 타이거 | DATA-001 (`tank_tiger_test`), 모델은 위치 확인 후 반입 |
+| 테스트 전차: 셔먼 게임의 타이거 | DATA-001 (`tank_tiger_test`), 모델·사운드는 `Game/assets/tanks/tiger/` |
 
 ## 마일스톤
 
@@ -33,6 +33,6 @@
 
 ## 작업 순서 (가장 코어부터)
 
-1. DATA-001 더미 데이터 (엔진 무관, 진행 중)
-2. CORE-001 엔진 확정과 골격 → CORE-002/003/004/005, DATA-002 병렬
+1. DATA-001 더미 데이터 (검토 중)
+2. CORE-001 Godot 골격(완료, 검토 중) → CORE-002/003/004/005, DATA-002 병렬
 3. M1: TANK-001 → TANK-002 → TANK-003, 병렬로 COMBAT-001 → COMBAT-002, AI-001, MAP-001, LIGHT-001, DEST-001
