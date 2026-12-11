@@ -24,7 +24,7 @@
 
 ## 코드 규칙
 - 폴더 구조 (`Game/` 기준):
-  - `systems/<코드 소문자>/` 시스템 코드 (예: `systems/tank/`, `systems/combat/`). 오토로드는 `systems/core/`.
+  - `systems/<코드 소문자>/` 시스템 코드 (예: `systems/tank/`, `systems/combat/`). 코어 오토로드는 `systems/core/`, 데이터 오토로드는 `systems/data/`.
   - `scenes/` 씬, `assets/` 모델·텍스처·사운드, `data/` 더미 JSON, `tests/` 테스트, `tools/` 변환 스크립트.
 - 순수 로직은 `class_name` 붙은 `RefCounted` 스크립트로 만들고, 노드 스크립트는 그걸 감싸기만 합니다 (예: `GameStateMachine` ↔ `GameState`).
 - 들여쓰기는 탭, 함수와 변수는 `snake_case`, 클래스는 `PascalCase`, 타입 힌트를 붙입니다.
@@ -52,3 +52,4 @@
 |---|---|---|
 | `Rng` | `systems/core/rng_service.gd` | 시드 난수. `Rng.stream("map")`처럼 시스템별 스트림 사용 |
 | `GameState` | `systems/core/game_state.gd` | 런 시작/종료, 일시정지, 상태 시그널 |
+| `DataDB` | `systems/data/data_db.gd` | JSON 로드·스키마/참조 검증, ID 조회, 디버그 창 복귀 시 핫 리로드 |
