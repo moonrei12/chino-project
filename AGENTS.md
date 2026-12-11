@@ -6,7 +6,8 @@
 - 「최후의 티거」: 탑다운 로그라이크. 전차와 승무원 4인이 좀비로 가득한 절차적 도시에서 탈출합니다.
 - 핵심 기능: 전차 기동, 승하차(일부 잔류 가능), 4인 소분대 전투, 지원사격, 물리 파괴, 동적 조명, 좀비 절단, 깔아뭉개기 폭발, 지하/지상 층 구조.
 - 구현 목표: `System/GOALS.md` / 작업 목록과 상태: `System/PROGRESS.md`
-- 엔진: **Godot 4.7** (4.6 이상, 3D + 탑다운 카메라, Jolt 물리). 언어는 GDScript. 프로젝트 폴더는 `Game/`.
+- 플랫폼: **PC (Windows)**. 조작은 키보드+마우스 기본, 게임패드는 선택. 렌더러는 Forward+.
+- 엔진: **Godot 4.8** (3D + 탑다운 카메라, Jolt 물리). 언어는 GDScript. 프로젝트 폴더는 `Game/`.
 
 ## 작업 고르기
 1. `System/PROGRESS.md`에서 상태가 `대기`이고 `의존` 칸의 작업이 모두 `완료`(또는 `검토`)인 작업을 고릅니다.
@@ -41,7 +42,7 @@
 - 다른 시스템 수정이 필요하면 PR 본문 "남은 일"에 적고 새 작업 ID를 PROGRESS.md에 추가합니다 (ID는 해당 시스템의 다음 번호).
 
 ## 빌드·실행
-- Godot 4.7 이상 설치 후 `Game/project.godot`를 열고 F5. 메인 씬은 `scenes/main/main.tscn`.
+- Godot 4.8 이상 설치 후 `Game/project.godot`를 열고 F5. 메인 씬은 `scenes/main/main.tscn`.
 - 처음 받았거나 에셋이 바뀌면: `godot --headless --path Game --import`
 - 테스트: `godot --headless --path Game --script res://tests/run_tests.gd` (종료 코드 0이면 통과)
   - 새 테스트는 `Game/tests/test_*.gd`에 `extends TestCase`로 만들고 `test_`로 시작하는 함수를 씁니다.

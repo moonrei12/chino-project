@@ -14,7 +14,7 @@ Codex·Claude 공동 작업 규칙은 [AGENTS.md](AGENTS.md)를 봅니다.
 |---|---|---|
 | 아트 | [Art/](Art/README.md) | [Art/PROGRESS.md](Art/PROGRESS.md) |
 | 시스템 | [System/](System/README.md) | [System/PROGRESS.md](System/PROGRESS.md) |
-| 게임 (Godot 4.7) | [Game/](Game/project.godot) | 구현 목표: [System/GOALS.md](System/GOALS.md) |
+| 게임 (Godot 4.8) | [Game/](Game/project.godot) | 구현 목표: [System/GOALS.md](System/GOALS.md) |
 | 기획 | (예정) | |
 | 사운드 | (예정) | |
 
