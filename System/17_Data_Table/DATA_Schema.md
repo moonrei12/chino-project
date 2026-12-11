@@ -90,4 +90,4 @@ godot --headless --path Game --import
 godot --headless --path Game --script res://tests/run_tests.gd
 ```
 
-DATA-002 작성 PC에는 Godot가 없으므로 테스트를 실행하지 않았습니다.
+Godot 4.7.2 헤드리스로 30개 테스트 통과(2026-12-12). `test_autoload_failure_signal_and_recovery`의 `crew.json: missing required file` 오류 로그는 의도된 것입니다.
