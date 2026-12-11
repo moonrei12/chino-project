@@ -1,0 +1,37 @@
+{
+  "_meta": {"table": "tanks", "version": 1, "note": "더미 수치. 단위: 미터, 초, kg, 도"},
+  "tanks": [
+    {
+      "id": "tank_tiger_test",
+      "name": "타이거 (테스트)",
+      "model": "TBD: 셔먼 게임의 타이거 전차 모델 반입 예정",
+      "mass_kg": 57000,
+      "hull": {"max_speed_mps": 10.5, "reverse_speed_mps": 3.5, "accel_mps2": 2.0, "brake_mps2": 6.0, "turn_rate_dps": 22.0, "pivot_turn": true},
+      "turret": {"turn_rate_dps": 18.0, "elevation_min": -8, "elevation_max": 15},
+      "armor": {"front": 100, "side": 80, "rear": 80, "top": 25},
+      "hp": 1200,
+      "modules": [
+        {"id": "engine", "hp": 300},
+        {"id": "turret_ring", "hp": 250},
+        {"id": "track_left", "hp": 200},
+        {"id": "track_right", "hp": 200},
+        {"id": "main_gun", "hp": 250}
+      ],
+      "weapons": [
+        {"slot": "main", "weapon_id": "wpn_88mm_kwk36", "ammo": ["ammo_88_he", "ammo_88_ap"], "ammo_capacity": 92},
+        {"slot": "coax", "weapon_id": "wpn_mg34_coax", "ammo_capacity": 4500},
+        {"slot": "hull_mg", "weapon_id": "wpn_mg34_hull", "ammo_capacity": 1200}
+      ],
+      "seats": [
+        {"id": "commander", "role": "crew_role_commander", "hatch": "turret_top"},
+        {"id": "gunner", "role": "crew_role_gunner", "hatch": "turret_left"},
+        {"id": "loader", "role": "crew_role_loader", "hatch": "turret_right"},
+        {"id": "driver", "role": "crew_role_driver", "hatch": "hull_front"}
+      ],
+      "crush": {"min_speed_mps": 1.5, "max_victim_mass_kg": 2000},
+      "fuel_capacity_l": 540,
+      "fuel_per_km_l": 3.5,
+      "lights": [{"id": "headlight_l", "range_m": 25, "angle_deg": 40}, {"id": "headlight_r", "range_m": 25, "angle_deg": 40}]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_meta": {"table": "crew", "version": 1, "note": "더미. 스탯 0~100"},
+  "roles": [
+    {"id": "crew_role_commander", "name": "전차장", "seat_effect": "시야 범위 +30%, 지원사격 지정 가능"},
+    {"id": "crew_role_gunner", "name": "포수", "seat_effect": "주포·동축기관총 사격 필수"},
+    {"id": "crew_role_loader", "name": "탄약수", "seat_effect": "재장전 속도 (없으면 포수가 장전, 재장전 3배)"},
+    {"id": "crew_role_driver", "name": "운전수", "seat_effect": "전차 기동 필수"}
+  ],
+  "crew": [
+    {"id": "crew_dummy_01", "name": "한도윤", "role": "crew_role_commander", "hp": 100, "stats": {"aim": 60, "driving": 40, "mechanic": 30, "morale": 70}, "weapon_id": "wpn_mp40"},
+    {"id": "crew_dummy_02", "name": "이서준", "role": "crew_role_gunner", "hp": 100, "stats": {"aim": 75, "driving": 30, "mechanic": 25, "morale": 60}, "weapon_id": "wpn_kar98k"},
+    {"id": "crew_dummy_03", "name": "박지호", "role": "crew_role_loader", "hp": 110, "stats": {"aim": 45, "driving": 35, "mechanic": 55, "morale": 55}, "weapon_id": "wpn_mp40"},
+    {"id": "crew_dummy_04", "name": "최민재", "role": "crew_role_driver", "hp": 100, "stats": {"aim": 40, "driving": 80, "mechanic": 60, "morale": 50}, "weapon_id": "wpn_pistol_p38"}
+  ]
+}

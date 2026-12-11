@@ -1,0 +1,17 @@
+{
+  "_meta": {"table": "buildings", "version": 1, "note": "더미. floors: 지하는 음수, 지상 1층은 0"},
+  "materials": [
+    {"id": "mat_wood", "hp_per_m2": 80, "debris": "splinter"},
+    {"id": "mat_brick", "hp_per_m2": 250, "debris": "brick"},
+    {"id": "mat_concrete", "hp_per_m2": 500, "debris": "concrete"}
+  ],
+  "buildings": [
+    {"id": "bld_house_small", "name": "단층 주택", "footprint_m": [10, 8], "floors": [0], "wall_material": "mat_wood", "support_columns": 4, "enterable": true},
+    {"id": "bld_shop_2f", "name": "2층 상가", "footprint_m": [14, 10], "floors": [-1, 0, 1], "wall_material": "mat_brick", "support_columns": 6, "enterable": true, "basement_access": "stairs"},
+    {"id": "bld_apartment", "name": "아파트", "footprint_m": [24, 14], "floors": [-1, 0, 1, 2, 3], "wall_material": "mat_concrete", "support_columns": 12, "enterable": true, "basement_access": "stairs"}
+  ],
+  "underground": [
+    {"id": "ug_sewer", "name": "하수도", "floor": -1, "access": ["manhole"], "tank_passable": false},
+    {"id": "ug_subway", "name": "지하철 터널", "floor": -2, "access": ["station_stairs", "tunnel_ramp"], "tank_passable": true}
+  ]
+}
