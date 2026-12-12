@@ -1,0 +1,16 @@
+Godot / Arthur Bell v02
+Measure the local pose quaternion relative to rest in the exported joint basis.
+The longitudinal rest axis is local +Y. Measure swing away from +Y about the transverse X/Z plane, excluding axial twist.
+angle_deg = degrees(2 * acos(clamp(sqrt(q.w*q.w + q.y*q.y), 0, 1))).
+For +X flex, use signed forward flexion: angle_deg = degrees(atan2(2*(q.y*q.z+q.w*q.x),1-2*(q.x*q.x+q.z*q.z))).
+Linearly interpolate and clamp between endpoints. Set the named mesh blend shape each frame after animation.
+Use raw glTF joint-local rotations relative to rest. If retargeting changes the basis, transform the rest axis with it.
+
+corr_LeftElbow_90         LeftLowerArm      +Y swing     32 deg -> 0    108 deg -> 1
+corr_LeftKnee_90          LeftLowerLeg      +Y swing     30 deg -> 0    105 deg -> 1
+corr_LeftShoulder_up      LeftUpperArm      +Y swing     25 deg -> 0     87 deg -> 1
+corr_LeftHip_flex         LeftUpperLeg      +X flex      25 deg -> 0     83 deg -> 1
+corr_RightElbow_90        RightLowerArm     +Y swing     32 deg -> 0    108 deg -> 1
+corr_RightKnee_90         RightLowerLeg     +Y swing     30 deg -> 0    105 deg -> 1
+corr_RightShoulder_up     RightUpperArm     +Y swing     25 deg -> 0     87 deg -> 1
+corr_RightHip_flex        RightUpperLeg     +X flex      25 deg -> 0     83 deg -> 1
