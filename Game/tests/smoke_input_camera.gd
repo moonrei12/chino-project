@@ -225,6 +225,7 @@ func _check_tank_motion(tiger: Node3D, db: Node) -> void:
 	_checks.assert_eq(shape.position, Vector3(center[0], center[1], center[2]))
 	_checks.assert_true(body.has_node("Model") and body.has_node("HeadlightL") and body.has_node("HeadlightR"))
 	await _physics_ticks(30)
+	await _check_suspension(body, db)
 	_check_track_material_isolation(body)
 	var pose: Dictionary = _gear_pose(body)
 	var before: Vector3 = body.global_position
@@ -247,6 +248,9 @@ func _check_tank_motion(tiger: Node3D, db: Node) -> void:
 	var travel: float = (body.global_position - before).dot(forward)
 	_check_gear_travel(body, pose, travel, travel, gear)
 	pose = _gear_pose(body)
+	_checks.assert_true(body.get_node("Model").rotation.x > 0.001, "W acceleration raises visual nose")
+	_checks.assert_true(is_zero_approx(body.rotation.x) and is_zero_approx(body.rotation.z), "suspension never tilts CharacterBody")
+	_checks.assert_eq(shape.rotation, Vector3.ZERO, "suspension never tilts collision")
 	var old_box: Shape3D = shape.shape
 	var speed_before: float = body.velocity.dot(forward)
 	_checks.assert_true(db.reload(), "successful DataDB reload")
@@ -439,7 +443,8 @@ func _check_gear_travel(tiger: Node3D, before: Dictionary, left_m: float, right_
 			var actual: Transform3D = after[node_name]
 			var expected_basis: Basis = Basis(Vector3.RIGHT, -distance / gear[radius_key]) * original.basis
 			_checks.assert_true(actual.basis.is_equal_approx(expected_basis), node_name + " measured -X spin")
-			_checks.assert_eq(actual.origin, original.origin, node_name + " pivot unchanged")
+			# TANK-007 서스펜션이 position.y를 움직이므로 수평 피벗만 비교한다.
+			_checks.assert_true(is_equal_approx(actual.origin.x, original.origin.x) and is_equal_approx(actual.origin.z, original.origin.z), node_name + " pivot unchanged")
 
 
 func _check_track_material_isolation(tiger: Node3D) -> void:
@@ -460,3 +465,60 @@ func _check_track_material_isolation(tiger: Node3D) -> void:
 			_checks.assert_eq(imported.uv1_offset, Vector3.ZERO, "shared UV remains at rest")
 			materials.append(material)
 	other.free()
+
+func _check_suspension(body: CharacterBody3D, db: Node) -> void:
+	var visual: Node3D = body.get_node("Model")
+	var suspension: Node = body.get_node("Suspension")
+	var config: Dictionary = db.get_record("tank_tiger_test")["suspension"]
+	_checks.assert_true(suspension.is_physics_processing(), "suspension initialized all 16 wheels")
+	var wheel := visual.get_node_or_null("Tiger/Hull2/Wheel_L_01") as Node3D
+	if wheel == null:
+		_checks.assert_true(false, "expected wheel path exists")
+		return
+	var start_y: float = wheel.position.y
+	# Keep the collision frame stationary while one wheel probes a small raised pad.
+	body.set_physics_process(false)
+	var pad := StaticBody3D.new()
+	var collision := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.25, 0.08, 0.25)
+	collision.shape = box
+	pad.add_child(collision)
+	current_scene.add_child(pad)
+	pad.global_position = Vector3(wheel.global_position.x, 0.04, wheel.global_position.z)
+	wheel.rotation.x += 0.37
+	var spin: Basis = wheel.basis
+	var horizontal := Vector2(wheel.position.x, wheel.position.z)
+	await _physics_ticks(30)
+	_checks.assert_true(wheel.position.y > start_y + 0.03, "independent wheel rises on pad")
+	_checks.assert_true(wheel.basis.is_equal_approx(spin), "suspension preserves TANK-008 wheel spin")
+	_checks.assert_eq(Vector2(wheel.position.x, wheel.position.z), horizontal, "only wheel Y moves")
+	pad.queue_free()
+	await _physics_ticks(120)
+	_checks.assert_true(absf(wheel.position.y - start_y) < 0.001, "wheel returns after leaving pad")
+	# TANK-008 TrackVisuals가 휴지 basis에서 회전을 다시 만들므로 임의로 준 회전을 되돌린다.
+	wheel.basis = Basis(Vector3.RIGHT, -0.37) * wheel.basis
+	var weapons: Node = body.get_node_or_null("Weapons")
+	var temporary_weapons: bool = weapons == null
+	if temporary_weapons:
+		weapons = TestWeaponsNoArgs.new()
+		weapons.name = "Weapons"
+		body.add_child(weapons)
+	suspension._connect_weapons()
+	suspension._connect_weapons()
+	var suspension_connections: int = 0
+	for connection: Dictionary in weapons.get_signal_connection_list("main_fired"):
+		var callback: Callable = connection["callable"]
+		if callback.get_object() == suspension:
+			suspension_connections += 1
+	_checks.assert_eq(suspension_connections, 1, "optional weapon signal connects once")
+	var pitch_before: float = visual.rotation.x
+	weapons.emit_signal("main_fired")
+	await _physics_ticks(6)
+	_checks.assert_true(visual.rotation.x > pitch_before + 0.001, "argument-free main_fired kicks visual pitch")
+	_checks.assert_true(absf(visual.rotation_degrees.x) <= config["max_pitch_deg"])
+	await _physics_ticks(180)
+	_checks.assert_true(absf(visual.rotation.x - pitch_before) < 0.001, "recoil settles")
+	if temporary_weapons:
+		weapons.queue_free()
+	body.set_physics_process(true)

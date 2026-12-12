@@ -36,6 +36,8 @@ func _ready() -> void:
 	_gun_rest = _gun_pivot.basis
 	_recoil_rest = _recoil.position
 	_last_hull_yaw = _tank.rotation.y
+	# TANK-007 서스펜션(전차+1)이 Model을 기울인 뒤 조준·포구광 위치를 계산한다.
+	process_physics_priority = _tank.process_physics_priority + 2
 	DataDB.data_reloaded.connect(_reload_config)
 	InputRouter.action_requested.connect(_on_action_requested)
 	_reload_config()

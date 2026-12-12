@@ -46,6 +46,17 @@ static func record_shape(collection: String) -> Dictionary:
 				"wheel_rotation_sign": "direction_sign", "track_uv_per_m": "positive",
 				"track_uv_axis": "uv_axis", "track_uv_sign": "direction_sign",
 			},
+			"suspension": {
+				"wheels_per_side": "positive_int", "wheel_radius_m": "positive",
+				"tread_contact_padding_m": "nonnegative", "maximum_compression_m": "positive",
+				"maximum_droop_m": "positive", "frequency_hz": "positive", "damping_ratio": "positive",
+				"maximum_spring_load": "positive", "rebound_damping_scale": "ratio",
+				"anti_roll_strength": "ratio", "maximum_ground_angle_deg": "acute_angle",
+				"minimum_normal_alignment": "positive_ratio", "visual_response": "positive",
+				"accel_pitch_deg_per_mps2": "nonnegative", "lateral_roll_deg_per_mps2": "nonnegative",
+				"max_pitch_deg": "acute_angle", "max_roll_deg": "acute_angle",
+				"recoil_pitch_kick_dps": "nonnegative",
+			},
 			"turret": {"turn_rate_dps": "positive", "elevation_min": "number", "elevation_max": "number", "elevation_rate_dps": "positive"},
 			"armor": {"hull": armor_side, "turret": armor_side, "slope_deg": {"hull_front": "number", "hull_rear": "number"}},
 			"modules": [{"id": "string", "hp": "positive"}],
@@ -136,6 +147,8 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 					validate(value[i], "ratio", "%s[%d]" % [path, i], ids, errors)
 		"direction_sign": valid = numeric and (value == -1.0 or value == 1.0)
 		"uv_axis": valid = value is String and value in ["u", "v"]
+		"positive_ratio": valid = numeric and value > 0 and value <= 1
+		"acute_angle": valid = numeric and value > 0 and value < 90
 		"vector3", "positive_vector3":
 			valid = value is Array and value.size() == 3
 			if valid:

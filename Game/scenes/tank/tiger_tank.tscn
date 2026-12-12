@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://systems/tank/tank_controller.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://assets/tanks/tiger/tiger.glb" id="2_model"]
 [ext_resource type="Script" path="res://systems/tank/tank_weapons.gd" id="3_weapons"]
 [ext_resource type="Script" path="res://systems/tank/track_visuals.gd" id="3_tracks"]
+[ext_resource type="Script" path="res://systems/tank/suspension_visuals.gd" id="3_suspension"]
 
 [sub_resource type="BoxShape3D" id="Hull_box"]
 
@@ -26,6 +27,9 @@ visible = false
 
 [node name="TrackVisuals" type="Node" parent="."]
 script = ExtResource("3_tracks")
+
+[node name="Suspension" type="Node" parent="."]
+script = ExtResource("3_suspension")
 
 [node name="HeadlightL" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -0.9, 1.6, -3)

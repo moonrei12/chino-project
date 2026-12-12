@@ -35,6 +35,27 @@
         "track_uv_sign": -1,
         "_note": "폭·반지름은 Unity TigerDrive/TigerTrackVisuals. UV는 현 GLB 바닥 구간 Δv/Δz≈0.475/m 실측 근사. 양쪽 V 방향 동일, 전진(-Z)은 -X 회전·음수 V 오프셋. 메시 변경 시 재보정"
       },
+      "suspension": {
+        "wheels_per_side": 8,
+        "wheel_radius_m": 0.415,
+        "tread_contact_padding_m": 0.105,
+        "maximum_compression_m": 0.14,
+        "maximum_droop_m": 0.045,
+        "frequency_hz": 1.55,
+        "damping_ratio": 0.78,
+        "maximum_spring_load": 4.0,
+        "rebound_damping_scale": 1.0,
+        "anti_roll_strength": 0.15,
+        "maximum_ground_angle_deg": 60.0,
+        "minimum_normal_alignment": 0.25,
+        "visual_response": 24.0,
+        "accel_pitch_deg_per_mps2": 1.2,
+        "lateral_roll_deg_per_mps2": 1.5,
+        "max_pitch_deg": 34.0,
+        "max_roll_deg": 24.0,
+        "recoil_pitch_kick_dps": 12.0,
+        "_note": "Unity TigerDrive/TigerTrackVisuals 원본 수치. 가속도 각도 계수·반동 킥은 Godot 시각용 조정값. maximum_spring_load, rebound_damping_scale, anti_roll_strength는 원본 힘 모델 참조용이며 현재 CharacterBody에는 힘을 적용하지 않음"
+      },
       "turret": {
         "turn_rate_dps": 19.0,
         "elevation_min": -8,

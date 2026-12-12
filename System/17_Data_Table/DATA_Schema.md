@@ -155,6 +155,37 @@ if DataDB.has_record("wpn_mp40"):
 
 2026-12-12 Godot 4.8 검증: 전체 **64 passed, 0 failed**, 입력 스모크 **0 failures**. `test_track_motion_model.gd`는 전후진·정지, 양방향 제자리 선회, 주행 선회, 반지름별 각도, UV축·부호·랩핑, 프레임 분할, 리로드, 장거리 적분 정밀도를 검사합니다. 입력 스모크는 20개 바퀴의 실제 회전·피벗, 좌우 UV, 관성 주행·후진·벽 충돌 정지, 재로드 시 위상 보존과 전차별 재질 독립성을 검사합니다. 헤드리스 실행에서 환경의 로그 경로 쓰기/루트 인증서 경고가 있었으나 테스트 종료 코드는 모두 0입니다. 화면상 애니메이션의 육안 검수는 별도입니다.
 
+## 독립 서스펜션 (TANK-007)
+
+`tanks.json` 버전 4는 전차에 필수 `suspension` 객체를 추가합니다. 모든 수치는 유한값이며 아래 필드는 모두 필수입니다.
+
+| 필드 | 단위 / 제약 | 티거 값 / 용도 |
+|---|---|---|
+| `wheels_per_side` | 양의 정수 | 8, 좌우 총 16개 바퀴 |
+| `wheel_radius_m` | m, 양수 | 0.415, 바퀴 반지름 |
+| `tread_contact_padding_m` | m, 0 이상 | 0.105, 궤도 접지 두께 |
+| `maximum_compression_m`, `maximum_droop_m` | m, 양수 | 0.14 / 0.045, 바퀴 Y 이동 한계 |
+| `frequency_hz`, `damping_ratio` | 양수 | 1.55 Hz / 0.78, 피치·롤 스프링 응답 |
+| `maximum_spring_load` | 양수 | 4, 원본 정적 하중 배수 상한 (참조용) |
+| `rebound_damping_scale`, `anti_roll_strength` | 0~1 | 1 / 0.15, 원본 반발 감쇠·좌우 하중 이동 (참조용) |
+| `maximum_ground_angle_deg` | deg, 0 초과 90 미만 | 60, 접지로 인정할 최대 경사 |
+| `minimum_normal_alignment` | 0 초과 1 이하 | 0.25, 지면 법선과 프로브 상향 축의 최소 내적 |
+| `visual_response` | 1/s, 양수 | 24, 바퀴 높이 지수 보간 응답 |
+| `accel_pitch_deg_per_mps2` | deg/(m/s²), 0 이상 | 1.2, 종가속도 → 피치 (Godot 체감 조정값) |
+| `lateral_roll_deg_per_mps2` | deg/(m/s²), 0 이상 | 1.5, 횡가속도 → 롤 (Godot 체감 조정값) |
+| `max_pitch_deg`, `max_roll_deg` | deg, 0 초과 90 미만 | 34 / 24, 시각 회전 절댓값 상한 |
+| `recoil_pitch_kick_dps` | deg/s, 0 이상 | 12, 주포 발사 시 피치 각속도 추가 (Godot 체감 조정값) |
+
+`SuspensionModel`은 히트 거리·법선 정렬값에서 압축을 구합니다. `compression = clamp(maximum_compression - distance + (wheel_radius + padding) / alignment, -droop, maximum_compression)`이며 미접지는 `-droop`입니다. 원본의 SphereCast를 반지름 0인 RayCast로 바꾸면서 법선에 따른 반지름 보정은 유지했습니다. 바퀴 시각 높이는 `1 - exp(-visual_response * delta)`로 보간합니다.
+
+접지 바퀴의 전/후·좌/우 그룹별 평균 압축과 평균 위치로 지면 기울기를 구하고, 종·횡가속도를 각도로 변환해 더합니다. 한쪽 그룹 전체가 미접지면 해당 축 지면 기울기는 0입니다. Godot 전방은 -Z이며 +피치는 앞 들림, +롤은 왼쪽 내려감입니다. 좌회전의 음의 로컬 X 가속도는 음의 롤(바깥쪽인 오른쪽 내려감)을 만듭니다. `omega = 2πf`와 원본 `k = m*omega²`, `c = 2*zeta*m*omega`를 질량으로 나눈 각도 방정식의 해를 사용합니다. 일정한 목표에서는 프레임 분할과 무관하며 저감쇠·임계감쇠·과감쇠를 지원합니다. 목표와 출력 각도를 제한하고 상한을 향한 각속도만 제거합니다.
+
+`Suspension` 노드는 TankController의 이동·충돌 처리 뒤 물리 틱에서 속도 차이를 가속도로 추정합니다. 최초 바퀴 휴지 위치를 차체 좌표로 저장하고 시각 기울기가 없는 차체 기준에서 아래로 레이캐스트합니다(자기 RID 제외, 차체 collision_mask 사용). 이로써 모델 회전·바퀴 보간이 지면 측정으로 되먹임되지 않습니다. `Model` 전체의 X/Z 회전으로 포탑도 함께 기울지만 CharacterBody와 충돌체는 회전하지 않습니다. `Model/Tiger/Hull2/Wheel_L_01~08`, `Wheel_R_01~08`은 `position.y`만 바꾸므로 TANK-008의 X축 굴림을 보존합니다. 설정 핫 리로드 시 스프링 상태를 유지합니다.
+
+`Weapons`가 존재하고 인수 없는 `main_fired` 시그널을 제공하면 준비 완료 후 직접 연결합니다(`unbind(0)` 사용 안 함). 신호는 피치 각속도 킥을 추가합니다. 원본의 바퀴별 지지력·하중 상한·반발 감쇠·안티롤 하중 이동은 CharacterBody에 적용하지 않으며 관련 세 수치는 이식 참조용으로만 보관합니다. 스윙암 회전·바퀴 Z 이동·궤도 변형·차체 높이 변화도 이번 시각 모델에는 포함하지 않습니다. 각도 상한은 원본 Rigidbody 복원력 대신 시각 각도의 직접 제한입니다.
+
+`test_suspension_model.gd`는 평지·미접지, 압축 한계와 사면 보정, 기울기 부호, 작은 오버슈트와 정착, 30/60/144 FPS 일관성, 각도 제한, 반동 복귀, 설정 교체를 검사합니다. 입력 스모크는 W 가속 피치, 한 바퀴 아래 단차와 복귀, 바퀴 회전 보존, 충돌체 자세 보존, 인수 없는 주포 신호 연결·반동을 검사합니다.
+
 ## 카메라와 PC 입력 (CORE-003, CORE-004, CORE-008)
 
 `camera.json`의 `cameras` 배열에는 메인 씬이 사용하는 `camera_topdown` 레코드가 있습니다. 아래 필드는 모두 필수이며 숫자는 유한값이어야 합니다.
