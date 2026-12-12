@@ -125,7 +125,8 @@ func test_drive_governor_brake_reverse_and_coast() -> void:
 	var hull: Dictionary = rig.record["hull"]
 	rig.advance(DRIVE, 60)
 	var launch: float = rig.speed()
-	assert_true(launch > 1.4 and launch < 1.9)
+	# 1 s launch tracks the data accel cap (governor-limited, not torque-limited).
+	assert_true(launch > 0.8 * hull["accel_mps2"] and launch < 1.1 * hull["accel_mps2"], "launch %.2f" % launch)
 	rig.advance(DRIVE, 660)
 	var top: float = rig.speed()
 	assert_true(absf(top - hull["max_speed_mps"]) < 0.03 and rig.peak_speed <= hull["max_speed_mps"] + 0.03)
@@ -188,7 +189,8 @@ func test_fixed_tick_consistency() -> void:
 	print("30/60/144 Hz after 5 s drive + 1 s coast: m/s %s, m %s" % [speeds, distances])
 	# Discrete shift thresholds and semi-implicit integration, < 3% at 6 s.
 	assert_true(speeds.max() - speeds.min() < 0.15)
-	assert_true(distances.max() - distances.min() < 0.5)
+	# Relative so faster accel data does not tighten the tolerance (was 0.5 m at ~33 m).
+	assert_true(distances.max() - distances.min() < 0.015 * distances.max())
 
 
 func test_contact_limits_and_airborne_drive() -> void:

@@ -1,72 +1,107 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/tank/tiger_tank.tscn" id="2_tiger"]
 [ext_resource type="Script" path="res://systems/core/topdown_camera.gd" id="3_camera"]
 [ext_resource type="Script" path="res://systems/core/camera_tuner_panel.gd" id="4_tuner"]
+[ext_resource type="PackedScene" path="res://scenes/southwark/southwark.tscn" id="5_city"]
+[ext_resource type="Script" path="res://systems/southwark/readout.gd" id="6_hud"]
 
-[sub_resource type="Environment" id="Env_1"]
-background_mode = 1
-background_color = Color(0.05, 0.06, 0.08, 1)
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.235, 0.45, 0.79, 1)
+sky_horizon_color = Color(0.86, 0.92, 0.97, 1)
+ground_bottom_color = Color(0.074, 0.079, 0.09, 1)
+ground_horizon_color = Color(0.46, 0.5, 0.55, 1)
+sun_angle_max = 0.6
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Day"]
+background_mode = 2
+sky = SubResource("Sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.35, 0.38, 0.45, 1)
-ambient_light_energy = 0.6
+ambient_light_color = Color(0.65, 0.76, 0.93, 1)
+ambient_light_sky_contribution = 0.48
+ambient_light_energy = 1.03
+reflected_light_source = 2
 tonemap_mode = 2
-
-[sub_resource type="PlaneMesh" id="Plane_1"]
-size = Vector2(200, 200)
-
-[sub_resource type="StandardMaterial3D" id="Mat_ground"]
-albedo_color = Color(0.22, 0.22, 0.2, 1)
-roughness = 0.95
-
-[sub_resource type="BoxShape3D" id="Shape_ground"]
-size = Vector3(200, 1, 200)
-
-[sub_resource type="BoxMesh" id="Box_1"]
-size = Vector3(4, 3, 4)
+tonemap_exposure = 1.04
+tonemap_white = 5.0
+ssao_enabled = true
+ssao_radius = 2.1
+ssao_intensity = 2.55
+ssao_power = 1.6
+ssao_detail = 0.65
+ssil_enabled = false
+ssil_radius = 3.0
+ssil_intensity = 0.75
+ssr_enabled = true
+ssr_max_steps = 28
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.61
+glow_bloom = 0.013
+glow_hdr_threshold = 1.32
+fog_enabled = true
+fog_light_color = Color(0.505, 0.598, 0.7, 1)
+fog_light_energy = 0.71
+fog_density = 0.0016
+fog_sky_affect = 0.4
+adjustment_enabled = true
+adjustment_contrast = 1.075
+adjustment_saturation = 1.0
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Env_1")
+environment = SubResource("Day")
 
-[node name="Moon" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
-light_color = Color(0.7, 0.75, 0.9, 1)
-light_energy = 0.4
+[node name="Daylight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-49, -56, 0)
+light_color = Color(1, 0.932, 0.819, 1)
+light_energy = 2.08
+light_angular_distance = 0.55
 shadow_enabled = true
+shadow_bias = 0.035
+directional_shadow_max_distance = 71.0
+directional_shadow_split_1 = 0.29
+directional_shadow_split_2 = 0.48
+directional_shadow_split_3 = 0.69
+directional_shadow_blend_splits = true
 
-[node name="Ground" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+[node name="Southwark" parent="." instance=ExtResource("5_city")]
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("Plane_1")
-surface_material_override/0 = SubResource("Mat_ground")
-
-[node name="Shape" type="CollisionShape3D" parent="Ground"]
-shape = SubResource("Shape_ground")
+[node name="JunctionReflections" type="ReflectionProbe" parent="."]
+position = Vector3(0, 4.2, -1)
+size = Vector3(48, 23, 48)
+origin_offset = Vector3(0, -1.7, 0)
+max_distance = 60.0
+intensity = 0.88
+box_projection = true
+enable_shadows = true
 
 [node name="Tiger" parent="." instance=ExtResource("2_tiger")]
-
-[node name="Building" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, -14)
-mesh = SubResource("Box_1")
+position = Vector3(-1.6, 0, 1.25)
 
 [node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+position = Vector3(3.99, 24, 12.72)
+rotation_degrees = Vector3(-62, 26, 0)
 script = ExtResource("3_camera")
 target = NodePath("../Tiger")
 current = true
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="Status" type="Label" parent="HUD"]
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 800.0
-offset_bottom = 40.0
+[node name="Readout" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_hud")
 
 [node name="CameraTuner" type="CanvasLayer" parent="." node_paths=PackedStringArray("camera")]
 script = ExtResource("4_tuner")

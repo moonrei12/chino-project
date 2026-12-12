@@ -12,6 +12,25 @@
 | `camera.json` | 탑다운 카메라 (`camera_topdown`) 높이·줌·추적·각도·시야 앞당김·흔들림 | CORE-004, CORE-009 |
 | `effects.json` | 효과 엔진 설정(상한 스위치)과 수정 대상 키·단위·상한 | CREW-005 |
 
+## MAP-001 · LIGHT-001 사우스워크 시범 구역
+
+`data/locations/southwark.json`은 `scenes/main/main.tscn`이 불러오는 고정 배치 설정입니다. 공통 DataDB 테이블 밖에서 읽으며 편집 후 씬을 다시 실행합니다. 원점은 지하철역 앞 교차로이며 북쪽은 -Z입니다.
+
+| 필드 | 단위와 용도 |
+|---|---|
+| `id`, `seed` | 맵 ID와 Rng에서 재현할 정수 시드 |
+| `half_size_m`, `tile_m`, `subdivisions` | 반폭 80m, 도로 타일 한 변 16m, 파손된 타일 한 변의 분할 수 48 |
+| `damaged_road_m`, `tree_positions_m`, `bins`, `parcels` | 초기 파손 구역, 중앙 가로수, 쓰레기통, 상자 묶음의 [x, z] 좌표(m) |
+| `tree_cards`, `tree_wind` | 수관의 잎 텍스처 평면 개수와 흔들림 배율 |
+| `cars` | [x, z, 회전(rad), 종류] 배열. patrol, taxi, estate, burnt, van, bus |
+| `cases`, `bicycles` | 여행가방과 자전거의 [x, z, 회전(rad)] |
+| `cordons` | 차단선 중심 [x, z, 회전(deg), 구간 수] |
+| `crater_radius_m`, `crater_depth_m`, `blast_radius_m`, `ram_speed_mps` | 지면 변형 반경 및 깊이, 주변 소품 파괴 반경(m), 충돌 시 파손 기준 속도(m/s) |
+| `rubble_limit`, `effect_limit`, `decal_limit` | 동시에 유지할 물리 잔해, 일시 효과와 노면 데칼의 개수 한도 |
+| `sun_energy`, `sky_energy`, `lamp_energy`, `beacon_energy`, `headlight_energy`, `flash_energy` | 태양, 환경광, 가로등, 경광등, 전조등, 충격광의 밝기 |
+
+`godot --headless --path Game --fixed-fps 60 --script res://tests/smoke_southwark.gd`로 전차 돌파, 파손 경계 충돌, 광원 소멸, 잔해 상한과 재시작을 검사합니다.
+
 ## 공통 규칙
 - 최상위에 `_meta` (table, version, note). 형식이 바뀌면 `version`을 올립니다.
 - ID는 `snake_case`, 접두어: `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`, `camera_`, `fxset_`, `fxkey_`.
@@ -239,12 +258,12 @@ CORE-010의 F2 카메라 조정 패널은 변경값을 즉시 미리보기하며
 
 | 필드 | 단위 / 제약 | 용도 |
 |---|---|---|
-| `default_height_m` | m, 양수 | 시작 시 대상보다 높은 상대 고도 (12m, 낮은 쿼터뷰) |
-| `min_height_m`, `max_height_m` | m, 양수 | 줌 한계 8~20m. `min <= default <= max` |
+| `default_height_m` | m, 양수 | 시작 시 대상보다 높은 상대 고도 (24m, 사우스워크 탑다운) |
+| `min_height_m`, `max_height_m` | m, 양수 | 줌 한계 8~34m. `min <= default <= max` |
 | `zoom_step_m` | m, 양수 | 휠 1칸당 고도 변화. 위로 확대, 아래로 축소 |
 | `follow_speed` | 1/s, 양수 | 추적 보간 가중치 `1 - exp(-follow_speed * delta)` (12) |
-| `pitch_deg` | deg, `0 < 값 < 90` | 수평에서 아래로 기울인 고정 각도 (45도, 쿼터뷰) |
-| `yaw_deg` | deg, 유한 숫자 | 화면 고정 요 (45도). 카메라는 대상 기준 `회전(Y, yaw) × (0, h, h/tan(pitch))` 위치에서 `(-pitch, yaw, 0)`으로 내려다봅니다 |
+| `pitch_deg` | deg, `0 < 값 < 90` | 수평에서 아래로 기울인 고정 각도 (62도, 탑다운) |
+| `yaw_deg` | deg, 유한 숫자 | 화면 고정 요 (26도). 카메라는 대상 기준 `회전(Y, yaw) × (0, h, h/tan(pitch))` 위치에서 `(-pitch, yaw, 0)`으로 내려다봅니다 |
 | `fov_deg` | deg, 1~179 | Camera3D 시야각 (55도, 원근감) |
 | `look_ahead_mouse_max_m` | m, 0 이상 | 마우스 방향 최대 앞당김 (4m), 0이면 끔 |
 | `look_ahead_mouse_deadzone_m` | m, 0 이상 | 전차와 마우스 지면 좌표의 XZ 거리가 이 값 이하면 앞당김 없음 (2m) |

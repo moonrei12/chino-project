@@ -1,14 +1,8 @@
-# 타이거 전차 에셋 출처
+# 플레이어 전차 · Tiger 131 R21
 
-셔먼 게임(Unity) `M4_Sherman_0_3/UnityProject/Assets/Tiger/`에서 가져왔습니다.
+현재 게임은 `Tiger131_R21.blend`에서 내보낸 `Tiger131_R21_LOD0.glb`를 `tiger.glb`로 사용합니다. R19의 하이폴을 기준으로 탑다운 시점에 맞춰 제작한 모델입니다. 기본 메시의 삼각형 수는 한 대당 26,180개입니다.
 
-| 파일 | 원본 | 변환 |
-|---|---|---|
-| `tiger.glb` | `LowPoly/Source/*.bytes` + `Tiger_LowPoly.json` (약 1만 삼각형) | `tools/tiger_to_glb.py`로 glTF 변환. Unity 왼손 좌표 → Godot 오른손 좌표(z 반전), 전차 앞이 -Z |
-| `tiger_final_*.png` | `LowPoly/Textures/Tiger_LOD2_Final_BaseColor/Normal_OpenGL.png` (4096) | 2048로 축소 |
-| `tiger_track_*.png` | `LowPoly/Textures/Tiger_LOD2_Track_*.png` | 1024로 축소 |
-| `audio/*.wav` | `Audio/` 주포, 엔진(공회전/부하), 궤도 | 그대로 |
-
-노드 구조: `Tiger` → `Hull`(차체·바퀴·궤도) / `TurretPivot`(포탑 회전축) → `GunPivot`(포 상하축) → `Gun_Recoil` → `Muzzle`(포구 위치).
-Godot 4.8에서 인스턴스화해 확인한 실제 씬 경로(2026-12-12)는 `Model/Tiger/Hull2/Hull`과 `Model/Tiger/TurretPivot/GunPivot/Gun_Recoil/Muzzle`입니다. 피벗의 초기 basis는 모두 항등이며, 포구 위치는 Gun_Recoil 로컬 `(0, 0, -4.466948)`입니다. 포탑은 Y축 회전, 포 부앙은 X축 양의 회전이 위쪽, 주퇴는 로컬 +Z 이동입니다.
-고폴리 모델(`UpdatedModel`, `Source/TigerModel.json`)은 탑다운 시점에선 필요 없어서 가져오지 않았습니다.
+- 메인 씬과 `data/tanks.json`에서 사용하는 리소스 경로와 UID를 유지했습니다. 기존 기동 코드가 `Model/Tiger/Hull2` 아래에서 바퀴와 좌우 궤도를 찾습니다.
+- Godot에서 GLB를 가져오면 차체용 `tiger_Tiger131_*.png` 세 장과 궤도용 `tiger_Tread_*.png` 세 장이 생성됩니다. 색상, 노멀, ORM 맵이며 차체는 2048×2048, 궤도는 512×1024입니다.
+- `audio/*.wav`는 기존 셔먼 게임의 `M4_Sherman_0_3/UnityProject/Assets/Tiger/Audio/`에서 가져온 음원을 그대로 사용합니다.
+- `tools/tiger_to_glb.py`는 이전 모델용 변환 도구입니다. R21을 갱신할 때는 새 GLB를 현재 경로에 복사하고 Godot에서 다시 가져옵니다.
