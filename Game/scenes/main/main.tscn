@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://assets/tanks/tiger/tiger.glb" id="2_tiger"]
+[ext_resource type="PackedScene" path="res://scenes/tank/tiger_tank.tscn" id="2_tiger"]
 [ext_resource type="Script" path="res://systems/core/topdown_camera.gd" id="3_camera"]
 
 [sub_resource type="Environment" id="Env_1"]
@@ -49,22 +49,6 @@ surface_material_override/0 = SubResource("Mat_ground")
 shape = SubResource("Shape_ground")
 
 [node name="Tiger" parent="." instance=ExtResource("2_tiger")]
-
-[node name="HeadlightL" type="SpotLight3D" parent="Tiger"]
-transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -0.9, 1.6, -3)
-light_color = Color(1, 0.92, 0.75, 1)
-light_energy = 4.0
-shadow_enabled = true
-spot_range = 25.0
-spot_angle = 20.0
-
-[node name="HeadlightR" type="SpotLight3D" parent="Tiger"]
-transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.9, 1.6, -3)
-light_color = Color(1, 0.92, 0.75, 1)
-light_energy = 4.0
-shadow_enabled = true
-spot_range = 25.0
-spot_angle = 20.0
 
 [node name="Building" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, -14)

@@ -1,7 +1,7 @@
 {
   "_meta": {
     "table": "tanks",
-    "version": 2,
+    "version": 3,
     "note": "더미 수치. 단위: 미터, 초, kg, 도"
   },
   "tanks": [
@@ -17,8 +17,12 @@
         "brake_mps2": 6.0,
         "turn_rate_dps": 26.0,
         "pivot_turn": true,
-        "_note": "도로 45.4 km/h, 후진 8 km/h, 가속·선회가속은 TigerI.asset 값. brake는 더미",
-        "yaw_accel": 2.2
+        "_note": "도로 45.4 km/h, 후진 8 km/h, 가속·선회가속은 TigerI.asset 값. yaw_accel은 rad/s². brake·마찰·선회 감소·차체 충돌 박스는 테스트용 더미",
+        "yaw_accel": 2.2,
+        "friction_decel_mps2": 1.0,
+        "moving_turn_reduction": 0.65,
+        "collision_size_m": [3.56, 1.8, 6.3],
+        "collision_center_m": [0.0, 0.9, 0.0]
       },
       "turret": {
         "turn_rate_dps": 19.0,

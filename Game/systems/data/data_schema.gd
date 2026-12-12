@@ -3,7 +3,7 @@ class_name DataSchema
 extends RefCounted
 
 const VERSIONS: Dictionary = {
-	"tanks": 2, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
+	"tanks": 3, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
 	"camera": 1,
 }
 const COLLECTIONS: Dictionary = {
@@ -27,7 +27,13 @@ static func record_shape(collection: String) -> Dictionary:
 		},
 		"tanks": {
 			"id": "string", "name": "string", "model": "string", "mass_kg": "positive", "hp": "positive",
-			"hull": {"max_speed_mps": "positive", "reverse_speed_mps": "nonnegative", "accel_mps2": "positive", "brake_mps2": "positive", "turn_rate_dps": "positive", "pivot_turn": "bool", "yaw_accel?": "positive"},
+			"hull": {
+				"max_speed_mps": "positive", "reverse_speed_mps": "nonnegative",
+				"accel_mps2": "positive", "brake_mps2": "positive",
+				"turn_rate_dps": "positive", "pivot_turn": "bool", "yaw_accel": "positive",
+				"friction_decel_mps2": "positive", "moving_turn_reduction": "ratio",
+				"collision_size_m": "positive_vector3", "collision_center_m": "vector3",
+			},
 			"turret": {"turn_rate_dps": "positive", "elevation_min": "number", "elevation_max": "number", "elevation_rate_dps?": "positive"},
 			"armor": {"hull": armor_side, "turret": armor_side, "slope_deg": {"hull_front": "number", "hull_rear": "number"}},
 			"modules": [{"id": "string", "hp": "positive"}],
@@ -102,6 +108,12 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 		"positive_int": valid = numeric and value > 0 and value == floor(value)
 		"nonnegative_int": valid = numeric and value >= 0 and value == floor(value)
 		"stat": valid = numeric and value >= 0 and value <= 100
+		"ratio": valid = numeric and value >= 0 and value <= 1
+		"vector3", "positive_vector3":
+			valid = value is Array and value.size() == 3
+			if valid:
+				for i: int in value.size():
+					validate(value[i], "positive" if shape == "positive_vector3" else "number", "%s[%d]" % [path, i], ids, errors)
 		"camera_pitch": valid = numeric and value > 0 and value < 90
 		"camera_fov": valid = numeric and value >= 1 and value <= 179
 		"weapon_type": valid = value is String and value in ["cannon", "mg", "smg", "rifle", "pistol"]

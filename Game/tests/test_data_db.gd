@@ -108,6 +108,42 @@ func test_camera_required_fields_and_ranges() -> void:
 	_assert_rejected(documents, "fov_deg: expected camera_fov")
 
 
+func test_tank_drive_required_fields_and_ranges() -> void:
+	for field: String in ["yaw_accel", "friction_decel_mps2", "moving_turn_reduction", "collision_size_m", "collision_center_m"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["hull"].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+	for field: String in ["yaw_accel", "friction_decel_mps2"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["hull"][field] = 0
+		_assert_rejected(documents, field + ": expected positive")
+	for invalid: Variant in [-0.1, 1.1, true, "0.5"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["hull"]["moving_turn_reduction"] = invalid
+		_assert_rejected(documents, "moving_turn_reduction: expected ratio")
+	var documents: Dictionary = _documents()
+	documents["tanks"]["_meta"]["version"] = 2
+	_assert_rejected(documents, "unsupported version")
+
+
+func test_tank_collision_vectors() -> void:
+	for field: String in ["collision_size_m", "collision_center_m"]:
+		for invalid: Variant in [[1, 2], [1, 2, 3, 4], "1,2,3", [1, true, 3]]:
+			var documents: Dictionary = _documents()
+			documents["tanks"]["tanks"][0]["hull"][field] = invalid
+			_assert_rejected(documents, field)
+	for invalid: float in [0.0, -1.0]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["hull"]["collision_size_m"] = [1, invalid, 3]
+		_assert_rejected(documents, "collision_size_m[1]: expected positive")
+	var errors: Array[String] = []
+	DataSchema.validate([0, -1, 0], "vector3", "center", {}, errors)
+	assert_true(errors.is_empty(), "center allows zero and negative coordinates")
+	DataSchema.validate([0, INF, 0], "vector3", "center", {}, errors)
+	DataSchema.validate([1, NAN, 1], "positive_vector3", "size", {}, errors)
+	assert_eq(errors.size(), 2)
+
+
 func test_root_metadata_and_version() -> void:
 	var documents: Dictionary = _documents()
 	documents["crew"] = []
