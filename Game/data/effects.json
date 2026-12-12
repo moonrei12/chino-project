@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "table": "effects",
+    "version": 1,
+    "note": "CREW-005 효과 엔진 설정과 수정 대상 키. pct 값은 퍼센트 숫자(-15 = -15%), pts는 점수. 상한은 caps_enabled=true일 때만 적용(밸런스 테스트 동안 끔)"
+  },
+  "effect_settings": [
+    {"id": "fxset_default", "caps_enabled": false, "item_stat_bonus_cap": 15, "_note": "상한 해제 결정 2026-12-12. 값은 기록용으로 유지"}
+  ],
+  "effect_keys": [
+    {"id": "fxkey_fuel_use", "name": "연료 소모", "unit": "pct", "cap_min": -20},
+    {"id": "fxkey_repair_speed", "name": "수리 속도", "unit": "pct", "cap_max": 30},
+    {"id": "fxkey_part_use", "name": "부품 소모", "unit": "pct", "cap_min": -25},
+    {"id": "fxkey_breakdown", "name": "고장 확률", "unit": "pct", "cap_min": -25},
+    {"id": "fxkey_heal", "name": "치료 속도·양", "unit": "pct", "cap_max": 30},
+    {"id": "fxkey_med_effect", "name": "약품 효과", "unit": "pct", "cap_max": 25},
+    {"id": "fxkey_damage", "name": "피해 (무기 종류별)", "unit": "pct", "cap_max": 30},
+    {"id": "fxkey_accuracy", "name": "명중 (개인화기·주포·기관총별)", "unit": "pct", "cap_max": 25},
+    {"id": "fxkey_crit", "name": "치명타 확률", "unit": "pct", "cap_max": 25},
+    {"id": "fxkey_reload", "name": "재장전 (개인화기·주포별)", "unit": "pct", "cap_max": 25},
+    {"id": "fxkey_move", "name": "이동 속도", "unit": "pct", "cap_min": -20, "cap_max": 20},
+    {"id": "fxkey_action_speed", "name": "행동 속도", "unit": "pct", "cap_max": 15},
+    {"id": "fxkey_sight", "name": "시야", "unit": "pct", "cap_max": 20},
+    {"id": "fxkey_noise", "name": "소음", "unit": "pct", "cap_min": -30},
+    {"id": "fxkey_carry", "name": "소지 무게", "unit": "pct", "cap_max": 30},
+    {"id": "fxkey_search_yield", "name": "수색 획득량 (장소 태그별)", "unit": "pct", "cap_max": 30},
+    {"id": "fxkey_trade_price", "name": "거래 가격", "unit": "pct", "cap_min": -20},
+    {"id": "fxkey_persuade", "name": "설득", "unit": "pts", "cap_min": -20, "cap_max": 20},
+    {"id": "fxkey_morale_resist", "name": "사기 하락 저항", "unit": "pct", "cap_max": 30},
+    {"id": "fxkey_xp", "name": "경험치", "unit": "pct", "cap_max": 30},
+    {"id": "fxkey_damage_taken", "name": "받는 피해 (부위·종류별)", "unit": "pct"},
+    {"id": "fxkey_max_hp", "name": "최대 체력", "unit": "pts"},
+    {"id": "fxkey_inventory_slots", "name": "인벤토리 칸", "unit": "pts"},
+    {"id": "fxkey_morale", "name": "사기 (조건 발동·아우라 변화량)", "unit": "pts"},
+    {"id": "fxkey_stat_aim", "name": "사격 능력치", "unit": "pts"},
+    {"id": "fxkey_stat_driving", "name": "운전 능력치", "unit": "pts"},
+    {"id": "fxkey_stat_mechanic", "name": "정비 능력치", "unit": "pts"},
+    {"id": "fxkey_stat_scavenge", "name": "수색 능력치", "unit": "pts"},
+    {"id": "fxkey_stat_medic", "name": "의료 능력치", "unit": "pts"},
+    {"id": "fxkey_stat_strength", "name": "근력 능력치", "unit": "pts"},
+    {"id": "fxkey_stat_speech", "name": "화술 능력치", "unit": "pts"},
+    {"id": "fxkey_stat_morale", "name": "사기 능력치", "unit": "pts"}
+  ]
+}

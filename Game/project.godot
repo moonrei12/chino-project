@@ -16,6 +16,8 @@ Rng="*res://systems/core/rng_service.gd"
 GameState="*res://systems/core/game_state.gd"
 DataDB="*res://systems/data/data_db.gd"
 InputRouter="*res://systems/core/input_router.gd"
+Events="*res://systems/core/game_events.gd"
+Effects="*res://systems/crew/effect_service.gd"
 
 [display]
 
