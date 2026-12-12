@@ -89,7 +89,9 @@ func _sync_weapons() -> void:
 	# 발사 정보 인수가 추가되더라도 카메라는 그 내용을 필요로 하지 않는다.
 	for signal_info: Dictionary in _weapons.get_signal_list():
 		if signal_info["name"] == &"main_fired":
-			_fire_callback = _on_main_fired.unbind(signal_info["args"].size())
+			var arg_count: int = signal_info["args"].size()
+			# unbind(0)은 오류이므로 인수 없는 시그널(TANK-003 main_fired)은 그대로 연결한다.
+			_fire_callback = _on_main_fired.unbind(arg_count) if arg_count > 0 else Callable(self, &"_on_main_fired")
 			break
 	_weapons.connect(&"main_fired", _fire_callback)
 

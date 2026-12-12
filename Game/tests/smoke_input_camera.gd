@@ -8,6 +8,11 @@ class TestWeapons extends Node:
 	signal main_fired(ammo_id: StringName, muzzle_position: Vector3)
 
 
+## TANK-003 TankWeapons와 같은 인수 없는 main_fired.
+class TestWeaponsNoArgs extends Node:
+	signal main_fired
+
+
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -171,6 +176,15 @@ func _check_action_camera(camera: Camera3D, config: Dictionary) -> void:
 	late_weapons.main_fired.emit(&"ammo_test", Vector3.ZERO)
 	_checks.assert_true(is_equal_approx(camera._model.trauma, config["fire_shake_strength"]), "late Weapons connects")
 	late_weapons.free()
+	camera._update_camera(0.0)
+	camera._model.trauma = 0.0
+	var bare_weapons := TestWeaponsNoArgs.new()
+	bare_weapons.name = "Weapons"
+	plain.add_child(bare_weapons)
+	camera._update_camera(0.0)
+	bare_weapons.main_fired.emit()
+	_checks.assert_true(is_equal_approx(camera._model.trauma, config["fire_shake_strength"]), "argument-less main_fired connects")
+	bare_weapons.free()
 	camera._update_camera(0.0)
 	plain.free()
 	camera._update_camera(0.1)
