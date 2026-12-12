@@ -199,6 +199,30 @@ func test_tank_weapons_required_fields_and_ranges() -> void:
 	documents = _documents()
 	documents["tanks"]["tanks"][0]["main_gun"]["muzzle_flash_color"] = [1, 2, 0]
 	_assert_rejected(documents, "muzzle_flash_color[1]: expected ratio")
+
+func test_running_gear_required_fields_and_ranges() -> void:
+	var fields: Array[String] = ["track_width_m", "roadwheel_radius_m", "sprocket_radius_m", "idler_radius_m", "track_uv_per_m", "track_uv_axis", "track_uv_sign", "wheel_rotation_sign"]
+	var documents: Dictionary = _documents()
+	documents["tanks"]["tanks"][0].erase("running_gear")
+	_assert_rejected(documents, "running_gear: missing required field")
+	for field: String in fields:
+		documents = _documents()
+		documents["tanks"]["tanks"][0]["running_gear"].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+	for field: String in ["track_width_m", "roadwheel_radius_m", "sprocket_radius_m", "idler_radius_m", "track_uv_per_m"]:
+		for invalid: Variant in [0, -1, true, "0.5"]:
+			documents = _documents()
+			documents["tanks"]["tanks"][0]["running_gear"][field] = invalid
+			_assert_rejected(documents, field + ": expected positive")
+	for invalid: Variant in ["x", "V", 1, true]:
+		documents = _documents()
+		documents["tanks"]["tanks"][0]["running_gear"]["track_uv_axis"] = invalid
+		_assert_rejected(documents, "track_uv_axis: expected uv_axis")
+	for field: String in ["track_uv_sign", "wheel_rotation_sign"]:
+		for invalid: Variant in [0, 2, -2, 0.5, true, "-1"]:
+			documents = _documents()
+			documents["tanks"]["tanks"][0]["running_gear"][field] = invalid
+			_assert_rejected(documents, field + ": expected direction_sign")
 	documents = _documents()
 	documents["tanks"]["_meta"]["version"] = 3
 	_assert_rejected(documents, "unsupported version")
@@ -215,6 +239,17 @@ func test_weapon_cones_and_coax_data() -> void:
 	documents = _documents()
 	documents["tanks"]["tanks"][0]["fire_control"]["moving_cone_deg"] = 90
 	_assert_rejected(documents, "moving_cone_deg: expected cone")
+
+func test_running_gear_accepts_both_axes_and_direction_signs() -> void:
+	for axis: String in ["u", "v"]:
+		for direction: int in [-1, 1]:
+			var documents: Dictionary = _documents()
+			var gear: Dictionary = documents["tanks"]["tanks"][0]["running_gear"]
+			gear["track_uv_axis"] = axis
+			gear["track_uv_sign"] = direction
+			gear["wheel_rotation_sign"] = direction
+			var catalog := DataCatalog.new()
+			assert_true(catalog.load_sources(_sources(documents)), str(catalog.get_errors()))
 
 
 func test_tank_collision_vectors() -> void:

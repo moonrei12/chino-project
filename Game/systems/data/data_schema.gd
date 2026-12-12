@@ -40,6 +40,12 @@ static func record_shape(collection: String) -> Dictionary:
 				"friction_decel_mps2": "positive", "moving_turn_reduction": "ratio",
 				"collision_size_m": "positive_vector3", "collision_center_m": "vector3",
 			},
+			"running_gear": {
+				"track_width_m": "positive", "roadwheel_radius_m": "positive",
+				"sprocket_radius_m": "positive", "idler_radius_m": "positive",
+				"wheel_rotation_sign": "direction_sign", "track_uv_per_m": "positive",
+				"track_uv_axis": "uv_axis", "track_uv_sign": "direction_sign",
+			},
 			"turret": {"turn_rate_dps": "positive", "elevation_min": "number", "elevation_max": "number", "elevation_rate_dps": "positive"},
 			"armor": {"hull": armor_side, "turret": armor_side, "slope_deg": {"hull_front": "number", "hull_rear": "number"}},
 			"modules": [{"id": "string", "hp": "positive"}],
@@ -128,6 +134,8 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 			if valid:
 				for i: int in value.size():
 					validate(value[i], "ratio", "%s[%d]" % [path, i], ids, errors)
+		"direction_sign": valid = numeric and (value == -1.0 or value == 1.0)
+		"uv_axis": valid = value is String and value in ["u", "v"]
 		"vector3", "positive_vector3":
 			valid = value is Array and value.size() == 3
 			if valid:
