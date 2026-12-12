@@ -18,6 +18,17 @@ fy=sum(v.co.y for v in me.data.vertices if v.co.z<min(zs)+0.03)/max(1,sum(1 for 
 for v in me.data.vertices:
     v.co=Vector(((v.co.x-fx)*s,(v.co.y-fy)*s,(v.co.z-min(zs))*s))
 me.data.update()
+HEAD_SCALE=0.88; NECK_Z=1.46; BLEND=0.04
+hv=[v.co for v in me.data.vertices if v.co.z>NECK_Z+0.06]
+piv=Vector((sum(c.x for c in hv)/len(hv),sum(c.y for c in hv)/len(hv),NECK_Z))
+for v in me.data.vertices:
+    t=min(1,max(0,(v.co.z-(NECK_Z-BLEND))/(2*BLEND)))
+    if t>0:
+        f=1+(HEAD_SCALE-1)*t
+        v.co=piv+(v.co-piv)*f
+zs2=[v.co.z for v in me.data.vertices]; s2=H/max(zs2)
+for v in me.data.vertices: v.co*=s2
+me.data.update()
 # merge duplicate verts then decimate
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
 bpy.ops.mesh.remove_doubles(threshold=0.0005); bpy.ops.mesh.quads_convert_to_tris()
@@ -97,6 +108,13 @@ bone('HipSocket_R',Vector((-0.19,J['Hips'].y,0.92)),Vector((-0.19,J['Hips'].y,0.
 # roll: recalc so local Z faces forward-ish consistently
 bpy.ops.armature.select_all(action='SELECT'); bpy.ops.armature.calculate_roll(type='GLOBAL_NEG_Y')
 bpy.ops.object.mode_set(mode='OBJECT')
+# final height
+FINAL_H=1.78; k=FINAL_H/H
+for v in me.data.vertices: v.co*=k
+me.data.update()
+bpy.context.view_layer.objects.active=arm; bpy.ops.object.mode_set(mode='EDIT')
+for b in arm.data.edit_bones: b.head*=k; b.tail*=k
+bpy.ops.object.mode_set(mode='OBJECT')
 # skin
 bpy.ops.object.select_all(action='DESELECT'); me.select_set(True); arm.select_set(True)
 bpy.context.view_layer.objects.active=arm
@@ -117,4 +135,5 @@ bpy.ops.object.vertex_group_limit_total(group_select_mode='ALL',limit=4)
 bpy.ops.object.vertex_group_normalize_all(group_select_mode='ALL',lock_active=False)
 bpy.ops.object.mode_set(mode='OBJECT')
 print('UNWEIGHTED',len(unw),'of',len(me.data.vertices))
+print('FINAL_H',max(v.co.z for v in me.data.vertices))
 bpy.ops.wm.save_as_mainfile(filepath=OUT+'stage_skin.blend')
