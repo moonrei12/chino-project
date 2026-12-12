@@ -105,7 +105,8 @@
 1. `Art/01_Character_Concept/Final/CC_TomWhitcombe_Crew03_v02_Final.jpg` (확정 원화)
 2. `art/character-model-ref/v02/CC_TomWhitcombe_ModelRef_Body_v03.png` (몸 3면도)
 3. `art/character-model-ref/v02/CC_TomWhitcombe_ModelRef_Backpack_v02.png` (배낭)
-4. 이 문서 (`MODELING_GUIDE.md`)
+4. `art/character-model-ref/v02/CC_TomWhitcombe_RifleRef_FromConcept.png` (원화에서 소총만 잘라 확대한 참고, 5단계용) + 영국군 L85A2 사진 자료
+5. 이 문서 (`MODELING_GUIDE.md`)
 
 ### 0단계: 맥락 (처음 한 번)
 ```
@@ -156,7 +157,7 @@ BaseColor는 원화 색을 따되 더러움·얼룩 없이 깨끗하게. Normal(
 ### 5단계: 소총 L85A2 (별도 씬)
 ```
 영국군 L85A2 불펍 소총을 만들어. 반드시 불펍 구조: 탄창이 권총손잡이 '뒤'에 꽂히고, 기관부가 개머리 쪽에 있다.
-M4/AR-15 형태(탄창이 손잡이 앞, 접이식 개머리)로 만들지 마. 원화의 소총과 실제 L85A2 사진 자료를 참고해.
+M4/AR-15 형태(탄창이 손잡이 앞, 접이식 개머리)로 만들지 마. 첨부한 원화 확대 이미지(RifleRef_FromConcept)와 실제 L85A2 사진 자료를 참고해.
 1,500~2,500 삼각형, 512 텍스처 1장. 원점은 권총손잡이 잡는 위치, 총구는 -Y.
 별도 파일 wpn_l85a2.glb로 내보내고, 캐릭터 파일에는 넣지 마. 오른손 WeaponSocket_R에 붙인 조준 포즈 스크린샷을 보여줘.
 ```
@@ -176,3 +177,5 @@ M4/AR-15 형태(탄창이 손잡이 앞, 접이식 개머리)로 만들지 마. 
 - [ ] 예산 안인가 (삼각형·머티리얼·텍스처)
 - [ ] 본 이름·소켓·A포즈가 가이드와 같은가 (다른 캐릭터 돌려쓰기 가능)
 - [ ] 무기 고증 (L85A2 = 불펍)
+
+> 참고: 이미지 생성 도구는 총기 단독 도면을 거부하므로, 무기 시트는 원화 확대본과 실사 자료로 대신합니다.
