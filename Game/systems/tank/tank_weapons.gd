@@ -47,7 +47,9 @@ func _reload_config() -> void:
 	for slot: Dictionary in record["weapons"]:
 		if slot["slot"] == "main":
 			_main_weapon = DataDB.get_record(slot["weapon_id"])
-			_ammo_id = slot["ammo"][0]
+			# ammo is optional in the schema; a slot without it fires with no ammo id.
+			var ammo: Array = slot.get("ammo", [])
+			_ammo_id = ammo[0] if not ammo.is_empty() else ""
 		elif slot["slot"] == "coax":
 			_coax = DataDB.get_record(slot["weapon_id"])
 	if aim == null:
