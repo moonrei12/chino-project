@@ -2,29 +2,28 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cecr381k0qujf"
-path.s3tc="res://.godot/imported/tiger_final_albedo.png-9083f7a44e2cd5733dcefdb86bf23ac4.s3tc.ctex"
+uid="uid://c5bnlhwv4kgv2"
+path="res://.godot/imported/fleet_norm.png-5cabdc0c65787628ad4fe7e88f4fb80e.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tanks/tiger/tiger_final_albedo.png"
-dest_files=["res://.godot/imported/tiger_final_albedo.png-9083f7a44e2cd5733dcefdb86bf23ac4.s3tc.ctex"]
+source_file="res://assets/southwark/fleet/fleet_norm.png"
+dest_files=["res://.godot/imported/fleet_norm.png-5cabdc0c65787628ad4fe7e88f4fb80e.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
-compress/channel_pack=0
+compress/normal_map=1
+compress/channel_pack=1
 mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false

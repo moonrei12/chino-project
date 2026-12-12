@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bj3yme0lhs7yk"
-path.s3tc="res://.godot/imported/tiger_track_normal.png-9f976065ff5170dbd8bf0aaee739a224.s3tc.ctex"
+uid="uid://cb5xvyqw1x8s7"
+path.s3tc="res://.godot/imported/tiger_Tiger131_Color.png-a82a10d38ce29271a2497bc7796cdc03.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "2a6ef13da5550422cec0640e061d1bdf"
+}
 
 [deps]
 
-source_file="res://assets/tanks/tiger/tiger_track_normal.png"
-dest_files=["res://.godot/imported/tiger_track_normal.png-9f976065ff5170dbd8bf0aaee739a224.s3tc.ctex"]
+source_file="res://assets/tanks/tiger/tiger_Tiger131_Color.png"
+dest_files=["res://.godot/imported/tiger_Tiger131_Color.png-a82a10d38ce29271a2497bc7796cdc03.s3tc.ctex"]
 
 [params]
 
@@ -23,7 +26,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

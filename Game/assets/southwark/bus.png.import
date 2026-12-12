@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwvdoykl4snq3"
-path.s3tc="res://.godot/imported/tiger_track_albedo.png-cf954ead8e975968764372cd90ce1f67.s3tc.ctex"
+uid="uid://dnp8kg1jmrdcy"
+path="res://.godot/imported/bus.png-526fd58f8c9a8e45347268eaaee5d32f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tanks/tiger/tiger_track_albedo.png"
-dest_files=["res://.godot/imported/tiger_track_albedo.png-cf954ead8e975968764372cd90ce1f67.s3tc.ctex"]
+source_file="res://assets/southwark/bus.png"
+dest_files=["res://.godot/imported/bus.png-526fd58f8c9a8e45347268eaaee5d32f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

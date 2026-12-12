@@ -10,8 +10,8 @@ func test_initial_height_and_fixed_pitch_frame_target() -> void:
 	var config: Dictionary = _config()
 	var model := TopdownCameraModel.new(config)
 	assert_eq(model.height, config["default_height_m"])
-	assert_eq(model.height, 12.0)
-	var diagonal: Vector3 = Basis(Vector3.UP, deg_to_rad(45.0)) * Vector3(0.0, 12.0, 12.0 / tan(deg_to_rad(45.0)))
+	assert_eq(model.height, 24.0)
+	var diagonal: Vector3 = Basis(Vector3.UP, deg_to_rad(26.0)) * Vector3(0.0, 24.0, 24.0 / tan(deg_to_rad(62.0)))
 	assert_true(model.offset().is_equal_approx(diagonal), "quarter-view offset")
 	assert_true(model.offset().x > 0.0 and model.offset().z > 0.0, "camera sits on the +X/+Z diagonal")
 	assert_true(is_equal_approx(model.rotation().y, deg_to_rad(config["yaw_deg"])), "screen yaw is fixed")
@@ -35,7 +35,7 @@ func test_zoom_direction_fractional_steps_and_limits() -> void:
 	assert_eq(model.height, 8.0)
 	model.zoom(-1000.0)
 	assert_eq(model.height, config["max_height_m"])
-	assert_eq(model.height, 20.0)
+	assert_eq(model.height, 34.0)
 
 
 func test_follow_is_frame_rate_independent_and_no_overshoot() -> void:
