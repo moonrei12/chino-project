@@ -26,3 +26,14 @@ AI로 만든 정지 메시(`Source/ArthurBell_AI_Original/`)를 가이드 규칙
 - 키프레임 애니는 1차본입니다. 모션캡처나 수작업으로 다듬을 수 있습니다.
 - 소총·산탄총 자세, 피격, 사망, 웅크려 이동, 전차 탑승·하차 애니는 아직 없습니다.
 - 손가락 본은 엄지·검지 1개씩만 있어 권총 쥐는 손 모양은 손 메시 그대로입니다.
+
+## v02 (GPT 재작업, 2026-12-12)
+v01은 자동 웨이트가 일부 실패해 가슴·등이 왼팔에, 재킷 밑단이 양 허벅지에 묶여 관절이 아닌 곳에서 접혔습니다.
+PC의 Codex CLI(**gpt-6.2-astra**, gpt-6.3-astra는 ChatGPT 계정 미지원)로 다시 작업했습니다.
+- 뼈를 실제 관절 위치로 재배치, 트위스트 본 4개 추가 (총 35본, 소켓 포함)
+- 어깨·팔꿈치·고관절·무릎 에지 루프 2개씩 (4,869 삼각형), 프록시 자동 웨이트 → Data Transfer
+- 보정 셰이프 키 8개, 각도표 `Source/ArthurBell_v02_GPT/corrective_mapping.txt`
+- 애니 6종 재작성 (idle 97f, walk 31f 1.3m/s, run 23f, pistol_aim 61f, pistol_shoot 10f, pistol_reload 55f)
+- 검증·테스트 포즈: `Source/ArthurBell_v02_GPT/` (rig_test_v02.png, anim_preview_v02.png, verification_v02.txt)
+- 남은 문제: 재킷·들어 올린 소매·맞닿는 손가락 주변의 작은 면 겹침, 팔을 앞으로 들 때 소매 약간 늘어남
+- 이 폴더의 스크립트는 v01용입니다. v02 원본은 `.blend`가 기준입니다.

@@ -1,0 +1,30 @@
+Arthur Bell v02 verification
+v01 SHA-256  497d58f2c17a8a4011690156caec2326c37f1155530e0594beaf05526e79be8c
+2548 vertices; 4869 triangles; maximum influences 4; unweighted 0; mixed-leg vertices 0; max weight sum error 4.5e-08.
+Rest surface deviation, bidirectional vertex and face-centre samples: p95 1.04 mm, max 6.57 mm. Rest height 1.78044 m. All 31 original parent links retained.
+Character GLB: 35 joints including sockets; 8 nonempty morph targets; embedded image; UVs and vertex weights present.
+idle  frames 1–97, elbow flex 26.0–31.8°, knee flex 23.2–28.3°, wrist bend 3.8–7.4°, minimum surface Z 0.0004 m, worst 99th-percentile edge stretch 1.20×.
+  Loop endpoint surface difference 0.0002 mm.
+  New cross-region triangle intersections, frames affected: {('chest', 'coat'): 57}
+walk  frames 1–31, elbow flex 24.2–36.0°, knee flex 11.5–63.9°, wrist bend 3.5–7.5°, minimum surface Z 0.0004 m, worst 99th-percentile edge stretch 1.56×.
+  Loop endpoint surface difference 0.0002 mm.
+  Largest per-frame stance drift with 1.3 m/s forward travel 0.0015 mm at the ankle and 0.0016 mm across sole vertices.
+  New cross-region triangle intersections, frames affected: {('chest', 'coat'): 17, ('coat', 'inseam/pelvis'): 7}
+run  frames 1–23, elbow flex 62.7–86.8°, knee flex 11.5–83.9°, wrist bend 3.5–7.5°, minimum surface Z 0.0004 m, worst 99th-percentile edge stretch 1.64×.
+  Loop endpoint surface difference 0.0003 mm.
+  New cross-region triangle intersections, frames affected: {('chest', 'coat'): 22, ('coat', 'inseam/pelvis'): 3}
+pistol_aim  frames 1–61, elbow flex 20.6–55.3°, knee flex 30.3–32.2°, wrist bend 14.6–35.9°, minimum surface Z 0.0004 m, worst 99th-percentile edge stretch 2.33×.
+  Loop endpoint surface difference 0.0005 mm.
+  Palm contact socket separation 0.00–0.00 mm.
+  New cross-region triangle intersections, frames affected: {('Lhand', 'Rhand'): 61}
+pistol_shoot  frames 1–10, elbow flex 16.4–65.8°, knee flex 30.3–32.2°, wrist bend 13.3–38.2°, minimum surface Z 0.0004 m, worst 99th-percentile edge stretch 2.36×.
+  Palm contact socket separation 0.00–0.00 mm.
+  New cross-region triangle intersections, frames affected: {('Lhand', 'Rhand'): 10}
+pistol_reload  frames 1–55, elbow flex 20.6–115.7°, knee flex 30.3–32.2°, wrist bend 8.7–46.9°, minimum surface Z 0.0004 m, worst 99th-percentile edge stretch 2.33×.
+  New cross-region triangle intersections, frames affected: {('Lhand', 'Rhand'): 8}
+Forward raise: p99 edge stretch 2.51×; left knee flexion 3.3°; new cross-region intersecting triangle pairs {('Larm', 'chest'): 4}
+Deep knee bend: p99 edge stretch 2.17×; left knee flexion 100.0°; new cross-region intersecting triangle pairs {('Lleg', 'coat'): 2, ('coat', 'inseam/pelvis'): 4, ('chest', 'coat'): 3}
+Torso twist: p99 edge stretch 1.20×; left knee flexion 3.3°; new cross-region intersecting triangle pairs {('chest', 'coat'): 1}
+Two-hand aim: p99 edge stretch 2.33×; left knee flexion 32.2°; new cross-region intersecting triangle pairs {('Lhand', 'Rhand'): 14}
+Maximum jacket hem vertices crossing the pelvic centre plane in any action or stress pose: 0 of 118 sampled edge-panel vertices.
+Collision counts exclude shared-vertex faces and pairs already intersecting at rest. Regions are estimated on the rest surface. Palm contact and cloth contact can register as intersections.

@@ -17,6 +17,11 @@ const REQUIRED_BONES: Array[String] = [
 	"RightShoulder", "RightUpperArm", "RightLowerArm", "RightHand", "RightThumbMetacarpal", "RightIndexProximal",
 	"RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes",
 	"WeaponSocket_R", "WeaponSocket_L", "BackSocket", "HipSocket_R",
+	"LeftLowerArmTwist", "RightLowerArmTwist", "LeftUpperLegTwist", "RightUpperLegTwist",
+]
+const CORRECTIVE_SHAPES: Array[String] = [
+	"corr_LeftElbow_90", "corr_RightElbow_90", "corr_LeftKnee_90", "corr_RightKnee_90",
+	"corr_LeftShoulder_up", "corr_RightShoulder_up", "corr_LeftHip_flex", "corr_RightHip_flex",
 ]
 
 
@@ -42,7 +47,7 @@ func test_bones_match_humanoid_profile() -> void:
 		if skel:
 			for bone in REQUIRED_BONES:
 				assert_true(skel.find_bone(bone) >= 0, "%s missing bone %s" % [path, bone])
-				if not bone.contains("Socket"):
+				if not bone.contains("Socket") and not bone.contains("Twist"):
 					assert_true(profile.find_bone(bone) >= 0, "%s not a SkeletonProfileHumanoid name" % bone)
 		root.free()
 
@@ -103,4 +108,21 @@ func test_shared_anims_drive_character() -> void:
 		player.advance(0.0)
 		var posed := skel.get_bone_pose_rotation(leg)
 		assert_true(not posed.is_equal_approx(rest), "walk moves LeftUpperLeg")
+		root.free()
+
+
+func test_corrective_shapes_present() -> void:
+	for path in CHARACTERS:
+		var root := _instance(path)
+		if root == null:
+			failures.append("load " + path)
+			continue
+		var names: Array[String] = []
+		for mi in root.find_children("*", "MeshInstance3D", true, false):
+			var mesh: Mesh = (mi as MeshInstance3D).mesh
+			if mesh is ArrayMesh:
+				for i in (mesh as ArrayMesh).get_blend_shape_count():
+					names.append(str((mesh as ArrayMesh).get_blend_shape_name(i)))
+		for shape in CORRECTIVE_SHAPES:
+			assert_true(shape in names, "%s missing blend shape %s" % [path, shape])
 		root.free()
