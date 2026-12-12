@@ -40,7 +40,7 @@ if DataDB.has_record("wpn_mp40"):
 
 | 파일 / 지원 버전 | 필수 컬렉션 / ID 접두어 |
 |---|---|
-| `tanks.json` / 3 | `tanks` / `tank_` |
+| `tanks.json` / 4 | `tanks` / `tank_` |
 | `crew.json` / 1 | `roles` / `crew_role_`, `crew` / `crew_` (`crew_role_` 제외) |
 | `weapons.json` / 1 | `weapons` / `wpn_`, `ammo` / `ammo_` |
 | `enemies.json` / 1 | `enemies` / `enemy_`, `destructible_props` / `prop_` |
@@ -51,7 +51,7 @@ if DataDB.has_record("wpn_mp40"):
 - `_meta.table`은 파일명과 일치해야 하며 `_meta.version`은 위 지원 버전과 정확히 일치하는 정수, `_meta.note`는 비어 있지 않은 문자열입니다. 자동 버전 마이그레이션은 하지 않습니다.
 - 컬렉션 항목 ID는 전역에서 유일하며 `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`와 해당 접두어를 만족해야 합니다. 모듈·좌석·사지·조명의 중첩 `id`는 지역 이름이며 전역 참조 대상이 아닙니다.
 - `DataSchema.record_shape()`에 나열한 필드가 기본적으로 필수입니다. `?` 접미사가 붙은 정의는 선택 필드입니다(실제 JSON 키에는 `?`를 쓰지 않습니다). 모르는 필드/컬렉션은 오타로 처리합니다. 항목 내부의 `_` 시작 필드는 문자열 주석으로 허용하며 그 안의 `same_as:` 문자열은 해석하지 않습니다.
-- 선택 필드: 전차의 `source`, `engine_hp`, `armor_profile`, `hit_side_damage_mult`, `main_gun`, `fire_control`, `audio`, `turret.elevation_rate_dps`, 무기 슬롯의 `ammo`; 무기의 타입별 필드와 `arc_deg`; 소품의 `on_destroyed`; 건물의 `basement_access`. 선택 객체가 있으면 그 내부 필수 필드도 검사합니다.
+- 선택 필드: 전차의 `source`, `engine_hp`, `armor_profile`, `hit_side_damage_mult`, 무기 슬롯의 `ammo`; 무기의 타입별 필드와 `arc_deg`; 소품의 `on_destroyed`; 건물의 `basement_access`. 선택 객체가 있으면 그 내부 필수 필드도 검사합니다. tanks 버전 4부터 `main_gun`, `fire_control`, `audio`, `turret.elevation_rate_dps`는 필수입니다.
 - 문자열/불리언/배열/객체를 구분하며 숫자 문자열과 불리언을 수치로 인정하지 않습니다. JSON 숫자는 정수·실수를 모두 받되 유한값이어야 합니다. 정수 필드는 소수 부분을 허용하지 않습니다.
 - 체력·질량·재장전 시간·공격 간격·사거리 등은 양수, 피해·관통·분산·폭발 수치 등은 0 이상입니다. 탄창·탄약 용량·파편 수(`pieces`)는 양의 정수, 지지 기둥·고어 수(`gib_count`)는 0 이상의 정수입니다. 승무원 스탯은 0~100입니다. 세부 필드별 제약은 `record_shape()`가 정의합니다.
 - 무기 `type`은 `cannon`, `mg`, `smg`, `rifle`, `pistol`입니다. `cannon`은 `muzzle_velocity_mps`, 나머지는 `rpm`, `damage`, `penetration`, `magazine`이 추가로 필수입니다.
@@ -92,6 +92,43 @@ if DataDB.has_record("wpn_mp40"):
 `tank_controller.gd`는 프로젝트의 Jolt `CharacterBody3D`에 모델 출력을 적용하고, 중력은 프로젝트 설정을 사용합니다. 충돌로 막힌 속도는 `limit_speed_to_motion()` 인터페이스로 모델에 되돌립니다. `tank_id`로 DataDB를 조회하고 `data_reloaded`에서 속도를 보존하되 새 한계로 제한하며 충돌 박스를 다시 구성합니다. 박스 크기·중심은 첫 물리 틱 전에 JSON에서 적용합니다. `tiger_tank.tscn`에는 GLB 모델과 기존 전조등 두 개가 있으며 메인 씬의 `Tiger`와 카메라 추적 대상이 이 인스턴스를 가리킵니다.
 
 `test_tank_drive_model.gd`는 전후진 한계, 제자리 선회·각관성, 주행 선회 감쇠, 마찰 정지, 반대 입력 제동, 30/60/144 FPS 분할 일관성, 설정 교체, 충돌 피드백을 검사합니다. `test_data_db.gd`는 새 필드의 필수 여부·범위·벡터 형식을 검사합니다.
+
+## 포탑 조준과 사격 (TANK-002, TANK-003 사격 부분)
+
+`tanks.json` 버전 4의 `turret`는 `turn_rate_dps`(19°/s), `elevation_rate_dps`(12°/s), `elevation_min`(-8°), `elevation_max`(15°)를 모두 요구합니다. `TurretAimModel`은 차체 로컬 -Z 기준 yaw를 `atan2(-x, -z)`로 계산하고 ±180°를 래핑해 일정 속도로 최단 회전합니다. 차체 회전은 포탑에 그대로 상속됩니다. yaw 적용 후 포탑 로컬에서 `atan2(y, 수평거리)`로 부앙을 계산하며, Godot X축 양의 회전이 포를 올립니다. `aim_error_deg`는 yaw 오차와 제한 전 부앙 오차 중 큰 값이므로 부앙 한계 밖의 목표도 구분할 수 있습니다. 탄도 보정은 생략했습니다.
+
+`main_gun`의 모든 필드는 필수입니다. Unity 정의의 0 override는 기본값 유지이므로 주퇴 주기와 차체 반동에 원본 기본값을 명시했습니다.
+
+| 필드 | 단위 / 제약 | 현재 값과 용도 |
+|---|---|---|
+| `reload_s`, `minimum_reload_s` | s, 양수 | 6, 0.1. 큰 값을 실제 재장전 시간으로 사용 |
+| `recoil_m` | m, 0 이상 | 0.23. 주퇴 최대 거리 |
+| `recoil_cycle_s`, `recoil_kick_s` | s, 양수 | 0.72, 0.055. 전체 주기와 주퇴 구간 상한 |
+| `recoil_kick_cycle_ratio` | 0 < 값 < 1 | 0.3. `kick = min(recoil_kick_s, cycle * ratio)` |
+| `recoil_initial_ratio` | 0~1 | 0.08. 발사 순간의 주퇴 비율 |
+| `hull_recoil_velocity_mps` | m/s, 0 이상 | 0.82. 포구 반대 방향의 수평 속도 펄스 |
+| `hull_recoil_decay_per_s` | 1/s, 양수 | 8. Godot용 펄스 감쇠 `exp(-rate * dt)` |
+| `muzzle_flash_s` | s, 양수 | 0.08. 포구광 지속 시간 |
+| `muzzle_flash_energy`, `muzzle_flash_range_m` | 0 이상 / m, 양수 | 8, 12. Godot용 OmniLight 밝기·범위 |
+| `muzzle_flash_color` | RGB 배열, 각 0~1 | `[1, 0.65, 0.25]`. Godot용 화염색 |
+| `cannon_volume` | 0~1 | 0.85. 발사 순간 AudioStreamPlayer3D 1회 재생 |
+| `cannon_audio_range_m`, `cannon_audio_unit_size_m` | m, 양수 | 350, 20. Godot용 공간 음향 감쇠 설정 |
+| `muzzle_velocity_mps` | m/s, 양수 | 773. 원본 정의 수치 보존, 현재 레이캐스트에서는 사용하지 않음 |
+
+`GunModel.recoil_at(t)`는 `t=0`에서 0, `t=kick`에서 최대 거리, `t>=cycle`에서 0입니다. 주퇴는 `distance * (1 - (1 - t/kick)^3)`, 복좌는 `distance * (1 - smoothstep(0, 1, (t-kick)/(cycle-kick)))`입니다. `try_fire_main()` 직후의 포즈만 원본처럼 `distance * recoil_initial_ratio`로 시작합니다. `reload_remaining`과 `reload_progress`(0=재장전 시작, 1=발사 가능)를 HUD용으로 공개하며 노드도 `reload_progress`를 전달합니다. 데이터 핫 리로드는 남은 재장전 시간을 초기화하지 않습니다.
+
+`fire_control`은 `stationary_cone_deg=2.46`, `moving_cone_deg=25`, `turret_turning_cone_deg=3.44`, `grow_dps=150`, `shrink_dps=105`와 `moving_speed_threshold_mps=0.3`, `turning_threshold_dps=1`을 요구합니다. 속도·선회 문턱은 0 이상, 변화율은 양수, 원뿔 반각은 0 이상 90° 미만입니다. 이동 또는 차체 선회 → 이동 원뿔, 포탑만 선회 → 포탑 원뿔, 나머지 → 정지 원뿔 순서로 선택하고 변화율로 보간합니다. 원본의 상태 확정 대기·승무원/손상/AI 보정은 적용하지 않습니다.
+
+`weapons.json` 형식은 버전 1을 유지합니다. 기존 `range_m`, `spread_deg`, `rpm`을 사용하며, `wpn_mg34_coax`는 원본 동작에 맞게 350m, 0.18°, 600 RPM(초당 10발)으로 조정했습니다. 원뿔 반각 `spread_deg`는 0 이상 90° 미만으로 검증합니다. 주포 사거리는 `wpn_88mm_kwk36.range_m=120`이며 주포 퍼짐은 무기 레코드의 고정 퍼짐 대신 전차 `fire_control`을 사용합니다. 동축은 남은 쿨다운을 보존해 프레임 분할에 상관없이 같은 발사 간격을 유지하며 긴 틱에서는 필요한 발수를 처리합니다. 기관총 탄창·탄약 소비는 아직 적용하지 않습니다.
+
+`tank_weapons.gd`는 `InputRouter.mouse_ground_position()`과 전차 모드의 좌클릭/우클릭을 처리합니다. 짧은 좌클릭은 요청을 저장해 물리 틱에서 처리하고, 누르고 있으면 재장전 완료 후 다시 발사합니다. 분대 모드에서는 조준·발사를 하지 않으며, 일시정지에서는 타이머도 멈춥니다. 초기 탄종은 main 슬롯 `ammo` 배열의 첫 ID입니다. 탄종 선택·피해 처리는 COMBAT-001 이후 작업입니다.
+
+퍼짐은 `Rng.stream("weapons")`에서 균일 원판 샘플 두 개를 얻어 실제 포구 방향에 적용합니다. 주포·동축 모두 Muzzle에서 자신의 차체 RID를 제외한 월드 레이캐스트를 실행합니다. 충돌이 있을 때만 `Weapons.shell_impact(position: Vector3, normal: Vector3, ammo_id: String)` 또는 `Weapons.coax_hit(position: Vector3, normal: Vector3)`을 내보냅니다. `main_fired`, `coax_fired`는 명중 여부와 무관한 발사 알림입니다. 피해·관통·폭발·동축 사운드는 처리하지 않습니다.
+
+차체 반동은 `tank_controller.apply_recoil_velocity(pulse, decay_per_s)` 인터페이스로 전달하며 정상 `move_and_slide()` 충돌을 거칩니다. 막힌 성분은 제거하고 주행 속도와 따로 감쇠합니다. 원본의 질량×속도 충격량·관성 텐서·각 킥(24°/s 제한)은 수평 속도 펄스로 단순화했으며, 모델 피치/롤 반동과 각 킥 설정은 사용하지 않습니다. 원본의 연기·머즐브레이크 양옆 입자·지면 먼지와 DSP 반향은 각각 짧은 포구광과 단일 공간 음향으로 단순화했습니다. 원본 파일은 수정하지 않았습니다.
+
+검증은 `test_turret_aim_model.gd`(축 부호, 최단 래핑, 속도·부앙 제한, 차체 상속), `test_gun_model.gd`(재장전, 주퇴 경계·발사 포즈, 동축 간격·프레임 분할, 시드 퍼짐, 핫 리로드), `test_data_db.gd`(필수 필드·범위)와 `smoke_input_camera.gd`(실제 마우스 조준·좌우클릭·명중 시그널·반동·광원·음향·일시정지·재장전 후 재발사)로 수행합니다.
+2026-12-12 Godot 4.8 헤드리스 검증: 임포트 종료 코드 0, 전체 단위 테스트 **65 passed, 0 failed**, 입력/카메라/기동/사격 스모크 **0 failures**. 제한된 실행 환경의 인증서 저장소 읽기 오류는 있었으나 검증은 정상 완료했습니다. `.uid`는 Godot 임포트로 생성했습니다.
 
 ## 카메라와 PC 입력 (CORE-003, CORE-004)
 

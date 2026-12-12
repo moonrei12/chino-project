@@ -126,6 +126,58 @@ func test_tank_drive_required_fields_and_ranges() -> void:
 	_assert_rejected(documents, "unsupported version")
 
 
+func test_tank_weapons_required_fields_and_ranges() -> void:
+	for group: String in ["main_gun", "fire_control", "audio"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0].erase(group)
+		_assert_rejected(documents, group + ": missing required field")
+	for field: String in ["recoil_cycle_s", "recoil_kick_s", "minimum_reload_s", "hull_recoil_decay_per_s", "muzzle_flash_s", "muzzle_flash_range_m", "cannon_audio_range_m", "cannon_audio_unit_size_m"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["main_gun"].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+		documents = _documents()
+		documents["tanks"]["tanks"][0]["main_gun"][field] = 0
+		_assert_rejected(documents, field + ": expected positive")
+	for value: float in [0.0, 1.0, -0.1, 1.1]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["main_gun"]["recoil_kick_cycle_ratio"] = value
+		_assert_rejected(documents, "recoil_kick_cycle_ratio: expected open_ratio")
+	for field: String in ["recoil_initial_ratio", "cannon_volume"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["main_gun"][field] = 1.1
+		_assert_rejected(documents, field + ": expected ratio")
+	for field: String in ["hull_recoil_velocity_mps", "muzzle_flash_energy"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["main_gun"][field] = -1
+		_assert_rejected(documents, field + ": expected nonnegative")
+	for field: String in ["moving_speed_threshold_mps", "turning_threshold_dps"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["fire_control"].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+	var documents: Dictionary = _documents()
+	documents["tanks"]["tanks"][0]["turret"].erase("elevation_rate_dps")
+	_assert_rejected(documents, "elevation_rate_dps: missing required field")
+	documents = _documents()
+	documents["tanks"]["tanks"][0]["main_gun"]["muzzle_flash_color"] = [1, 2, 0]
+	_assert_rejected(documents, "muzzle_flash_color[1]: expected ratio")
+	documents = _documents()
+	documents["tanks"]["_meta"]["version"] = 3
+	_assert_rejected(documents, "unsupported version")
+
+
+func test_weapon_cones_and_coax_data() -> void:
+	var documents: Dictionary = _documents()
+	var coax: Dictionary = documents["weapons"]["weapons"][1]
+	assert_eq(coax["rpm"], 600.0)
+	assert_eq(coax["spread_deg"], 0.18)
+	assert_eq(coax["range_m"], 350.0)
+	coax["spread_deg"] = 90.0
+	_assert_rejected(documents, "spread_deg: expected cone")
+	documents = _documents()
+	documents["tanks"]["tanks"][0]["fire_control"]["moving_cone_deg"] = 90
+	_assert_rejected(documents, "moving_cone_deg: expected cone")
+
+
 func test_tank_collision_vectors() -> void:
 	for field: String in ["collision_size_m", "collision_center_m"]:
 		for invalid: Variant in [[1, 2], [1, 2, 3, 4], "1,2,3", [1, true, 3]]:

@@ -1,7 +1,7 @@
 {
   "_meta": {
     "table": "tanks",
-    "version": 3,
+    "version": 4,
     "note": "더미 수치. 단위: 미터, 초, kg, 도"
   },
   "tanks": [
@@ -144,8 +144,23 @@
       },
       "main_gun": {
         "reload_s": 6.0,
+        "minimum_reload_s": 0.1,
         "recoil_m": 0.23,
-        "muzzle_velocity_mps": 773
+        "muzzle_velocity_mps": 773,
+        "recoil_cycle_s": 0.72,
+        "recoil_kick_s": 0.055,
+        "recoil_kick_cycle_ratio": 0.3,
+        "recoil_initial_ratio": 0.08,
+        "hull_recoil_velocity_mps": 0.82,
+        "hull_recoil_decay_per_s": 8.0,
+        "muzzle_flash_s": 0.08,
+        "muzzle_flash_energy": 8.0,
+        "muzzle_flash_range_m": 12.0,
+        "muzzle_flash_color": [1.0, 0.65, 0.25],
+        "cannon_volume": 0.85,
+        "cannon_audio_range_m": 350.0,
+        "cannon_audio_unit_size_m": 20.0,
+        "_note": "Unity의 0 override는 기본값 유지: 주퇴 0.72s, 차체 0.82m/s. 차체는 수평 속도 펄스만 적용(각 킥 없음). 감쇠·화염·오디오 거리 수치는 Godot 연출용."
       },
       "fire_control": {
         "stationary_cone_deg": 2.46,
@@ -153,6 +168,8 @@
         "turret_turning_cone_deg": 3.44,
         "shrink_dps": 105,
         "grow_dps": 150,
+        "moving_speed_threshold_mps": 0.3,
+        "turning_threshold_dps": 1.0,
         "_note": "TigerI.asset FireControl 일부"
       },
       "audio": {
