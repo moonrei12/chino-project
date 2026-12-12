@@ -13,11 +13,11 @@
       "hull": {
         "max_speed_mps": 12.61,
         "reverse_speed_mps": 2.22,
-        "accel_mps2": 1.742,
+        "accel_mps2": 3.5,
         "brake_mps2": 5.0,
         "turn_rate_dps": 26.0,
         "pivot_turn": true,
-        "_note": "도로 45.4 km/h, 후진 8 km/h, 가속·선회가속은 TigerI.asset 값. yaw_accel은 rad/s². brake 5.0·마찰(관성 감속) 1.8은 셔먼 TigerDrive 기본값(BrakingDeceleration·CoastingDeceleration). 선회 감소 0.44는 원본 MaximumTurnLateralAcceleration 3.2 m/s²에 맞춘 값(최고속 12.61 m/s에서 v·ω ≈ 3.2). 차체 충돌 박스는 더미",
+        "_note": "도로 45.4 km/h, 후진 8 km/h, 선회가속은 TigerI.asset 값. 가속은 원본 1.742에서 게임 조작감을 위해 3.5로 올림(TANK-009 후속, 0→최고속 약 5초). yaw_accel은 rad/s². brake 5.0·마찰(관성 감속) 1.8은 셔먼 TigerDrive 기본값(BrakingDeceleration·CoastingDeceleration). 선회 감소 0.44는 원본 MaximumTurnLateralAcceleration 3.2 m/s²에 맞춘 값(최고속 12.61 m/s에서 v·ω ≈ 3.2). 차체 충돌 박스는 더미",
         "yaw_accel": 2.2,
         "friction_decel_mps2": 1.8,
         "moving_turn_reduction": 0.44,
@@ -31,7 +31,7 @@
         "engine": {
           "min_rpm": 500,
           "max_rpm": 4000,
-          "max_torque_nm": 1150,
+          "max_torque_nm": 2300,
           "torque_curve": [[0, 0.8], [0.66, 1], [1, 0.8]],
           "inertia_kg_m2": 0.5,
           "angular_damping": 0.2
