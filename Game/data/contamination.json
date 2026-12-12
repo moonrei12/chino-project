@@ -1,7 +1,7 @@
 {
   "_meta": {
     "table": "contamination",
-    "version": 1,
+    "version": 2,
     "note": "VFX-001. 색은 sRGB, 건조 속도는 초당 젖음 감소량. 효과 key는 fxkey_를 뺀 이름."
   },
   "contamination_settings": [
@@ -9,12 +9,28 @@
       "id": "cont_settings_default",
       "max_splats": 16,
       "water_rinse": 0.35,
-      "noise_tiles": 5.1,
-      "streak_scale": 4.5,
+      "tank": {
+        "blotch_scale_m": 1.18, "droplet_scale_m": 0.078,
+        "streak_width_m": 0.045, "streak_length_m": 0.44,
+        "spray_threshold": 0.69, "streak_threshold": 0.46
+      },
+      "crew": {
+        "blotch_scale_m": 0.26, "droplet_scale_m": 0.035,
+        "streak_width_m": 0.022, "streak_length_m": 0.15,
+        "spray_threshold": 0.6, "streak_threshold": 0.39
+      },
+      "tank_deposit_height": 0.245,
+      "tank_spray_span": 0.36,
+      "tank_track_center": 0.8,
+      "tank_front_start": 0.4,
+      "tank_fan_strength": 0.85,
+      "warp_strength": 0.32,
+      "cavity_strength": 0.18,
+      "relief_m": 0.0025,
       "edge_width": 0.105,
       "splat_distortion": 0.76,
       "dust_side": 0.26,
-      "max_opacity": 0.9,
+      "max_opacity": 0.998,
       "roughness_variation": 0.16,
       "detail_strength": 0.85
     }
@@ -23,9 +39,9 @@
     {
       "id": "cont_blood",
       "max_coverage": 1.0, "initial_wetness": 1.0, "dry_per_s": 0.012, "wash_efficiency": 0.93,
-      "fill_height": 0.0, "splat_radius_m": 0.28, "opacity": 0.91,
-      "dry": {"color": "#3b1114", "roughness": 0.56, "specular": 0.32},
-      "wet": {"color": "#7d080b", "roughness": 0.39, "specular": 0.41},
+      "fill_height": 0.0, "splat_radius_m": 0.28, "opacity": 0.998,
+      "dry": {"color": "#391510", "roughness": 0.87, "specular": 0.14},
+      "wet": {"color": "#530709", "roughness": 0.24, "specular": 0.41},
       "threshold": 0.6, "target": "crew",
       "effects": [{"id": "cont_blood_morale", "kind": "modifier", "key": "morale", "value": -3}]
     },
@@ -41,9 +57,9 @@
     {
       "id": "cont_mud",
       "max_coverage": 1.0, "initial_wetness": 1.0, "dry_per_s": 0.009, "wash_efficiency": 0.95,
-      "fill_height": 0.7, "splat_radius_m": 0.3, "opacity": 0.92,
+      "fill_height": 0.7, "splat_radius_m": 0.3, "opacity": 0.96,
       "dry": {"color": "#a67b54", "roughness": 0.96, "specular": 0.13},
-      "wet": {"color": "#58311c", "roughness": 0.46, "specular": 0.37},
+      "wet": {"color": "#492c19", "roughness": 0.46, "specular": 0.37},
       "threshold": 0.55, "target": "tank",
       "effects": [{"id": "cont_mud_noise", "kind": "modifier", "key": "noise", "value": -5}]
     },

@@ -49,7 +49,7 @@ if DataDB.has_record("wpn_mp40"):
 | `buildings.json` / 1 | `materials` / `mat_`, `buildings` / `bld_`, `underground` / `ug_` |
 | `camera.json` / 1 | `cameras` / `camera_` |
 | `effects.json` / 1 | `effect_settings` / `fxset_`, `effect_keys` / `fxkey_` |
-| `contamination.json` / 1 | `contamination_settings` / `cont_settings_`, `contaminants` / `cont_` |
+| `contamination.json` / 2 | `contamination_settings` / `cont_settings_`, `contaminants` / `cont_` |
 
 - 루트는 객체, 각 컬렉션은 객체 배열이어야 합니다. 오염 테이블을 제외하면 빈 컬렉션도 허용하지만 참조 대상이 사라지면 참조 검증에 실패합니다.
 - `_meta.table`은 파일명과 일치해야 하며 `_meta.version`은 위 지원 버전과 정확히 일치하는 정수, `_meta.note`는 비어 있지 않은 문자열입니다. 자동 버전 마이그레이션은 하지 않습니다.
@@ -206,11 +206,24 @@ Events.register_type(&"fuel_empty", ["tank_id"])   # 다른 시스템이 새 종
 
 `contamination.json`은 `contamination_settings`의 `cont_settings_default`와 `contaminants`의 `cont_blood`, `cont_sewage`, `cont_mud`, `cont_water`, `cont_dust`를 모두 요구합니다. 종류 이름은 이 ID에서 `cont_`를 뺍니다.
 
+버전 2에서는 `noise_tiles`와 `streak_scale`을 없애고 `cont_settings_default`에 `tank`와 `crew` 두 객체를 둡니다. `target_id`가 `tank_`로 시작하면 `tank`를, 그 외에는 `crew`를 사용합니다. 두 객체에 다음 필드가 모두 필요합니다. 길이는 모델 루트 로컬 좌표의 미터 단위입니다.
+
+| 대상별 필드 | 값과 용도 |
+|---|---|
+| `blotch_scale_m`, `droplet_scale_m` | 양수. 큰 얼룩과 작은 튀김의 노이즈 기준 크기입니다. 전차 기본값은 1.18m와 0.078m, 승무원은 0.26m와 0.035m입니다. |
+| `streak_width_m`, `streak_length_m` | 양수. 세로 면에서 줄기의 가로 무늬 크기와 국소 자국 아래로 더 흐르는 최대 길이입니다. |
+| `spray_threshold`, `streak_threshold` | 0~1. 높을수록 작은 튀김과 줄기가 드물어집니다. |
+
 | 공통 설정 | 값과 용도 |
 |---|---|
 | `max_splats` | 1~32 정수. 기본 16개이며 가득 차면 세기가 가장 낮은 자국부터 교체합니다. 32는 셰이더 배열 용량입니다. |
 | `water_rinse` | 0~1. 전체에 맑은 물을 더할 때 세척량에 곱합니다. `washed`는 이 배율을 생략합니다. |
-| `noise_tiles`, `streak_scale`, `edge_width` | 양수. 모델 높이 기준 무늬 반복 수, 흐른 자국의 가로 주파수 배율, 수면 경계 폭입니다. |
+| `tank_deposit_height`, `tank_spray_span` | 0 초과 1 이하. 전차 전체 AABB 높이 대비 하부 오염이 옅어지는 기준 높이와, 그 위에서 튀김이 작아지는 구간의 폭입니다. |
+| `tank_track_center`, `tank_front_start` | 좌우 궤도 중심까지의 거리를 전차 반폭으로 나눈 값(0 초과 1 이하), 피가 집중되기 시작하는 전방 거리를 루트에서 후단까지의 거리로 나눈 값(0~1)입니다. |
+| `tank_fan_strength` | 0~1. 궤도 뒤에서 펜더로 퍼지는 부채꼴 튀김의 세기입니다. |
+| `warp_strength`, `cavity_strength` | 0~1. 노이즈 좌표 변형 강도와 아래를 향한 면·어두운 틈에 쌓이는 정도입니다. |
+| `relief_m` | 0 이상. 젖은 막과 굳은 얼룩의 표면 법선에 반영할 두께(m)입니다. 0이면 법선 변화를 끕니다. |
+| `edge_width` | 양수. 전체 AABB 높이에 대한 수면 경계 폭입니다. |
 | `splat_distortion`, `dust_side` | 0~1. 튀김 가장자리 변형과 수직면에 쌓이는 먼지 비율입니다. |
 | `max_opacity`, `roughness_variation`, `detail_strength` | 0~1. 혼합 후 알파 상한, 거칠기 변화 폭, 원래 표면의 명암 반영 강도입니다. |
 
@@ -219,7 +232,7 @@ Events.register_type(&"fuel_empty", ["tank_id"])   # 다른 시스템이 새 종
 | `max_coverage` | 0 초과 1 이하. 전체 덮임과 국소 튀김 세기의 합을 이 값으로 제한해 문턱을 판정합니다. |
 | `initial_wetness`, `dry_per_s` | 젖음 증가 배율(0~1)과 초당 젖음 감소량(양수)입니다. 물은 건조가 끝나면 사라지고 다른 종류는 자국이 남습니다. |
 | `wash_efficiency` | 0 이상. 세척량에 곱한 만큼 해당 종류의 전체 덮임과 각 튀김 세기에서 뺍니다. |
-| `fill_height`, `splat_radius_m` | 전체 덮임이 최대일 때 액체가 닿는 높이(0~1), 국소 튀김 기본 반경(m, 양수)입니다. |
+| `fill_height`, `splat_radius_m` | 전체 덮임이 최대일 때 액체가 닿는 높이(0~1), 국소 튀김 기본 반경(m, 양수)입니다. 전차에서는 수면 아래에서도 하부를 벗어나면 큰 자국이 옅어지고 작은 튀김 위주로 남습니다. |
 | `opacity`, `dry`, `wet` | 종류별 알파(0~1)와 건조·젖음 양 끝의 재질입니다. 각 재질은 sRGB `color`(#RRGGBB), `roughness`, `specular`(각 0~1)를 가집니다. |
 | `target`, `threshold`, `effects` | 대상은 `tank`·`crew`(대상 ID 접두어) 또는 `all`입니다. 덮임이 문턱(0 초과 1 이하) 이상이면 `innate` 출처 `contam_<종류>`를 추가하고 미만이면 제거합니다. 효과가 없으면 빈 배열을 씁니다. |
 

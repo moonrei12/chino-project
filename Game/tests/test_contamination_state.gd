@@ -39,6 +39,51 @@ func test_json_validates_kinds_shader_capacity_finish_and_effect_keys() -> void:
 	assert_true(catalog.has_record("cont_dust"), "failed reload kept the valid data")
 
 
+func test_surface_profile_validation_rejects_invalid_scales_and_ratios() -> void:
+	var catalog: DataCatalog = _catalog()
+	var sources: Dictionary = _sources()
+	var doc: Dictionary = JSON.parse_string(sources["contamination.json"])
+	var settings: Dictionary = doc["contamination_settings"][0]
+	settings["tank"]["blotch_scale_m"] = 0.0
+	settings["crew"]["droplet_scale_m"] = -0.1
+	settings["tank"]["streak_width_m"] = 0.0
+	settings["crew"].erase("streak_length_m")
+	settings["tank"]["spray_threshold"] = 1.1
+	settings["crew"]["streak_threshold"] = -0.1
+	settings["tank_deposit_height"] = 0.0
+	settings["tank_spray_span"] = 0.0
+	settings["tank_track_center"] = 0.0
+	settings["tank_fan_strength"] = 1.5
+	settings["relief_m"] = -0.1
+	sources["contamination.json"] = JSON.stringify(doc)
+	assert_true(not catalog.load_sources(sources))
+	var errors: String = "\n".join(catalog.get_errors())
+	for key: String in ["tank.blotch_scale_m", "crew.droplet_scale_m", "tank.streak_width_m",
+			"crew.streak_length_m", "tank.spray_threshold", "crew.streak_threshold", "tank_deposit_height",
+			"tank_spray_span", "tank_track_center", "tank_fan_strength", "relief_m"]:
+		assert_true(errors.contains(key), key)
+
+
+func test_surface_params_select_metric_profile_and_follow_reload() -> void:
+	var catalog: DataCatalog = _catalog()
+	var state: ContaminationState = _state(catalog)
+	var crew: Dictionary = state.surface_params("crew_arthur_bell")
+	var tank: Dictionary = state.surface_params("tank_tiger")
+	assert_true(tank["is_tank"] and not crew["is_tank"])
+	for key: String in ["blotch_scale_m", "droplet_scale_m", "streak_width_m", "streak_length_m",
+			"spray_threshold", "streak_threshold"]:
+		assert_eq(tank[key], state.settings["tank"][key])
+		assert_eq(crew[key], state.settings["crew"][key])
+	var settings: Dictionary = catalog.get_record("cont_settings_default")
+	settings["tank"]["blotch_scale_m"] = 0.82
+	settings["tank_deposit_height"] = 0.21
+	state.configure(settings, catalog.get_records("contaminants"))
+	var updated: Dictionary = state.surface_params("tank_other")
+	assert_eq(updated["blotch_scale_m"], 0.82)
+	assert_eq(updated["tank_deposit_height"], 0.21)
+	assert_eq(state.surface_params("crew_other")["blotch_scale_m"], crew["blotch_scale_m"])
+
+
 func test_add_caps_coverage_wetness_and_height() -> void:
 	var state: ContaminationState = _state(_catalog())
 	state.add("mud", 0.2)

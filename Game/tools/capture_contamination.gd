@@ -9,6 +9,13 @@ const SHOTS: Dictionary = {
 	"03_mud": "진흙", "04_water_wet": "맑은 물", "05_dust": "먼지",
 	"06_mixed_wet": "혼합  ·  젖은 상태", "07_mixed_dried": "혼합  ·  건조 후", "08_washed": "세척 후",
 }
+const COMPARISONS: Dictionary = {
+	"blood": ["00_clean", "01_blood"],
+	"mud": ["00_clean", "03_mud"],
+	"sewage": ["00_clean", "02_sewage"],
+	"dust": ["00_clean", "05_dust"],
+	"wet_dry_wash": ["06_mixed_wet", "07_mixed_dried", "08_washed"],
+}
 
 @onready var targets: Array[Contaminable] = [$Tiger/Contaminable, $Arthur/Contaminable]
 var _fixture: Dictionary
@@ -29,6 +36,7 @@ func _ready() -> void:
 	$Tiger/HeadlightL.visible = false
 	$Tiger/HeadlightR.visible = false
 	_pose_crew()
+	var close_ups: Dictionary = {}
 	for shot: String in SHOTS:
 		_apply_shot(shot)
 		$Caption.text = shot.left(2) + "   /   " + SHOTS[shot]
@@ -45,7 +53,26 @@ func _ready() -> void:
 				get_tree().quit(1)
 				return
 			print("Saved ", file)
+			if camera == $Close:
+				close_ups[shot] = image
+	for group: String in COMPARISONS:
+		var path: String = _output.path_join("compare_" + group + ".jpg")
+		if _save_comparison(path, COMPARISONS[group], close_ups) != OK:
+			push_error("Comparison failed " + path)
+			get_tree().quit(1)
+			return
+		print("Saved ", path)
 	get_tree().quit()
+
+
+# The Korean caption is already part of each frame. Stack the exact PNG pixels at full resolution.
+func _save_comparison(path: String, shots: Array, close_ups: Dictionary) -> Error:
+	var first: Image = close_ups[shots[0]]
+	var size: Vector2i = first.get_size()
+	var sheet := Image.create_empty(size.x, size.y * shots.size(), false, first.get_format())
+	for i: int in shots.size():
+		sheet.blit_rect(close_ups[shots[i]], Rect2i(Vector2i.ZERO, size), Vector2i(0, i * size.y))
+	return sheet.save_jpg(path, 0.85)
 
 
 func _pose_crew() -> void:

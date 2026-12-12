@@ -171,6 +171,21 @@ func active_effects(kind: String, target_id: String) -> Array:
 	return spec["effects"]
 
 
+# Static shader parameters are only needed on bind and data reload.
+func surface_params(target_id: String) -> Dictionary:
+	var is_tank: bool = target_id.begins_with("tank_")
+	var profile: Dictionary = settings["tank" if is_tank else "crew"]
+	var params: Dictionary = {"is_tank": is_tank}
+	for key: String in ["blotch_scale_m", "droplet_scale_m", "streak_width_m", "streak_length_m",
+			"spray_threshold", "streak_threshold"]:
+		params[key] = profile[key]
+	for key: String in ["tank_deposit_height", "tank_spray_span", "tank_track_center", "tank_front_start",
+			"tank_fan_strength", "warp_strength", "cavity_strength", "relief_m", "edge_width",
+			"splat_distortion", "dust_side", "max_opacity", "roughness_variation", "detail_strength"]:
+		params[key] = settings[key]
+	return params
+
+
 func layer_params() -> PackedVector4Array:
 	var layers := PackedVector4Array()
 	for kind: String in KINDS:

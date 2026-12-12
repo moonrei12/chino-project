@@ -71,6 +71,8 @@ func _bind_meshes(root: Node3D) -> void:
 			var row: Vector3 = rows[i]
 			mesh.set_instance_shader_parameter("root_row_%d" % i, Vector4(row.x, row.y, row.z, local.origin[i]))
 	_material.set_shader_parameter("height_range", Vector2(bounds.position.y, maxf(bounds.size.y, 0.0001)))
+	# Root faces -Z. Use the rear overhang to estimate hull length without the forward projection.
+	_material.set_shader_parameter("tank_extent", Vector2(bounds.size.x * 0.5, bounds.end.z).maxf(0.0001))
 
 
 func _set_palette() -> void:
@@ -85,9 +87,9 @@ func _set_palette() -> void:
 	_material.set_shader_parameter("dry_finish", dry)
 	_material.set_shader_parameter("wet_finish", wet)
 	_material.set_shader_parameter("reflection", specular)
-	for key: String in ["noise_tiles", "streak_scale", "edge_width", "splat_distortion", "dust_side",
-			"max_opacity", "roughness_variation", "detail_strength"]:
-		_material.set_shader_parameter(key, state.settings[key])
+	var params: Dictionary = state.surface_params(target_id)
+	for key: String in params:
+		_material.set_shader_parameter(key, params[key])
 
 
 func _finish(spec: Dictionary) -> Vector4:

@@ -4,7 +4,7 @@ extends RefCounted
 
 const VERSIONS: Dictionary = {
 	"tanks": 3, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
-	"camera": 1, "effects": 1, "contamination": 1,
+	"camera": 1, "effects": 1, "contamination": 2,
 }
 const COLLECTIONS: Dictionary = {
 	"tanks": {"tanks": "tank_"},
@@ -20,12 +20,21 @@ const COLLECTIONS: Dictionary = {
 
 static func record_shape(collection: String) -> Dictionary:
 	var finish: Dictionary = {"color": "rgb_hex", "roughness": "ratio", "specular": "ratio"}
+	var stain_scale: Dictionary = {
+		"blotch_scale_m": "positive", "droplet_scale_m": "positive",
+		"streak_width_m": "positive", "streak_length_m": "positive",
+		"spray_threshold": "ratio", "streak_threshold": "ratio",
+	}
 	var explosion: Dictionary = {"radius_m": "nonnegative", "damage": "nonnegative", "impulse": "nonnegative"}
 	var armor_side: Dictionary = {"front": "nonnegative", "side": "nonnegative", "rear": "nonnegative", "roof": "nonnegative"}
 	var shapes: Dictionary = {
 		"contamination_settings": {
 			"id": "string", "max_splats": "splat_count", "water_rinse": "ratio",
-			"noise_tiles": "positive", "streak_scale": "positive", "edge_width": "positive",
+			"tank": stain_scale, "crew": stain_scale,
+			"tank_deposit_height": "positive_ratio", "tank_spray_span": "positive_ratio",
+			"tank_track_center": "positive_ratio", "tank_front_start": "ratio",
+			"tank_fan_strength": "ratio", "warp_strength": "ratio", "cavity_strength": "ratio",
+			"relief_m": "nonnegative", "edge_width": "positive",
 			"splat_distortion": "ratio", "dust_side": "ratio", "max_opacity": "ratio",
 			"roughness_variation": "ratio", "detail_strength": "ratio",
 		},
