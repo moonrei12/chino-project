@@ -1,0 +1,350 @@
+extends TestCase
+
+
+## Exercise the actual autoload wrapper without touching project files or the scene tree.
+class MemoryDataDB:
+	extends "res://systems/data/data_db.gd"
+	var sources: Dictionary = {}
+
+	func _read_sources() -> Dictionary:
+		return {"sources": sources.duplicate(true), "errors": []}
+
+
+func _documents() -> Dictionary:
+	var documents: Dictionary = {}
+	for table: String in DataSchema.VERSIONS:
+		var file := FileAccess.open("res://data/" + table + ".json", FileAccess.READ)
+		assert_true(file != null, "fixture file: " + table)
+		if file == null:
+			return {}
+		var parser := JSON.new()
+		assert_eq(parser.parse(file.get_as_text()), OK, "fixture JSON: " + table)
+		file.close()
+		documents[table] = parser.data
+	return documents
+
+
+func _sources(documents: Dictionary) -> Dictionary:
+	var sources: Dictionary = {}
+	for table: String in documents:
+		sources[table + ".json"] = JSON.stringify(documents[table])
+	return sources
+
+
+func _assert_rejected(documents: Dictionary, diagnostic: String) -> void:
+	var catalog := DataCatalog.new()
+	assert_true(not catalog.load_sources(_sources(documents)), "must reject " + diagnostic)
+	assert_true("\n".join(catalog.get_errors()).contains(diagnostic), str(catalog.get_errors()))
+	assert_true(catalog.get_records("tanks").is_empty(), "failed initial load publishes nothing")
+
+
+func test_shipped_data_and_lookup() -> void:
+	var catalog := DataCatalog.new()
+	assert_true(catalog.load_sources(_sources(_documents())), str(catalog.get_errors()))
+	assert_true(catalog.has_record("tank_tiger_test"))
+	assert_eq(catalog.get_records("crew").size(), 4)
+	assert_eq(catalog.get_records("roles").size(), 4)
+	assert_eq(catalog.get_records("ammo").size(), 2)
+	assert_eq(catalog.get_record("missing"), {})
+	assert_eq(catalog.get_records("missing"), [])
+	var runner: Dictionary = catalog.get_record("enemy_zombie_runner")
+	var walker: Dictionary = catalog.get_record("enemy_zombie_walker")
+	assert_eq(runner.get("limbs"), walker.get("limbs"))
+	assert_true(runner.get("limbs") is Array)
+
+
+func test_getters_return_deep_copies() -> void:
+	var catalog := DataCatalog.new()
+	assert_true(catalog.load_sources(_sources(_documents())))
+	var runner: Dictionary = catalog.get_record("enemy_zombie_runner")
+	var original_hp: Variant = runner["limbs"][0]["hp"]
+	runner["limbs"][0]["hp"] = 999
+	var rows: Array[Dictionary] = catalog.get_records("enemies")
+	rows[0]["limbs"].clear()
+	assert_eq(catalog.get_record("enemy_zombie_runner")["limbs"][0]["hp"], original_hp)
+	assert_eq(catalog.get_record("enemy_zombie_walker")["limbs"][0]["hp"], original_hp)
+
+
+func test_invalid_json_reports_file_and_line() -> void:
+	var sources: Dictionary = _sources(_documents())
+	sources["crew.json"] = "{\n invalid"
+	var catalog := DataCatalog.new()
+	assert_true(not catalog.load_sources(sources))
+	assert_true("\n".join(catalog.get_errors()).contains("crew.json:"))
+
+
+func test_missing_file_and_unknown_file() -> void:
+	var documents: Dictionary = _documents()
+	documents.erase("weapons")
+	_assert_rejected(documents, "weapons.json: missing required file")
+	documents = _documents()
+	documents["typo"] = {}
+	_assert_rejected(documents, "typo.json: unknown data file")
+
+
+func test_root_metadata_and_version() -> void:
+	var documents: Dictionary = _documents()
+	documents["crew"] = []
+	_assert_rejected(documents, "crew.json: expected root object")
+	documents = _documents()
+	documents["crew"].erase("_meta")
+	_assert_rejected(documents, "crew.json._meta: expected object")
+	documents = _documents()
+	documents["crew"]["_meta"]["table"] = "tanks"
+	_assert_rejected(documents, "must match filename")
+	documents = _documents()
+	documents["crew"]["_meta"]["version"] = 99
+	_assert_rejected(documents, "unsupported version")
+	documents["crew"]["_meta"]["version"] = true
+	_assert_rejected(documents, "expected positive_int")
+
+
+func test_collection_and_row_shapes() -> void:
+	var documents: Dictionary = _documents()
+	documents["crew"].erase("roles")
+	_assert_rejected(documents, "crew.json.roles: expected array")
+	documents = _documents()
+	documents["crew"]["crew"] = {}
+	_assert_rejected(documents, "crew.json.crew: expected array")
+	documents = _documents()
+	documents["crew"]["crew"][0] = null
+	_assert_rejected(documents, "crew.json.crew[0]: expected object")
+	documents = _documents()
+	documents["crew"]["crews"] = []
+	_assert_rejected(documents, "unknown collection")
+
+
+func test_ids_and_duplicates() -> void:
+	var documents: Dictionary = _documents()
+	documents["crew"]["crew"][0]["id"] = "Crew-bad"
+	_assert_rejected(documents, "invalid ID")
+	documents["crew"]["crew"][0]["id"] = "wpn_wrong_kind"
+	_assert_rejected(documents, "invalid ID")
+	documents["crew"]["crew"][0]["id"] = "crew_role_wrong_kind"
+	_assert_rejected(documents, "invalid ID")
+	documents["crew"]["crew"][0]["id"] = 42
+	_assert_rejected(documents, ".id: expected string")
+	documents = _documents()
+	documents["crew"]["crew"].append(documents["crew"]["crew"][0].duplicate(true))
+	_assert_rejected(documents, "duplicate ID")
+
+
+func test_required_unknown_nested_and_optional_fields() -> void:
+	var documents: Dictionary = _documents()
+	documents["crew"]["crew"][0].erase("hp")
+	_assert_rejected(documents, ".hp: missing required field")
+	documents = _documents()
+	documents["crew"]["crew"][0]["stats"]["aim"] = "60"
+	_assert_rejected(documents, ".stats.aim: expected stat")
+	documents = _documents()
+	documents["crew"]["crew"][0]["typo"] = 1
+	_assert_rejected(documents, ".typo: unknown field")
+	documents = _documents()
+	documents["tanks"]["tanks"][0]["hull"]["pivot_turn"] = 1
+	_assert_rejected(documents, "pivot_turn: expected bool")
+	documents = _documents()
+	documents["weapons"]["weapons"][0]["arc_deg"] = "wide"
+	_assert_rejected(documents, "arc_deg: expected positive")
+
+
+func test_numeric_ranges_and_integer_fields() -> void:
+	var documents: Dictionary = _documents()
+	documents["crew"]["crew"][0]["hp"] = -1
+	_assert_rejected(documents, ".hp: expected positive")
+	documents["crew"]["crew"][0]["hp"] = true
+	_assert_rejected(documents, ".hp: expected positive")
+	documents = _documents()
+	documents["crew"]["crew"][0]["stats"]["aim"] = 101
+	_assert_rejected(documents, ".stats.aim: expected stat")
+	documents = _documents()
+	documents["weapons"]["weapons"][1]["magazine"] = 1.5
+	_assert_rejected(documents, ".magazine: expected positive_int")
+
+
+func test_nonfinite_numbers_rejected_by_schema() -> void:
+	var errors: Array[String] = []
+	DataSchema.validate(INF, "number", "value", {}, errors)
+	DataSchema.validate(NAN, "nonnegative", "value", {}, errors)
+	assert_eq(errors.size(), 2)
+
+
+func test_reference_ids_require_correct_collection() -> void:
+	var documents: Dictionary = _documents()
+	documents["crew"]["crew"][0]["weapon_id"] = "wpn_missing"
+	_assert_rejected(documents, ".weapon_id: expected ref:weapons")
+	documents["crew"]["crew"][0]["weapon_id"] = "ammo_88_he"
+	_assert_rejected(documents, ".weapon_id: expected ref:weapons")
+	documents = _documents()
+	documents["tanks"]["tanks"][0]["seats"][0]["role"] = "crew_dummy_01"
+	_assert_rejected(documents, ".role: expected ref:roles")
+	documents = _documents()
+	documents["tanks"]["tanks"][0]["weapons"][0]["ammo"][0] = "wpn_mp40"
+	_assert_rejected(documents, ".ammo[0]: expected ref:ammo")
+	documents = _documents()
+	documents["buildings"]["buildings"][0]["wall_material"] = "mat_missing"
+	_assert_rejected(documents, ".wall_material: expected ref:materials")
+
+
+func test_same_as_forward_chain_and_nested_fields() -> void:
+	var documents: Dictionary = _documents()
+	var enemies: Array = documents["enemies"]["enemies"]
+	var third: Dictionary = enemies[1].duplicate(true)
+	third["id"] = "enemy_zombie_third"
+	third["limbs"] = "same_as:enemy_zombie_runner"
+	third["attack"]["damage"] = "same_as:enemy_zombie_runner"
+	enemies[1]["attack"]["damage"] = "same_as:enemy_zombie_walker"
+	enemies.push_front(third)
+	var catalog := DataCatalog.new()
+	assert_true(catalog.load_sources(_sources(documents)), str(catalog.get_errors()))
+	assert_eq(catalog.get_record(third["id"]).get("limbs"), catalog.get_record("enemy_zombie_walker").get("limbs"))
+	assert_eq(catalog.get_record(third["id"])["attack"]["damage"], enemies[1]["attack"]["damage"])
+	assert_eq(catalog.get_record(third["id"])["attack"]["interval_s"], third["attack"]["interval_s"])
+
+
+func test_same_as_nested_array_path_through_inherited_parent() -> void:
+	var documents: Dictionary = _documents()
+	var enemies: Array = documents["enemies"]["enemies"]
+	var third: Dictionary = enemies[0].duplicate(true)
+	third["id"] = "enemy_zombie_third"
+	third["limbs"][0]["hp"] = "same_as:enemy_zombie_runner"
+	enemies.push_front(third)
+	var catalog := DataCatalog.new()
+	assert_true(catalog.load_sources(_sources(documents)), str(catalog.get_errors()))
+	assert_eq(catalog.get_record(third["id"]).get("limbs"), catalog.get_record("enemy_zombie_walker").get("limbs"))
+
+
+func test_same_as_different_fields_are_not_a_cycle() -> void:
+	var documents: Dictionary = _documents()
+	var crew: Array = documents["crew"]["crew"]
+	crew[0]["hp"] = "same_as:crew_dummy_02"
+	crew[1]["stats"] = "same_as:crew_dummy_01"
+	var catalog := DataCatalog.new()
+	assert_true(catalog.load_sources(_sources(documents)), str(catalog.get_errors()))
+
+
+func test_same_as_missing_foreign_and_missing_field() -> void:
+	var documents: Dictionary = _documents()
+	documents["enemies"]["enemies"][1]["limbs"] = "same_as:enemy_missing"
+	_assert_rejected(documents, "same_as target must exist in the same collection")
+	documents["enemies"]["enemies"][1]["limbs"] = "same_as:prop_car_wreck"
+	_assert_rejected(documents, "same_as target must exist in the same collection")
+	documents = _documents()
+	documents["weapons"]["weapons"][0]["arc_deg"] = "same_as:wpn_mp40"
+	_assert_rejected(documents, "same_as source field is missing")
+
+
+func test_same_as_cycles() -> void:
+	var documents: Dictionary = _documents()
+	documents["enemies"]["enemies"][0]["limbs"] = "same_as:enemy_zombie_runner"
+	_assert_rejected(documents, "same_as cycle")
+	documents = _documents()
+	documents["crew"]["crew"][0]["hp"] = "same_as:crew_dummy_01"
+	_assert_rejected(documents, "same_as cycle")
+
+
+func test_same_as_resolved_value_is_validated() -> void:
+	var documents: Dictionary = _documents()
+	documents["enemies"]["enemies"][0]["limbs"] = "not an array"
+	_assert_rejected(documents, ".limbs: expected array")
+	documents = _documents()
+	documents["crew"]["crew"][0]["weapon_id"] = "same_as:crew_dummy_02"
+	documents["crew"]["crew"][1]["weapon_id"] = "wpn_missing"
+	_assert_rejected(documents, ".weapon_id: expected ref:weapons")
+
+
+func test_weapon_and_tank_constraints() -> void:
+	var documents: Dictionary = _documents()
+	documents["weapons"]["weapons"][0].erase("muzzle_velocity_mps")
+	_assert_rejected(documents, "required for weapon type")
+	documents = _documents()
+	documents["weapons"]["weapons"][1].erase("magazine")
+	_assert_rejected(documents, "required for weapon type")
+	documents = _documents()
+	documents["tanks"]["tanks"][0]["turret"]["elevation_min"] = 90
+	_assert_rejected(documents, "elevation_min exceeds elevation_max")
+
+
+func test_footprint_and_floors() -> void:
+	var documents: Dictionary = _documents()
+	documents["buildings"]["buildings"][0]["footprint_m"] = [10]
+	_assert_rejected(documents, "expected footprint")
+	documents = _documents()
+	documents["buildings"]["buildings"][0]["floors"] = [0, 0]
+	_assert_rejected(documents, "duplicate floor")
+	documents["buildings"]["buildings"][0]["floors"] = [0.5]
+	_assert_rejected(documents, "expected int")
+
+
+func test_failed_reload_preserves_snapshot_and_recovery_clears_errors() -> void:
+	var documents: Dictionary = _documents()
+	var catalog := DataCatalog.new()
+	assert_true(catalog.load_sources(_sources(documents)))
+	var before: Dictionary = catalog.get_record("crew_dummy_01")
+	documents["crew"]["crew"][0]["hp"] = 432
+	documents["weapons"]["weapons"].clear()
+	assert_true(not catalog.load_sources(_sources(documents)))
+	assert_eq(catalog.get_record("crew_dummy_01"), before)
+	assert_true(catalog.has_record("wpn_mp40"))
+	var errors: Array[String] = catalog.get_errors()
+	errors.clear()
+	assert_true(not catalog.get_errors().is_empty())
+	documents["weapons"] = _documents()["weapons"]
+	assert_true(catalog.load_sources(_sources(documents)))
+	assert_eq(catalog.get_record("crew_dummy_01")["hp"], 432)
+	assert_true(catalog.get_errors().is_empty())
+
+
+func test_reload_replaces_removed_records_and_rebuilds_inheritance() -> void:
+	var documents: Dictionary = _documents()
+	var catalog := DataCatalog.new()
+	assert_true(catalog.load_sources(_sources(documents)))
+	documents["crew"]["crew"].pop_back()
+	documents["enemies"]["enemies"][0]["limbs"][0]["hp"] = 123
+	assert_true(catalog.load_sources(_sources(documents)))
+	assert_true(not catalog.has_record("crew_dummy_04"))
+	assert_eq(catalog.get_record("enemy_zombie_runner")["limbs"][0]["hp"], 123)
+
+
+func test_autoload_startup_change_detection_and_signals() -> void:
+	var db := MemoryDataDB.new()
+	var documents: Dictionary = _documents()
+	db.sources = _sources(documents)
+	var events: Array[String] = []
+	db.data_reloaded.connect(func() -> void: events.append("reloaded"))
+	assert_true(not db.is_loaded())
+	db._ready()
+	assert_true(db.is_loaded())
+	assert_eq(events.size(), 1)
+	assert_true(not db.reload_if_changed())
+	assert_eq(events.size(), 1)
+	# Same-size edits require content comparison, independent of file timestamp resolution.
+	documents["crew"]["crew"][0]["hp"] = 101
+	db.sources = _sources(documents)
+	assert_true(db.reload_if_changed())
+	assert_eq(db.get_record("crew_dummy_01")["hp"], 101)
+	assert_eq(events.size(), 2)
+	assert_true(db.reload())
+	assert_eq(events.size(), 3)
+	db.free()
+
+
+func test_autoload_failure_signal_and_recovery() -> void:
+	var db := MemoryDataDB.new()
+	var documents: Dictionary = _documents()
+	db.sources = _sources(documents)
+	assert_true(db.reload())
+	var failures_seen: Array = []
+	db.reload_failed.connect(func(errors: Array[String]) -> void: failures_seen.append(errors))
+	db.sources.erase("crew.json")
+	# Expected DataDB push_error diagnostics accompany the failure signal.
+	assert_true(not db.reload_if_changed())
+	assert_eq(failures_seen.size(), 1)
+	assert_true(db.is_loaded())
+	assert_true(db.has_record("crew_dummy_01"))
+	assert_true(not db.get_errors().is_empty())
+	assert_true(not db.reload_if_changed(), "unchanged invalid files should not emit repeatedly")
+	assert_eq(failures_seen.size(), 1)
+	db.sources = _sources(documents)
+	assert_true(db.reload_if_changed())
+	assert_true(db.get_errors().is_empty())
+	db.free()
