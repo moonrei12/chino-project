@@ -4,11 +4,12 @@ extends RefCounted
 
 const VERSIONS: Dictionary = {
 	"tanks": 3, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
-	"camera": 1, "effects": 1,
+	"camera": 1, "effects": 1, "crew_locomotion": 1,
 }
 const COLLECTIONS: Dictionary = {
 	"tanks": {"tanks": "tank_"},
 	"crew": {"roles": "crew_role_", "crew": "crew_"},
+	"crew_locomotion": {"crew_locomotion": "crew_locomotion_"},
 	"weapons": {"weapons": "wpn_", "ammo": "ammo_"},
 	"enemies": {"enemies": "enemy_", "destructible_props": "prop_"},
 	"buildings": {"materials": "mat_", "buildings": "bld_", "underground": "ug_"},
@@ -18,9 +19,32 @@ const COLLECTIONS: Dictionary = {
 
 
 static func record_shape(collection: String) -> Dictionary:
+	var gait: Dictionary = {
+		"max_speed_mps": "positive", "accel_mps2": "positive", "decel_mps2": "positive",
+		"turn_rate_dps": "positive", "clip_speed_mps": "positive", "contact_s": "nonnegative",
+	}
 	var explosion: Dictionary = {"radius_m": "nonnegative", "damage": "nonnegative", "impulse": "nonnegative"}
 	var armor_side: Dictionary = {"front": "nonnegative", "side": "nonnegative", "rear": "nonnegative", "roof": "nonnegative"}
 	var shapes: Dictionary = {
+		"crew_locomotion": {
+			"id": "string", "walk": gait, "run": gait, "sprint": gait,
+			"max_step_s": "positive", "in_place_dps": "positive", "turn_ramp_s": "positive",
+			"pivot_deg": "turn_angle", "start_turn_deg": "turn_angle", "plant_release_half_life_s": "positive",
+			"gravity_mps2": "positive", "floor_snap_m": "positive", "uphill_gain": "ratio", "downhill_gain": "ratio",
+			"contact_height_m": "positive", "arrival_radius_m": "positive",
+			"lean": {
+				"forward_gain": "nonnegative", "side_gain": "nonnegative",
+				"forward_limit_deg": "positive", "side_limit_deg": "positive", "hips_share": "ratio",
+				"forward_half_life_s": "positive", "side_half_life_s": "positive",
+			},
+			"ponytail": {
+				"extension_m": "positive", "inertia_gain": "nonnegative", "force_limit": "nonnegative",
+				"joints": [{"bone": "string", "stiffness": "nonnegative", "drag": "ratio",
+					"gravity": "nonnegative", "radius_m": "positive"}],
+				"capsules": [{"bone": "string", "radius_m": "positive", "height_m": "positive",
+					"offset_m": "vector3", "rotation_xyzw": "quaternion"}],
+			},
+		},
 		"cameras": {
 			"id": "string", "default_height_m": "positive", "min_height_m": "positive",
 			"max_height_m": "positive", "zoom_step_m": "positive", "follow_speed": "positive",
@@ -112,6 +136,12 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 		"nonnegative_int": valid = numeric and value >= 0 and value == floor(value)
 		"stat": valid = numeric and value >= 0 and value <= 100
 		"ratio": valid = numeric and value >= 0 and value <= 1
+		"turn_angle": valid = numeric and value > 0 and value <= 180
+		"quaternion":
+			valid = value is Array and value.size() == 4
+			if valid:
+				for i: int in value.size():
+					validate(value[i], "number", "%s[%d]" % [path, i], ids, errors)
 		"vector3", "positive_vector3":
 			valid = value is Array and value.size() == 3
 			if valid:

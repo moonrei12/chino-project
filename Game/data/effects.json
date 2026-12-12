@@ -19,6 +19,8 @@
     {"id": "fxkey_crit", "name": "치명타 확률", "unit": "pct", "cap_max": 25},
     {"id": "fxkey_reload", "name": "재장전 (개인화기·주포별)", "unit": "pct", "cap_max": 25},
     {"id": "fxkey_move", "name": "이동 속도", "unit": "pct", "cap_min": -20, "cap_max": 20},
+    {"id": "fxkey_crew_accel", "name": "하차 승무원 가속도", "unit": "pct"},
+    {"id": "fxkey_crew_turn_rate", "name": "하차 승무원 선회 속도", "unit": "pct"},
     {"id": "fxkey_action_speed", "name": "행동 속도", "unit": "pct", "cap_max": 15},
     {"id": "fxkey_sight", "name": "시야", "unit": "pct", "cap_max": 20},
     {"id": "fxkey_noise", "name": "소음", "unit": "pct", "cap_min": -30},

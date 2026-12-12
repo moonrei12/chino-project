@@ -187,6 +187,23 @@ func _resolve_reference(id: String, marker: String, segments: Array, location: S
 
 
 func _validate_constraints(record: Dictionary, collection: String, path: String) -> void:
+	if collection == "crew_locomotion":
+		var previous: float = 0.0
+		for gait: String in ["walk", "run", "sprint"]:
+			if record.get(gait) is Dictionary:
+				var speed: Variant = record[gait].get("max_speed_mps")
+				if speed is int or speed is float:
+					if speed <= previous:
+						_errors.append(path + ": max_speed_mps must increase from walk to run to sprint")
+					previous = speed
+		var hair: Variant = record.get("ponytail")
+		if hair is Dictionary and hair.get("joints") is Array:
+			var bones: Array = []
+			for joint: Variant in hair.joints:
+				if joint is Dictionary:
+					bones.append(joint.get("bone"))
+			if bones != ["Ponytail_1", "Ponytail_2", "Ponytail_3"]:
+				_errors.append(path + ".ponytail.joints: expected Ponytail_1 through Ponytail_3 in order")
 	if collection == "cameras":
 		var low: Variant = record.get("min_height_m")
 		var high: Variant = record.get("max_height_m")

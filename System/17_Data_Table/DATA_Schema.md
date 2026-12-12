@@ -6,6 +6,7 @@
 |---|---|---|
 | `tanks.json` | 전차 (테스트용 `tank_tiger_test`) — 기동, 포탑, 장갑, 모듈, 무기 슬롯, 좌석, 깔아뭉개기, 연료, 전조등 | TANK-*, MOUNT-*, LIGHT-001 |
 | `crew.json` | 역할 4종과 더미 승무원 4명 | CREW-*, MOUNT-* |
+| `crew_locomotion.json` | 하차 이동, 보폭, 자세와 포니테일 | CREW-006 |
 | `weapons.json` | 전차·보병 무기, 포탄(폭발 반경/충격량 포함) | TANK-003, COMBAT-* |
 | `enemies.json` | 좀비 2종(부위별 체력, 절단 효과, 깔림 폭발), 파괴 가능한 소품 | AI-*, COMBAT-002/003, DEST-002 |
 | `buildings.json` | 재질, 건물(층 목록, 지지 기둥 수), 지하 구역 | MAP-003, DEST-003, WORLD-001 |
@@ -22,7 +23,7 @@
 
 ## 로드와 조회
 
-`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 7개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
+`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 8개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
 
 ```gdscript
 var tank: Dictionary = DataDB.get_record("tank_tiger_test")
@@ -43,6 +44,7 @@ if DataDB.has_record("wpn_mp40"):
 |---|---|
 | `tanks.json` / 3 | `tanks` / `tank_` |
 | `crew.json` / 1 | `roles` / `crew_role_`, `crew` / `crew_` (`crew_role_` 제외) |
+| `crew_locomotion.json` / 1 | `crew_locomotion` / `crew_locomotion_` |
 | `weapons.json` / 1 | `weapons` / `wpn_`, `ammo` / `ammo_` |
 | `enemies.json` / 1 | `enemies` / `enemy_`, `destructible_props` / `prop_` |
 | `buildings.json` / 1 | `materials` / `mat_`, `buildings` / `bld_`, `underground` / `ug_` |
@@ -119,6 +121,24 @@ if DataDB.has_record("wpn_mp40"):
 - `zoom_requested(steps)`는 양수가 확대이며 휠의 소수 스텝도 보존합니다. 일시정지는 항상 처리 가능한 GameState가 `pause` 액션으로 전담합니다.
 - `mouse_ground_position()`은 현재 Viewport 마우스와 활성 Camera3D를 사용해 y=0 교점 또는 null을 반환합니다. 포탑은 `turret_aim` 버튼을 폴링하는 대신 이 좌표를 사용합니다. `GroundProjection.screen_to_ground()`와 `ray_to_ground()`는 노드 없이 테스트할 수 있으며 카메라 없음/평행/역방향 교점은 유효한 이동 명령으로 보내지 않습니다.
 
+## 하차 이동 (CREW-006)
+
+[`crew_locomotion.json`](../../Game/data/crew_locomotion.json)의 기본 레코드는 `crew_locomotion_default`입니다. 필드는 모두 필수입니다. 아래의 양수는 0을 제외하며 비율은 0~1입니다. [이동 설계와 튜닝](../CREW-006_locomotion.md)도 참고하세요.
+
+| 범위 | 필드 | 단위와 조건 |
+|---|---|---|
+| `walk`, `run`, `sprint` | `max_speed_mps`, `clip_speed_mps` | 평지 목표 속도와 원본 클립의 접지 속도(m/s), 양수. 목표 속도는 걷기 < 달리기 < 전력질주 |
+| 각 보행 | `accel_mps2`, `decel_mps2`, `turn_rate_dps`, `contact_s` | 가속·제동 크기(m/s²)와 해당 속도의 최대 선회율(°/s)은 양수. 왼발 착지 오프셋(s)은 0 이상 |
+| 공통 | `max_step_s`, `turn_ramp_s`, `plant_release_half_life_s` | 내부 최대 적분 간격, 최대 각속도 도달 시간, 발 고정 해제 반감기(s), 양수 |
+| 공통 | `in_place_dps`, `pivot_deg`, `start_turn_deg` | 정지 선회율(°/s)은 양수. 이동 중 급회전과 정지 출발의 기준 각도는 0° 초과 180° 이하 |
+| 공통 | `gravity_mps2`, `floor_snap_m`, `uphill_gain`, `downhill_gain` | 중력 크기(m/s²)와 접지 탐색 거리(m)는 양수. 오르막 감속·내리막 가속 계수는 비율 |
+| 시험 씬 | `contact_height_m`, `arrival_radius_m` | 지면 기준 발목 접지 높이와 클릭 이동 도착 여유 거리(m), 양수 |
+| `lean` | `forward_gain`, `side_gain`, `forward_limit_deg`, `side_limit_deg` | 앞뒤·좌우 기울기 배율은 0 이상, 절댓값 상한(°)은 양수 |
+| `lean` | `forward_half_life_s`, `side_half_life_s`, `hips_share` | 축별 반감기(s)는 양수. 골반에 적용할 회전 비율의 나머지를 척추에 적용 |
+| `ponytail` | `extension_m`, `inertia_gain`, `force_limit` | 끝 본 연장 길이(m)는 양수. 실제 가속도에 곱하는 계수와 외력 크기 상한은 0 이상 |
+| `ponytail.joints[]` | `bone`, `stiffness`, `drag`, `gravity`, `radius_m` | `Ponytail_1`부터 `Ponytail_3`까지 순서대로 지정. 강성과 중력은 0 이상, 항력은 비율, 충돌 반경(m)은 양수 |
+| `ponytail.capsules[]` | `bone`, `radius_m`, `height_m`, `offset_m`, `rotation_xyzw` | 본 이름, 양수인 반경·양쪽 캡을 포함한 높이(m), 본 로컬 위치 [x,y,z](m), 회전 [x,y,z,w] |
+
 ## 효과 엔진 (CREW-005)
 
 캐릭터 특성·약점, 장비·아이템 효과를 한 형식으로 처리합니다. 순수 로직은 [`EffectEngine`](../../Game/systems/crew/effect_engine.gd), 오토로드 `Effects`가 DataDB 설정과 이벤트 버스를 연결하고 RUN 상태에서 게임 시간을 흘립니다. 엔진은 난수를 쓰지 않습니다.
@@ -134,6 +154,8 @@ if DataDB.has_record("wpn_mp40"):
 | | `cap_min?`, `cap_max?` 수 | 키별 상한(기획서 표 값). `cap_min <= cap_max` 검사. `caps_enabled`일 때만 합친 값에 적용 |
 
 수정 대상 키: 기획서 표 20개(`fuel_use` … `xp`), 추가로 `damage_taken`, `max_hp`, `inventory_slots`, `morale`, 능력치 8개 `stat_aim`, `stat_driving`, `stat_mechanic`, `stat_scavenge`, `stat_medic`, `stat_strength`, `stat_speech`, `stat_morale`. 새 키가 필요하면 여기와 JSON에 함께 추가합니다.
+
+CREW-006은 기존 `move`와 새 키 `crew_accel`, `crew_turn_rate`를 씁니다. 모두 `pct`입니다. `move`와 `crew_accel`은 `subtype`으로 `walk`, `run`, `sprint`를 구분할 수 있습니다. 생략하면 세 보행 모두에 적용됩니다. `crew_turn_rate`는 정지 선회를 포함한 전체 곡선에 적용됩니다.
 
 ### 효과 형식
 
@@ -194,6 +216,11 @@ Events.register_type(&"fuel_empty", ["tank_id"])   # 다른 시스템이 새 종
 | `item_gained`, `item_lost`, `item_used` | `crew_id`, `item_id` |
 | `seat_changed` | `crew_id`, `seat` |
 | `food_eaten` | `crew_id`, `item_id`, `food_kind` |
+| `gait_changed` | `crew_id`, `from_gait`, `gait` (문자열 `idle`, `walk`, `run`, `sprint`) |
+| `sharp_turn` | `crew_id`, `gait` |
+| `sprint_started`, `sprint_stopped`, `pivot`, `stopped` | `crew_id` |
+
+마지막 세 행은 `CrewLocomotion.register_events(Events.bus)`에서 등록됩니다. 승무원 노드를 생성하기 전에 구독하거나 트리거를 검증할 때도 먼저 호출할 수 있습니다.
 
 테스트: `test_game_event_bus.gd`(전달·거부·큐 순서·읽기 전용·해지), `test_effect_engine.gd`(합산, 상한 켜기/끄기, 고유/아이템 구분과 장비 능력치 상한, 좌석·장소 조건, subtype, 아우라 최댓값, 출처 없음 약점, 트리거 output·grant·until, 시간 만료, 하루/런 횟수, 공개·해금, 검증), `test_data_db.gd`(effects.json 단위·상한 순서·스위치 필수).
 

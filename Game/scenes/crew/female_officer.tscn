@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/crew/crew_locomotion.gd" id="1_body"]
+[ext_resource type="PackedScene" path="res://assets/crew/female_officer/female_officer_viewer_v06.glb" id="2_model"]
+[ext_resource type="Script" path="res://systems/crew/crew_locomotion_animation.gd" id="3_tree"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.29
+height = 1.68
+
+[node name="FemaleOfficer" type="CharacterBody3D" node_paths=PackedStringArray("animation")]
+script = ExtResource("1_body")
+crew_id = "crew_dummy_01"
+animation = NodePath("AnimationTree")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.84, 0)
+shape = SubResource("Body")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="." node_paths=PackedStringArray("skeleton")]
+active = false
+root_node = NodePath("../Model")
+anim_player = NodePath("../Model/AnimationPlayer")
+script = ExtResource("3_tree")
+skeleton = NodePath("../Model/CM_Skeleton_Human/Skeleton3D")

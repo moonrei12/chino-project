@@ -56,7 +56,7 @@
 | CREW-003 | 4인 소분대 보병 조작 (선택, 이동 명령, 대형) | M2 | Codex | 대기 | CREW-001, CORE-003 |  |  |  |
 | CREW-004 | 부상·사망·사기 | M3 |  | 대기 | CREW-001 |  |  |  |
 | CREW-005 | 효과 엔진 (특성·약점·장비·아이템 효과를 데이터로 처리: 수정 대상 키, 조건, 범위, 중첩·상한) | M2 | Claude | 검토 | CORE-008, DATA-002 | 2026-12-12 |  | `EffectEngine` + 오토로드 `Effects`, `effects.json`. 상한은 데이터 스위치(기본 끔). 특성 데이터(traits.json)는 DATA-003에서 |
-| CREW-006 | 하차 승무원 보행·달리기·전력질주와 관성 선회 | M2 | Codex | 진행 | CORE-008, CREW-005 | 2026-12-13 |  | `CrewLocomotionModel`과 여성 장교 이동 시험 씬 |
+| CREW-006 | 하차 승무원 보행·달리기·전력질주와 관성 선회 | M2 | Codex | 검토 | CORE-008, CREW-005 | 2026-12-13 |  | [이동 모델·여성 장교 시험 씬](CREW-006_locomotion.md). 단위 87개 및 스모크 2종 통과 |
 
 ## MOUNT 승하차
 

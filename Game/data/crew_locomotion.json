@@ -1,0 +1,43 @@
+{
+  "_meta": {"table": "crew_locomotion", "version": 1, "note": "CREW-006 하차 이동과 여성 장교 v06 인플레이스 클립·포니테일 설정"},
+  "crew_locomotion": [
+    {
+      "id": "crew_locomotion_default",
+      "walk":   {"max_speed_mps": 1.45, "accel_mps2": 4.2, "decel_mps2": 5.2, "turn_rate_dps": 320, "clip_speed_mps": 1.355, "contact_s": 0.234},
+      "run":    {"max_speed_mps": 3.35, "accel_mps2": 6.5, "decel_mps2": 7.5, "turn_rate_dps": 185, "clip_speed_mps": 3.12, "contact_s": 0},
+      "sprint": {"max_speed_mps": 5.8,  "accel_mps2": 7.8, "decel_mps2": 9.0, "turn_rate_dps": 105, "clip_speed_mps": 5.2, "contact_s": 0},
+      "max_step_s": 0.004166666666666667,
+      "in_place_dps": 480,
+      "turn_ramp_s": 0.09,
+      "pivot_deg": 125,
+      "start_turn_deg": 65,
+      "plant_release_half_life_s": 0.055,
+      "gravity_mps2": 9.81,
+      "floor_snap_m": 0.32,
+      "contact_height_m": 0.108,
+      "arrival_radius_m": 0.1,
+      "uphill_gain": 0.85,
+      "downhill_gain": 0.28,
+      "lean": {
+        "forward_gain": 0.32, "side_gain": 0.42,
+        "forward_limit_deg": 12, "side_limit_deg": 18,
+        "forward_half_life_s": 0.085, "side_half_life_s": 0.065, "hips_share": 0.14
+      },
+      "ponytail": {
+        "extension_m": 0.092,
+        "inertia_gain": 0.025, "force_limit": 0.33,
+        "joints": [
+          {"bone": "Ponytail_1", "stiffness": 1.55, "drag": 0.20, "gravity": 0.16, "radius_m": 0.050},
+          {"bone": "Ponytail_2", "stiffness": 1.00, "drag": 0.16, "gravity": 0.16, "radius_m": 0.051},
+          {"bone": "Ponytail_3", "stiffness": 0.68, "drag": 0.13, "gravity": 0.16, "radius_m": 0.028}
+        ],
+        "capsules": [
+          {"bone": "Neck", "radius_m": 0.068, "height_m": 0.2110, "offset_m": [0, 0.02044, -0.01064], "rotation_xyzw": [0.05433, 0, 0, 0.99852]},
+          {"bone": "UpperChest", "radius_m": 0.080, "height_m": 0.3000, "offset_m": [-0.00200, 0.05182, -0.03309], "rotation_xyzw": [0, 0, -0.70711, 0.70711]},
+          {"bone": "LeftShoulder", "radius_m": 0.073, "height_m": 0.2348, "offset_m": [-0.00107, 0.10014, -0.01411], "rotation_xyzw": [0.10853, 0, -0.03484, 0.99348]},
+          {"bone": "RightShoulder", "radius_m": 0.073, "height_m": 0.2307, "offset_m": [-0.00159, 0.10022, -0.01841], "rotation_xyzw": [0.09088, 0, 0.03211, 0.99534]}
+        ]
+      }
+    }
+  ]
+}
