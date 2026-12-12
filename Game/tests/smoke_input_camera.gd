@@ -108,6 +108,7 @@ func _run() -> void:
 	_checks.assert_eq(router.tank_movement(), Vector2(0, 1))
 	_key(KEY_W, false)
 	await _check_tank_motion(tiger, db)
+	await _check_tank_weapons(tiger, camera, db, state, router)
 	for failure: String in _checks.failures:
 		printerr("FAIL runtime input/camera: " + failure)
 	print("Runtime input/camera smoke: %d failures" % _checks.failures.size())
@@ -180,4 +181,108 @@ func _check_tank_motion(tiger: Node3D, db: Node) -> void:
 	await _physics_ticks(30)
 	_key(KEY_S, false)
 	_checks.assert_true(body.velocity.dot(forward) < 0.0, "reverse releases from wall without stored acceleration")
+	wall.queue_free()
+
+
+func _check_tank_weapons(tiger: Node3D, camera: Camera3D, db: Node, state: Node, router: Node) -> void:
+	await _physics_ticks(180)
+	var weapons: Node3D = tiger.get_node("Weapons")
+	var turret: Node3D = tiger.get_node("Model/Tiger/TurretPivot")
+	var gun_pivot: Node3D = turret.get_node("GunPivot")
+	var recoil: Node3D = gun_pivot.get_node("Gun_Recoil")
+	var muzzle: Node3D = recoil.get_node("Muzzle")
+	var flash: OmniLight3D = weapons.get_node("MuzzleFlash")
+	var audio_player: AudioStreamPlayer3D = weapons.get_node("CannonAudio")
+	var tank_data: Dictionary = db.get_record("tank_tiger_test")
+	var aim_direction: Vector3 = (-muzzle.global_basis.z).rotated(Vector3.UP, 0.5)
+	aim_direction.y = 0.0
+	var target: Vector3 = tiger.global_position + aim_direction.normalized() * 40.0
+	target.y = 0.0
+	var screen: Vector2 = camera.unproject_position(target)
+	var motion := InputEventMouseMotion.new()
+	motion.position = screen
+	motion.global_position = screen
+	var yaw_before: float = turret.rotation.y
+	Input.parse_input_event(motion)
+	await _physics_ticks(30)
+	var yaw_travel: float = absf(rad_to_deg(wrapf(turret.rotation.y - yaw_before, -PI, PI)))
+	_checks.assert_true(yaw_travel > 1.0 and yaw_travel <= 11.0, "mouse aims turret at limited speed")
+	await _physics_ticks(180)
+	_checks.assert_true(gun_pivot.rotation.x < 0.0, "ground aim depresses Godot -Z barrel")
+	_checks.assert_true(gun_pivot.rotation_degrees.x >= tank_data["turret"]["elevation_min"] - 0.001)
+	_checks.assert_true((-muzzle.global_basis.z).dot((router.mouse_ground_position() - muzzle.global_position).normalized()) > 0.98, "actual muzzle axis follows target")
+	# Catch every cone sample on a real collider, well outside the firing hull.
+	var wall := StaticBody3D.new()
+	var collision := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(12, 12, 1)
+	collision.shape = box
+	wall.add_child(collision)
+	current_scene.add_child(wall)
+	wall.global_basis = muzzle.global_basis
+	wall.global_position = muzzle.global_position - muzzle.global_basis.z * 8.0
+	var main_shots: Array[int] = []
+	var coax_shots: Array[int] = []
+	var shell_hits: Array[Dictionary] = []
+	var coax_hits: Array[Vector3] = []
+	weapons.main_fired.connect(func() -> void: main_shots.append(1))
+	weapons.coax_fired.connect(func() -> void: coax_shots.append(1))
+	weapons.shell_impact.connect(func(position: Vector3, normal: Vector3, ammo_id: String) -> void:
+		shell_hits.append({"position": position, "normal": normal, "ammo_id": ammo_id}))
+	weapons.coax_hit.connect(func(position: Vector3, _normal: Vector3) -> void: coax_hits.append(position))
+	await _physics_ticks(2)
+	var before: Vector3 = tiger.global_position
+	var backwards: Vector3 = muzzle.global_basis.z
+	_click(MOUSE_BUTTON_LEFT, screen)
+	_click(MOUSE_BUTTON_LEFT, screen, false)
+	await _physics_ticks(1)
+	_checks.assert_eq(main_shots.size(), 1, "short left click fires once")
+	_checks.assert_eq(shell_hits.size(), 1, "main ray hits world, excludes own hull")
+	if not shell_hits.is_empty():
+		_checks.assert_eq(shell_hits[0]["ammo_id"], tank_data["weapons"][0]["ammo"][0])
+		_checks.assert_true(shell_hits[0]["normal"].length() > 0.99)
+		_checks.assert_true(shell_hits[0]["position"].distance_to(muzzle.global_position) > 5.0)
+	_checks.assert_true(recoil.position.z > 0.0, "recoil moves backwards in +Z")
+	_checks.assert_true(flash.visible and flash.global_position.is_equal_approx(muzzle.global_position))
+	_checks.assert_true(audio_player.playing, "cannon audio starts with shot")
+	_checks.assert_true(weapons.reload_progress < 0.02)
+	_click(MOUSE_BUTTON_LEFT, screen)
+	await _physics_ticks(10)
+	_click(MOUSE_BUTTON_LEFT, screen, false)
+	_checks.assert_eq(main_shots.size(), 1, "reload blocks held main fire")
+	_checks.assert_true((tiger.global_position - before).dot(backwards) > 0.01, "shot pushes hull opposite muzzle")
+	_checks.assert_true(not flash.visible, "flash expires")
+	_checks.assert_true(db.reload())
+	_checks.assert_true(weapons.reload_progress < 0.1, "data reload does not reload cannon")
+	# Pause freezes timers and prevents queued firing.
+	state.toggle_pause()
+	var remaining: float = weapons.gun.reload_remaining
+	_click(MOUSE_BUTTON_LEFT, screen)
+	_click(MOUSE_BUTTON_LEFT, screen, false)
+	await process_frame
+	await process_frame
+	_checks.assert_eq(weapons.gun.reload_remaining, remaining)
+	state.toggle_pause()
+	_click(MOUSE_BUTTON_RIGHT, screen)
+	await _physics_ticks(60)
+	_click(MOUSE_BUTTON_RIGHT, screen, false)
+	_checks.assert_true(coax_shots.size() >= 10 and coax_shots.size() <= 11, "held coax follows 600 RPM")
+	_checks.assert_eq(coax_hits.size(), coax_shots.size(), "each coax ray emits hit")
+	_checks.assert_true(recoil.position.is_zero_approx(), "barrel returns to rest")
+	router.set_mode(InputMode.Mode.SQUAD)
+	var coax_count: int = coax_shots.size()
+	_click(MOUSE_BUTTON_LEFT, screen)
+	_click(MOUSE_BUTTON_RIGHT, screen)
+	await _physics_ticks(10)
+	_click(MOUSE_BUTTON_LEFT, screen, false)
+	_click(MOUSE_BUTTON_RIGHT, screen, false)
+	_checks.assert_eq(main_shots.size(), 1)
+	_checks.assert_eq(coax_shots.size(), coax_count, "squad orders do not fire")
+	router.set_mode(InputMode.Mode.TANK)
+	await _physics_ticks(ceili(weapons.gun.reload_remaining * Engine.physics_ticks_per_second) + 2)
+	_checks.assert_eq(weapons.reload_progress, 1.0)
+	_click(MOUSE_BUTTON_LEFT, screen)
+	_click(MOUSE_BUTTON_LEFT, screen, false)
+	await _physics_ticks(1)
+	_checks.assert_eq(main_shots.size(), 2, "main fires again after reload")
 	wall.queue_free()

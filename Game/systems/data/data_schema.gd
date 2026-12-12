@@ -3,7 +3,7 @@ class_name DataSchema
 extends RefCounted
 
 const VERSIONS: Dictionary = {
-	"tanks": 3, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
+	"tanks": 4, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
 	"camera": 1,
 }
 const COLLECTIONS: Dictionary = {
@@ -34,7 +34,7 @@ static func record_shape(collection: String) -> Dictionary:
 				"friction_decel_mps2": "positive", "moving_turn_reduction": "ratio",
 				"collision_size_m": "positive_vector3", "collision_center_m": "vector3",
 			},
-			"turret": {"turn_rate_dps": "positive", "elevation_min": "number", "elevation_max": "number", "elevation_rate_dps?": "positive"},
+			"turret": {"turn_rate_dps": "positive", "elevation_min": "number", "elevation_max": "number", "elevation_rate_dps": "positive"},
 			"armor": {"hull": armor_side, "turret": armor_side, "slope_deg": {"hull_front": "number", "hull_rear": "number"}},
 			"modules": [{"id": "string", "hp": "positive"}],
 			"weapons": [{"slot": "string", "weapon_id": "ref:weapons", "ammo?": ["ref:ammo"], "ammo_capacity": "positive_int"}],
@@ -44,13 +44,19 @@ static func record_shape(collection: String) -> Dictionary:
 			"lights": [{"id": "string", "range_m": "positive", "angle_deg": "positive"}],
 			"source?": "string", "engine_hp?": "positive", "armor_profile?": "string",
 			"hit_side_damage_mult?": {"front": "nonnegative", "side": "nonnegative", "rear": "nonnegative"},
-			"main_gun?": {"reload_s": "positive", "recoil_m": "nonnegative", "muzzle_velocity_mps": "positive"},
-			"fire_control?": {"stationary_cone_deg": "nonnegative", "moving_cone_deg": "nonnegative", "turret_turning_cone_deg": "nonnegative", "shrink_dps": "positive", "grow_dps": "positive"},
-			"audio?": {"cannon": "string", "engine_idle": "string", "engine_load": "string", "tracks": "string"},
+			"main_gun": {
+				"reload_s": "positive", "minimum_reload_s": "positive", "recoil_m": "nonnegative", "muzzle_velocity_mps": "positive",
+				"recoil_cycle_s": "positive", "recoil_kick_s": "positive", "recoil_kick_cycle_ratio": "open_ratio", "recoil_initial_ratio": "ratio",
+				"hull_recoil_velocity_mps": "nonnegative", "hull_recoil_decay_per_s": "positive",
+				"muzzle_flash_s": "positive", "muzzle_flash_energy": "nonnegative", "muzzle_flash_range_m": "positive", "muzzle_flash_color": "rgb",
+				"cannon_volume": "ratio", "cannon_audio_range_m": "positive", "cannon_audio_unit_size_m": "positive",
+			},
+			"fire_control": {"stationary_cone_deg": "cone", "moving_cone_deg": "cone", "turret_turning_cone_deg": "cone", "shrink_dps": "positive", "grow_dps": "positive", "moving_speed_threshold_mps": "nonnegative", "turning_threshold_dps": "nonnegative"},
+			"audio": {"cannon": "string", "engine_idle": "string", "engine_load": "string", "tracks": "string"},
 		},
 		"roles": {"id": "string", "name": "string", "seat_effect": "string"},
 		"crew": {"id": "string", "name": "string", "role": "ref:roles", "hp": "positive", "stats": {"aim": "stat", "driving": "stat", "mechanic": "stat", "morale": "stat"}, "weapon_id": "ref:weapons"},
-		"weapons": {"id": "string", "name": "string", "type": "weapon_type", "reload_s": "positive", "range_m": "positive", "spread_deg": "nonnegative", "muzzle_velocity_mps?": "positive", "rpm?": "positive", "damage?": "nonnegative", "penetration?": "nonnegative", "magazine?": "positive_int", "arc_deg?": "positive"},
+		"weapons": {"id": "string", "name": "string", "type": "weapon_type", "reload_s": "positive", "range_m": "positive", "spread_deg": "cone", "muzzle_velocity_mps?": "positive", "rpm?": "positive", "damage?": "nonnegative", "penetration?": "nonnegative", "magazine?": "positive_int", "arc_deg?": "positive"},
 		"ammo": {"id": "string", "name": "string", "damage": "nonnegative", "penetration": "nonnegative", "explosion": explosion},
 		"enemies": {
 			"id": "string", "name": "string", "mass_kg": "positive", "hp": "positive", "move_speed_mps": "nonnegative", "chase_speed_mps": "nonnegative", "crawl_speed_mps": "nonnegative",
@@ -109,6 +115,13 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 		"nonnegative_int": valid = numeric and value >= 0 and value == floor(value)
 		"stat": valid = numeric and value >= 0 and value <= 100
 		"ratio": valid = numeric and value >= 0 and value <= 1
+		"open_ratio": valid = numeric and value > 0 and value < 1
+		"cone": valid = numeric and value >= 0 and value < 90
+		"rgb":
+			valid = value is Array and value.size() == 3
+			if valid:
+				for i: int in value.size():
+					validate(value[i], "ratio", "%s[%d]" % [path, i], ids, errors)
 		"vector3", "positive_vector3":
 			valid = value is Array and value.size() == 3
 			if valid:

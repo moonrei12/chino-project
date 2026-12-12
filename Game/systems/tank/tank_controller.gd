@@ -4,6 +4,8 @@ extends CharacterBody3D
 @export var tank_id: String = "tank_tiger_test"
 
 var _model: TankDriveModel
+var _recoil_velocity: Vector3 = Vector3.ZERO
+var _recoil_decay: float = 0.0
 
 @onready var _collision: CollisionShape3D = $HullCollision
 
@@ -40,9 +42,21 @@ func _physics_process(delta: float) -> void:
 	rotate_y(_model.angular_speed_rps * delta)
 	var forward: Vector3 = -global_basis.z
 	var vertical_speed: float = velocity.y
-	velocity = forward * _model.speed_mps
+	velocity = forward * _model.speed_mps + _recoil_velocity
 	velocity.y = vertical_speed
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
-	_model.limit_speed_to_motion(velocity.dot(forward))
+	_model.limit_speed_to_motion((velocity - _recoil_velocity).dot(forward))
+	# Discard blocked pulse components, so a wall cannot store recoil energy.
+	for index: int in get_slide_collision_count():
+		var normal: Vector3 = get_slide_collision(index).get_normal()
+		if _recoil_velocity.dot(normal) < 0.0:
+			_recoil_velocity = _recoil_velocity.slide(normal)
+	_recoil_velocity *= exp(-_recoil_decay * delta)
+
+
+## TANK-003: world-space horizontal pulse; normal CharacterBody collision applies.
+func apply_recoil_velocity(pulse: Vector3, decay_per_s: float) -> void:
+	_recoil_velocity += Vector3(pulse.x, 0.0, pulse.z)
+	_recoil_decay = decay_per_s

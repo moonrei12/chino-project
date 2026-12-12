@@ -10,4 +10,5 @@
 | `audio/*.wav` | `Audio/` 주포, 엔진(공회전/부하), 궤도 | 그대로 |
 
 노드 구조: `Tiger` → `Hull`(차체·바퀴·궤도) / `TurretPivot`(포탑 회전축) → `GunPivot`(포 상하축) → `Gun_Recoil` → `Muzzle`(포구 위치).
+Godot 4.8에서 인스턴스화해 확인한 실제 씬 경로(2026-12-12)는 `Model/Tiger/Hull2/Hull`과 `Model/Tiger/TurretPivot/GunPivot/Gun_Recoil/Muzzle`입니다. 피벗의 초기 basis는 모두 항등이며, 포구 위치는 Gun_Recoil 로컬 `(0, 0, -4.466948)`입니다. 포탑은 Y축 회전, 포 부앙은 X축 양의 회전이 위쪽, 주퇴는 로컬 +Z 이동입니다.
 고폴리 모델(`UpdatedModel`, `Source/TigerModel.json`)은 탑다운 시점에선 필요 없어서 가져오지 않았습니다.
