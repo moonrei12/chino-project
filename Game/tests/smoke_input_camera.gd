@@ -107,7 +107,77 @@ func _run() -> void:
 	await process_frame
 	_checks.assert_eq(router.tank_movement(), Vector2(0, 1))
 	_key(KEY_W, false)
+	await _check_tank_motion(tiger, db)
 	for failure: String in _checks.failures:
 		printerr("FAIL runtime input/camera: " + failure)
 	print("Runtime input/camera smoke: %d failures" % _checks.failures.size())
 	quit(0 if _checks.failures.is_empty() else 1)
+
+
+func _physics_ticks(count: int) -> void:
+	for tick: int in count:
+		await physics_frame
+	await process_frame
+
+
+func _check_tank_motion(tiger: Node3D, db: Node) -> void:
+	_checks.assert_true(tiger is CharacterBody3D, "Tiger uses the Jolt character body")
+	if not tiger is CharacterBody3D:
+		return
+	var body: CharacterBody3D = tiger
+	var hull: Dictionary = db.get_record("tank_tiger_test")["hull"]
+	var shape: CollisionShape3D = body.get_node("HullCollision")
+	var dimensions: Array = hull["collision_size_m"]
+	var center: Array = hull["collision_center_m"]
+	_checks.assert_eq(shape.shape.size, Vector3(dimensions[0], dimensions[1], dimensions[2]))
+	_checks.assert_eq(shape.position, Vector3(center[0], center[1], center[2]))
+	_checks.assert_true(body.has_node("Model") and body.has_node("HeadlightL") and body.has_node("HeadlightR"))
+	await _physics_ticks(30)
+	var before: Vector3 = body.global_position
+	var yaw_before: float = body.rotation.y
+	_key(KEY_D)
+	await _physics_ticks(30)
+	_key(KEY_D, false)
+	await _physics_ticks(30)
+	_checks.assert_true(body.rotation.y < yaw_before, "D pivots right")
+	_checks.assert_true(Vector2(body.position.x - before.x, body.position.z - before.z).length() < 0.01, "pivot has no translation")
+	before = body.global_position
+	var forward: Vector3 = -body.global_basis.z
+	_key(KEY_W)
+	await _physics_ticks(60)
+	_checks.assert_true((body.global_position - before).dot(forward) > 0.5, "W moves in hull-local -Z after turning")
+	_checks.assert_true(body.is_on_floor(), "hull rests on the ground")
+	var old_box: Shape3D = shape.shape
+	var speed_before: float = body.velocity.dot(forward)
+	_checks.assert_true(db.reload(), "successful DataDB reload")
+	_checks.assert_true(shape.shape != old_box, "data_reloaded rebuilds collision from data")
+	await _physics_ticks(1)
+	_checks.assert_true(body.velocity.dot(forward) >= speed_before, "reload preserves movement")
+	_key(KEY_W, false)
+	_key(KEY_S)
+	await _physics_ticks(60)
+	_checks.assert_true(body.velocity.dot(forward) < 0.0, "S brakes and reverses")
+	_key(KEY_S, false)
+	await _physics_ticks(180)
+	_checks.assert_true(body.velocity.length() < 0.01, "friction brings hull to rest")
+	# A temporary wall exercises real Jolt collision and feedback to the model.
+	var wall := StaticBody3D.new()
+	var wall_collision := CollisionShape3D.new()
+	var wall_box := BoxShape3D.new()
+	wall_box.size = Vector3(20, 5, 1)
+	wall_collision.shape = wall_box
+	wall.add_child(wall_collision)
+	current_scene.add_child(wall)
+	wall.global_basis = body.global_basis
+	wall.global_position = body.global_position + forward * (dimensions[2] / 2.0 + 2.0) + Vector3.UP * 2.0
+	before = body.global_position
+	_key(KEY_W)
+	await _physics_ticks(180)
+	_key(KEY_W, false)
+	_checks.assert_true((body.global_position - before).dot(forward) < 2.0, "hull cannot pass through wall")
+	_checks.assert_true(body.velocity.length() < 0.01, "blocked hull loses drive speed")
+	_key(KEY_S)
+	await _physics_ticks(30)
+	_key(KEY_S, false)
+	_checks.assert_true(body.velocity.dot(forward) < 0.0, "reverse releases from wall without stored acceleration")
+	wall.queue_free()

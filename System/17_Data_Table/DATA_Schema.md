@@ -40,7 +40,7 @@ if DataDB.has_record("wpn_mp40"):
 
 | 파일 / 지원 버전 | 필수 컬렉션 / ID 접두어 |
 |---|---|
-| `tanks.json` / 2 | `tanks` / `tank_` |
+| `tanks.json` / 3 | `tanks` / `tank_` |
 | `crew.json` / 1 | `roles` / `crew_role_`, `crew` / `crew_` (`crew_role_` 제외) |
 | `weapons.json` / 1 | `weapons` / `wpn_`, `ammo` / `ammo_` |
 | `enemies.json` / 1 | `enemies` / `enemy_`, `destructible_props` / `prop_` |
@@ -51,7 +51,7 @@ if DataDB.has_record("wpn_mp40"):
 - `_meta.table`은 파일명과 일치해야 하며 `_meta.version`은 위 지원 버전과 정확히 일치하는 정수, `_meta.note`는 비어 있지 않은 문자열입니다. 자동 버전 마이그레이션은 하지 않습니다.
 - 컬렉션 항목 ID는 전역에서 유일하며 `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`와 해당 접두어를 만족해야 합니다. 모듈·좌석·사지·조명의 중첩 `id`는 지역 이름이며 전역 참조 대상이 아닙니다.
 - `DataSchema.record_shape()`에 나열한 필드가 기본적으로 필수입니다. `?` 접미사가 붙은 정의는 선택 필드입니다(실제 JSON 키에는 `?`를 쓰지 않습니다). 모르는 필드/컬렉션은 오타로 처리합니다. 항목 내부의 `_` 시작 필드는 문자열 주석으로 허용하며 그 안의 `same_as:` 문자열은 해석하지 않습니다.
-- 선택 필드: 전차의 `source`, `engine_hp`, `armor_profile`, `hit_side_damage_mult`, `main_gun`, `fire_control`, `audio`, `hull.yaw_accel`, `turret.elevation_rate_dps`, 무기 슬롯의 `ammo`; 무기의 타입별 필드와 `arc_deg`; 소품의 `on_destroyed`; 건물의 `basement_access`. 선택 객체가 있으면 그 내부 필수 필드도 검사합니다.
+- 선택 필드: 전차의 `source`, `engine_hp`, `armor_profile`, `hit_side_damage_mult`, `main_gun`, `fire_control`, `audio`, `turret.elevation_rate_dps`, 무기 슬롯의 `ammo`; 무기의 타입별 필드와 `arc_deg`; 소품의 `on_destroyed`; 건물의 `basement_access`. 선택 객체가 있으면 그 내부 필수 필드도 검사합니다.
 - 문자열/불리언/배열/객체를 구분하며 숫자 문자열과 불리언을 수치로 인정하지 않습니다. JSON 숫자는 정수·실수를 모두 받되 유한값이어야 합니다. 정수 필드는 소수 부분을 허용하지 않습니다.
 - 체력·질량·재장전 시간·공격 간격·사거리 등은 양수, 피해·관통·분산·폭발 수치 등은 0 이상입니다. 탄창·탄약 용량·파편 수(`pieces`)는 양의 정수, 지지 기둥·고어 수(`gib_count`)는 0 이상의 정수입니다. 승무원 스탯은 0~100입니다. 세부 필드별 제약은 `record_shape()`가 정의합니다.
 - 무기 `type`은 `cannon`, `mg`, `smg`, `rifle`, `pistol`입니다. `cannon`은 `muzzle_velocity_mps`, 나머지는 `rpm`, `damage`, `penetration`, `magazine`이 추가로 필수입니다.
@@ -66,6 +66,32 @@ if DataDB.has_record("wpn_mp40"):
 | 건물 `wall_material` | `materials` |
 
 전체 파일의 ID를 먼저 수집하므로 파일/항목 순서는 참조 검사에 영향을 주지 않습니다. 참조 ID가 존재해도 대상 컬렉션이 틀리면 거절합니다.
+
+## 차체 기동 (TANK-001)
+
+`tanks.json` 버전 3의 `hull` 필드는 아래와 같으며 모두 필수입니다. 버전 2의 선택 필드였던 `yaw_accel`도 필수로 변경했습니다.
+
+| 필드 | 단위 / 제약 | 용도 |
+|---|---|---|
+| `max_speed_mps` | m/s, 양수 | 전진 최고 속도 |
+| `reverse_speed_mps` | m/s, 0 이상 | 후진 최고 속도. 0이면 후진 불가 |
+| `accel_mps2` | m/s², 양수 | 목표 속도까지 가속 |
+| `brake_mps2` | m/s², 양수 | 반대 입력 또는 낮아진 목표 속도까지 제동 |
+| `turn_rate_dps` | deg/s, 양수 | 정지 상태의 최대 선회 속도 |
+| `yaw_accel` | rad/s², 양수 | 속도 감쇠 전 선회 각속도의 가속·감속 한계 |
+| `pivot_turn` | bool | 정지 중 제자리 선회 허용 |
+| `friction_decel_mps2` | m/s², 양수 | 전후진 입력이 없을 때 궤도 마찰 감속 |
+| `moving_turn_reduction` | 0~1 | 최고 속도에서 선회 속도를 줄이는 비율 |
+| `collision_size_m` | 양수 3개, m | 차체 박스의 로컬 X/Y/Z 전체 크기 |
+| `collision_center_m` | 유한 수 3개, m | 모델 원점에 대한 박스 중심의 로컬 X/Y/Z 좌표 |
+
+`TankDriveModel`은 `step(movement, delta)`로 속도(`speed_mps`)와 각속도(`angular_speed_rps`)를 갱신하는 RefCounted입니다. 입력 x는 오른쪽 선회(+), y는 전진(+)이며 축별로 -1~1로 제한합니다. 전진은 차체 로컬 -Z이고 오른쪽 선회는 Y축 음의 회전입니다. 제동 중 0에 도달하면 남은 시간에 반대 방향으로 가속합니다. 입력을 놓으면 전후진 속도는 마찰로, 선회 속도는 `yaw_accel`로 0에 접근합니다.
+
+주행 선회 배율은 `1 - moving_turn_reduction * 속도비`입니다. 속도비는 현재 방향의 최고 속도에 대한 절댓값 비율(0~1)입니다. `pivot_turn=false`이면 배율에 속도비를 한 번 더 곱해 정지 중 선회를 막습니다. 선회 관성은 감쇠 전 각속도에서 계산하므로 입력이 일정한 구간을 여러 프레임으로 나누어도 최종 속도와 각속도가 같습니다. 노드의 위치·회전 적분과 충돌 해결은 고정 물리 틱에서 수행합니다.
+
+`tank_controller.gd`는 프로젝트의 Jolt `CharacterBody3D`에 모델 출력을 적용하고, 중력은 프로젝트 설정을 사용합니다. 충돌로 막힌 속도는 `limit_speed_to_motion()` 인터페이스로 모델에 되돌립니다. `tank_id`로 DataDB를 조회하고 `data_reloaded`에서 속도를 보존하되 새 한계로 제한하며 충돌 박스를 다시 구성합니다. 박스 크기·중심은 첫 물리 틱 전에 JSON에서 적용합니다. `tiger_tank.tscn`에는 GLB 모델과 기존 전조등 두 개가 있으며 메인 씬의 `Tiger`와 카메라 추적 대상이 이 인스턴스를 가리킵니다.
+
+`test_tank_drive_model.gd`는 전후진 한계, 제자리 선회·각관성, 주행 선회 감쇠, 마찰 정지, 반대 입력 제동, 30/60/144 FPS 분할 일관성, 설정 교체, 충돌 피드백을 검사합니다. `test_data_db.gd`는 새 필드의 필수 여부·범위·벡터 형식을 검사합니다.
 
 ## 카메라와 PC 입력 (CORE-003, CORE-004)
 
@@ -116,9 +142,9 @@ godot --headless --path Game --import
 godot --headless --path Game --script res://tests/run_tests.gd
 ```
 
-Godot 4.8 헤드리스로 전체 41개 테스트 통과(2026-12-12, CORE-003/004 포함). `test_autoload_failure_signal_and_recovery`의 `crew.json: missing required file` 오류 로그는 의도된 것입니다.
+Godot 4.8 헤드리스로 전체 53개 테스트 통과(2026-12-12, TANK-001 포함). `test_autoload_failure_signal_and_recovery`의 `crew.json: missing required file` 오류 로그는 의도된 것입니다.
 
-입력 모드·액션 매핑은 `test_input_mode.gd`, 화면/광선의 지면 투영은 `test_ground_projection.gd`, 카메라 줌 한계·30/60/144 FPS 추적·고정 각도·재설정은 `test_topdown_camera.gd`에서 검증합니다. 실제 메인 씬과 오토로드의 연결은 다음 별도 스모크 테스트로 확인합니다 (Tab/키 반복, 우클릭 모드 분리, 휠 줌, Esc 일시정지·복귀, 새 런 모드 초기화, Camera3D와 순수 투영 결과 비교):
+입력 모드·액션 매핑은 `test_input_mode.gd`, 화면/광선의 지면 투영은 `test_ground_projection.gd`, 카메라 줌 한계·30/60/144 FPS 추적·고정 각도·재설정은 `test_topdown_camera.gd`에서 검증합니다. 실제 메인 씬과 오토로드의 연결은 다음 별도 스모크 테스트로 확인합니다 (Tab/키 반복, 우클릭 모드 분리, 휠 줌, Esc 일시정지·복귀, 새 런 모드 초기화, Camera3D와 순수 투영 결과 비교). TANK-001에서는 충돌 박스·모델·전조등 연결, 실제 D/W/S 입력의 제자리 선회·로컬 전진·제동 후 후진·마찰 정지, DataDB 리로드 시 충돌 박스 교체와 속도 보존, Jolt 벽 충돌과 후진 이탈까지 확장했습니다. 2026-12-12 실행 결과는 0 failures입니다:
 
 ```text
 godot --headless --path Game --script res://tests/smoke_input_camera.gd
