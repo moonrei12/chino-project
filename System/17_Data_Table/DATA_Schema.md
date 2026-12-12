@@ -9,7 +9,7 @@
 | `weapons.json` | 전차·보병 무기, 포탄(폭발 반경/충격량 포함) | TANK-003, COMBAT-* |
 | `enemies.json` | 좀비 2종(부위별 체력, 절단 효과, 깔림 폭발), 파괴 가능한 소품 | AI-*, COMBAT-002/003, DEST-002 |
 | `buildings.json` | 재질, 건물(층 목록, 지지 기둥 수), 지하 구역 | MAP-003, DEST-003, WORLD-001 |
-| `camera.json` | 탑다운 카메라 (`camera_topdown`) 높이·줌·추적·각도 | CORE-004 |
+| `camera.json` | 탑다운 카메라 (`camera_topdown`) 높이·줌·추적·각도·시야 앞당김·흔들림 | CORE-004, CORE-008 |
 
 ## 공통 규칙
 - 최상위에 `_meta` (table, version, note). 형식이 바뀌면 `version`을 올립니다.
@@ -45,7 +45,7 @@ if DataDB.has_record("wpn_mp40"):
 | `weapons.json` / 1 | `weapons` / `wpn_`, `ammo` / `ammo_` |
 | `enemies.json` / 1 | `enemies` / `enemy_`, `destructible_props` / `prop_` |
 | `buildings.json` / 1 | `materials` / `mat_`, `buildings` / `bld_`, `underground` / `ug_` |
-| `camera.json` / 1 | `cameras` / `camera_` |
+| `camera.json` / 2 | `cameras` / `camera_` |
 
 - 루트는 객체, 각 컬렉션은 객체 배열이어야 합니다. 빈 컬렉션도 허용하지만 참조 대상이 사라지면 참조 검증에 실패합니다.
 - `_meta.table`은 파일명과 일치해야 하며 `_meta.version`은 위 지원 버전과 정확히 일치하는 정수, `_meta.note`는 비어 있지 않은 문자열입니다. 자동 버전 마이그레이션은 하지 않습니다.
@@ -130,20 +130,38 @@ if DataDB.has_record("wpn_mp40"):
 검증은 `test_turret_aim_model.gd`(축 부호, 최단 래핑, 속도·부앙 제한, 차체 상속), `test_gun_model.gd`(재장전, 주퇴 경계·발사 포즈, 동축 간격·프레임 분할, 시드 퍼짐, 핫 리로드), `test_data_db.gd`(필수 필드·범위)와 `smoke_input_camera.gd`(실제 마우스 조준·좌우클릭·명중 시그널·반동·광원·음향·일시정지·재장전 후 재발사)로 수행합니다.
 2026-12-12 Godot 4.8 헤드리스 검증: 임포트 종료 코드 0, 전체 단위 테스트 **65 passed, 0 failed**, 입력/카메라/기동/사격 스모크 **0 failures**. 제한된 실행 환경의 인증서 저장소 읽기 오류는 있었으나 검증은 정상 완료했습니다. `.uid`는 Godot 임포트로 생성했습니다.
 
-## 카메라와 PC 입력 (CORE-003, CORE-004)
+## 카메라와 PC 입력 (CORE-003, CORE-004, CORE-008)
 
 `camera.json`의 `cameras` 배열에는 메인 씬이 사용하는 `camera_topdown` 레코드가 있습니다. 아래 필드는 모두 필수이며 숫자는 유한값이어야 합니다.
 
 | 필드 | 단위 / 제약 | 용도 |
 |---|---|---|
-| `default_height_m` | m, 양수 | 시작 시 대상보다 높은 상대 고도 |
-| `min_height_m`, `max_height_m` | m, 양수 | 줌 한계. `min <= default <= max` |
+| `default_height_m` | m, 양수 | 시작 시 대상보다 높은 상대 고도 (22m) |
+| `min_height_m`, `max_height_m` | m, 양수 | 줌 한계 14~32m. `min <= default <= max` |
 | `zoom_step_m` | m, 양수 | 휠 1칸당 고도 변화. 위로 확대, 아래로 축소 |
-| `follow_speed` | 1/s, 양수 | 추적 보간 가중치 `1 - exp(-follow_speed * delta)` |
-| `pitch_deg` | deg, `0 < 값 < 90` | 수평에서 아래로 기울인 고정 각도 (현재 60도) |
+| `follow_speed` | 1/s, 양수 | 추적 보간 가중치 `1 - exp(-follow_speed * delta)` (12) |
+| `pitch_deg` | deg, `0 < 값 < 90` | 수평에서 아래로 기울인 고정 각도 (70도), yaw 0으로 북쪽 고정 |
 | `fov_deg` | deg, 1~179 | Camera3D 시야각 |
+| `look_ahead_mouse_max_m` | m, 0 이상 | 마우스 방향 최대 앞당김 (6m), 0이면 끔 |
+| `look_ahead_mouse_deadzone_m` | m, 0 이상 | 전차와 마우스 지면 좌표의 XZ 거리가 이 값 이하면 앞당김 없음 (2m) |
+| `look_ahead_mouse_full_distance_m` | m, 양수, deadzone보다 큼 | 최대 앞당김에 도달하는 거리 (20m), 데드존부터 선형 비례 |
+| `look_ahead_velocity_factor` | s, 0 이상 | 수평 속도에 곱할 앞당김 시간 (0.15s) |
+| `look_ahead_velocity_max_m` | m, 0 이상 | 속도 성분 최대 길이 (3m) |
+| `look_ahead_total_max_m` | m, 0 이상 | 마우스+속도 합산 최대 길이 (7m) |
+| `look_ahead_speed` | 1/s, 양수 | 앞당김의 독립 지수 보간 속도 (8) |
+| `shake_max_offset_m` | m, 0 이상 | trauma=1일 때 최대 이동 길이 (0.5m), 0이면 이동 흔들림 끔 |
+| `shake_max_roll_deg` | deg, 0 이상 | trauma=1일 때 최대 roll (0.3도), 0이면 회전 흔들림 끔 |
+| `shake_decay_per_s` | 1/s, 양수 | trauma 선형 감쇠율 (1.8), 0에 도달하면 흔들림 종료 |
+| `shake_frequency_hz` | 1/s, 양수 | 고정 시드 노이즈의 시간 진행 속도 (24) |
+| `fire_shake_strength` | 0~1 | 주포 1회 발사 시 더할 trauma (0.55) |
 
-`TopdownCameraModel`은 설정을 주입받는 RefCounted 순수 로직입니다. `topdown_camera.gd`는 DataDB를 조회하고 `data_reloaded` 시 현재 줌을 보존하면서 새 범위로 제한합니다. 메인 씬의 Camera는 Tiger를 추적하며, 추적 중심에 고도와 고정 각도에서 계산한 오프셋을 더합니다. `cutaway_height`는 월드 Y 기준 속성만 노출합니다 (`INF`는 제한 없음). 실제 층별 가림 처리는 WORLD-001 범위입니다.
+`TopdownCameraModel`은 설정을 주입받는 RefCounted 순수 로직입니다. `look_ahead_offset(tank_pos, mouse_pos_or_null, velocity)`는 지면 XZ에서 마우스와 속도 오프셋을 계산하고 합산 길이를 제한합니다. `step(focus, tank_pos, mouse_pos_or_null, velocity, delta)`는 전차 중심 추적과 앞당김을 각각 지수 보간하며, 반환하는 focus에는 앞당김이나 흔들림이 섞이지 않습니다. 입력이 일정한 구간의 프레임 분할 결과는 같습니다. null 마우스는 마우스 성분만 0으로 복귀시키며 이동 성분은 유지합니다.
+
+노드의 공개 `shake(strength: float)`는 모델의 trauma를 누적해 0~1로 제한합니다(음수 입력은 무시). 모델은 delta로 trauma를 선형 감쇠하고 `최대 이동량 * trauma² * 노이즈`를 계산합니다. 렌더 전용 `FastNoiseLite`의 seed=0, frequency=1은 고정이며 누적 시간과 축별 채널로 샘플링해 게임플레이 Rng를 소비하지 않습니다. 이동 벡터는 최대 길이를 제한하며 roll에도 trauma²를 곱합니다. 노드는 `_focus + look_ahead + 고도/각도 오프셋 + shake_offset()`을 최종 위치로 적용하고 yaw는 항상 0으로 유지합니다.
+
+`topdown_camera.gd`는 `InputRouter.mouse_ground_position()`을 사용하며 헤드리스, 창 포커스 없음, 뷰포트 밖 마우스 또는 null 교점은 마우스 앞당김을 해제합니다. `CharacterBody3D.velocity`를 우선 사용하고 일반 Node3D는 위치 차분으로 속도를 구합니다. 휠/핫 리로드의 delta=0 갱신은 차분 기준을 소비하지 않습니다. 대상 교체 시 추적 중심과 앞당김을 초기화합니다. 대상의 `Weapons` 자식에 `main_fired` 시그널이 있으면 연결해 `fire_shake_strength`를 적용하며, 신호 인수는 무시합니다. 노드/신호가 없으면 동작을 생략하고 대상·Weapons 교체 시 이전 연결을 해제합니다.
+
+DataDB의 `data_reloaded` 시 현재 줌을 보존하면서 새 범위로 제한하고 앞당김도 새 합산 한계로 제한합니다. 메인 씬의 Camera는 Tiger를 추적합니다. `cutaway_height`는 월드 Y 기준 속성만 노출합니다 (`INF`는 제한 없음). 실제 층별 가림 처리는 WORLD-001 범위입니다.
 
 입력 키와 마우스 버튼 매핑은 `project.godot`의 `[input]`에 있습니다. WASD/좌·우클릭/Tab/숫자 1~4/휠/Esc를 사용하며, `turret_aim`은 버튼 이벤트가 없는 마우스 위치 액션입니다. 추가 입력 튜닝 수치는 없습니다. 게임패드 전용 조작·조준은 구현하지 않습니다.
 
@@ -180,6 +198,8 @@ godot --headless --path Game --script res://tests/run_tests.gd
 ```
 
 Godot 4.8 헤드리스로 전체 53개 테스트 통과(2026-12-12, TANK-001 포함). `test_autoload_failure_signal_and_recovery`의 `crew.json: missing required file` 오류 로그는 의도된 것입니다.
+
+CORE-008 검증(2026-12-12): Godot 4.8 임포트 종료 코드 0, 전체 60개 단위 테스트 통과, 입력/카메라/기동 스모크 0 failures. 카메라 테스트는 70도 오프셋·14~32m 줌·앞당김 데드존/비례/합산 한계/null 복귀·30/60/144 FPS 분할·trauma 누적/감쇠/결정성/제곱 진폭·focus 보존을 검사합니다. 스모크에는 CharacterBody3D 속도/Node3D 위치 차분, delta=0 줌, 선택적 발사 신호와 대상/Weapons 교체 검증을 추가했습니다. 실행 환경의 인증서 저장소/로그 파일 접근 오류는 있었으나 테스트 실패는 없었습니다. 마우스 앞당김의 실제 화면 체감은 헤드리스 검증 범위에 포함되지 않습니다.
 
 입력 모드·액션 매핑은 `test_input_mode.gd`, 화면/광선의 지면 투영은 `test_ground_projection.gd`, 카메라 줌 한계·30/60/144 FPS 추적·고정 각도·재설정은 `test_topdown_camera.gd`에서 검증합니다. 실제 메인 씬과 오토로드의 연결은 다음 별도 스모크 테스트로 확인합니다 (Tab/키 반복, 우클릭 모드 분리, 휠 줌, Esc 일시정지·복귀, 새 런 모드 초기화, Camera3D와 순수 투영 결과 비교). TANK-001에서는 충돌 박스·모델·전조등 연결, 실제 D/W/S 입력의 제자리 선회·로컬 전진·제동 후 후진·마찰 정지, DataDB 리로드 시 충돌 박스 교체와 속도 보존, Jolt 벽 충돌과 후진 이탈까지 확장했습니다. 2026-12-12 실행 결과는 0 failures입니다:
 
