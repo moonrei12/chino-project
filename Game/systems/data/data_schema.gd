@@ -4,7 +4,7 @@ extends RefCounted
 
 const VERSIONS: Dictionary = {
 	"tanks": 4, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
-	"camera": 2,
+	"camera": 3,
 }
 const COLLECTIONS: Dictionary = {
 	"tanks": {"tanks": "tank_"},
@@ -23,7 +23,7 @@ static func record_shape(collection: String) -> Dictionary:
 		"cameras": {
 			"id": "string", "default_height_m": "positive", "min_height_m": "positive",
 			"max_height_m": "positive", "zoom_step_m": "positive", "follow_speed": "positive",
-			"pitch_deg": "camera_pitch", "fov_deg": "camera_fov",
+			"pitch_deg": "camera_pitch", "yaw_deg": "number", "fov_deg": "camera_fov",
 			"look_ahead_mouse_max_m": "nonnegative", "look_ahead_mouse_deadzone_m": "nonnegative",
 			"look_ahead_mouse_full_distance_m": "positive", "look_ahead_velocity_factor": "nonnegative",
 			"look_ahead_velocity_max_m": "nonnegative", "look_ahead_total_max_m": "nonnegative",

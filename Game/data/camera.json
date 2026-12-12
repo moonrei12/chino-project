@@ -1,25 +1,26 @@
 {
   "_meta": {
     "table": "camera",
-    "version": 2,
-    "note": "CORE-008 PC top-down action camera tuning"
+    "version": 3,
+    "note": "CORE-008 PC quarter-view action camera tuning (pitch 45, yaw 45)"
   },
   "cameras": [
     {
       "id": "camera_topdown",
-      "default_height_m": 22.0,
-      "min_height_m": 14.0,
-      "max_height_m": 32.0,
-      "zoom_step_m": 2.0,
+      "default_height_m": 12.0,
+      "min_height_m": 8.0,
+      "max_height_m": 20.0,
+      "zoom_step_m": 1.5,
       "follow_speed": 12.0,
-      "pitch_deg": 70.0,
-      "fov_deg": 50.0,
-      "look_ahead_mouse_max_m": 6.0,
+      "pitch_deg": 45.0,
+      "yaw_deg": 45.0,
+      "fov_deg": 55.0,
+      "look_ahead_mouse_max_m": 4.0,
       "look_ahead_mouse_deadzone_m": 2.0,
       "look_ahead_mouse_full_distance_m": 20.0,
       "look_ahead_velocity_factor": 0.15,
       "look_ahead_velocity_max_m": 3.0,
-      "look_ahead_total_max_m": 7.0,
+      "look_ahead_total_max_m": 5.0,
       "look_ahead_speed": 8.0,
       "shake_max_offset_m": 0.5,
       "shake_max_roll_deg": 0.3,

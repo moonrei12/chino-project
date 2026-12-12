@@ -47,6 +47,7 @@ func _run() -> void:
 	_checks.assert_eq(camera.target, tiger)
 	_checks.assert_true(is_equal_approx(camera.global_position.y - tiger.global_position.y, config["default_height_m"]))
 	_checks.assert_true(is_equal_approx(camera.global_rotation_degrees.x, -config["pitch_deg"]))
+	_checks.assert_true(is_equal_approx(camera.global_rotation_degrees.y, config["yaw_deg"]), "quarter-view yaw")
 	_checks.assert_eq(state.state(), GameStateMachine.State.RUN)
 	# Compare pure projection against Camera3D's own rays, including off-center points.
 	var size: Vector2 = root.get_visible_rect().size
@@ -55,6 +56,15 @@ func _run() -> void:
 		var expected: Variant = GroundProjection.ray_to_ground(camera.project_ray_origin(screen), camera.project_ray_normal(screen))
 		var actual: Variant = GroundProjection.screen_to_ground(screen, size, camera.get_camera_transform(), camera.get_camera_projection())
 		_checks.assert_true(actual is Vector3 and expected is Vector3 and actual.is_equal_approx(expected), "Camera3D projection")
+	# 요 회전 후에도 화면 중앙 광선은 카메라 초점(전차) 지면 위치에 떨어진다.
+	var center_hit: Variant = GroundProjection.screen_to_ground(size * 0.5, size, camera.get_camera_transform(), camera.get_camera_projection())
+	var focus_ground := Vector3(camera._focus.x, 0.0, camera._focus.z) + Vector3(camera._model.look_ahead.x, 0.0, camera._model.look_ahead.z)
+	_checks.assert_true(center_hit is Vector3 and (center_hit - focus_ground).length() < 0.6, "screen center projects to focus after yaw: %s vs %s" % [center_hit, focus_ground])
+	# 지면 점을 화면으로 투영했다가 되돌리면 같은 점이 나온다 (포탑 조준 왕복).
+	for ground_point: Vector3 in [Vector3(5, 0, -3), Vector3(-4, 0, 6)]:
+		var screen_point: Vector2 = camera.unproject_position(ground_point)
+		var back: Variant = GroundProjection.screen_to_ground(screen_point, size, camera.get_camera_transform(), camera.get_camera_projection())
+		_checks.assert_true(back is Vector3 and (back - ground_point).length() < 0.05, "ground round trip after yaw: %s -> %s" % [ground_point, back])
 	var actions: Array[StringName] = []
 	var moves: Array[Vector3] = []
 	var selections: Array[int] = []
@@ -149,7 +159,7 @@ func _check_action_camera(camera: Camera3D, config: Dictionary) -> void:
 	_checks.assert_eq(camera._focus, focus_before, "render shake does not alter focus")
 	_checks.assert_true(not camera._model.shake_offset().is_zero_approx())
 	_checks.assert_true(camera.global_position.is_equal_approx(camera._focus + camera._model.look_ahead + camera._model.offset() + camera._model.shake_offset()))
-	_checks.assert_true(is_zero_approx(camera.global_rotation.y), "yaw remains fixed")
+	_checks.assert_true(is_equal_approx(camera.global_rotation.y, deg_to_rad(config["yaw_deg"])), "yaw remains fixed")
 	_checks.assert_eq(camera.cutaway_height, INF)
 	# 일반 Node3D는 위치 차분. 중간 delta=0 줌 갱신이 차분을 삼키지 않는다.
 	var plain := Node3D.new()

@@ -4,6 +4,7 @@ extends RefCounted
 
 var height: float
 var pitch_radians: float
+var yaw_radians: float
 var fov_degrees: float
 var look_ahead: Vector3 = Vector3.ZERO
 var trauma: float = 0.0
@@ -41,6 +42,7 @@ func configure(config: Dictionary) -> void:
 	_zoom_step = config["zoom_step_m"]
 	_follow_speed = config["follow_speed"]
 	pitch_radians = deg_to_rad(config["pitch_deg"])
+	yaw_radians = deg_to_rad(config["yaw_deg"])
 	fov_degrees = config["fov_deg"]
 	_mouse_max = config["look_ahead_mouse_max_m"]
 	_mouse_deadzone = config["look_ahead_mouse_deadzone_m"]
@@ -63,11 +65,12 @@ func zoom(steps: float) -> void:
 
 
 func offset() -> Vector3:
-	return Vector3(0.0, height, height / tan(pitch_radians))
+	# 쿼터뷰: 화면 고정 요만큼 Y축으로 돌린 대각선 위치.
+	return Basis(Vector3.UP, yaw_radians) * Vector3(0.0, height, height / tan(pitch_radians))
 
 
 func rotation() -> Vector3:
-	return Vector3(-pitch_radians, 0.0, 0.0)
+	return Vector3(-pitch_radians, yaw_radians, 0.0)
 
 
 ## 고정 대상에 대해 프레임을 분할해도 같은 위치에 도달하는 지수 보간.
