@@ -86,7 +86,7 @@ func test_missing_file_and_unknown_file() -> void:
 
 
 func test_camera_required_fields_and_ranges() -> void:
-	for field: String in ["default_height_m", "min_height_m", "max_height_m", "zoom_step_m", "follow_speed", "pitch_deg", "fov_deg"]:
+	for field: String in ["default_height_m", "min_height_m", "max_height_m", "zoom_step_m", "follow_speed", "pitch_deg", "fov_deg", "look_ahead_mouse_full_distance_m", "look_ahead_speed", "shake_decay_per_s", "shake_frequency_hz"]:
 		var documents: Dictionary = _documents()
 		documents["camera"]["cameras"][0].erase(field)
 		_assert_rejected(documents, field + ": missing required field")
@@ -104,8 +104,47 @@ func test_camera_required_fields_and_ranges() -> void:
 	documents["camera"]["cameras"][0]["pitch_deg"] = 90
 	_assert_rejected(documents, "pitch_deg: expected camera_pitch")
 	documents = _documents()
+	documents["camera"]["cameras"][0].erase("yaw_deg")
+	_assert_rejected(documents, "yaw_deg: missing required field")
+	documents = _documents()
+	documents["camera"]["cameras"][0]["yaw_deg"] = "45"
+	_assert_rejected(documents, "yaw_deg: expected number")
+	documents = _documents()
 	documents["camera"]["cameras"][0]["fov_deg"] = 180
 	_assert_rejected(documents, "fov_deg: expected camera_fov")
+	documents = _documents()
+	documents["camera"]["_meta"]["version"] = 1
+	_assert_rejected(documents, "unsupported version")
+
+
+func test_camera_look_ahead_and_shake_constraints() -> void:
+	var optional_effects: Array[String] = [
+		"look_ahead_mouse_max_m", "look_ahead_mouse_deadzone_m", "look_ahead_velocity_factor",
+		"look_ahead_velocity_max_m", "look_ahead_total_max_m", "shake_max_offset_m",
+		"shake_max_roll_deg", "fire_shake_strength",
+	]
+	for field: String in optional_effects:
+		var documents: Dictionary = _documents()
+		documents["camera"]["cameras"][0].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+		for invalid: Variant in [-0.1, true, "1"]:
+			documents = _documents()
+			documents["camera"]["cameras"][0][field] = invalid
+			_assert_rejected(documents, field + ": expected")
+	for deadzone: float in [20.0, 21.0]:
+		var documents: Dictionary = _documents()
+		documents["camera"]["cameras"][0]["look_ahead_mouse_deadzone_m"] = deadzone
+		documents["camera"]["cameras"][0]["look_ahead_mouse_full_distance_m"] = 20.0
+		_assert_rejected(documents, "expected look_ahead_mouse_deadzone_m < look_ahead_mouse_full_distance_m")
+	var documents: Dictionary = _documents()
+	documents["camera"]["cameras"][0]["fire_shake_strength"] = 1.1
+	_assert_rejected(documents, "fire_shake_strength: expected ratio")
+	# 0으로 각 효과를 끌 수 있다(roll 포함).
+	documents = _documents()
+	for field: String in optional_effects:
+		documents["camera"]["cameras"][0][field] = 0.0
+	var catalog := DataCatalog.new()
+	assert_true(catalog.load_sources(_sources(documents)), str(catalog.get_errors()))
 
 
 func test_tank_drive_required_fields_and_ranges() -> void:

@@ -4,6 +4,15 @@ extends SceneTree
 var _checks := TestCase.new()
 
 
+class TestWeapons extends Node:
+	signal main_fired(ammo_id: StringName, muzzle_position: Vector3)
+
+
+## TANK-003 TankWeapons와 같은 인수 없는 main_fired.
+class TestWeaponsNoArgs extends Node:
+	signal main_fired
+
+
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -38,6 +47,7 @@ func _run() -> void:
 	_checks.assert_eq(camera.target, tiger)
 	_checks.assert_true(is_equal_approx(camera.global_position.y - tiger.global_position.y, config["default_height_m"]))
 	_checks.assert_true(is_equal_approx(camera.global_rotation_degrees.x, -config["pitch_deg"]))
+	_checks.assert_true(is_equal_approx(camera.global_rotation_degrees.y, config["yaw_deg"]), "quarter-view yaw")
 	_checks.assert_eq(state.state(), GameStateMachine.State.RUN)
 	# Compare pure projection against Camera3D's own rays, including off-center points.
 	var size: Vector2 = root.get_visible_rect().size
@@ -46,6 +56,15 @@ func _run() -> void:
 		var expected: Variant = GroundProjection.ray_to_ground(camera.project_ray_origin(screen), camera.project_ray_normal(screen))
 		var actual: Variant = GroundProjection.screen_to_ground(screen, size, camera.get_camera_transform(), camera.get_camera_projection())
 		_checks.assert_true(actual is Vector3 and expected is Vector3 and actual.is_equal_approx(expected), "Camera3D projection")
+	# 요 회전 후에도 화면 중앙 광선은 카메라 초점(전차) 지면 위치에 떨어진다.
+	var center_hit: Variant = GroundProjection.screen_to_ground(size * 0.5, size, camera.get_camera_transform(), camera.get_camera_projection())
+	var focus_ground := Vector3(camera._focus.x, 0.0, camera._focus.z) + Vector3(camera._model.look_ahead.x, 0.0, camera._model.look_ahead.z)
+	_checks.assert_true(center_hit is Vector3 and (center_hit - focus_ground).length() < 0.6, "screen center projects to focus after yaw: %s vs %s" % [center_hit, focus_ground])
+	# 지면 점을 화면으로 투영했다가 되돌리면 같은 점이 나온다 (포탑 조준 왕복).
+	for ground_point: Vector3 in [Vector3(5, 0, -3), Vector3(-4, 0, 6)]:
+		var screen_point: Vector2 = camera.unproject_position(ground_point)
+		var back: Variant = GroundProjection.screen_to_ground(screen_point, size, camera.get_camera_transform(), camera.get_camera_projection())
+		_checks.assert_true(back is Vector3 and (back - ground_point).length() < 0.05, "ground round trip after yaw: %s -> %s" % [ground_point, back])
 	var actions: Array[StringName] = []
 	var moves: Array[Vector3] = []
 	var selections: Array[int] = []
@@ -108,10 +127,81 @@ func _run() -> void:
 	_checks.assert_eq(router.tank_movement(), Vector2(0, 1))
 	_key(KEY_W, false)
 	await _check_tank_motion(tiger, db)
+	_check_action_camera(camera, config)
 	for failure: String in _checks.failures:
 		printerr("FAIL runtime input/camera: " + failure)
 	print("Runtime input/camera smoke: %d failures" % _checks.failures.size())
 	quit(0 if _checks.failures.is_empty() else 1)
+
+
+func _check_action_camera(camera: Camera3D, config: Dictionary) -> void:
+	camera.set_process(false)
+	var original_target: Node3D = camera.target
+	var body := CharacterBody3D.new()
+	current_scene.add_child(body)
+	var weapons := TestWeapons.new()
+	weapons.name = "Weapons"
+	body.add_child(weapons)
+	camera.target = body
+	camera._update_camera(0.0)
+	_checks.assert_eq(camera._model.look_ahead, Vector3.ZERO, "new target resets look-ahead")
+	body.velocity = Vector3(10, 0, 0)
+	camera._update_camera(0.1)
+	var expected: float = 10.0 * config["look_ahead_velocity_factor"] * (1.0 - exp(-config["look_ahead_speed"] * 0.1))
+	_checks.assert_true(camera._model.look_ahead.is_equal_approx(Vector3.RIGHT * expected), "CharacterBody3D velocity")
+	# 인수가 있는 신호도 느슨하게 연결하며, 갱신/리로드로 중복 연결하지 않는다.
+	camera._reload_config()
+	weapons.main_fired.emit(&"ammo_test", Vector3.ZERO)
+	_checks.assert_true(is_equal_approx(camera._model.trauma, config["fire_shake_strength"]), "main_fired shakes once")
+	var focus_before: Vector3 = camera._focus
+	camera._update_camera(0.0)
+	_checks.assert_eq(camera._focus, focus_before, "render shake does not alter focus")
+	_checks.assert_true(not camera._model.shake_offset().is_zero_approx())
+	_checks.assert_true(camera.global_position.is_equal_approx(camera._focus + camera._model.look_ahead + camera._model.offset() + camera._model.shake_offset()))
+	_checks.assert_true(is_equal_approx(camera.global_rotation.y, deg_to_rad(config["yaw_deg"])), "yaw remains fixed")
+	_checks.assert_eq(camera.cutaway_height, INF)
+	# 일반 Node3D는 위치 차분. 중간 delta=0 줌 갱신이 차분을 삼키지 않는다.
+	var plain := Node3D.new()
+	current_scene.add_child(plain)
+	camera.target = plain
+	camera._update_camera(0.0)
+	camera._model.step(Vector3.ZERO, Vector3.ZERO, null, Vector3.ZERO, 10.0)
+	weapons.main_fired.emit(&"ammo_test", Vector3.ZERO)
+	_checks.assert_eq(camera._model.trauma, 0.0, "old target weapons disconnected")
+	plain.position.x += 1.0
+	camera._on_zoom_requested(1.0)
+	camera._on_zoom_requested(-1.0)
+	camera._update_camera(0.1)
+	_checks.assert_true(camera._model.look_ahead.is_equal_approx(Vector3.RIGHT * expected), "position difference fallback survives zoom")
+	var no_signal := Node.new()
+	no_signal.name = "Weapons"
+	plain.add_child(no_signal)
+	camera._update_camera(0.0)
+	_checks.assert_eq(camera._model.trauma, 0.0, "Weapons without main_fired is optional")
+	no_signal.free()
+	var late_weapons := TestWeapons.new()
+	late_weapons.name = "Weapons"
+	plain.add_child(late_weapons)
+	camera._update_camera(0.0)
+	late_weapons.main_fired.emit(&"ammo_test", Vector3.ZERO)
+	_checks.assert_true(is_equal_approx(camera._model.trauma, config["fire_shake_strength"]), "late Weapons connects")
+	late_weapons.free()
+	camera._update_camera(0.0)
+	camera._model.trauma = 0.0
+	var bare_weapons := TestWeaponsNoArgs.new()
+	bare_weapons.name = "Weapons"
+	plain.add_child(bare_weapons)
+	camera._update_camera(0.0)
+	bare_weapons.main_fired.emit()
+	_checks.assert_true(is_equal_approx(camera._model.trauma, config["fire_shake_strength"]), "argument-less main_fired connects")
+	bare_weapons.free()
+	camera._update_camera(0.0)
+	plain.free()
+	camera._update_camera(0.1)
+	camera.target = original_target
+	camera._update_camera(0.0)
+	camera.set_process(true)
+	body.free()
 
 
 func _physics_ticks(count: int) -> void:
