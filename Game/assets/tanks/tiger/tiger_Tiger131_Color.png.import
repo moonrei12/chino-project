@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwvdoykl4snq3"
-path.s3tc="res://.godot/imported/tiger_track_albedo.png-cf954ead8e975968764372cd90ce1f67.s3tc.ctex"
+uid="uid://cb5xvyqw1x8s7"
+path.s3tc="res://.godot/imported/tiger_Tiger131_Color.png-a82a10d38ce29271a2497bc7796cdc03.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "2a6ef13da5550422cec0640e061d1bdf"
+}
 
 [deps]
 
-source_file="res://assets/tanks/tiger/tiger_track_albedo.png"
-dest_files=["res://.godot/imported/tiger_track_albedo.png-cf954ead8e975968764372cd90ce1f67.s3tc.ctex"]
+source_file="res://assets/tanks/tiger/tiger_Tiger131_Color.png"
+dest_files=["res://.godot/imported/tiger_Tiger131_Color.png-a82a10d38ce29271a2497bc7796cdc03.s3tc.ctex"]
 
 [params]
 
