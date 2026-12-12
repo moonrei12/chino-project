@@ -24,6 +24,10 @@ window/size/viewport_height=900
 
 [input]
 
+debug_camera_panel={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194333)]
+}
 tank_forward={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":87)]
