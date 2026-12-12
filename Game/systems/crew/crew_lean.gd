@@ -17,10 +17,12 @@ func _process_modification_with_delta(delta: float) -> void:
 	# v06의 정면은 로컬 +Z다. Root의 기저가 달라 스켈레톤 공간에서 회전한다.
 	var tilt := Quaternion.from_euler(Vector3(model.lean_forward, 0, -model.lean_side))
 	_rotate(skeleton, hips, Quaternion.IDENTITY.slerp(tilt, hips_share))
-	_rotate(skeleton, spine, Quaternion.IDENTITY.slerp(tilt, 1.0 - hips_share))
+	var hit: Vector2 = model.impact.tilt
+	var reaction := Quaternion.from_euler(Vector3(hit.x, 0, -hit.y))
+	_rotate(skeleton, spine, reaction * Quaternion.IDENTITY.slerp(tilt, 1.0 - hips_share))
 
 	# 제자리 회전 중 낮은 발목 하나의 월드 XZ를 고정한다. 충돌체는 이동하지 않는다.
-	if model.phase == CrewLocomotionModel.Phase.PIVOT:
+	if model.phase == CrewLocomotionModel.Phase.PIVOT and model.impact.velocity.is_zero_approx():
 		if planted_foot == -1:
 			var left: int = skeleton.find_bone("LeftFoot")
 			var right: int = skeleton.find_bone("RightFoot")

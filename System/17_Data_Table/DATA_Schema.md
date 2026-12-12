@@ -6,7 +6,7 @@
 |---|---|---|
 | `tanks.json` | 전차 (테스트용 `tank_tiger_test`) — 기동, 포탑, 장갑, 모듈, 무기 슬롯, 좌석, 깔아뭉개기, 연료, 전조등 | TANK-*, MOUNT-*, LIGHT-001 |
 | `crew.json` | 역할 4종과 더미 승무원 4명 | CREW-*, MOUNT-* |
-| `crew_locomotion.json` | 하차 이동, 보폭, 자세와 포니테일 | CREW-006 |
+| `crew_locomotion.json` | 하차 이동, 상태 보정, 충돌, 물리 본, 보폭, 자세와 포니테일 | CREW-006 |
 | `weapons.json` | 전차·보병 무기, 포탄(폭발 반경/충격량 포함) | TANK-003, COMBAT-* |
 | `enemies.json` | 좀비 2종(부위별 체력, 절단 효과, 깔림 폭발), 파괴 가능한 소품 | AI-*, COMBAT-002/003, DEST-002 |
 | `buildings.json` | 재질, 건물(층 목록, 지지 기둥 수), 지하 구역 | MAP-003, DEST-003, WORLD-001 |
@@ -44,7 +44,7 @@ if DataDB.has_record("wpn_mp40"):
 |---|---|
 | `tanks.json` / 3 | `tanks` / `tank_` |
 | `crew.json` / 1 | `roles` / `crew_role_`, `crew` / `crew_` (`crew_role_` 제외) |
-| `crew_locomotion.json` / 1 | `crew_locomotion` / `crew_locomotion_` |
+| `crew_locomotion.json` / 2 | `crew_locomotion` / `crew_locomotion_` |
 | `weapons.json` / 1 | `weapons` / `wpn_`, `ammo` / `ammo_` |
 | `enemies.json` / 1 | `enemies` / `enemy_`, `destructible_props` / `prop_` |
 | `buildings.json` / 1 | `materials` / `mat_`, `buildings` / `bld_`, `underground` / `ug_` |
@@ -135,6 +135,21 @@ if DataDB.has_record("wpn_mp40"):
 | 시험 씬 | `contact_height_m`, `arrival_radius_m` | 지면 기준 발목 접지 높이와 클릭 이동 도착 여유 거리(m), 양수 |
 | `lean` | `forward_gain`, `side_gain`, `forward_limit_deg`, `side_limit_deg` | 앞뒤·좌우 기울기 배율은 0 이상, 절댓값 상한(°)은 양수 |
 | `lean` | `forward_half_life_s`, `side_half_life_s`, `hips_share` | 축별 반감기(s)는 양수. 골반에 적용할 회전 비율의 나머지를 척추에 적용 |
+| `impact` | `mass_kg`, `friction_mps2`, `max_push_mps` | 승무원 질량(kg), 접지 시 외력 감속(m/s²), 수평 외력 속도 및 수직 속도 변화 적용 후의 상한(m/s). 모두 양수 |
+| `impact` | `contact_margin_m`, `crew_transfer` | 충돌 전 속도를 읽기 위해 캡슐에 더하는 거리(m, 양수), 승무원 간 전달 비율 |
+| `impact` | `control_loss_mps`, `recovery_s` | 조작권을 모두 잃는 속도 변화량(m/s), 완전 회복 시간(s). 양수 |
+| `impact` | `stumble_mps`, `knockdown_mps` | 비틀거림과 넘어짐의 벽 법선 진입 속도 기준(m/s). 0 < 비틀거림 < 넘어짐 |
+| `impact` | `stumble_s`, `knockdown_s`, `stumble_retention` | 상태별 조작 잠금 시간(s, 양수), 비틀거릴 때 남는 보행 및 접선 외력 속도 비율 |
+| `impact` | `pitch_deg`, `roll_deg` | 충돌 시 척추의 앞뒤·좌우 추가 회전 상한(°, 양수) |
+| `conditions` | `injured`, `loaded`, `rubble`, `water` | 각각 `move`(최고 속도) 및 `crew_accel`(가속도) 두 수치가 필수. 단위는 %로 -18이면 18% 감소. 앞 두 항목은 효과 문맥의 `states`, 뒤 두 항목은 `location_tags`와 일치할 때 적용 |
+| `ragdoll` | `hit_duration_s`, `hit_influence`, `hit_limit_mps` | 부분 물리 종료까지의 시간(s, 양수), 시작 혼합 비율, 피격 본에 추가할 속도 상한(m/s, 양수) |
+| `ragdoll` | `hit_gravity_scale`, `angular_damp` | 부분 물리 중 중력 배율과 물리 본 각속도 감쇠. 0 이상 |
+| `ragdoll.parts` | `Hips`, `Spine`, `Chest`, `UpperChest`, `Head`, `UpperArm`, `LowerArm`, `Hand`, `UpperLeg`, `LowerLeg`, `Foot` | v06의 본별 캡슐. 뒤 여섯 항목은 좌우가 같은 설정을 공유하며 생성 시 `Left`와 `Right`를 붙임 |
+| 각 캡슐 | `mass_kg`, `radius_m`, `height_m`, `center_m` | 질량, 반경, 양 끝을 포함한 전체 높이는 양수. 높이는 지름 이상. 중심은 본의 로컬 +Y 방향 거리(m, 부호 허용) |
+| `Hips` 외 각 캡슐 | `swing_deg`, `twist_deg` | 원뿔 관절의 흔들림·비틀림 제한(0° 초과 180° 이하) |
+| `demo` | `blast_distance_m`, `blast_radius_m`, `blast_impulse_ns`, `shove_impulse_ns`, `shot_impulse_ns` | 시험 폭심까지 거리와 반경(m), 폭심·밀기·피격 충격량(N·s). 모두 양수 |
+| `demo` | `box_mass_kg`, `box_speed_mps`, `box_distance_m`, `box_size_m` | 돌진 상자 질량(kg), 상대 속도(m/s), 시작 거리와 한 변의 길이(m). 모두 양수 |
+| `demo` | `close_offset_m`, `close_fov_deg`, `close_pan_m` | 근접 카메라의 주시점 기준 월드 [x,y,z](m), 수직 시야각(1~179°), 수평 오프셋(m) |
 | `ponytail` | `extension_m`, `inertia_gain`, `force_limit` | 끝 본 연장 길이(m)는 양수. 실제 가속도에 곱하는 계수와 외력 크기 상한은 0 이상 |
 | `ponytail.joints[]` | `bone`, `stiffness`, `drag`, `gravity`, `radius_m` | `Ponytail_1`부터 `Ponytail_3`까지 순서대로 지정. 강성과 중력은 0 이상, 항력은 비율, 충돌 반경(m)은 양수 |
 | `ponytail.capsules[]` | `bone`, `radius_m`, `height_m`, `offset_m`, `rotation_xyzw` | 본 이름, 양수인 반경·양쪽 캡을 포함한 높이(m), 본 로컬 위치 [x,y,z](m), 회전 [x,y,z,w] |

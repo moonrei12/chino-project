@@ -196,6 +196,19 @@ func _validate_constraints(record: Dictionary, collection: String, path: String)
 					if speed <= previous:
 						_errors.append(path + ": max_speed_mps must increase from walk to run to sprint")
 					previous = speed
+		var impact: Variant = record.get("impact")
+		if impact is Dictionary and typeof(impact.get("stumble_mps")) in [TYPE_INT, TYPE_FLOAT] \
+				and typeof(impact.get("knockdown_mps")) in [TYPE_INT, TYPE_FLOAT]:
+			if impact.stumble_mps >= impact.knockdown_mps:
+				_errors.append(path + ".impact: expected stumble_mps < knockdown_mps")
+		var ragdoll: Variant = record.get("ragdoll")
+		if ragdoll is Dictionary and ragdoll.get("parts") is Dictionary:
+			for part: String in ragdoll.parts:
+				var body: Variant = ragdoll.parts[part]
+				if body is Dictionary and typeof(body.get("height_m")) in [TYPE_INT, TYPE_FLOAT] \
+						and typeof(body.get("radius_m")) in [TYPE_INT, TYPE_FLOAT]:
+					if body.height_m < 2.0 * body.radius_m:
+						_errors.append(path + ".ragdoll.parts." + part + ": height_m must cover diameter")
 		var hair: Variant = record.get("ponytail")
 		if hair is Dictionary and hair.get("joints") is Array:
 			var bones: Array = []

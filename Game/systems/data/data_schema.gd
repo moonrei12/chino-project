@@ -4,7 +4,7 @@ extends RefCounted
 
 const VERSIONS: Dictionary = {
 	"tanks": 3, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
-	"camera": 1, "effects": 1, "crew_locomotion": 1,
+	"camera": 1, "effects": 1, "crew_locomotion": 2,
 }
 const COLLECTIONS: Dictionary = {
 	"tanks": {"tanks": "tank_"},
@@ -24,6 +24,9 @@ static func record_shape(collection: String) -> Dictionary:
 		"turn_rate_dps": "positive", "clip_speed_mps": "positive", "contact_s": "nonnegative",
 	}
 	var explosion: Dictionary = {"radius_m": "nonnegative", "damage": "nonnegative", "impulse": "nonnegative"}
+	var condition: Dictionary = {"move": "number", "crew_accel": "number"}
+	var capsule: Dictionary = {"mass_kg": "positive", "radius_m": "positive", "height_m": "positive", "center_m": "number"}
+	var joint: Dictionary = capsule.merged({"swing_deg": "turn_angle", "twist_deg": "turn_angle"})
 	var armor_side: Dictionary = {"front": "nonnegative", "side": "nonnegative", "rear": "nonnegative", "roof": "nonnegative"}
 	var shapes: Dictionary = {
 		"crew_locomotion": {
@@ -32,6 +35,30 @@ static func record_shape(collection: String) -> Dictionary:
 			"pivot_deg": "turn_angle", "start_turn_deg": "turn_angle", "plant_release_half_life_s": "positive",
 			"gravity_mps2": "positive", "floor_snap_m": "positive", "uphill_gain": "ratio", "downhill_gain": "ratio",
 			"contact_height_m": "positive", "arrival_radius_m": "positive",
+			"impact": {
+				"mass_kg": "positive", "friction_mps2": "positive", "max_push_mps": "positive",
+				"contact_margin_m": "positive", "crew_transfer": "ratio",
+				"control_loss_mps": "positive", "recovery_s": "positive",
+				"stumble_mps": "positive", "knockdown_mps": "positive",
+				"stumble_s": "positive", "knockdown_s": "positive", "stumble_retention": "ratio",
+				"pitch_deg": "positive", "roll_deg": "positive",
+			},
+			"conditions": {"injured": condition, "loaded": condition, "rubble": condition, "water": condition},
+			"ragdoll": {
+				"hit_duration_s": "positive", "hit_influence": "ratio", "hit_limit_mps": "positive",
+				"hit_gravity_scale": "nonnegative", "angular_damp": "nonnegative",
+				"parts": {
+					"Hips": capsule, "Spine": joint, "Chest": joint, "UpperChest": joint, "Head": joint,
+					"UpperArm": joint, "LowerArm": joint, "Hand": joint,
+					"UpperLeg": joint, "LowerLeg": joint, "Foot": joint,
+				},
+			},
+			"demo": {
+				"blast_distance_m": "positive", "blast_radius_m": "positive", "blast_impulse_ns": "positive",
+				"shove_impulse_ns": "positive", "shot_impulse_ns": "positive",
+				"box_mass_kg": "positive", "box_speed_mps": "positive", "box_distance_m": "positive", "box_size_m": "positive",
+				"close_offset_m": "vector3", "close_fov_deg": "camera_fov", "close_pan_m": "number",
+			},
 			"lean": {
 				"forward_gain": "nonnegative", "side_gain": "nonnegative",
 				"forward_limit_deg": "positive", "side_limit_deg": "positive", "hips_share": "ratio",

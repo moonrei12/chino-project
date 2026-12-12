@@ -1,5 +1,5 @@
 {
-  "_meta": {"table": "crew_locomotion", "version": 1, "note": "CREW-006 하차 이동과 여성 장교 v06 인플레이스 클립·포니테일 설정"},
+  "_meta": {"table": "crew_locomotion", "version": 2, "note": "CREW-006 하차 이동·충돌·상태 보정과 여성 장교 v06 물리 리그"},
   "crew_locomotion": [
     {
       "id": "crew_locomotion_default",
@@ -18,6 +18,43 @@
       "arrival_radius_m": 0.1,
       "uphill_gain": 0.85,
       "downhill_gain": 0.28,
+      "impact": {
+        "mass_kg": 70, "friction_mps2": 9.5, "max_push_mps": 8,
+        "contact_margin_m": 0.35, "crew_transfer": 0.46,
+        "control_loss_mps": 3.5, "recovery_s": 0.38,
+        "stumble_mps": 2.8, "knockdown_mps": 5.1,
+        "stumble_s": 0.26, "knockdown_s": 0.95, "stumble_retention": 0.25,
+        "pitch_deg": 12, "roll_deg": 10
+      },
+      "conditions": {
+        "injured": {"move": -18, "crew_accel": -24},
+        "loaded": {"move": -12, "crew_accel": -18},
+        "rubble": {"move": -20, "crew_accel": -25},
+        "water": {"move": -32, "crew_accel": -30}
+      },
+      "ragdoll": {
+        "hit_duration_s": 0.45, "hit_influence": 0.68, "hit_limit_mps": 4.5,
+        "hit_gravity_scale": 0.18, "angular_damp": 3.5,
+        "parts": {
+          "Hips":       {"mass_kg": 11,   "radius_m": 0.115, "height_m": 0.24,  "center_m": 0},
+          "Spine":      {"mass_kg": 6,    "radius_m": 0.105, "height_m": 0.215, "center_m": 0.060, "swing_deg": 18, "twist_deg": 16},
+          "Chest":      {"mass_kg": 7,    "radius_m": 0.102, "height_m": 0.21,  "center_m": 0.059, "swing_deg": 16, "twist_deg": 16},
+          "UpperChest": {"mass_kg": 8,    "radius_m": 0.10,  "height_m": 0.22,  "center_m": 0.071, "swing_deg": 20, "twist_deg": 18},
+          "Head":       {"mass_kg": 5,    "radius_m": 0.093, "height_m": 0.23,  "center_m": 0.105, "swing_deg": 38, "twist_deg": 42},
+          "UpperArm":   {"mass_kg": 2.1,  "radius_m": 0.052, "height_m": 0.237, "center_m": 0.118, "swing_deg": 85, "twist_deg": 55},
+          "LowerArm":   {"mass_kg": 1.4,  "radius_m": 0.046, "height_m": 0.235, "center_m": 0.117, "swing_deg": 62, "twist_deg": 20},
+          "Hand":       {"mass_kg": 0.5,  "radius_m": 0.038, "height_m": 0.14,  "center_m": 0.065, "swing_deg": 30, "twist_deg": 25},
+          "UpperLeg":   {"mass_kg": 7.5,  "radius_m": 0.093, "height_m": 0.42,  "center_m": 0.210, "swing_deg": 55, "twist_deg": 30},
+          "LowerLeg":   {"mass_kg": 3.75, "radius_m": 0.072, "height_m": 0.405, "center_m": 0.202, "swing_deg": 58, "twist_deg": 10},
+          "Foot":       {"mass_kg": 1.25, "radius_m": 0.052, "height_m": 0.185, "center_m": 0.052, "swing_deg": 28, "twist_deg": 20}
+        }
+      },
+      "demo": {
+        "blast_distance_m": 1.5, "blast_radius_m": 4, "blast_impulse_ns": 620,
+        "shove_impulse_ns": 245, "shot_impulse_ns": 32,
+        "box_mass_kg": 110, "box_speed_mps": 8, "box_distance_m": 2.2, "box_size_m": 1.1,
+        "close_offset_m": [-2.2, 2.1, -2.45], "close_fov_deg": 34, "close_pan_m": -0.67
+      },
       "lean": {
         "forward_gain": 0.32, "side_gain": 0.42,
         "forward_limit_deg": 12, "side_limit_deg": 18,

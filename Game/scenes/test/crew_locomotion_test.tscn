@@ -7,9 +7,10 @@
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
 background_color = Color(0.11, 0.15, 0.18, 1)
-ambient_light_source = 3
+ambient_light_source = 2
 ambient_light_color = Color(0.82, 0.9, 1, 1)
-ambient_light_energy = 0.72
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.65
 tonemap_mode = 2
 ssao_enabled = true
 
@@ -24,8 +25,8 @@ void fragment() {
     float d = min(cell.x, cell.y);
     float line = 1.0 - smoothstep(0.0, max(fwidth(d), 0.018), d);
     float axis = 1.0 - smoothstep(0.02, 0.04, min(abs(world.x), abs(world.y)));
-    ALBEDO = mix(vec3(0.14, 0.18, 0.2), vec3(0.24, 0.32, 0.35), line);
-    ALBEDO += vec3(0.14, 0.2, 0.18) * axis;
+    ALBEDO = mix(vec3(0.045, 0.067, 0.082), vec3(0.115, 0.16, 0.18), line);
+    ALBEDO += vec3(0.06, 0.15, 0.12) * axis;
     ROUGHNESS = 0.9;
 }"
 
@@ -129,6 +130,8 @@ current = true
 script = ExtResource("3_camera")
 target = NodePath("../Officer")
 
+[node name="CloseUp" type="Camera3D" parent="."]
+
 [node name="Overlay" type="CanvasLayer" parent="."]
 
 [node name="Panel" type="PanelContainer" parent="Overlay"]
@@ -159,3 +162,19 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.83, 0.88, 1)
 theme_override_font_sizes/font_size = 15
 text = "WASD   Move      Ctrl   Walk      Shift   Sprint\nRMB   Move to point      Wheel   Zoom      Tab   Mode"
+
+[node name="Actions" type="GridContainer" parent="Overlay/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/h_separation = 7
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="Conditions" type="Label" parent="Overlay/Panel/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.53, 0.96, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="Inspect" type="CheckButton" parent="Overlay/Panel/Rows"]
+layout_mode = 2
+focus_mode = 0
+text = "C   Close-up"

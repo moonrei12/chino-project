@@ -4,6 +4,7 @@ extends AnimationTree
 
 @export var skeleton: Skeleton3D
 
+var ragdoll: CrewRagdoll
 var _lean: CrewLean
 var _spring: SpringBoneSimulator3D
 var _previous_velocity := Vector3.ZERO
@@ -47,12 +48,18 @@ func configure(model: CrewLocomotionModel, config: Dictionary) -> void:
 		skeleton.add_child(_lean)
 	_lean.hips_share = config.lean.hips_share
 	_lean.release_half_life = config.plant_release_half_life_s
+	if not ragdoll:
+		ragdoll = CrewRagdoll.new()
+		ragdoll.name = "Ragdoll"
+		skeleton.add_child(ragdoll)
+	ragdoll.configure(config.ragdoll)
 	_setup_ponytail(config.ponytail)
 	active = true
 	advance(0.0)
 
 
 func update_pose(model: CrewLocomotionModel, actual: Vector3, delta: float) -> void:
+	ragdoll.advance_hit(delta)
 	set("parameters/Gait/blend_position", model.ground_speed)
 	set("parameters/Stride/scale", model.playback_speed)
 	advance(delta)
@@ -61,6 +68,12 @@ func update_pose(model: CrewLocomotionModel, actual: Vector3, delta: float) -> v
 	var inertia: Vector3 = (_previous_velocity - actual) * (_hair.inertia_gain / delta)
 	_spring.external_force = inertia.limit_length(_hair.force_limit)
 	_previous_velocity = actual
+
+
+func collapse(motion: Vector3, world_mask: int) -> void:
+	active = false
+	_lean.active = false
+	ragdoll.collapse(motion, world_mask)
 
 
 func _setup_ponytail(settings: Dictionary) -> void:
