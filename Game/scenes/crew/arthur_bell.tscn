@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/crew/arthur_bell/crew_arthur_bell.glb" id="1_model"]
+[ext_resource type="Script" path="res://systems/vfx/contamination_component.gd" id="2_contamination"]
+
+[node name="ArthurBell" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Contaminable" type="Node" parent="."]
+script = ExtResource("2_contamination")
+target_id = "crew_arthur_bell"

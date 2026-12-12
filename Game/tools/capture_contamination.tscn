@@ -1,0 +1,107 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://tools/capture_contamination.gd" id="1_capture"]
+[ext_resource type="PackedScene" path="res://scenes/tank/tiger_tank.tscn" id="2_tiger"]
+[ext_resource type="PackedScene" path="res://scenes/crew/arthur_bell.tscn" id="3_crew"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
+sky_top_color = Color(0.34, 0.46, 0.61, 1)
+sky_horizon_color = Color(0.72, 0.76, 0.82, 1)
+ground_bottom_color = Color(0.22, 0.23, 0.24, 1)
+ground_horizon_color = Color(0.6, 0.63, 0.68, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Studio"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.81, 0.86, 0.96, 1)
+ambient_light_energy = 0.51
+reflected_light_source = 2
+tonemap_mode = 2
+tonemap_white = 4.0
+ssao_enabled = true
+ssao_radius = 0.55
+ssao_intensity = 2.5
+ssao_power = 1.6
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.365, 0.378, 0.39, 1)
+roughness = 0.96
+
+[sub_resource type="PlaneMesh" id="FloorMesh"]
+material = SubResource("FloorMaterial")
+size = Vector2(80, 80)
+
+[sub_resource type="SystemFont" id="CaptionFont"]
+font_names = PackedStringArray("Malgun Gothic", "Noto Sans KR")
+font_weight = 700
+
+[sub_resource type="LabelSettings" id="CaptionStyle"]
+font = SubResource("CaptionFont")
+font_size = 30
+font_color = Color(0.98, 0.98, 0.96, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.48)
+shadow_offset = Vector2(0, 2)
+
+[node name="CaptureContamination" type="Node3D"]
+script = ExtResource("1_capture")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Studio")
+
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-49, 102, 0)
+light_color = Color(1, 0.945, 0.87, 1)
+light_energy = 1.85
+shadow_blur = 1.6
+sky_mode = 1
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+directional_shadow_mode = 2
+shadow_bias = 0.04
+shadow_normal_bias = 0.6
+
+[node name="Rim" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-38, -73, 0)
+light_color = Color(0.68, 0.8, 1, 1)
+light_energy = 0.66
+light_specular = 0.52
+sky_mode = 1
+light_angular_distance = 1.0
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("FloorMesh")
+
+[node name="Tiger" parent="." instance=ExtResource("2_tiger")]
+process_mode = 4
+position = Vector3(0, -0.04, 0)
+
+[node name="Arthur" parent="." instance=ExtResource("3_crew")]
+position = Vector3(1.48, 0, -4.78)
+rotation_degrees = Vector3(0, 126, 0)
+
+[node name="Top" type="Camera3D" parent="."]
+projection = 1
+size = 6.8
+far = 32.0
+position = Vector3(10.58, 12.95, -6.45)
+rotation_degrees = Vector3(-45, 118, 0)
+current = true
+
+[node name="Close" type="Camera3D" parent="."]
+projection = 1
+size = 2.48
+far = 22.0
+position = Vector3(8.04, 3.28, -11.08)
+rotation_degrees = Vector3(-14, 142, 0)
+
+[node name="Caption" type="Label" parent="."]
+offset_left = 42.0
+offset_top = 28.0
+offset_right = 760.0
+offset_bottom = 76.0
+label_settings = SubResource("CaptionStyle")

@@ -18,6 +18,7 @@ DataDB="*res://systems/data/data_db.gd"
 InputRouter="*res://systems/core/input_router.gd"
 Events="*res://systems/core/game_events.gd"
 Effects="*res://systems/crew/effect_service.gd"
+Contamination="*res://systems/vfx/contamination_service.gd"
 
 [display]
 

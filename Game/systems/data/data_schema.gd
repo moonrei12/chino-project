@@ -4,7 +4,7 @@ extends RefCounted
 
 const VERSIONS: Dictionary = {
 	"tanks": 3, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
-	"camera": 1, "effects": 1,
+	"camera": 1, "effects": 1, "contamination": 1,
 }
 const COLLECTIONS: Dictionary = {
 	"tanks": {"tanks": "tank_"},
@@ -14,13 +14,28 @@ const COLLECTIONS: Dictionary = {
 	"buildings": {"materials": "mat_", "buildings": "bld_", "underground": "ug_"},
 	"camera": {"cameras": "camera_"},
 	"effects": {"effect_settings": "fxset_", "effect_keys": "fxkey_"},
+	"contamination": {"contamination_settings": "cont_settings_", "contaminants": "cont_"},
 }
 
 
 static func record_shape(collection: String) -> Dictionary:
+	var finish: Dictionary = {"color": "rgb_hex", "roughness": "ratio", "specular": "ratio"}
 	var explosion: Dictionary = {"radius_m": "nonnegative", "damage": "nonnegative", "impulse": "nonnegative"}
 	var armor_side: Dictionary = {"front": "nonnegative", "side": "nonnegative", "rear": "nonnegative", "roof": "nonnegative"}
 	var shapes: Dictionary = {
+		"contamination_settings": {
+			"id": "string", "max_splats": "splat_count", "water_rinse": "ratio",
+			"noise_tiles": "positive", "streak_scale": "positive", "edge_width": "positive",
+			"splat_distortion": "ratio", "dust_side": "ratio", "max_opacity": "ratio",
+			"roughness_variation": "ratio", "detail_strength": "ratio",
+		},
+		"contaminants": {
+			"id": "string", "max_coverage": "positive_ratio", "initial_wetness": "ratio",
+			"dry_per_s": "positive", "wash_efficiency": "nonnegative", "fill_height": "ratio",
+			"splat_radius_m": "positive", "opacity": "ratio", "dry": finish, "wet": finish,
+			"threshold": "positive_ratio", "target": "contamination_target",
+			"effects": [{"id": "string", "kind": "modifier", "key": "effect_key", "value": "number"}],
+		},
 		"cameras": {
 			"id": "string", "default_height_m": "positive", "min_height_m": "positive",
 			"max_height_m": "positive", "zoom_step_m": "positive", "follow_speed": "positive",
@@ -112,6 +127,12 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 		"nonnegative_int": valid = numeric and value >= 0 and value == floor(value)
 		"stat": valid = numeric and value >= 0 and value <= 100
 		"ratio": valid = numeric and value >= 0 and value <= 1
+		"positive_ratio": valid = numeric and value > 0 and value <= 1
+		"splat_count": valid = numeric and value > 0 and value == floor(value) and value <= ContaminationState.SPLAT_CAPACITY
+		"rgb_hex": valid = value is String and value.length() == 7 and value.begins_with("#") and Color.html_is_valid(value)
+		"contamination_target": valid = value is String and value in ["crew", "tank", "all"]
+		"modifier": valid = value is String and value == "modifier"
+		"effect_key": valid = value is String and ids.get("fxkey_" + value) == "effect_keys"
 		"vector3", "positive_vector3":
 			valid = value is Array and value.size() == 3
 			if valid:

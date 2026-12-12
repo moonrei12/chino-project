@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "table": "contamination",
+    "version": 1,
+    "note": "VFX-001. 색은 sRGB, 건조 속도는 초당 젖음 감소량. 효과 key는 fxkey_를 뺀 이름."
+  },
+  "contamination_settings": [
+    {
+      "id": "cont_settings_default",
+      "max_splats": 16,
+      "water_rinse": 0.35,
+      "noise_tiles": 5.1,
+      "streak_scale": 4.5,
+      "edge_width": 0.105,
+      "splat_distortion": 0.76,
+      "dust_side": 0.26,
+      "max_opacity": 0.9,
+      "roughness_variation": 0.16,
+      "detail_strength": 0.85
+    }
+  ],
+  "contaminants": [
+    {
+      "id": "cont_blood",
+      "max_coverage": 1.0, "initial_wetness": 1.0, "dry_per_s": 0.012, "wash_efficiency": 0.93,
+      "fill_height": 0.0, "splat_radius_m": 0.28, "opacity": 0.91,
+      "dry": {"color": "#3b1114", "roughness": 0.56, "specular": 0.32},
+      "wet": {"color": "#7d080b", "roughness": 0.39, "specular": 0.41},
+      "threshold": 0.6, "target": "crew",
+      "effects": [{"id": "cont_blood_morale", "kind": "modifier", "key": "morale", "value": -3}]
+    },
+    {
+      "id": "cont_sewage",
+      "max_coverage": 1.0, "initial_wetness": 1.0, "dry_per_s": 0.016, "wash_efficiency": 1.0,
+      "fill_height": 0.74, "splat_radius_m": 0.32, "opacity": 0.86,
+      "dry": {"color": "#999047", "roughness": 0.82, "specular": 0.2},
+      "wet": {"color": "#464e1a", "roughness": 0.4, "specular": 0.42},
+      "threshold": 0.5, "target": "crew",
+      "effects": [{"id": "cont_sewage_persuade", "kind": "modifier", "key": "persuade", "value": -4}]
+    },
+    {
+      "id": "cont_mud",
+      "max_coverage": 1.0, "initial_wetness": 1.0, "dry_per_s": 0.009, "wash_efficiency": 0.95,
+      "fill_height": 0.7, "splat_radius_m": 0.3, "opacity": 0.92,
+      "dry": {"color": "#a67b54", "roughness": 0.96, "specular": 0.13},
+      "wet": {"color": "#58311c", "roughness": 0.46, "specular": 0.37},
+      "threshold": 0.55, "target": "tank",
+      "effects": [{"id": "cont_mud_noise", "kind": "modifier", "key": "noise", "value": -5}]
+    },
+    {
+      "id": "cont_water",
+      "max_coverage": 1.0, "initial_wetness": 1.0, "dry_per_s": 0.025, "wash_efficiency": 0.0,
+      "fill_height": 1.0, "splat_radius_m": 0.4, "opacity": 0.62,
+      "dry": {"color": "#546372", "roughness": 0.65, "specular": 0.22},
+      "wet": {"color": "#0e1f29", "roughness": 0.27, "specular": 0.59},
+      "threshold": 1.0, "target": "all", "effects": []
+    },
+    {
+      "id": "cont_dust",
+      "max_coverage": 1.0, "initial_wetness": 0.0, "dry_per_s": 0.022, "wash_efficiency": 1.2,
+      "fill_height": 0.0, "splat_radius_m": 0.23, "opacity": 0.78,
+      "dry": {"color": "#d9bc89", "roughness": 0.98, "specular": 0.1},
+      "wet": {"color": "#65452b", "roughness": 0.49, "specular": 0.38},
+      "threshold": 1.0, "target": "all", "effects": []
+    }
+  ]
+}

@@ -11,10 +11,11 @@
 | `buildings.json` | 재질, 건물(층 목록, 지지 기둥 수), 지하 구역 | MAP-003, DEST-003, WORLD-001 |
 | `camera.json` | 탑다운 카메라 (`camera_topdown`) 높이·줌·추적·각도 | CORE-004 |
 | `effects.json` | 효과 엔진 설정(상한 스위치)과 수정 대상 키·단위·상한 | CREW-005 |
+| `contamination.json` | 오염 종류별 덮임, 건조·세척, 표면 재질, 효과 문턱 | VFX-001 |
 
 ## 공통 규칙
 - 최상위에 `_meta` (table, version, note). 형식이 바뀌면 `version`을 올립니다.
-- ID는 `snake_case`, 접두어: `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`, `camera_`, `fxset_`, `fxkey_`.
+- ID는 `snake_case`, 접두어: `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`, `camera_`, `fxset_`, `fxkey_`, `cont_`.
 - 다른 테이블 참조는 ID 문자열로 합니다 (예: `weapon_id: "wpn_mp40"`). 로더(DATA-002)가 존재 여부를 검사합니다.
 - `"same_as:<id>"` 값은 같은 컬렉션(예: `enemies.json`의 `enemies` 배열)의 다른 항목에서 동일한 경로의 필드를 깊은 복사한다는 뜻입니다. 다른 컬렉션을 대상으로 삼을 수 없습니다.
 - 단위: 거리 m, 속도 m/s, 시간 s, 각도 deg, 질량 kg.
@@ -22,7 +23,7 @@
 
 ## 로드와 조회
 
-`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 7개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
+`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 8개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
 
 ```gdscript
 var tank: Dictionary = DataDB.get_record("tank_tiger_test")
@@ -48,8 +49,9 @@ if DataDB.has_record("wpn_mp40"):
 | `buildings.json` / 1 | `materials` / `mat_`, `buildings` / `bld_`, `underground` / `ug_` |
 | `camera.json` / 1 | `cameras` / `camera_` |
 | `effects.json` / 1 | `effect_settings` / `fxset_`, `effect_keys` / `fxkey_` |
+| `contamination.json` / 1 | `contamination_settings` / `cont_settings_`, `contaminants` / `cont_` |
 
-- 루트는 객체, 각 컬렉션은 객체 배열이어야 합니다. 빈 컬렉션도 허용하지만 참조 대상이 사라지면 참조 검증에 실패합니다.
+- 루트는 객체, 각 컬렉션은 객체 배열이어야 합니다. 오염 테이블을 제외하면 빈 컬렉션도 허용하지만 참조 대상이 사라지면 참조 검증에 실패합니다.
 - `_meta.table`은 파일명과 일치해야 하며 `_meta.version`은 위 지원 버전과 정확히 일치하는 정수, `_meta.note`는 비어 있지 않은 문자열입니다. 자동 버전 마이그레이션은 하지 않습니다.
 - 컬렉션 항목 ID는 전역에서 유일하며 `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`와 해당 접두어를 만족해야 합니다. 모듈·좌석·사지·조명의 중첩 `id`는 지역 이름이며 전역 참조 대상이 아닙니다.
 - `DataSchema.record_shape()`에 나열한 필드가 기본적으로 필수입니다. `?` 접미사가 붙은 정의는 선택 필드입니다(실제 JSON 키에는 `?`를 쓰지 않습니다). 모르는 필드/컬렉션은 오타로 처리합니다. 항목 내부의 `_` 시작 필드는 문자열 주석으로 허용하며 그 안의 `same_as:` 문자열은 해석하지 않습니다.
@@ -66,6 +68,7 @@ if DataDB.has_record("wpn_mp40"):
 | 전차 `weapons[].ammo[]` | `ammo` |
 | 전차 `seats[].role`, 승무원 `role` | `roles` |
 | 건물 `wall_material` | `materials` |
+| 오염 `effects[].key` (접두어 `fxkey_` 생략) | `effect_keys` |
 
 전체 파일의 ID를 먼저 수집하므로 파일/항목 순서는 참조 검사에 영향을 주지 않습니다. 참조 ID가 존재해도 대상 컬렉션이 틀리면 거절합니다.
 
@@ -194,8 +197,37 @@ Events.register_type(&"fuel_empty", ["tank_id"])   # 다른 시스템이 새 종
 | `item_gained`, `item_lost`, `item_used` | `crew_id`, `item_id` |
 | `seat_changed` | `crew_id`, `seat` |
 | `food_eaten` | `crew_id`, `item_id`, `food_kind` |
+| `contaminated` | `target_id`, `kind`, `amount` |
+| `washed` | `target_id`, `amount` |
 
 테스트: `test_game_event_bus.gd`(전달·거부·큐 순서·읽기 전용·해지), `test_effect_engine.gd`(합산, 상한 켜기/끄기, 고유/아이템 구분과 장비 능력치 상한, 좌석·장소 조건, subtype, 아우라 최댓값, 출처 없음 약점, 트리거 output·grant·until, 시간 만료, 하루/런 횟수, 공개·해금, 검증), `test_data_db.gd`(effects.json 단위·상한 순서·스위치 필수).
+
+## 오염 (VFX-001)
+
+`contamination.json`은 `contamination_settings`의 `cont_settings_default`와 `contaminants`의 `cont_blood`, `cont_sewage`, `cont_mud`, `cont_water`, `cont_dust`를 모두 요구합니다. 종류 이름은 이 ID에서 `cont_`를 뺍니다.
+
+| 공통 설정 | 값과 용도 |
+|---|---|
+| `max_splats` | 1~32 정수. 기본 16개이며 가득 차면 세기가 가장 낮은 자국부터 교체합니다. 32는 셰이더 배열 용량입니다. |
+| `water_rinse` | 0~1. 전체에 맑은 물을 더할 때 세척량에 곱합니다. `washed`는 이 배율을 생략합니다. |
+| `noise_tiles`, `streak_scale`, `edge_width` | 양수. 모델 높이 기준 무늬 반복 수, 흐른 자국의 가로 주파수 배율, 수면 경계 폭입니다. |
+| `splat_distortion`, `dust_side` | 0~1. 튀김 가장자리 변형과 수직면에 쌓이는 먼지 비율입니다. |
+| `max_opacity`, `roughness_variation`, `detail_strength` | 0~1. 혼합 후 알파 상한, 거칠기 변화 폭, 원래 표면의 명암 반영 강도입니다. |
+
+| 종류별 필드 | 값과 용도 |
+|---|---|
+| `max_coverage` | 0 초과 1 이하. 전체 덮임과 국소 튀김 세기의 합을 이 값으로 제한해 문턱을 판정합니다. |
+| `initial_wetness`, `dry_per_s` | 젖음 증가 배율(0~1)과 초당 젖음 감소량(양수)입니다. 물은 건조가 끝나면 사라지고 다른 종류는 자국이 남습니다. |
+| `wash_efficiency` | 0 이상. 세척량에 곱한 만큼 해당 종류의 전체 덮임과 각 튀김 세기에서 뺍니다. |
+| `fill_height`, `splat_radius_m` | 전체 덮임이 최대일 때 액체가 닿는 높이(0~1), 국소 튀김 기본 반경(m, 양수)입니다. |
+| `opacity`, `dry`, `wet` | 종류별 알파(0~1)와 건조·젖음 양 끝의 재질입니다. 각 재질은 sRGB `color`(#RRGGBB), `roughness`, `specular`(각 0~1)를 가집니다. |
+| `target`, `threshold`, `effects` | 대상은 `tank`·`crew`(대상 ID 접두어) 또는 `all`입니다. 덮임이 문턱(0 초과 1 이하) 이상이면 `innate` 출처 `contam_<종류>`를 추가하고 미만이면 제거합니다. 효과가 없으면 빈 배열을 씁니다. |
+
+`effects[]`는 CREW-005의 자기 대상 수치 보정 형식입니다. 같은 종류 안에서 고유한 `id`, `kind` 값 `modifier`, `key`, 유한한 수 `value`를 사용합니다. 로더는 `key` 앞에 `fxkey_`를 붙여 `effect_keys`에 존재하는지 확인합니다. 기본값은 승무원 피 0.6 이상에서 사기 −3점, 구정물 0.5 이상에서 설득 −4점, 전차 진흙 0.55 이상에서 소음 −5%입니다.
+
+`contaminated`는 양수 `amount`를 누적합니다. 선택 키 `local_pos`(대상 루트 로컬 Vector3)가 있으면 해당 지점에 `radius`(m, 생략 시 종류별 기본값)만큼 튑니다. 이때 `amount`는 튀김 세기입니다. 전체에 적용할 때는 `fill_height`와 `wetness`로 도달 높이와 젖음 수준을 지정할 수 있습니다. `washed`는 양수 `amount`만큼 씻고 맑은 물을 더합니다. 새 런이 시작되면 초기화합니다.
+
+[씬 구성과 이벤트 예시](../../Game/systems/vfx/README.md) · [상태·검증·이벤트 테스트](../../Game/tests/test_contamination_state.gd)
 
 ## same_as
 

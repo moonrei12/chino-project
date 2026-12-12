@@ -73,6 +73,11 @@ func _build(sources: Dictionary) -> bool:
 	if not _errors.is_empty():
 		return false
 	_records = resolved_records
+	if _collections.get("cont_settings_default") != "contamination_settings":
+		_errors.append("contamination.json: missing cont_settings_default")
+	for kind: String in ContaminationState.KINDS:
+		if _collections.get("cont_" + kind) != "contaminants":
+			_errors.append("contamination.json: missing cont_" + kind)
 	for id: String in _records:
 		var record: Dictionary = _records[id]
 		var collection: String = _collections[id]
@@ -187,6 +192,16 @@ func _resolve_reference(id: String, marker: String, segments: Array, location: S
 
 
 func _validate_constraints(record: Dictionary, collection: String, path: String) -> void:
+	if collection == "contaminants":
+		if not record["id"].trim_prefix("cont_") in ContaminationState.KINDS:
+			_errors.append(path + ": unknown contaminant")
+		var seen: Array[String] = []
+		if record.get("effects") is Array:
+			for effect: Variant in record["effects"]:
+				if effect is Dictionary and effect.get("id") is String:
+					if effect["id"] in seen:
+						_errors.append(path + ": duplicate effect " + effect["id"])
+					seen.append(effect["id"])
 	if collection == "cameras":
 		var low: Variant = record.get("min_height_m")
 		var high: Variant = record.get("max_height_m")
