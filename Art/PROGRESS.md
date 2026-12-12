@@ -38,7 +38,7 @@
 | ID | 작업 | 담당 | 상태 | 시작일 | 마감일 | 비고 |
 |---|---|---|---|---|---|---|
 | CM-001 | 승무원 모델링 가이드 + 03 톰 모델 (탑다운·통짜 메시) | Claude | 진행 | 2026-12-12 |  | [MODELING_GUIDE.md](02_Character_Model/MODELING_GUIDE.md) |
-| CM-002 | 아서 벨(07) AI 모델 검증·리깅·기본 애니 6종 (v02 GPT 재리깅) | Claude | 검토 | 2026-12-12 |  | [README](02_Character_Model/Tools/arthur_rig/README.md) |
+| CM-002 | 아서 벨(07) AI 모델 검증·리깅·기본 애니 6종 (v03 GPT-6.3, 밑단 본) | Claude | 검토 | 2026-12-12 |  | [README](02_Character_Model/Tools/arthur_rig/README.md) |
 
 ## BC 배경 원화
 

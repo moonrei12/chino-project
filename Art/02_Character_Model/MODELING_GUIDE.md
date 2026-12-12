@@ -27,10 +27,11 @@
   - `Root, Hips, Spine, Chest, UpperChest, Neck, Head, LeftShoulder, LeftUpperArm, LeftLowerArm, LeftHand, LeftThumbMetacarpal, LeftIndexProximal, LeftUpperLeg, LeftLowerLeg, LeftFoot, LeftToes` (Right도 동일)
   - 손가락은 엄지 1개 + 나머지 4개를 묶은 1개(`IndexProximal`)만 움직입니다.
   - 트위스트 본(프로필 외 추가): `LeftLowerArmTwist`, `RightLowerArmTwist`(LowerArm 자식), `LeftUpperLegTwist`, `RightUpperLegTwist`(UpperLeg 자식). 애니에서 손·종아리 비틀림의 약 50%를 받습니다.
+  - 재킷·코트 밑단 본(옷자락이 있는 캐릭터만): 앞 좌우·뒤 좌우 2마디씩 `CoatFront_L_1/_2`, `CoatFront_R_1/_2`, `CoatBack_L_1/_2`, `CoatBack_R_1/_2` (Hips 자식). **애니메이션 키 금지**, 게임에서 `SpringBoneSimulator3D`로 흔듭니다. 천 시뮬레이션은 쓰지 않습니다 (화면 50px에서 차이가 안 보이고 비용만 큼).
 - 소켓(빈 본): `WeaponSocket_R`(오른손), `WeaponSocket_L`(왼손 보조), `BackSocket`(등), `HipSocket_R`(권총집).
 - 바인드 포즈: **A포즈, 팔 약 45° 아래**, 발은 어깨너비.
 - 기준 키 1.78m, 보통 체형(약 7.5등신, 머리·손·발 과장 없음). 키가 다른 캐릭터는 본 길이만 달라지고 본 이름·계층은 같습니다.
-- 기준 리깅본: 아서 벨(07) v02 `Game/assets/characters/crew/arthur_bell/crew_arthur_bell.glb`, 원본 `Source/CM_ArthurBell_v02.blend` (CM-002).
+- 기준 리깅본: 아서 벨(07) v03 `Game/assets/characters/crew/arthur_bell/crew_arthur_bell.glb`, 원본 `Source/CM_ArthurBell_v03.blend` (CM-002).
 
 ### 2-2. 캐릭터 = 통짜 메시 1개 + 별도 부착물
 | 구분 | 만드는 방식 | 예: 톰 |
@@ -53,6 +54,7 @@
 - 애니메이션은 메시 없이 스켈레톤만 담은 공용 파일 하나를 전원이 씁니다.
 - 본 **회전만 키**를 넣습니다 (예외: `Hips` 위치). 그래야 키·체형이 다른 캐릭터에도 그대로 맞습니다.
 - 제자리 애니메이션(루트 모션 없음), 30fps. 반복 애니는 `.import`에서 loop 설정.
+- 동작 기준치 (실측·문헌, 1.78m 남성): 걷기 1.2~1.3m/s, 케이던스 115~120, 골반 출렁임 3~4cm, 고관절 굴곡 ~30°/신전 ~20°, 무릎 최대 55~65°, 팔 ±15°. 달리기(조깅) 케이던스 150~160, 무릎 최대 95~105°, 출렁임 7~8cm, 짧은 체공. 권총 조준은 총을 눈높이(~1.55m), 쏘는 팔 거의 펴짐. 재장전 2.5~3초. 걷기·달리기는 CMU 모션캡처와 대조.
 
 ### 2-5. 더러움은 모델에 굽지 않음
 - 원화의 깨끗함/약간 더러움/더러움 3단계는 **공용 오버레이(먼지·진흙·젖음 마스크) 셰이더 파라미터**로 처리합니다.

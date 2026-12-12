@@ -19,6 +19,11 @@ const REQUIRED_BONES: Array[String] = [
 	"WeaponSocket_R", "WeaponSocket_L", "BackSocket", "HipSocket_R",
 	"LeftLowerArmTwist", "RightLowerArmTwist", "LeftUpperLegTwist", "RightUpperLegTwist",
 ]
+## 재킷 밑단 본: 런타임 스프링 본으로만 움직이고 애니메이션 키는 없어야 한다.
+const COAT_BONES: Array[String] = [
+	"CoatFront_L_1", "CoatFront_L_2", "CoatFront_R_1", "CoatFront_R_2",
+	"CoatBack_L_1", "CoatBack_L_2", "CoatBack_R_1", "CoatBack_R_2",
+]
 const CORRECTIVE_SHAPES: Array[String] = [
 	"corr_LeftElbow_90", "corr_RightElbow_90", "corr_LeftKnee_90", "corr_RightKnee_90",
 	"corr_LeftShoulder_up", "corr_RightShoulder_up", "corr_LeftHip_flex", "corr_RightHip_flex",
@@ -45,9 +50,9 @@ func test_bones_match_humanoid_profile() -> void:
 		var skel := _skeleton(root)
 		assert_true(skel != null, "Skeleton3D in " + path)
 		if skel:
-			for bone in REQUIRED_BONES:
+			for bone in REQUIRED_BONES + COAT_BONES:
 				assert_true(skel.find_bone(bone) >= 0, "%s missing bone %s" % [path, bone])
-				if not bone.contains("Socket") and not bone.contains("Twist"):
+				if bone in REQUIRED_BONES and not bone.contains("Socket") and not bone.contains("Twist"):
 					assert_true(profile.find_bone(bone) >= 0, "%s not a SkeletonProfileHumanoid name" % bone)
 		root.free()
 
@@ -98,6 +103,7 @@ func test_shared_anims_drive_character() -> void:
 				assert_true(node != null, "%s track node %s" % [anim_name, np])
 				if np.get_subname_count() > 0:
 					assert_true(skel.find_bone(np.get_subname(0)) >= 0, "%s bone %s" % [anim_name, np])
+					assert_true(not (np.get_subname(0) in COAT_BONES), "%s must not key coat bone %s" % [anim_name, np])
 			lib.add_animation(anim_name, anim)
 			src.free()
 		player.add_animation_library("", lib)

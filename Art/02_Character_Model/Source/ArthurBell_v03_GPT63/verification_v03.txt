@@ -1,0 +1,138 @@
+Arthur Bell v03   /   Offline verification
+v01 SHA-256  497d58f2c17a8a4011690156caec2326c37f1155530e0594beaf05526e79be8c
+v02 SHA-256  871256f2f90ef9da8a82008ad65a84e507f68e3add80385004163c82aa346939
+v03 SHA-256  da808211a0486b0e0c96d029381686dbe1a9fe3d44e88de47e2fb2d88e00957b
+Rest mesh, topology, UVs, packed texture, eight corrective deltas and driver rules match v02.
+All 35 existing rest transforms and parents retained within 1e-6. Eight connected panel bones added in four pairs.
+Changed weights on 157 skirt vertices only. All other weights match v02 exactly.
+All three inherited character clips have revised curves. Original v02 data was opened read-only.
+2548 vertices; 4869 triangles; maximum influences 4; unweighted 0; mixed-leg vertices 0; max weight sum error 4.5e-08.
+  CoatBack_L_1        48 vertices, peak weight 0.674
+  CoatBack_L_2        34 vertices, peak weight 0.941
+  CoatBack_R_1        45 vertices, peak weight 0.674
+  CoatBack_R_2        41 vertices, peak weight 0.941
+  CoatFront_L_1       46 vertices, peak weight 0.667
+  CoatFront_L_2       36 vertices, peak weight 0.856
+  CoatFront_R_1       52 vertices, peak weight 0.659
+  CoatFront_R_2       41 vertices, peak weight 0.804
+Waist mean weight on Hips 0.787 across 4 samples.
+Hem mean weight on distal chains 0.859 across 70 samples.
+Seven GLBs exactly. No reference names in binary files. One model without animations and six allowlisted single-action clips.
+No coat F-curves in any of the eight actions. No active action or NLA strips in the saved file.
+ref_run_cmu  fake user only, 24 intervals, loop mesh error 0.00000 mm.
+ref_walk_cmu  fake user only, 32 intervals, loop mesh error 0.00000 mm.
+Character GLB: 43 joints including sockets; 8 nonempty morph targets; embedded image; UVs and vertex weights present.
+idle  frames 1-97, 30 keyed joints, no coat keys, min surface Z 0.00039 m, worst p99 edge stretch 1.10x.
+  Crossed panel vertices 0, v02 edge test 0, new opposite-leg panel triangle pairs 0.
+  Peak new panel-to-lower-body triangle pairs on either side 0.
+  Distinct new contacts within the panel surface 0.
+  Loop endpoint surface difference 0.0000 mm, GLB max component error 0.
+  Max vertex motion into / out of endpoint 1.24 / 1.24 mm per frame.
+  New cross-region intersections by frames affected {('chest', 'coat'): 82}
+walk  frames 1-31, 30 keyed joints, no coat keys, min surface Z 0.00042 m, worst p99 edge stretch 1.34x.
+  Crossed panel vertices 0, v02 edge test 0, new opposite-leg panel triangle pairs 0.
+  Peak new panel-to-lower-body triangle pairs on either side 0.
+  Distinct new contacts within the panel surface 0.
+  Loop endpoint surface difference 0.0000 mm, GLB max component error 0.
+  Max vertex motion into / out of endpoint 41.98 / 48.09 mm per frame.
+  Peak drift per flat stance frame 0.0029 mm at ankle, 0.0036 mm across sole.
+  New cross-region intersections by frames affected {('chest', 'coat'): 18}
+run  frames 1-24, 30 keyed joints, no coat keys, min surface Z 0.00042 m, worst p99 edge stretch 1.61x.
+  Crossed panel vertices 0, v02 edge test 0, new opposite-leg panel triangle pairs 0.
+  Peak new panel-to-lower-body triangle pairs on either side 0.
+  Distinct new contacts within the panel surface 0.
+  Loop endpoint surface difference 0.0000 mm, GLB max component error 0.
+  Max vertex motion into / out of endpoint 56.77 / 83.61 mm per frame.
+  Peak drift per flat stance frame 0.0002 mm at ankle, 0.0003 mm across sole.
+  New cross-region intersections by frames affected {('chest', 'coat'): 18}
+pistol_aim  frames 1-61, 30 keyed joints, no coat keys, min surface Z 0.00039 m, worst p99 edge stretch 2.93x.
+  Crossed panel vertices 0, v02 edge test 0, new opposite-leg panel triangle pairs 0.
+  Peak new panel-to-lower-body triangle pairs on either side 0.
+  Distinct new contacts within the panel surface 0.
+  Loop endpoint surface difference 0.0000 mm, GLB max component error 0.
+  Max vertex motion into / out of endpoint 0.32 / 0.32 mm per frame.
+  New cross-region intersections by frames affected {}
+pistol_shoot  frames 1-12, 30 keyed joints, no coat keys, min surface Z 0.00039 m, worst p99 edge stretch 2.93x.
+  Crossed panel vertices 0, v02 edge test 0, new opposite-leg panel triangle pairs 0.
+  Peak new panel-to-lower-body triangle pairs on either side 0.
+  Distinct new contacts within the panel surface 0.
+  One-shot return endpoint surface difference 0.0000 mm, GLB max component error 0.
+  Max vertex motion into / out of endpoint 1.01 / 19.01 mm per frame.
+  New cross-region intersections by frames affected {}
+pistol_reload  frames 1-85, 30 keyed joints, no coat keys, min surface Z 0.00039 m, worst p99 edge stretch 2.93x.
+  Crossed panel vertices 0, v02 edge test 0, new opposite-leg panel triangle pairs 0.
+  Peak new panel-to-lower-body triangle pairs on either side 0.
+  Distinct new contacts within the panel surface 0.
+  One-shot return endpoint surface difference 0.0000 mm, GLB max component error 0.
+  Max vertex motion into / out of endpoint 12.07 / 17.62 mm per frame.
+  New cross-region intersections by frames affected {}
+Forward raise  p99 edge stretch 2.51x, knee bend 3.3 deg.
+  Crossed panel vertices 0, v02 edge test 0, new opposite-leg panel triangle pairs 0.
+  New panel-to-lower-body triangle pairs on either side 0.
+  New contacts within the panel surface 0.
+  New cross-region triangle pairs {('Larm', 'chest'): 4}
+Deep knee bend  p99 edge stretch 2.17x, knee bend 100.0 deg.
+  Crossed panel vertices 0, v02 edge test 0, new opposite-leg panel triangle pairs 0.
+  New panel-to-lower-body triangle pairs on either side 0.
+  New contacts within the panel surface 18.
+  New cross-region triangle pairs {('chest', 'coat'): 3}
+Torso twist  p99 edge stretch 1.20x, knee bend 3.3 deg.
+  Crossed panel vertices 0, v02 edge test 0, new opposite-leg panel triangle pairs 0.
+  New panel-to-lower-body triangle pairs on either side 0.
+  New contacts within the panel surface 0.
+  New cross-region triangle pairs {('chest', 'coat'): 1}
+Peak pelvic midline crossings across all cases 0 of 157 weighted skirt vertices.
+Midline measured in Hips rest space, x = -4 mm. Edge test uses the original v02 selection.
+Opposite-leg test uses faces with two or more panel vertices, away from the middle 15 mm, against opposite-side faces below 810 mm.
+The lower-body test counts panel faces against all faces centered below 833 mm. It excludes panel self-contact.
+BVH counts exclude shared vertices and rest contacts. Region labels use rest coordinates. Same-side contacts can remain.
+No spring simulation was evaluated. Measurements use the neutral chains and active corrective drivers.
+
+Phase 3 pistol  /  Evaluated character poses at 30 fps
+World socket Z and +Y elevation and parent/child +Y angles follow check_pistol_v03.py.
+That script prints Head tail Z. Head and UpperChest pitch here use the Phase 2
+rest-relative local up axis in world space. Knees use the Phase 2 local swing.
+Ranges include every whole frame. Angles are in degrees and distances in metres.
+Action         | frames | socket Z       | elbow R        | elbow L        | head pitch    | socket pitch
+pistol_aim     |     61 | 1.552..1.558   | 13.00          | 24.58..25.50   | -0.08..0.08    | 0.00          
+  f1 and final   Z 1.555, R 13.000, L 25.043, head 0.000, +Y 0.000
+  Forward socket ray vs head hits 0/121 samples including half frames. Inter-hand overlaps at 0 samples.
+  Head mesh vs arms and hands, including half frames, 0 samples with contact.
+pistol_shoot   |     12 | 1.553..1.581   | 12.11..22.87   | 24.85..28.82   | -0.44..0.04    | -0.71..7.90   
+  f1 and final   Z 1.555, R 13.000, L 25.043, head 0.000, +Y 0.000
+  Forward socket ray vs head hits 0/23 samples including half frames. Inter-hand overlaps at 0 samples.
+  Head mesh vs arms and hands, including half frames, 0 samples with contact.
+pistol_reload  |     85 | 1.359..1.555   | 13.00..105.96  | 25.04..108.50  | 0.00..20.79    | 0.00..26.00   
+  f1 and final   Z 1.555, R 13.000, L 25.043, head 0.000, +Y 0.000
+  Forward socket ray vs head hits 0/169 samples including half frames. Inter-hand overlaps at 0 samples.
+  Head mesh vs arms and hands, including half frames, 0 samples with contact.
+Aim trunk 6.25..6.85, knee R/L 18.10 / 21.40. Geometric knees R/L 22.20 / 24.65.
+Aim upper-arm elevation from horizontal in profile, R/L 4.20..4.80 / -0.05..0.26 deg.
+Aim hand surface vertex centroids 59.2..59.3 mm apart, socket origins 22.3 mm apart.
+Closest sampled hand vertex to opposite surface 2.93 mm. Hand masks use rest |X| > 0.30 m and Z < 0.952 m.
+The hand origins are wrists. Contact uses the hand surfaces, independent of the wrist spacing.
+Shoot +Y by frame   0.00 3.39 7.24 7.90 5.57 2.66 0.63 -0.48 -0.71 -0.48 -0.18 0.00. Phase 2 curve retained within 0.001 deg.
+Reload f12-36 +Y 3.00..5.00. F48-69 +Y 21.00..26.00.
+F48-69 forward spacing from chin to socket 0.276..0.302 m along -Y. Chin proxy uses the forward central lower-face vertex.
+All six endpoint poses match exactly across the three actions, including Hips translation.
+Phase 2 match confirmed for all other action samples, bone rest matrices, parents and vertex weights.
+Model, idle, walk and run GLBs are byte-identical to the Phase 2 backup.
+Socket checks use the forward ray from the attachment origin. No prop geometry, separate sights,
+magazine or eye controls are present. Head motion represents gaze. Regional checks do not
+exclude local surface folds at the shoulder or wrist seams.
+
+Video audit  /  FFmpeg full decode, H.264, yuv420p, 960x540, 30 fps
+  idle_game.mp4                 192 frames  6.400 s
+  idle_side.mp4                 192 frames  6.400 s
+  pistol_aim_game.mp4           120 frames  4.000 s
+  pistol_aim_side.mp4           120 frames  4.000 s
+  pistol_reload_game.mp4        168 frames  5.600 s
+  pistol_reload_side.mp4        168 frames  5.600 s
+  pistol_shoot_game.mp4          90 frames  3.000 s
+  pistol_shoot_side.mp4          90 frames  3.000 s
+  run_game.mp4                  115 frames  3.833 s
+  run_side.mp4                  115 frames  3.833 s
+  run_vs_cmu.mp4                115 frames  3.833 s
+  walk_game.mp4                 120 frames  4.000 s
+  walk_side.mp4                 120 frames  4.000 s
+  walk_vs_cmu.mp4               120 frames  4.000 s

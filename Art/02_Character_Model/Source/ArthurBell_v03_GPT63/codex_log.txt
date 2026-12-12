@@ -1,0 +1,252 @@
+Arthur Bell   /   v03 after Phase 2   /   Blender 5.2
+
+Measure                              | Target              | v02                | v03
+--------------------------------------------------------------------------------------------------
+Frame rate (fps)                     | 30                  | 30                 | 30
+Rest height (m)                      | 1.78                | 1.78044            | 1.78044
+idle / Trunk lean (deg)              | 3 to 5              | 3.80 to 6.40       | 3.18 to 4.42
+idle / Knee flexion (deg)            | 0 to 8              | 19.94 to 24.24     | 0.62 to 5.45
+idle / Hip flexion (deg)             | relaxed             | 9.07 to 11.02      | -0.04 to 2.63
+walk / Trunk lean (deg)              | 2 to 4              | 5.84 to 6.17       | 2.72 to 3.58
+walk / Speed (m/s)                   | ~1.25               | 1.30               | 1.26
+walk / Cadence (steps/min)           | 115 to 120          | 120.00             | 120.00
+walk / Pelvis travel (cm)            | 3 to 4              | 7.34               | 3.38
+walk / Peak knee (deg)               | 55 to 65            | 60.63              | 62.33
+walk / Thigh (deg)                   | -22..-19 / 29..31   | -26.08 to 41.95    | -20.04 to 30.01
+walk / Hip vs rest (deg)             | -22..-19 / 29..31   | -25.02 to 41.93    | -19.62 to 30.89
+walk / Heel strike knee (deg)        | 0 to 5              | 7.68 to 11.43      | 2.88 to 3.70
+walk / Upper arm (deg)               | about -15 to 15     | -30.10 to 8.51     | -14.97 to 14.98
+walk / Arm vs thigh (r)              | negative            | -0.926             | -0.953
+walk / Shoulder yaw (deg)            | +/-5 to 7           | -2.30 to 2.23      | -6.00 to 5.92
+run / Trunk lean (deg)               | 6 to 10             | 11.96 to 12.42     | 7.34 to 9.53
+run / Speed (m/s)                    | 2.0 to 2.3          | 2.05               | 2.13
+run / Cadence (steps/min)            | 150 to 160          | 163.64             | 156.52
+run / Pelvis travel (cm)             | 7 to 8              | 5.14               | 7.57
+run / Peak knee (deg)                | 95 to 105           | 80.50              | 100.51
+run / Elbow (deg)                    | 85 to 90            | 47.92 to 71.57     | 85.50 to 89.50
+run / Airborne frames/cycle          | short flight        | 1 of 22            | 3 of 23
+pistol_aim / frames, duration        | seamless loop       | 61 / 2.00 s        | 61 / 2.00 s
+pistol_reload / frames, duration     | 75 to 90 frames     | 55 / 1.80 s        | 85 / 2.80 s
+pistol_shoot / frames, duration      | 10 to 12 frames     | 10 / 0.30 s        | 12 / 0.37 s
+
+Measurement notes
+  Both saved files were evaluated at every whole frame of each cycle, excluding the
+  repeated endpoint. Ranges pool both sides. Duration uses (last - first) / fps.
+  Speed is the median backward ankle velocity during flat, grounded early stance.
+  Cadence uses two steps per cycle. Pelvis travel is peak-to-peak Hips world Z.
+  Flight requires the entire evaluated mesh to clear the ground by more than 3 mm.
+  Knee and elbow flexion use local swing from rest, excluding axial twist, as in
+  corrective_mapping.txt. The rest limbs are already bent. Hip flexion uses the
+  signed local X rule. Heel strikes are the first and half-cycle walk samples.
+  Thigh and upper-arm pitch use the sagittal projection from downward vertical,
+  positive forward. Correlation pairs each arm with the same-side thigh.
+  Shoulder yaw uses the line between upper-arm heads. Trunk lean is the pitch
+  of the rest vertical transformed by UpperChest relative to its rest basis.
+  All frame counts include both endpoints. Playback omits the duplicated endpoint.
+
+Jacket setup
+  Four Hips children, each with a connected second link. No coat animation tracks.
+  A fixed outer-panel selection follows the opening below the waist button.
+  Small same-side thigh contributions lift the front fold during flexion.
+  See verification_v03.txt for measured weight distribution and neutral-chain tests.
+  The eight corrective rules are unchanged. Use the existing corrective_mapping.txt.
+
+Suggested Godot SpringBoneSimulator3D starting values, untested in engine
+  Each pair lists proximal then distal values. Radii are in metres at scale 1.
+  Chain          | Stiffness | Drag        | Gravity     | Radius (m)
+  CoatFront_L    | 3.2 / 2.4 | 0.48 / 0.42 | 0.30 / 0.40 | 0.022 / 0.018
+  CoatFront_R    | 3.2 / 2.4 | 0.48 / 0.42 | 0.30 / 0.40 | 0.022 / 0.018
+  CoatBack_L     | 2.8 / 2.0 | 0.44 / 0.38 | 0.35 / 0.45 | 0.020 / 0.017
+  CoatBack_R     | 2.8 / 2.0 | 0.44 / 0.38 | 0.35 / 0.45 | 0.020 / 0.017
+  Use downward gravity (Godot world -Y). Set each root to _1 and end to _2.
+  Extend the tip along the final bone by 0.094 m if the importer drops its tail.
+  Use two outside capsule colliders attached to LeftUpperLeg and RightUpperLeg.
+  For each, align the long axis from hip to knee, center 0.195 m down that line,
+  radius 0.084 m, total height 0.390 m including caps. Test both colliders on
+  every chain. Check neutral clearance before increasing the radii. Start with
+  the same scale as the 1.78044 m mesh and apply the springs after animation.
+
+
+Inherited clips   /   character timing and body checks only
+Measure                               | Requested      | v02              | v03
+pistol_aim / frames                   | loop           | 61               | 61
+pistol_aim / head pitch               | upright        | 2.00..2.99       | -0.00..0.99
+pistol_aim / trunk lean               | 5-10           | 6.00..6.99       | 6.00..6.99
+pistol_aim / left knee                | 15-25          | 28.96..28.96     | 21.40..21.40
+pistol_aim / right knee               | 15-25          | 26.22..26.22     | 18.10..18.10
+pistol_shoot / frames                 | 10-12          | 10               | 12
+pistol_shoot / head pitch             | observed       | 1.00..2.08       | -0.88..0.07
+pistol_shoot / trunk lean             | observed       | 4.00..6.17       | 4.24..6.15
+pistol_shoot / left knee              | observed       | 28.96..28.96     | 21.40..21.40
+pistol_shoot / right knee             | observed       | 26.22..26.22     | 18.10..18.10
+pistol_reload / frames                | 75-90          | 55               | 85
+pistol_reload / head pitch            | observed       | 2.00..11.98      | 0.00..9.98
+pistol_reload / trunk lean            | observed       | 6.00..6.00       | 6.00..6.00
+pistol_reload / left knee             | observed       | 28.96..28.96     | 21.40..21.40
+pistol_reload / right knee            | observed       | 26.22..26.22     | 18.10..18.10
+Degrees use rest-relative pitch and knee swing as above. The phase 1 input
+curves for these clips were identical to v02. Markers scale with clip time.
+Inherited gestures with skin clearance adjustments. No weapon-use pass or weapon-specific
+measurements. Character mesh and skeleton only, no separate props in the scene.
+
+CMU Graphics Lab   /   reference actions
+  The data used in this project was obtained from mocap.cs.cmu.edu. The database
+  was created with funding from NSF EIA-0196217. BVH conversion by Bruce Hahne.
+  See ref_cmu/READMEFIRST.txt. No raw motion data is included in the GLBs.
+  Blender's io_anim_bvh reader loaded the local 120 Hz Y-up files. Sample zero
+  is the inserted calibration pose and was excluded from motion analysis.
+  Full take lateral root spans in source units after aligning the travel axis
+  were 0.74 vs 1.78 for 07_01 vs 07_04 and 0.45 vs 0.86 for 16_35 vs 35_17.
+  Chose the straighter takes with speeds closer to the intended walk and jog.
+  Left contact to left contact, zero-based BVH rows, end used for closure
+    ref_walk_cmu    07_01    60 to 188    128 intervals -> 32 at 30 fps
+    ref_run_cmu     16_35     5 to 101     96 intervals -> 24 at 30 fps
+  Segment directions use the BVH hierarchy and native channel order. Aligned
+  the horizontal heading, scaled root excursions by leg length, removed net
+  translation and floor slope, filtered and decimated by four. Matched segment
+  directions to Arthur's rest axes, with upper-arm clearance, ankle pitch
+  calibrated to stance, sole contact offsets, pelvis height correction and
+  a short boundary blend. These are retargets, not raw marker measurements.
+  Comparisons use the same target rig and metrics for all three columns.
+  Phase runs from left landing (0%) through right landing (about 50%). The
+  first extremum is reported for repeated peaks. Ankle = shank deformation
+  pitch minus foot deformation pitch. Shoulder = upper-arm sagittal pitch.
+  Hips Z is relative to the minimum. Trunk tilt uses the Hips-to-Neck1 line
+  as the reference orientation. The walk capture leans back on that measure.
+  Arthur keeps his forward stoop. All other angular values are degrees.
+
+Gait comparison  /  min..max @ cycle % of min/max (rounded)
+Motion and measure       | CMU on Arthur            | v03 before C             | v03 after review
+walk L Hip flexion       | -29.7..35.1 @ 56/0       | -18.8..30.9 @ 53/87      | -18.8..30.9 @ 53/90     
+walk L Knee swing        | 1.6..64.3 @ 41/75        | 3.7..60.8 @ 0/73         | 3.7..62.3 @ 0/73        
+walk L Ankle dorsiflex   | -6.1..16.8 @ 6/62        | -6.2..21.7 @ 93/73       | -4.9..16.0 @ 0/57       
+walk L Shoulder pitch    | -25.6..25.1 @ 3/50       | -15.0..15.0 @ 0/50       | -14.9..15.0 @ 3/50      
+walk L Elbow swing       | 3.3..34.8 @ 91/59        | 4.7..12.1 @ 0/50         | 6.6..25.3 @ 90/60       
+walk L Thigh pitch       | -30.2..33.9 @ 56/0       | -20.0..30.0 @ 53/87      | -20.0..30.0 @ 53/90     
+walk L Foot pitch        | -27.7..54.2 @ 97/69      | -14.0..38.0 @ 97/63      | -17.0..51.0 @ 97/67     
+walk R Hip flexion       | -28.7..36.2 @ 3/47       | -19.6..30.1 @ 3/37       | -19.6..30.1 @ 3/40      
+walk R Knee swing        | 3.3..64.4 @ 97/25        | 2.9..59.9 @ 50/23        | 2.9..61.5 @ 50/23       
+walk R Ankle dorsiflex   | -5.3..18.4 @ 16/47       | -6.3..21.6 @ 43/23       | -4.8..15.3 @ 50/7       
+walk R Shoulder pitch    | -22.3..8.4 @ 47/0        | -15.0..15.0 @ 50/0       | -15.0..15.0 @ 50/0      
+walk R Elbow swing       | 1.9..35.2 @ 69/3         | 4.6..12.0 @ 50/0         | 5.3..25.4 @ 57/3        
+walk R Thigh pitch       | -28.1..35.7 @ 3/47       | -20.0..30.0 @ 3/37       | -20.0..30.0 @ 3/40      
+walk R Foot pitch        | -32.6..59.5 @ 47/16      | -14.0..38.0 @ 47/13      | -17.0..51.0 @ 47/17     
+walk Pelvis bob cm       | 0.0..6.3 @ 56/28         | 0.0..3.4 @ 7/30          | 0.0..3.4 @ 7/30         
+walk Trunk lean          | -6.3..-3.5 @ 62/94       | 2.8..3.7 @ 30/57         | 2.7..3.6 @ 60/93        
+run L Hip flexion        | -19.8..36.5 @ 42/79      | -9.5..43.1 @ 35/78       | -13.1..37.1 @ 48/78     
+run L Knee swing         | 21.7..100.1 @ 33/67      | 16.8..97.7 @ 96/65       | 21.8..100.5 @ 0/65      
+run L Ankle dorsiflex    | -17.5..43.3 @ 33/58      | -3.7..39.2 @ 91/26       | 2.8..36.0 @ 96/61       
+run L Shoulder pitch     | -45.7..-17.0 @ 88/25     | -39.0..10.9 @ 0/52       | -41.0..-6.6 @ 91/39     
+run L Elbow swing        | 80.4..103.6 @ 62/25      | 85.5..89.5 @ 0/52        | 85.5..89.5 @ 74/26      
+run L Thigh pitch        | -20.6..35.4 @ 42/79      | -10.4..42.0 @ 35/78      | -14.0..36.0 @ 48/78     
+run L Foot pitch         | -2.5..64.1 @ 96/71       | -11.0..53.0 @ 96/57      | -8.0..54.0 @ 0/48       
+run R Hip flexion        | -26.2..38.4 @ 88/25      | -11.9..42.0 @ 87/30      | -13.2..36.0 @ 96/30     
+run R Knee swing         | 11.8..99.7 @ 83/17       | 16.3..97.9 @ 48/13       | 21.3..99.2 @ 48/13      
+run R Ankle dorsiflex    | -20.3..38.5 @ 83/8       | -4.6..39.2 @ 43/74       | 2.4..34.8 @ 43/13       
+run R Shoulder pitch     | -49.7..-19.8 @ 38/79     | -38.9..11.0 @ 52/0       | -42.8..-6.1 @ 39/91     
+run R Elbow swing        | 97.8..113.0 @ 17/75      | 85.5..89.5 @ 52/0        | 85.5..89.5 @ 26/74      
+run R Thigh pitch        | -26.2..38.3 @ 88/25      | -12.0..41.7 @ 87/30      | -13.3..35.7 @ 96/30     
+run R Foot pitch         | -8.5..58.9 @ 42/88       | -10.4..52.9 @ 43/4       | -8.0..52.5 @ 48/0       
+run Pelvis bob cm        | 0.0..9.4 @ 12/33         | 0.0..7.6 @ 70/96         | 0.0..7.6 @ 65/39        
+run Trunk lean           | 8.0..12.7 @ 96/71        | 7.5..8.4 @ 30/57         | 7.3..9.5 @ 96/70        
+
+Phase-aligned RMS difference from retarget (before C -> after review)
+  walk   Hip            5.87 ->   5.83
+  walk   Knee           8.66 ->   8.24
+  walk   Ankle          9.73 ->   6.94
+  walk   Shoulder       7.08 ->   6.97
+  walk   Elbow         12.32 ->   4.88
+  walk   Bob (cm)       2.03 ->   2.03
+  walk   Trunk          7.87 ->   7.84
+  run    Hip            9.78 ->   7.66
+  run    Knee          11.14 ->   7.72
+  run    Ankle         18.48 ->  13.83
+  run    Shoulder      23.96 ->  10.18
+  run    Elbow         13.22 ->  12.61
+  run    Bob (cm)       3.62 ->   2.18
+  run    Trunk          3.00 ->   2.18
+
+Motion decisions and video review
+  Walk retains the shorter stride and approximately +/-15 degree arm sweep.
+  Applied the captured shoulder timing, delayed elbow bend and stronger toe
+  roll, moved the thigh peak later, and raised peak swing knee flexion.
+  Jog retains short flight, its lower speed and the constrained elbow range.
+  Reduced forward thigh reach, shifted arm swing back and advanced its timing.
+  Scaled captured variations in torso lean around the senior posture targets.
+  Not every joint converges. The table preserves the remaining differences.
+
+  Reviewed FFmpeg-decoded contact sheets from all 14 draft MP4s, including
+  the 60 degree view and profile of each clip. Inspected the jog landing
+  across the wrap. The clearance solver reversed knee extension in late
+  swing. Reshaped the last five swing samples and tapered minimum clearance.
+  Advanced the jog's pelvis oscillation and adjusted landing flexion after
+  the first pass still showed a timing mismatch against the capture.
+  Geometric left knee at frames 21,22,23,1 changed from 43,30,36,21 to
+  48,34,26,25 degrees. Retuned reference walk support height and rear foot
+  roll to reduce the gap at transfer. Recentered the game camera and widened
+  its framing to give the leading shoe more space. For the inherited clips,
+  reduced hand mesh overlap using a smoothed outward rotation based on
+  triangle collisions. No separate prop geometry exists in the source.
+  Re-rendered with 2x linear supersampling. FFmpeg from Live2D Cubism 5.1
+  supplied OpenH264 locally after Windows denied access to the WinGet binary.
+  The comparison movies sample CMU at Arthur's normalized phase for each
+  frame. The Blender reference actions retain their own recorded cadence.
+  The short one-shot is presented three times with a hold between repeats.
+  See verification_v03.txt for flat-stance residuals, seams, export checks
+  and remaining fabric contacts. Corrective rules are identical to v02.
+
+Rebuild Phase 2 offline with Blender 5.2
+  Use blender -b --offline-mode --python-exit-code 1 --python followed by
+  each line below. The Phase 1 snapshot is _review_v03/phase1.blend.
+    timing_v03.py -- --review
+    compare_v03.py
+    export_v03.py
+    verify_v03.py
+    measure_v03.py
+    preview_v03.py
+    render_v03.py
+    audit_v03.py
+  The original build_v03.py produces only Phase 1 and is not part of this pass.
+
+Phase 3 pistol
+Character animation pass on CM_ArthurBell_v03.blend. All distances in metres unless noted.
+Metric                             | Target            | Phase 2 before     | Phase 3 after
+pistol_aim / frames                | 61                |                 61 | 61
+pistol_aim / socket Z              | 1.55 to 1.60      | 1.363..1.368       | 1.552..1.558
+pistol_aim / R elbow               | <= 15             | 53.11..55.30       | 13.00
+pistol_aim / L elbow               | 20 to 35          | 20.61..26.14       | 24.58..25.50
+pistol_aim / head pitch            | near 0            | 0.00..0.99         | -0.08..0.08
+pistol_aim / socket +Y             | near 0            | 0.00               | 0.00
+pistol_shoot / frames              | 12                |                 12 | 12
+pistol_shoot / socket Z            | range             | 1.359..1.409       | 1.553..1.581
+pistol_shoot / R elbow             | range             | 51.87..64.49       | 12.11..22.87
+pistol_shoot / L elbow             | range             | 16.94..43.21       | 24.85..28.82
+pistol_shoot / head pitch          | range             | -0.88..0.07        | -0.44..0.04
+pistol_shoot / socket +Y           | range             | -0.71..7.90        | -0.71..7.90
+pistol_reload / frames             | 85                |                 85 | 85
+pistol_reload / socket Z           | range             | 1.258..1.363       | 1.359..1.555
+pistol_reload / R elbow            | range             | 53.11..115.73      | 13.00..105.96
+pistol_reload / L elbow            | range             | 20.61..99.42       | 25.04..108.50
+pistol_reload / head pitch         | range             | 0.00..9.98         | 0.00..20.79
+pistol_reload / socket +Y          | range             | 0.00..19.68        | 0.00..26.00
+Aim / trunk                        | 5 to 10           | 6.00..6.99         | 6.25..6.85
+Aim / R knee                       | 15 to 25          | 18.10              | 18.10
+Aim / L knee                       | 15 to 25          | 21.40              | 21.40
+Aim / hand centroids mm            | about 60          | 92.13..92.17       | 59.25
+Shoot / f4 +Y                      | about 8           | 7.90               | 7.90
+Shoot / f7-8 +Y                    | near 0            | -0.48..0.63        | -0.48..0.63
+Reload / f12-36 +Y                 | below 20          | 18.92..19.68       | 3.00..5.00
+Reload / f48-69 +Y                 | 20 to 30          | 19.37..19.68       | 21.00..26.00
+Reload / f48-69 chin spacing       | 0.25 to 0.35      | 0.176..0.198       | 0.276..0.302
+
+Two-link arm solve with shared hand motion, forearm twist distribution and a 60-interval breathing cycle.
+Reused the Phase 2 pitch samples of the short action. Retained all long-action markers,
+with a head turn at the hip reach and a separate high hand arc. The character has no
+prop mesh, moving magazine or eye bones. Those beats are represented by acting and the existing markers.
+Reviewed FFmpeg contact sheets for all six views. Adjusted hand clearance, left elbow travel
+and upper-arm roll to reduce jacket and cuff crossings, then re-rendered and checked the final video frames. The low-poly
+jacket can still pinch near the shoulder seams. No mesh, weight or hem edits.
+See verification_v03.txt for measurement definitions, intersections, endpoint and export tests.
+Offline rebuild from the matching Phase 2 backup with Blender 5.2, in order
+  phase3_v03.py -- --bake, export_v03.py, verify_v03.py, phase3_render.py, phase3_verify.py, audit_v03.py.
+  Run check_pistol_v03.py with CM_ArthurBell_v03.blend loaded. The render pass uses the same Live2D FFmpeg.

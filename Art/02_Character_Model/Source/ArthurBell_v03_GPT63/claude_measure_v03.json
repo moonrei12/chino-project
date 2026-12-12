@@ -1,0 +1,464 @@
+{
+ "idle": {
+  "frames": 97,
+  "LeftHip": [
+   -0.081,
+   1.57
+  ],
+  "LeftKnee": [
+   5.039,
+   8.643
+  ],
+  "LeftShoulderSag": [
+   -6.45,
+   -3.55
+  ],
+  "LeftElbow": [
+   24.69,
+   26.551
+  ],
+  "LeftFootZ": [
+   0.105,
+   0.105
+  ],
+  "LeftFootY": [
+   0.089,
+   0.089
+  ],
+  "RightHip": [
+   -0.294,
+   1.753
+  ],
+  "RightKnee": [
+   3.664,
+   8.126
+  ],
+  "RightShoulderSag": [
+   -6.45,
+   -3.55
+  ],
+  "RightElbow": [
+   20.666,
+   22.514
+  ],
+  "RightFootZ": [
+   0.105,
+   0.105
+  ],
+  "RightFootY": [
+   0.088,
+   0.088
+  ],
+  "TrunkLean": [
+   0.146,
+   0.946
+  ],
+  "HipsZ": [
+   0.909,
+   0.909
+  ],
+  "PelvisYaw": [
+   -1.584,
+   -1.584
+  ],
+  "ShoulderYaw": [
+   -1.135,
+   1.06
+  ],
+  "HeadPitch": [
+   8.276,
+   8.907
+  ]
+ },
+ "walk": {
+  "frames": 31,
+  "LeftHip": [
+   -19.998,
+   30.006
+  ],
+  "LeftKnee": [
+   6.9,
+   65.551
+  ],
+  "LeftShoulderSag": [
+   -14.93,
+   14.976
+  ],
+  "LeftElbow": [
+   22.179,
+   40.831
+  ],
+  "LeftFootZ": [
+   0.099,
+   0.27
+  ],
+  "LeftFootY": [
+   -0.243,
+   0.459
+  ],
+  "RightHip": [
+   -20.038,
+   30.007
+  ],
+  "RightKnee": [
+   6.9,
+   65.551
+  ],
+  "RightShoulderSag": [
+   -14.975,
+   14.976
+  ],
+  "RightElbow": [
+   20.198,
+   40.334
+  ],
+  "RightFootZ": [
+   0.098,
+   0.27
+  ],
+  "RightFootY": [
+   -0.237,
+   0.465
+  ],
+  "TrunkLean": [
+   -0.388,
+   0.206
+  ],
+  "HipsZ": [
+   0.869,
+   0.903
+  ],
+  "PelvisYaw": [
+   -6.584,
+   3.416
+  ],
+  "ShoulderYaw": [
+   -6.001,
+   5.923
+  ],
+  "HeadPitch": [
+   8.56,
+   8.769
+  ]
+ },
+ "run": {
+  "frames": 24,
+  "LeftHip": [
+   -14.01,
+   36.0
+  ],
+  "LeftKnee": [
+   25.0,
+   103.731
+  ],
+  "LeftShoulderSag": [
+   -40.955,
+   -6.616
+  ],
+  "LeftElbow": [
+   100.579,
+   104.56
+  ],
+  "LeftFootZ": [
+   0.099,
+   0.379
+  ],
+  "LeftFootY": [
+   -0.162,
+   0.498
+  ],
+  "RightHip": [
+   -13.252,
+   35.667
+  ],
+  "RightKnee": [
+   25.403,
+   103.274
+  ],
+  "RightShoulderSag": [
+   -42.813,
+   -6.067
+  ],
+  "RightElbow": [
+   100.03,
+   104.013
+  ],
+  "RightFootZ": [
+   0.099,
+   0.378
+  ],
+  "RightFootY": [
+   -0.161,
+   0.506
+  ],
+  "TrunkLean": [
+   2.949,
+   4.55
+  ],
+  "HipsZ": [
+   0.818,
+   0.894
+  ],
+  "PelvisYaw": [
+   -7.584,
+   4.36
+  ],
+  "ShoulderYaw": [
+   -7.987,
+   7.88
+  ],
+  "HeadPitch": [
+   9.677,
+   10.205
+  ]
+ },
+ "pistol_aim": {
+  "frames": 61,
+  "LeftHip": [
+   14.036,
+   14.036
+  ],
+  "LeftKnee": [
+   24.647,
+   24.647
+  ],
+  "LeftShoulderSag": [
+   89.946,
+   90.261
+  ],
+  "LeftElbow": [
+   24.58,
+   25.497
+  ],
+  "LeftFootZ": [
+   0.105,
+   0.105
+  ],
+  "LeftFootY": [
+   0.02,
+   0.02
+  ],
+  "RightHip": [
+   3.265,
+   3.265
+  ],
+  "RightKnee": [
+   22.195,
+   22.195
+  ],
+  "RightShoulderSag": [
+   94.204,
+   94.8
+  ],
+  "RightElbow": [
+   13.0,
+   13.0
+  ],
+  "RightFootZ": [
+   0.105,
+   0.105
+  ],
+  "RightFootY": [
+   0.157,
+   0.157
+  ],
+  "TrunkLean": [
+   1.922,
+   2.247
+  ],
+  "HipsZ": [
+   0.891,
+   0.891
+  ],
+  "PelvisYaw": [
+   -1.584,
+   -1.584
+  ],
+  "ShoulderYaw": [
+   -0.6,
+   -0.57
+  ],
+  "HeadPitch": [
+   7.812,
+   7.972
+  ],
+  "HandsGap": [
+   0.104,
+   0.104
+  ],
+  "GunZ": [
+   1.552,
+   1.558
+  ],
+  "GunFwd": [
+   0.561,
+   0.563
+  ]
+ },
+ "pistol_shoot": {
+  "frames": 12,
+  "LeftHip": [
+   14.036,
+   14.036
+  ],
+  "LeftKnee": [
+   24.647,
+   24.647
+  ],
+  "LeftShoulderSag": [
+   90.014,
+   90.544
+  ],
+  "LeftElbow": [
+   24.849,
+   28.821
+  ],
+  "LeftFootZ": [
+   0.105,
+   0.105
+  ],
+  "LeftFootY": [
+   0.02,
+   0.02
+  ],
+  "RightHip": [
+   3.265,
+   3.265
+  ],
+  "RightKnee": [
+   22.195,
+   22.195
+  ],
+  "RightShoulderSag": [
+   92.085,
+   94.729
+  ],
+  "RightElbow": [
+   12.11,
+   22.872
+  ],
+  "RightFootZ": [
+   0.105,
+   0.105
+  ],
+  "RightFootY": [
+   0.157,
+   0.157
+  ],
+  "TrunkLean": [
+   1.683,
+   2.12
+  ],
+  "HipsZ": [
+   0.891,
+   0.891
+  ],
+  "PelvisYaw": [
+   -1.584,
+   -1.584
+  ],
+  "ShoulderYaw": [
+   -0.616,
+   -0.582
+  ],
+  "HeadPitch": [
+   7.447,
+   7.932
+  ],
+  "HandsGap": [
+   0.104,
+   0.104
+  ],
+  "GunZ": [
+   1.553,
+   1.581
+  ],
+  "GunFwd": [
+   0.54,
+   0.563
+  ]
+ },
+ "pistol_reload": {
+  "frames": 85,
+  "LeftHip": [
+   14.036,
+   14.036
+  ],
+  "LeftKnee": [
+   24.647,
+   24.647
+  ],
+  "LeftShoulderSag": [
+   -16.568,
+   103.92
+  ],
+  "LeftElbow": [
+   25.043,
+   108.495
+  ],
+  "LeftFootZ": [
+   0.105,
+   0.105
+  ],
+  "LeftFootY": [
+   0.02,
+   0.02
+  ],
+  "RightHip": [
+   3.265,
+   3.265
+  ],
+  "RightKnee": [
+   22.195,
+   22.195
+  ],
+  "RightShoulderSag": [
+   39.286,
+   94.502
+  ],
+  "RightElbow": [
+   13.0,
+   105.962
+  ],
+  "RightFootZ": [
+   0.105,
+   0.105
+  ],
+  "RightFootY": [
+   0.157,
+   0.157
+  ],
+  "TrunkLean": [
+   2.084,
+   2.627
+  ],
+  "HipsZ": [
+   0.891,
+   0.891
+  ],
+  "PelvisYaw": [
+   -1.584,
+   -1.584
+  ],
+  "ShoulderYaw": [
+   -0.585,
+   5.5
+  ],
+  "HeadPitch": [
+   7.892,
+   28.462
+  ],
+  "HandsGap": [
+   0.104,
+   0.568
+  ],
+  "GunZ": [
+   1.359,
+   1.555
+  ],
+  "GunFwd": [
+   0.365,
+   0.562
+  ]
+ }
+}
