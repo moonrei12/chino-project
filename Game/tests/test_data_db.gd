@@ -122,8 +122,33 @@ func test_tank_drive_required_fields_and_ranges() -> void:
 		documents["tanks"]["tanks"][0]["hull"]["moving_turn_reduction"] = invalid
 		_assert_rejected(documents, "moving_turn_reduction: expected ratio")
 	var documents: Dictionary = _documents()
-	documents["tanks"]["_meta"]["version"] = 2
+	documents["tanks"]["_meta"]["version"] = 3
 	_assert_rejected(documents, "unsupported version")
+
+
+func test_suspension_required_fields_and_ranges() -> void:
+	var shape: Dictionary = DataSchema.record_shape("tanks")["suspension"]
+	for field: String in shape:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["suspension"].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+		documents = _documents()
+		documents["tanks"]["tanks"][0]["suspension"][field] = -1
+		_assert_rejected(documents, field + ": expected")
+	for field: String in ["max_pitch_deg", "max_roll_deg", "maximum_ground_angle_deg"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["suspension"][field] = 90
+		_assert_rejected(documents, field + ": expected acute_angle")
+	for invalid: Variant in [0, 1.1, true, "0.25"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["suspension"]["minimum_normal_alignment"] = invalid
+		_assert_rejected(documents, "minimum_normal_alignment: expected positive_ratio")
+	var documents: Dictionary = _documents()
+	documents["tanks"]["tanks"][0]["suspension"]["wheels_per_side"] = 8.5
+	_assert_rejected(documents, "wheels_per_side: expected positive_int")
+	documents = _documents()
+	documents["tanks"]["tanks"][0].erase("suspension")
+	_assert_rejected(documents, "suspension: missing required field")
 
 
 func test_tank_collision_vectors() -> void:
