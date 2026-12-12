@@ -32,10 +32,17 @@ func _reload_config() -> void:
 	if config.is_empty():
 		push_error("TopdownCamera: missing camera data " + camera_data_id)
 		return
+	apply_config(config, false)
+
+
+## 검증된 레코드만 전달한다. 디버그 높이 변경은 현재 줌에도 즉시 적용한다.
+func apply_config(config: Dictionary, reset_height: bool = true) -> void:
 	if _model == null:
 		_model = TopdownCameraModel.new(config)
 	else:
 		_model.configure(config)
+	if reset_height:
+		_model.height = config["default_height_m"]
 	_fire_shake_strength = config["fire_shake_strength"]
 	fov = _model.fov_degrees
 	_update_camera(0.0)

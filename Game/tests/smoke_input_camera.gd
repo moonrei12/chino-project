@@ -35,6 +35,9 @@ func _click(button: MouseButton, position: Vector2, pressed: bool = true) -> voi
 
 
 func _run() -> void:
+	var original_camera_bytes: PackedByteArray = FileAccess.get_file_as_bytes("res://data/camera.json")
+	# Headless defaults to 64x64; use the real project layout for GUI hit testing.
+	root.size = Vector2i(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
 	change_scene_to_file("res://scenes/main/main.tscn")
 	await process_frame
 	await process_frame
@@ -129,6 +132,8 @@ func _run() -> void:
 	await _check_tank_motion(tiger, db)
 	_check_action_camera(camera, config)
 	await _check_tank_weapons(tiger, camera, db, state, router)
+	await _check_camera_tuner(camera, router, db)
+	_checks.assert_eq(FileAccess.get_file_as_bytes("res://data/camera.json"), original_camera_bytes, "smoke never modifies camera.json bytes")
 	for failure: String in _checks.failures:
 		printerr("FAIL runtime input/camera: " + failure)
 	print("Runtime input/camera smoke: %d failures" % _checks.failures.size())
@@ -209,6 +214,140 @@ func _physics_ticks(count: int) -> void:
 	for tick: int in count:
 		await physics_frame
 	await process_frame
+
+
+func _check_camera_tuner(camera: Camera3D, router: Node, db: Node) -> void:
+	var tuner: CanvasLayer = current_scene.get_node("CameraTuner")
+	var config: Dictionary = db.get_record("camera_topdown")
+	_checks.assert_true(not tuner.visible, "tuner starts hidden")
+	_key(KEY_F2)
+	_key(KEY_F2, false)
+	await process_frame
+	await process_frame
+	_checks.assert_true(tuner.visible, "F2 opens tuner")
+	camera.set_process(false)
+	camera._model.step(Vector3.ZERO, Vector3.ZERO, null, Vector3.ZERO, 100.0)
+	tuner._sliders["fov_deg"].value = 65.0
+	_checks.assert_true(is_equal_approx(camera.fov, 65.0), "slider immediately updates FOV")
+	tuner._sliders["pitch_deg"].value = 50.0
+	_checks.assert_true(is_equal_approx(camera.global_rotation_degrees.x, -50.0), "slider immediately updates pitch")
+	tuner._sliders["default_height_m"].value = 13.0
+	_checks.assert_eq(camera._model.height, 13.0, "slider updates current height")
+	_checks.assert_true(is_equal_approx(camera.global_position.y - camera._focus.y, 13.0), "height reaches Camera3D")
+	var before_trauma: float = camera._model.trauma
+	tuner.find_child("ShakeTest", true, false).pressed.emit()
+	_checks.assert_true(camera._model.trauma > before_trauma, "shake test button")
+	tuner._numbers["follow_speed"].value = 1000.0
+	_checks.assert_eq(tuner._values["follow_speed"], 1000.0, "numeric input exceeds slider maximum")
+	# A unique temporary destination is injected; res://data/camera.json is never written.
+	var temp_path: String = "res://.godot/camera_tuner_smoke_%d.json" % Time.get_ticks_usec()
+	tuner.save_path = temp_path
+	var reloads: Array[bool] = []
+	var on_reload: Callable = func() -> void: reloads.append(true)
+	db.data_reloaded.connect(on_reload)
+	_checks.assert_true(tuner.save_config(), "temporary path save succeeds")
+	_checks.assert_eq(reloads.size(), 1, "successful save calls DataDB.reload")
+	_checks.assert_true(FileAccess.file_exists(temp_path))
+	var saved_bytes: PackedByteArray = FileAccess.get_file_as_bytes(temp_path)
+	var saved: Dictionary = JSON.parse_string(saved_bytes.get_string_from_utf8())
+	_checks.assert_eq(saved["cameras"][0]["fov_deg"], 65.0)
+	_checks.assert_eq(saved["cameras"][0]["follow_speed"], 1000.0)
+	tuner._sliders["min_height_m"].value = 25.0
+	_checks.assert_true(not tuner.save_config(), "min > default refuses save")
+	_checks.assert_eq(FileAccess.get_file_as_bytes(temp_path), saved_bytes, "invalid save preserves existing bytes")
+	_checks.assert_eq(tuner._status.get_theme_color("font_color"), Color.RED, "validation error is red")
+	_checks.assert_true(tuner.revert_config(), "revert uses injected file")
+	_checks.assert_eq(camera.fov, 65.0)
+	tuner.restore_defaults()
+	_checks.assert_eq(camera.fov, config["fov_deg"], "defaults retain startup values after save")
+	_checks.assert_eq(camera._model.height, config["default_height_m"])
+	tuner.save_path = temp_path + ".invalid"
+	tuner._sliders["min_height_m"].value = 25.0
+	_checks.assert_true(not tuner.save_config())
+	_checks.assert_true(not FileAccess.file_exists(tuner.save_path), "invalid save never creates destination")
+	tuner.restore_defaults()
+	tuner.save_path = "res://data/camera.json"
+	DirAccess.remove_absolute(temp_path)
+	db.data_reloaded.disconnect(on_reload)
+	# Real GUI input: click a slider, then drag out and hide while the button remains down.
+	await process_frame
+	var actions: Array[StringName] = []
+	var zooms: Array[float] = []
+	var moves: Array[Vector3] = []
+	var on_action: Callable = func(action: StringName) -> void: actions.append(action)
+	var on_zoom: Callable = func(steps: float) -> void: zooms.append(steps)
+	var on_move: Callable = func(point: Vector3) -> void: moves.append(point)
+	router.action_requested.connect(on_action)
+	router.zoom_requested.connect(on_zoom)
+	router.squad_move_requested.connect(on_move)
+	var slider: HSlider = tuner._sliders["fov_deg"]
+	var inside: Vector2 = slider.get_global_rect().get_center()
+	var outside := Vector2(100, 100)
+	_checks.assert_true(root.get_visible_rect().has_point(inside) and tuner._panel.get_global_rect().has_point(inside), "click targets visible slider")
+	_click(MOUSE_BUTTON_LEFT, inside)
+	await process_frame
+	_checks.assert_true(Input.is_action_pressed(&"fire_main"), "raw input is held")
+	_checks.assert_true(not router.is_action_pressed(&"fire_main"), "GUI press blocks polled fire")
+	_checks.assert_eq(actions, [], "GUI press emits no action_requested")
+	_checks.assert_eq(router.mouse_ground_position(), null, "GUI press blocks aim projection")
+	_key(KEY_W)
+	await process_frame
+	_checks.assert_eq(router.tank_movement(), Vector2(0, 1), "WASD works with tuner")
+	_key(KEY_W, false)
+	_checks.assert_eq(actions, [&"tank_forward"], "only keyboard action passes through")
+	actions.clear()
+	var motion := InputEventMouseMotion.new()
+	motion.position = outside
+	motion.global_position = outside
+	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+	Input.parse_input_event(motion)
+	await process_frame
+	_checks.assert_true(not router.is_action_pressed(&"fire_main"), "drag outside remains blocked")
+	_key(KEY_F2)
+	_key(KEY_F2, false)
+	await process_frame
+	_checks.assert_true(not tuner.visible, "F2 closes during drag")
+	_checks.assert_true(not router.is_action_pressed(&"fire_main"), "hide does not release GUI press ownership")
+	_click(MOUSE_BUTTON_LEFT, outside, false)
+	_click(MOUSE_BUTTON_LEFT, outside)
+	await process_frame
+	_checks.assert_true(router.is_action_pressed(&"fire_main"), "next gameplay click is not stuck blocked")
+	_checks.assert_eq(actions, [&"fire_main"])
+	_click(MOUSE_BUTTON_LEFT, outside, false)
+	actions.clear()
+	_key(KEY_F2)
+	_key(KEY_F2, false)
+	await process_frame
+	_click(MOUSE_BUTTON_RIGHT, inside)
+	await process_frame
+	_checks.assert_true(not router.is_action_pressed(&"fire_coax"), "GUI right click blocks coax polling")
+	_checks.assert_eq(actions, [])
+	_click(MOUSE_BUTTON_RIGHT, inside, false)
+	for wheel: MouseButton in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		_click(wheel, inside)
+		_click(wheel, inside, false)
+	await process_frame
+	_checks.assert_eq(zooms, [], "panel wheel never zooms camera")
+	router.set_mode(InputMode.Mode.SQUAD)
+	_click(MOUSE_BUTTON_RIGHT, inside)
+	_click(MOUSE_BUTTON_RIGHT, inside, false)
+	await process_frame
+	_checks.assert_eq(actions, [], "GUI click never requests squad action")
+	_checks.assert_eq(moves, [], "GUI click never moves squad")
+	router.set_mode(InputMode.Mode.TANK)
+	# Toggle also works when paused and when a numeric text editor has focus.
+	tuner._numbers["fov_deg"].get_line_edit().grab_focus()
+	paused = true
+	_key(KEY_F2)
+	_key(KEY_F2, false)
+	await process_frame
+	_checks.assert_true(not tuner.visible, "F2 works paused with numeric focus")
+	paused = false
+	tuner.restore_defaults()
+	camera.set_process(true)
+	router.action_requested.disconnect(on_action)
+	router.zoom_requested.disconnect(on_zoom)
+	router.squad_move_requested.disconnect(on_move)
 
 
 func _check_tank_motion(tiger: Node3D, db: Node) -> void:
