@@ -11,9 +11,10 @@ var _tracks: Array[Dictionary] = []
 
 func _ready() -> void:
 	var model_root: Node = _tank.get_node("Model")
+	var stations: int = int(DataDB.get_record(_tank.tank_id)["suspension"]["wheels_per_side"])
 	for side: TrackMotionModel.BeltSide in [TrackMotionModel.BeltSide.LEFT, TrackMotionModel.BeltSide.RIGHT]:
 		var suffix: String = "L" if side == TrackMotionModel.BeltSide.LEFT else "R"
-		for index: int in range(1, 9):
+		for index: int in range(1, stations + 1):
 			_cache_wheel(model_root, "Wheel_%s_%02d" % [suffix, index], side, "roadwheel_radius_m")
 		_cache_wheel(model_root, "Sprocket_" + suffix, side, "sprocket_radius_m")
 		_cache_wheel(model_root, "Idler_" + suffix, side, "idler_radius_m")
@@ -25,7 +26,7 @@ func _ready() -> void:
 			_tracks.append({"material": material, "rest_offset": material.uv1_offset, "side": side})
 	DataDB.data_reloaded.connect(_reload_config)
 	_reload_config()
-	_tank.motion_sampled.connect(_on_motion_sampled)
+	_tank.tracks_sampled.connect(_on_tracks_sampled)
 
 
 func _cache_wheel(root: Node, name_in_model: String, side: TrackMotionModel.BeltSide, radius_key: String) -> void:
@@ -46,10 +47,10 @@ func _reload_config() -> void:
 	_apply_pose()
 
 
-func _on_motion_sampled(forward_speed_mps: float, yaw_rate_rps: float, delta: float) -> void:
+func _on_tracks_sampled(left_mps: float, right_mps: float, delta: float) -> void:
 	if _model == null:
 		return
-	_model.step(forward_speed_mps, yaw_rate_rps, delta)
+	_model.step_tracks(left_mps, right_mps, delta)
 	_apply_pose()
 
 

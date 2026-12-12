@@ -3,7 +3,7 @@ class_name DataSchema
 extends RefCounted
 
 const VERSIONS: Dictionary = {
-	"tanks": 4, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
+	"tanks": 5, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
 	"camera": 3,
 }
 const COLLECTIONS: Dictionary = {
@@ -39,6 +39,28 @@ static func record_shape(collection: String) -> Dictionary:
 				"turn_rate_dps": "positive", "pivot_turn": "bool", "yaw_accel": "positive",
 				"friction_decel_mps2": "positive", "moving_turn_reduction": "ratio",
 				"collision_size_m": "positive_vector3", "collision_center_m": "vector3",
+			},
+			"jolt_drive": {
+				"center_of_mass_y_m": "positive", "pivot_threshold_mps": "positive",
+				"inner_track_ratio": "positive_ratio",
+				"engine": {
+					"min_rpm": "positive", "max_rpm": "positive", "max_torque_nm": "positive",
+					"torque_curve": "torque_curve", "inertia_kg_m2": "positive", "angular_damping": "nonnegative",
+				},
+				"transmission": {
+					"gear_ratios": "forward_gears", "reverse_gear_ratios": "reverse_gears",
+					"shift_up_rpm": "positive", "shift_down_rpm": "positive", "switch_time_s": "nonnegative",
+					"clutch_release_time_s": "nonnegative", "switch_latency_s": "nonnegative", "clutch_strength": "positive",
+				},
+				"tracks": {
+					"inertia_kg_m2": "positive", "angular_damping": "nonnegative",
+					"max_brake_torque_nm": "positive", "differential_ratio": "positive",
+				},
+				"wheel_friction": {
+					"longitudinal": "friction_curve", "lateral_deg": "angle_curve",
+					"pivot_lateral_scale": "positive_ratio", "slip_speed_floor_mps": "positive",
+					"solver_iterations": "positive_int",
+				},
 			},
 			"running_gear": {
 				"track_width_m": "positive", "roadwheel_radius_m": "positive",
@@ -101,6 +123,7 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 		if not value is Dictionary:
 			errors.append(path + ": expected object")
 			return
+		var error_count: int = errors.size()
 		var allowed: Dictionary = {}
 		for spec: String in shape:
 			var key: String = spec.trim_suffix("?")
@@ -115,6 +138,15 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 					errors.append(path + "." + key + ": annotation must be a string")
 			elif not allowed.has(key):
 				errors.append(path + "." + key + ": unknown field")
+		if shape.has("jolt_drive") and errors.size() == error_count:
+			var drive: Dictionary = value["jolt_drive"]
+			var gearbox: Dictionary = drive["transmission"]
+			if not (drive["engine"]["min_rpm"] < gearbox["shift_down_rpm"]
+					and gearbox["shift_down_rpm"] < gearbox["shift_up_rpm"]
+					and gearbox["shift_up_rpm"] < drive["engine"]["max_rpm"]):
+				errors.append(path + ".jolt_drive: expected min_rpm < shift_down_rpm < shift_up_rpm < max_rpm")
+			if drive["center_of_mass_y_m"] >= value["hull"]["collision_center_m"][1]:
+				errors.append(path + ".jolt_drive.center_of_mass_y_m: expected below hull center")
 		return
 	if shape is Array:
 		if not value is Array:
@@ -133,6 +165,14 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 		"number": valid = numeric
 		"positive": valid = numeric and value > 0
 		"nonnegative": valid = numeric and value >= 0
+		"negative": valid = numeric and value < 0
+		"forward_gears", "reverse_gears":
+			valid = value is Array and not value.is_empty()
+			if valid:
+				for i: int in value.size():
+					validate(value[i], "positive" if shape == "forward_gears" else "negative", "%s[%d]" % [path, i], ids, errors)
+		"torque_curve", "friction_curve", "angle_curve":
+			valid = _valid_curve(value, shape)
 		"int": valid = numeric and value == floor(value)
 		"positive_int": valid = numeric and value > 0 and value == floor(value)
 		"nonnegative_int": valid = numeric and value >= 0 and value == floor(value)
@@ -176,3 +216,21 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 				valid = value is String and ids.get(value, "") == shape.trim_prefix("ref:")
 	if not valid:
 		errors.append("%s: expected %s, got %s" % [path, shape, str(value)])
+
+
+static func _valid_curve(value: Variant, kind: String) -> bool:
+	if not value is Array or value.size() < 2:
+		return false
+	var previous: float = -INF
+	for point: Variant in value:
+		if not point is Array or point.size() != 2:
+			return false
+		for coordinate: Variant in point:
+			if not (coordinate is int or coordinate is float) or not is_finite(coordinate) or coordinate < 0:
+				return false
+		if point[0] <= previous or (kind == "angle_curve" and point[0] > 90):
+			return false
+		if kind == "torque_curve" and point[1] > 1:
+			return false
+		previous = point[0]
+	return value.front()[0] == 0 and (kind != "torque_curve" or previous == 1)

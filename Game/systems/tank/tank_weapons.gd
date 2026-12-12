@@ -22,7 +22,7 @@ var _flash_remaining: float = 0.0
 var _main_requested: bool = false
 var _last_hull_yaw: float = 0.0
 
-@onready var _tank: CharacterBody3D = get_parent()
+@onready var _tank: TankController = get_parent()
 @onready var _turret: Node3D = $"../Model/Tiger/TurretPivot"
 @onready var _gun_pivot: Node3D = $"../Model/Tiger/TurretPivot/GunPivot"
 @onready var _recoil: Node3D = $"../Model/Tiger/TurretPivot/GunPivot/Gun_Recoil"
@@ -36,7 +36,7 @@ func _ready() -> void:
 	_gun_rest = _gun_pivot.basis
 	_recoil_rest = _recoil.position
 	_last_hull_yaw = _tank.rotation.y
-	# TANK-007 서스펜션(전차+1)이 Model을 기울인 뒤 조준·포구광 위치를 계산한다.
+	# 차체의 물리 자세를 기준으로 조준·포구광 위치를 계산한다.
 	process_physics_priority = _tank.process_physics_priority + 2
 	DataDB.data_reloaded.connect(_reload_config)
 	InputRouter.action_requested.connect(_on_action_requested)
@@ -88,7 +88,7 @@ func _physics_process(delta: float) -> void:
 			local = _gun_rest.inverse() * (_turret.global_basis.inverse() * (target - _gun_pivot.global_position))
 			aim.step_elevation(local, delta)
 			_gun_pivot.basis = _gun_rest * Basis(Vector3.RIGHT, deg_to_rad(aim.elevation_deg))
-	gun.step_dispersion(_tank.velocity.length(), hull_turn_dps, aim.yaw_speed_dps, delta)
+	gun.step_dispersion(_tank.linear_velocity.length(), hull_turn_dps, aim.yaw_speed_dps, delta)
 	_flash_remaining = maxf(0.0, _flash_remaining - delta)
 	if InputRouter.mode() == InputMode.Mode.TANK and (_main_requested or InputRouter.is_action_pressed(&"fire_main")):
 		_fire_main()

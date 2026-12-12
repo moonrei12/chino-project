@@ -2,6 +2,8 @@
 extends SceneTree
 
 var _checks := TestCase.new()
+var _belt_travel: Array[float] = [0.0, 0.0]
+var _minimum_up: float = 1.0
 
 
 class TestWeapons extends Node:
@@ -39,8 +41,9 @@ func _run() -> void:
 	# Headless defaults to 64x64; use the real project layout for GUI hit testing.
 	root.size = Vector2i(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
 	change_scene_to_file("res://scenes/main/main.tscn")
-	await process_frame
-	await process_frame
+	await scene_changed
+	# Allow the sprung hull and camera to settle before comparing zoom offsets.
+	await _physics_ticks(150)
 	var router: Node = root.get_node("InputRouter")
 	var state: Node = root.get_node("GameState")
 	var db: Node = root.get_node("DataDB")
@@ -129,10 +132,13 @@ func _run() -> void:
 	await process_frame
 	_checks.assert_eq(router.tank_movement(), Vector2(0, 1))
 	_key(KEY_W, false)
+	physics_frame.connect(_sample_attitude.bind(tiger))
 	await _check_tank_motion(tiger, db)
 	_check_action_camera(camera, config)
 	await _check_tank_weapons(tiger, camera, db, state, router)
 	await _check_camera_tuner(camera, router, db)
+	print("Tiger minimum up dot Y %.6f" % _minimum_up)
+	_checks.assert_true(_minimum_up > 0.9, "hull stays upright through steering, impacts and recoil")
 	_checks.assert_eq(FileAccess.get_file_as_bytes("res://data/camera.json"), original_camera_bytes, "smoke never modifies camera.json bytes")
 	for failure: String in _checks.failures:
 		printerr("FAIL runtime input/camera: " + failure)
@@ -166,6 +172,14 @@ func _check_action_camera(camera: Camera3D, config: Dictionary) -> void:
 	_checks.assert_true(camera.global_position.is_equal_approx(camera._focus + camera._model.look_ahead + camera._model.offset() + camera._model.shake_offset()))
 	_checks.assert_true(is_equal_approx(camera.global_rotation.y, deg_to_rad(config["yaw_deg"])), "yaw remains fixed")
 	_checks.assert_eq(camera.cutaway_height, INF)
+	var rigid := RigidBody3D.new()
+	current_scene.add_child(rigid)
+	camera.target = rigid
+	camera._update_camera(0.0)
+	rigid.linear_velocity = Vector3(10, 0, 0)
+	camera._update_camera(0.1)
+	_checks.assert_true(camera._model.look_ahead.is_equal_approx(Vector3.RIGHT * expected), "RigidBody3D linear velocity")
+	rigid.free()
 	# 일반 Node3D는 위치 차분. 중간 delta=0 줌 갱신이 차분을 삼키지 않는다.
 	var plain := Node3D.new()
 	current_scene.add_child(plain)
@@ -350,74 +364,97 @@ func _check_camera_tuner(camera: Camera3D, router: Node, db: Node) -> void:
 	router.squad_move_requested.disconnect(on_move)
 
 
+func _sample_attitude(body: Node3D) -> void:
+	_minimum_up = minf(_minimum_up, body.global_basis.y.dot(Vector3.UP))
+
+
+func _sample_belts(left: float, right: float, delta: float) -> void:
+	_belt_travel[0] += left * delta
+	_belt_travel[1] += right * delta
+
+
+func _start_gear_measurement(body: Node3D) -> Dictionary:
+	_belt_travel.fill(0.0)
+	return _gear_pose(body)
+
+
 func _check_tank_motion(tiger: Node3D, db: Node) -> void:
-	_checks.assert_true(tiger is CharacterBody3D, "Tiger uses the Jolt character body")
-	if not tiger is CharacterBody3D:
+	_checks.assert_true(tiger is RigidBody3D, "Tiger uses Jolt rigid body")
+	if not tiger is RigidBody3D:
 		return
-	var body: CharacterBody3D = tiger
-	var hull: Dictionary = db.get_record("tank_tiger_test")["hull"]
-	var gear: Dictionary = db.get_record("tank_tiger_test")["running_gear"]
+	var body: RigidBody3D = tiger
+	var record: Dictionary = db.get_record(body.tank_id)
+	var hull: Dictionary = record["hull"]
+	var gear: Dictionary = record["running_gear"]
 	var shape: CollisionShape3D = body.get_node("HullCollision")
 	var dimensions: Array = hull["collision_size_m"]
 	var center: Array = hull["collision_center_m"]
 	_checks.assert_eq(shape.shape.size, Vector3(dimensions[0], dimensions[1], dimensions[2]))
 	_checks.assert_eq(shape.position, Vector3(center[0], center[1], center[2]))
+	_checks.assert_eq(body.mass, record["mass_kg"])
+	_checks.assert_true(body.center_of_mass.y < shape.position.y)
 	_checks.assert_true(body.has_node("Model") and body.has_node("HeadlightL") and body.has_node("HeadlightR"))
-	await _physics_ticks(30)
+	body.tracks_sampled.connect(_sample_belts)
+	await _physics_ticks(120)
 	await _check_suspension(body, db)
 	_check_track_material_isolation(body)
-	var pose: Dictionary = _gear_pose(body)
+	var pose: Dictionary = _start_gear_measurement(body)
 	var before: Vector3 = body.global_position
 	var yaw_before: float = body.rotation.y
 	_key(KEY_D)
-	await _physics_ticks(30)
+	await _physics_ticks(90)
+	var yaw_rate: float = rad_to_deg(body.angular_velocity.y)
 	_key(KEY_D, false)
-	await _physics_ticks(30)
-	_checks.assert_true(body.rotation.y < yaw_before, "D pivots right")
-	_checks.assert_true(Vector2(body.position.x - before.x, body.position.z - before.z).length() < 0.01, "pivot has no translation")
-	var differential: float = (body.rotation.y - yaw_before) * gear["track_width_m"] / 2.0
-	_check_gear_travel(body, pose, -differential, differential, gear)
-	pose = _gear_pose(body)
+	await _physics_ticks(60)
+	var pivot_drift: float = (body.global_position - before).slide(Vector3.UP).length()
+	print("D pivot %.3f deg/s, translation %.6f m" % [yaw_rate, pivot_drift])
+	_checks.assert_true(body.rotation.y < yaw_before and absf(yaw_rate + hull["turn_rate_dps"]) < 2.0, "D pivots right")
+	_checks.assert_true(pivot_drift < 0.01, "pivot stays centered")
+	_checks.assert_true(_belt_travel[0] > 0.0 and _belt_travel[1] < 0.0, "opposite belt travel")
+	_check_gear_travel(body, pose, _belt_travel[0], _belt_travel[1], gear)
+	pose = _start_gear_measurement(body)
 	before = body.global_position
-	var forward: Vector3 = -body.global_basis.z
+	var pitch: float = body.rotation.x
+	var forward: Vector3 = (-body.global_basis.z).slide(Vector3.UP).normalized()
 	_key(KEY_W)
 	await _physics_ticks(60)
-	_checks.assert_true((body.global_position - before).dot(forward) > 0.5, "W moves in hull-local -Z after turning")
-	_checks.assert_true(body.is_on_floor(), "hull rests on the ground")
 	var travel: float = (body.global_position - before).dot(forward)
-	_check_gear_travel(body, pose, travel, travel, gear)
-	pose = _gear_pose(body)
-	_checks.assert_true(body.get_node("Model").rotation.x > 0.001, "W acceleration raises visual nose")
-	_checks.assert_true(is_zero_approx(body.rotation.x) and is_zero_approx(body.rotation.z), "suspension never tilts CharacterBody")
-	_checks.assert_eq(shape.rotation, Vector3.ZERO, "suspension never tilts collision")
+	_checks.assert_true(travel > 0.5, "W moves in hull-local -Z after turning")
+	_checks.assert_eq(body.contact_count(), 16, "all road wheels support hull")
+	_checks.assert_true(absf(_belt_travel[0] - travel) < 0.08 and absf(_belt_travel[1] - travel) < 0.08, "belts follow ground speed")
+	_check_gear_travel(body, pose, _belt_travel[0], _belt_travel[1], gear)
+	pose = _start_gear_measurement(body)
+	_checks.assert_true(body.rotation.x > pitch + 0.001, "W acceleration raises physical nose")
+	_checks.assert_true(body.get_node("Model").rotation.is_zero_approx(), "no extra visual tilt")
+	_checks.assert_eq(shape.rotation, Vector3.ZERO, "collision follows hull")
 	var old_box: Shape3D = shape.shape
-	var speed_before: float = body.velocity.dot(forward)
+	var speed_before: float = body.linear_velocity.dot(forward)
 	_checks.assert_true(db.reload(), "successful DataDB reload")
 	_checks.assert_true(shape.shape != old_box, "data_reloaded rebuilds collision from data")
 	_check_gear_travel(body, pose, 0.0, 0.0, gear)
 	await _physics_ticks(1)
-	_checks.assert_true(body.velocity.dot(forward) >= speed_before, "reload preserves movement")
+	_checks.assert_true(body.linear_velocity.dot(forward) >= speed_before, "reload preserves movement")
 	_key(KEY_W, false)
-	pose = _gear_pose(body)
+	pose = _start_gear_measurement(body)
 	before = body.global_position
 	await _physics_ticks(10)
 	travel = (body.global_position - before).dot(forward)
 	_checks.assert_true(travel > 0.0, "coasting continues without input")
-	_check_gear_travel(body, pose, travel, travel, gear)
+	_check_gear_travel(body, pose, _belt_travel[0], _belt_travel[1], gear)
 	_key(KEY_S)
 	await _physics_ticks(60)
-	_checks.assert_true(body.velocity.dot(forward) < 0.0, "S brakes and reverses")
-	pose = _gear_pose(body)
+	_checks.assert_true(body.linear_velocity.dot(forward) < 0.0, "S brakes and reverses")
+	pose = _start_gear_measurement(body)
 	before = body.global_position
 	await _physics_ticks(10)
 	travel = (body.global_position - before).dot(forward)
-	_checks.assert_true(travel < 0.0, "reverse has signed negative travel")
-	_check_gear_travel(body, pose, travel, travel, gear)
+	_checks.assert_true(travel < 0.0 and _belt_travel[0] < 0.0 and _belt_travel[1] < 0.0, "reverse has signed negative travel")
+	_check_gear_travel(body, pose, _belt_travel[0], _belt_travel[1], gear)
 	_key(KEY_S, false)
 	await _physics_ticks(180)
-	_checks.assert_true(body.velocity.length() < 0.01, "friction brings hull to rest")
-	pose = _gear_pose(body)
-	await _physics_ticks(10)
+	_checks.assert_true(body.linear_velocity.length() < 0.01, "friction brings hull to rest")
+	pose = _start_gear_measurement(body)
+	await _check_parking(body)
 	_check_gear_travel(body, pose, 0.0, 0.0, gear)
 	# A temporary wall exercises real Jolt collision and feedback to the model.
 	var wall := StaticBody3D.new()
@@ -427,22 +464,63 @@ func _check_tank_motion(tiger: Node3D, db: Node) -> void:
 	wall_collision.shape = wall_box
 	wall.add_child(wall_collision)
 	current_scene.add_child(wall)
-	wall.global_basis = body.global_basis
+	wall.global_basis = Basis(Vector3.UP, body.rotation.y)
 	wall.global_position = body.global_position + forward * (dimensions[2] / 2.0 + 2.0) + Vector3.UP * 2.0
 	before = body.global_position
 	_key(KEY_W)
 	await _physics_ticks(180)
-	pose = _gear_pose(body)
+	pose = _start_gear_measurement(body)
+	var blocked: Vector3 = body.global_position
 	await _physics_ticks(15)
-	_check_gear_travel(body, pose, 0.0, 0.0, gear)
+	_check_gear_travel(body, pose, _belt_travel[0], _belt_travel[1], gear)
+	_checks.assert_true(body.global_position.distance_to(blocked) < 0.01, "blocked hull stops at wall")
+	_checks.assert_true(absf(_belt_travel[0]) < 0.02 and absf(_belt_travel[1]) < 0.02, "only small belt slip under load at wall")
 	_key(KEY_W, false)
 	_checks.assert_true((body.global_position - before).dot(forward) < 2.0, "hull cannot pass through wall")
-	_checks.assert_true(body.velocity.length() < 0.01, "blocked hull loses drive speed")
+	_checks.assert_true(absf((body.global_position - before).dot(forward) - 1.5) < 0.1, "reaches wall")
 	_key(KEY_S)
 	await _physics_ticks(30)
 	_key(KEY_S, false)
-	_checks.assert_true(body.velocity.dot(forward) < 0.0, "reverse releases from wall without stored acceleration")
+	_checks.assert_true(body.linear_velocity.dot(forward) < 0.0, "reverse releases from wall without stored acceleration")
 	wall.queue_free()
+	body.tracks_sampled.disconnect(_sample_belts)
+
+
+func _check_parking(body: RigidBody3D) -> void:
+	# A separate real Jolt slope, away from the primary input/camera target.
+	var slope := StaticBody3D.new()
+	var collision := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(12, 1, 12)
+	collision.shape = box
+	slope.add_child(collision)
+	var surface := Vector3(30, 6, 0)
+	slope.basis = Basis(Vector3.RIGHT, deg_to_rad(15.0))
+	slope.position = surface - slope.basis.y * box.size.y * 0.5
+	current_scene.add_child(slope)
+	var parked: RigidBody3D = load("res://scenes/tank/tiger_tank.tscn").instantiate()
+	parked.transform = Transform3D(slope.basis, surface)
+	current_scene.add_child(parked)
+	var grade_drift: float = 0.0
+	var start: Vector3 = body.global_position
+	var angles: Vector3 = body.rotation_degrees
+	var drift: float = 0.0
+	var height: float = 0.0
+	var tilt: float = 0.0
+	for tick: int in 300:
+		await physics_frame
+		grade_drift = maxf(grade_drift, (parked.global_position - surface).slide(slope.basis.y).length())
+		var offset: Vector3 = body.global_position - start
+		drift = maxf(drift, offset.slide(Vector3.UP).length())
+		height = maxf(height, absf(offset.y))
+		tilt = maxf(tilt, body.rotation_degrees.distance_to(angles))
+	print("Idle 300 ticks: peak drift %.8f m, height change %.8f m, angle change %.6f deg" % [drift, height, tilt])
+	_checks.assert_true(drift < 0.05 and height < 0.001 and tilt < 0.05, "stationary hull is stable")
+	print("Jolt 15 degree grade: peak drift %.8f m" % grade_drift)
+	_checks.assert_true(grade_drift < 0.01 and parked.linear_velocity.length() < 0.001, "15 degree parking brake")
+	_checks.assert_true(parked.global_basis.y.dot(Vector3.UP) > 0.9 and parked.contact_count() == 16)
+	parked.free()
+	slope.free()
 
 
 func _check_tank_weapons(tiger: Node3D, camera: Camera3D, db: Node, state: Node, router: Node) -> void:
@@ -494,6 +572,7 @@ func _check_tank_weapons(tiger: Node3D, camera: Camera3D, db: Node, state: Node,
 	await _physics_ticks(2)
 	var before: Vector3 = tiger.global_position
 	var backwards: Vector3 = muzzle.global_basis.z
+	var pitch_before: float = tiger.rotation.x
 	_click(MOUSE_BUTTON_LEFT, screen)
 	_click(MOUSE_BUTTON_LEFT, screen, false)
 	await _physics_ticks(1)
@@ -512,6 +591,7 @@ func _check_tank_weapons(tiger: Node3D, camera: Camera3D, db: Node, state: Node,
 	_click(MOUSE_BUTTON_LEFT, screen, false)
 	_checks.assert_eq(main_shots.size(), 1, "reload blocks held main fire")
 	_checks.assert_true((tiger.global_position - before).dot(backwards) > 0.01, "shot pushes hull opposite muzzle")
+	_checks.assert_true(absf(tiger.rotation.x - pitch_before) > 0.001, "muzzle impulse pitches physical hull")
 	_checks.assert_true(not flash.visible, "flash expires")
 	_checks.assert_true(db.reload())
 	_checks.assert_true(weapons.reload_progress < 0.1, "data reload does not reload cannon")
@@ -605,18 +685,16 @@ func _check_track_material_isolation(tiger: Node3D) -> void:
 			materials.append(material)
 	other.free()
 
-func _check_suspension(body: CharacterBody3D, db: Node) -> void:
-	var visual: Node3D = body.get_node("Model")
-	var suspension: Node = body.get_node("Suspension")
-	var config: Dictionary = db.get_record("tank_tiger_test")["suspension"]
-	_checks.assert_true(suspension.is_physics_processing(), "suspension initialized all 16 wheels")
-	var wheel := visual.get_node_or_null("Tiger/Hull2/Wheel_L_01") as Node3D
-	if wheel == null:
-		_checks.assert_true(false, "expected wheel path exists")
-		return
+func _check_suspension(body: RigidBody3D, db: Node) -> void:
+	var config: Dictionary = db.get_record(body.tank_id)["suspension"]
+	_checks.assert_eq(body.contact_count(), int(config["wheels_per_side"]) * 2)
+	var shape: CollisionShape3D = body.get_node("HullCollision")
+	var half_size: Vector3 = shape.shape.size * 0.5
+	_checks.assert_true(shape.global_position.y > shape.global_basis.transposed().y.abs().dot(half_size), "hull box clears ground")
+	var wheel: Node3D = body.get_node("Model/Tiger/Hull2/Wheel_L_01")
 	var start_y: float = wheel.position.y
-	# Keep the collision frame stationary while one wheel probes a small raised pad.
-	body.set_physics_process(false)
+	var rest_y: float = start_y - body.wheel_compression(0)
+	var horizontal := Vector2(wheel.position.x, wheel.position.z)
 	var pad := StaticBody3D.new()
 	var collision := CollisionShape3D.new()
 	var box := BoxShape3D.new()
@@ -625,39 +703,10 @@ func _check_suspension(body: CharacterBody3D, db: Node) -> void:
 	pad.add_child(collision)
 	current_scene.add_child(pad)
 	pad.global_position = Vector3(wheel.global_position.x, 0.04, wheel.global_position.z)
-	wheel.rotation.x += 0.37
-	var spin: Basis = wheel.basis
-	var horizontal := Vector2(wheel.position.x, wheel.position.z)
 	await _physics_ticks(30)
 	_checks.assert_true(wheel.position.y > start_y + 0.03, "independent wheel rises on pad")
-	_checks.assert_true(wheel.basis.is_equal_approx(spin), "suspension preserves TANK-008 wheel spin")
+	_checks.assert_true(is_equal_approx(wheel.position.y, rest_y + body.wheel_compression(0)), "physical travel drives wheel Y")
 	_checks.assert_eq(Vector2(wheel.position.x, wheel.position.z), horizontal, "only wheel Y moves")
 	pad.queue_free()
-	await _physics_ticks(120)
+	await _physics_ticks(150)
 	_checks.assert_true(absf(wheel.position.y - start_y) < 0.001, "wheel returns after leaving pad")
-	# TANK-008 TrackVisuals가 휴지 basis에서 회전을 다시 만들므로 임의로 준 회전을 되돌린다.
-	wheel.basis = Basis(Vector3.RIGHT, -0.37) * wheel.basis
-	var weapons: Node = body.get_node_or_null("Weapons")
-	var temporary_weapons: bool = weapons == null
-	if temporary_weapons:
-		weapons = TestWeaponsNoArgs.new()
-		weapons.name = "Weapons"
-		body.add_child(weapons)
-	suspension._connect_weapons()
-	suspension._connect_weapons()
-	var suspension_connections: int = 0
-	for connection: Dictionary in weapons.get_signal_connection_list("main_fired"):
-		var callback: Callable = connection["callable"]
-		if callback.get_object() == suspension:
-			suspension_connections += 1
-	_checks.assert_eq(suspension_connections, 1, "optional weapon signal connects once")
-	var pitch_before: float = visual.rotation.x
-	weapons.emit_signal("main_fired")
-	await _physics_ticks(6)
-	_checks.assert_true(visual.rotation.x > pitch_before + 0.001, "argument-free main_fired kicks visual pitch")
-	_checks.assert_true(absf(visual.rotation_degrees.x) <= config["max_pitch_deg"])
-	await _physics_ticks(180)
-	_checks.assert_true(absf(visual.rotation.x - pitch_before) < 0.001, "recoil settles")
-	if temporary_weapons:
-		weapons.queue_free()
-	body.set_physics_process(true)

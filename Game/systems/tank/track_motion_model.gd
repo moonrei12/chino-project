@@ -1,4 +1,4 @@
-## TANK-008: measured hull motion -> signed belt distance -> visual phase.
+## TANK-008/009: measured belt speeds -> signed belt distance -> visual phase.
 class_name TrackMotionModel
 extends RefCounted
 
@@ -24,8 +24,13 @@ func step(forward_speed_mps: float, yaw_rate_rps: float, delta: float) -> void:
 		return
 	# Godot: forward = -Z, positive yaw turns left. The left belt is inside.
 	var differential: float = yaw_rate_rps * _config["track_width_m"] / 2.0
-	_left_distance_m += (forward_speed_mps - differential) * delta
-	_right_distance_m += (forward_speed_mps + differential) * delta
+	step_tracks(forward_speed_mps - differential, forward_speed_mps + differential, delta)
+
+
+func step_tracks(left_mps: float, right_mps: float, delta: float) -> void:
+	if delta > 0.0:
+		_left_distance_m += left_mps * delta
+		_right_distance_m += right_mps * delta
 
 
 func distance_m(side: BeltSide) -> float:

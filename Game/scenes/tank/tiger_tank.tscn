@@ -8,7 +8,11 @@
 
 [sub_resource type="BoxShape3D" id="Hull_box"]
 
-[node name="Tiger" type="CharacterBody3D"]
+[node name="Tiger" type="RigidBody3D"]
+can_sleep = false
+custom_integrator = true
+linear_damp_mode = 1
+angular_damp_mode = 1
 script = ExtResource("1_controller")
 
 ; Box dimensions and center are loaded from tanks.json before the first physics tick.

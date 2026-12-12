@@ -63,6 +63,8 @@ func _update_camera(delta: float) -> void:
 	var velocity := Vector3.ZERO
 	if target is CharacterBody3D:
 		velocity = target.velocity
+	elif target is RigidBody3D:
+		velocity = target.linear_velocity
 	elif delta > 0.0:
 		velocity = (target.global_position - _previous_position) / delta
 	# 휠/리로드의 delta=0 갱신은 다음 프레임의 위치 차분을 소비하지 않는다.

@@ -165,6 +165,61 @@ func test_tank_drive_required_fields_and_ranges() -> void:
 	_assert_rejected(documents, "unsupported version")
 
 
+func test_jolt_drive_requires_all_settings_and_version_5() -> void:
+	var documents: Dictionary = _documents()
+	documents["tanks"]["_meta"]["version"] = 4
+	_assert_rejected(documents, "unsupported version")
+	documents = _documents()
+	var tank: Dictionary = documents["tanks"]["tanks"][0]
+	var settings: Dictionary = tank["jolt_drive"]
+	tank.erase("jolt_drive")
+	_assert_rejected(documents, "jolt_drive: missing required field")
+	tank["jolt_drive"] = settings
+	var groups: Array[Dictionary] = [settings]
+	for key: String in settings:
+		if settings[key] is Dictionary:
+			groups.append(settings[key])
+	for group: Dictionary in groups:
+		for key: String in group.keys():
+			if key.begins_with("_"):
+				continue
+			var original: Variant = group[key]
+			group.erase(key)
+			_assert_rejected(documents, key + ": missing required field")
+			if original is float or original is int:
+				group[key] = -1
+				_assert_rejected(documents, key)
+			group[key] = original
+
+
+func test_jolt_drive_ranges_and_curve_knots() -> void:
+	var documents: Dictionary = _documents()
+	var drive: Dictionary = documents["tanks"]["tanks"][0]["jolt_drive"]
+	for invalid: Array in [
+		[drive, "center_of_mass_y_m", 2], [drive, "inner_track_ratio", 0],
+		[drive, "inner_track_ratio", 1.01], [drive.engine, "min_rpm", 1000],
+		[drive.engine, "max_rpm", 3500], [drive.engine, "inertia_kg_m2", 0],
+		[drive.engine, "torque_curve", [[0, 1], [1, 1.1]]],
+		[drive.engine, "torque_curve", [[0, 1], [0.8, 1]]],
+		[drive.transmission, "shift_up_rpm", 1000], [drive.transmission, "gear_ratios", []],
+		[drive.transmission, "gear_ratios", [4, 0]], [drive.transmission, "reverse_gear_ratios", [1]],
+		[drive.transmission, "clutch_strength", 0], [drive.tracks, "differential_ratio", 0],
+		[drive.tracks, "inertia_kg_m2", 0], [drive.wheel_friction, "solver_iterations", 1.5],
+		[drive.wheel_friction, "pivot_lateral_scale", 2], [drive.wheel_friction, "slip_speed_floor_mps", 0],
+		[drive.wheel_friction, "lateral_deg", [[0, 1], [91, 1]]],
+		[drive.wheel_friction, "longitudinal", [[0, 0.5], [0, 1]]],
+		[drive.wheel_friction, "longitudinal", [[0, 1], [1, -1]]],
+		[drive.wheel_friction, "longitudinal", [[0, 1], ["a", 1]]],
+		[drive.wheel_friction, "longitudinal", [[0, 1], [1]]],
+	]:
+		var group: Dictionary = invalid[0]
+		var key: String = invalid[1]
+		var original: Variant = group[key]
+		group[key] = invalid[2]
+		_assert_rejected(documents, key)
+		group[key] = original
+
+
 func test_tank_weapons_required_fields_and_ranges() -> void:
 	for group: String in ["main_gun", "fire_control", "audio"]:
 		var documents: Dictionary = _documents()
