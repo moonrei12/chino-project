@@ -8,9 +8,12 @@ signal squad_move_requested(ground_position: Vector3)
 signal zoom_requested(steps: float)
 
 var _mode := InputMode.new()
+var _mouse_regions: Array[WeakRef] = []
+var _gui_mouse_buttons: Dictionary = {}
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_mode.mode_changed.connect(_on_mode_changed)
 	GameState.run_started.connect(_on_run_started)
 
@@ -32,11 +35,16 @@ func tank_movement() -> Vector2:
 
 ## 연속 사격용. 우클릭의 두 액션은 모드에 따라 상호 배타적이다.
 func is_action_pressed(action: StringName) -> bool:
+	for binding: InputEvent in InputMap.action_get_events(action):
+		if binding is InputEventMouseButton and _gui_mouse_buttons.has(binding.button_index):
+			return false
 	return _gameplay_enabled() and _mode.allows_action(action) and Input.is_action_pressed(action)
 
 
 func mouse_ground_position() -> Variant:
 	var viewport: Viewport = get_viewport()
+	if not _gui_mouse_buttons.is_empty() or _over_mouse_region(viewport.get_mouse_position()):
+		return null
 	var camera: Camera3D = viewport.get_camera_3d()
 	if camera == null:
 		return null
@@ -49,6 +57,9 @@ func _gameplay_enabled() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouse and (_over_mouse_region(event.position) or not _gui_mouse_buttons.is_empty()):
+		get_viewport().set_input_as_handled()
+		return
 	if not _gameplay_enabled() or event.is_echo():
 		return
 	if event.is_action_pressed("toggle_mode"):
@@ -82,3 +93,33 @@ func _on_mode_changed(from: InputMode.Mode, to: InputMode.Mode) -> void:
 
 func _on_run_started(_run_seed: int) -> void:
 	set_mode(InputMode.Mode.TANK)
+
+
+## GUI 영역은 약한 참조로 등록한다. 숨김/해제 후에도 시작된 누름은 release까지 차단한다.
+func register_mouse_region(control: Control) -> void:
+	_mouse_regions.append(weakref(control))
+
+
+func unregister_mouse_region(control: Control) -> void:
+	_mouse_regions = _mouse_regions.filter(func(ref: WeakRef) -> bool: return ref.get_ref() != null and ref.get_ref() != control)
+
+
+func _over_mouse_region(point: Vector2) -> bool:
+	for ref: WeakRef in _mouse_regions:
+		var control: Control = ref.get_ref()
+		if is_instance_valid(control) and control.is_visible_in_tree() and control.get_global_rect().has_point(point):
+			return true
+	return false
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if not event.pressed:
+			_gui_mouse_buttons.erase(event.button_index)
+		elif event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE] and _over_mouse_region(event.position):
+			_gui_mouse_buttons[event.button_index] = true
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_gui_mouse_buttons.clear()

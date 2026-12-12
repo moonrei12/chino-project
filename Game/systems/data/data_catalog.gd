@@ -194,6 +194,11 @@ func _validate_constraints(record: Dictionary, collection: String, path: String)
 		if (low is int or low is float) and (high is int or high is float) and (initial is int or initial is float):
 			if low > high or initial < low or initial > high:
 				_errors.append(path + ": expected min_height_m <= default_height_m <= max_height_m")
+		var deadzone: Variant = record.get("look_ahead_mouse_deadzone_m")
+		var full_distance: Variant = record.get("look_ahead_mouse_full_distance_m")
+		if (deadzone is int or deadzone is float) and (full_distance is int or full_distance is float):
+			if deadzone >= full_distance:
+				_errors.append(path + ": expected look_ahead_mouse_deadzone_m < look_ahead_mouse_full_distance_m")
 	if collection == "weapons":
 		var required: Array[String] = ["rpm", "damage", "penetration", "magazine"]
 		if record.get("type") is String and record["type"] == "cannon":

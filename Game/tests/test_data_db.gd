@@ -86,7 +86,7 @@ func test_missing_file_and_unknown_file() -> void:
 
 
 func test_camera_required_fields_and_ranges() -> void:
-	for field: String in ["default_height_m", "min_height_m", "max_height_m", "zoom_step_m", "follow_speed", "pitch_deg", "fov_deg"]:
+	for field: String in ["default_height_m", "min_height_m", "max_height_m", "zoom_step_m", "follow_speed", "pitch_deg", "fov_deg", "look_ahead_mouse_full_distance_m", "look_ahead_speed", "shake_decay_per_s", "shake_frequency_hz"]:
 		var documents: Dictionary = _documents()
 		documents["camera"]["cameras"][0].erase(field)
 		_assert_rejected(documents, field + ": missing required field")
@@ -104,8 +104,47 @@ func test_camera_required_fields_and_ranges() -> void:
 	documents["camera"]["cameras"][0]["pitch_deg"] = 90
 	_assert_rejected(documents, "pitch_deg: expected camera_pitch")
 	documents = _documents()
+	documents["camera"]["cameras"][0].erase("yaw_deg")
+	_assert_rejected(documents, "yaw_deg: missing required field")
+	documents = _documents()
+	documents["camera"]["cameras"][0]["yaw_deg"] = "45"
+	_assert_rejected(documents, "yaw_deg: expected number")
+	documents = _documents()
 	documents["camera"]["cameras"][0]["fov_deg"] = 180
 	_assert_rejected(documents, "fov_deg: expected camera_fov")
+	documents = _documents()
+	documents["camera"]["_meta"]["version"] = 1
+	_assert_rejected(documents, "unsupported version")
+
+
+func test_camera_look_ahead_and_shake_constraints() -> void:
+	var optional_effects: Array[String] = [
+		"look_ahead_mouse_max_m", "look_ahead_mouse_deadzone_m", "look_ahead_velocity_factor",
+		"look_ahead_velocity_max_m", "look_ahead_total_max_m", "shake_max_offset_m",
+		"shake_max_roll_deg", "fire_shake_strength",
+	]
+	for field: String in optional_effects:
+		var documents: Dictionary = _documents()
+		documents["camera"]["cameras"][0].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+		for invalid: Variant in [-0.1, true, "1"]:
+			documents = _documents()
+			documents["camera"]["cameras"][0][field] = invalid
+			_assert_rejected(documents, field + ": expected")
+	for deadzone: float in [20.0, 21.0]:
+		var documents: Dictionary = _documents()
+		documents["camera"]["cameras"][0]["look_ahead_mouse_deadzone_m"] = deadzone
+		documents["camera"]["cameras"][0]["look_ahead_mouse_full_distance_m"] = 20.0
+		_assert_rejected(documents, "expected look_ahead_mouse_deadzone_m < look_ahead_mouse_full_distance_m")
+	var documents: Dictionary = _documents()
+	documents["camera"]["cameras"][0]["fire_shake_strength"] = 1.1
+	_assert_rejected(documents, "fire_shake_strength: expected ratio")
+	# 0으로 각 효과를 끌 수 있다(roll 포함).
+	documents = _documents()
+	for field: String in optional_effects:
+		documents["camera"]["cameras"][0][field] = 0.0
+	var catalog := DataCatalog.new()
+	assert_true(catalog.load_sources(_sources(documents)), str(catalog.get_errors()))
 
 
 func test_tank_drive_required_fields_and_ranges() -> void:
@@ -122,8 +161,174 @@ func test_tank_drive_required_fields_and_ranges() -> void:
 		documents["tanks"]["tanks"][0]["hull"]["moving_turn_reduction"] = invalid
 		_assert_rejected(documents, "moving_turn_reduction: expected ratio")
 	var documents: Dictionary = _documents()
-	documents["tanks"]["_meta"]["version"] = 2
+	documents["tanks"]["_meta"]["version"] = 3
 	_assert_rejected(documents, "unsupported version")
+
+
+func test_jolt_drive_requires_all_settings_and_version_5() -> void:
+	var documents: Dictionary = _documents()
+	documents["tanks"]["_meta"]["version"] = 4
+	_assert_rejected(documents, "unsupported version")
+	documents = _documents()
+	var tank: Dictionary = documents["tanks"]["tanks"][0]
+	var settings: Dictionary = tank["jolt_drive"]
+	tank.erase("jolt_drive")
+	_assert_rejected(documents, "jolt_drive: missing required field")
+	tank["jolt_drive"] = settings
+	var groups: Array[Dictionary] = [settings]
+	for key: String in settings:
+		if settings[key] is Dictionary:
+			groups.append(settings[key])
+	for group: Dictionary in groups:
+		for key: String in group.keys():
+			if key.begins_with("_"):
+				continue
+			var original: Variant = group[key]
+			group.erase(key)
+			_assert_rejected(documents, key + ": missing required field")
+			if original is float or original is int:
+				group[key] = -1
+				_assert_rejected(documents, key)
+			group[key] = original
+
+
+func test_jolt_drive_ranges_and_curve_knots() -> void:
+	var documents: Dictionary = _documents()
+	var drive: Dictionary = documents["tanks"]["tanks"][0]["jolt_drive"]
+	for invalid: Array in [
+		[drive, "center_of_mass_y_m", 2], [drive, "inner_track_ratio", 0],
+		[drive, "inner_track_ratio", 1.01], [drive.engine, "min_rpm", 1000],
+		[drive.engine, "max_rpm", 3500], [drive.engine, "inertia_kg_m2", 0],
+		[drive.engine, "torque_curve", [[0, 1], [1, 1.1]]],
+		[drive.engine, "torque_curve", [[0, 1], [0.8, 1]]],
+		[drive.transmission, "shift_up_rpm", 1000], [drive.transmission, "gear_ratios", []],
+		[drive.transmission, "gear_ratios", [4, 0]], [drive.transmission, "reverse_gear_ratios", [1]],
+		[drive.transmission, "clutch_strength", 0], [drive.tracks, "differential_ratio", 0],
+		[drive.tracks, "inertia_kg_m2", 0], [drive.wheel_friction, "solver_iterations", 1.5],
+		[drive.wheel_friction, "pivot_lateral_scale", 2], [drive.wheel_friction, "slip_speed_floor_mps", 0],
+		[drive.wheel_friction, "lateral_deg", [[0, 1], [91, 1]]],
+		[drive.wheel_friction, "longitudinal", [[0, 0.5], [0, 1]]],
+		[drive.wheel_friction, "longitudinal", [[0, 1], [1, -1]]],
+		[drive.wheel_friction, "longitudinal", [[0, 1], ["a", 1]]],
+		[drive.wheel_friction, "longitudinal", [[0, 1], [1]]],
+	]:
+		var group: Dictionary = invalid[0]
+		var key: String = invalid[1]
+		var original: Variant = group[key]
+		group[key] = invalid[2]
+		_assert_rejected(documents, key)
+		group[key] = original
+
+
+func test_tank_weapons_required_fields_and_ranges() -> void:
+	for group: String in ["main_gun", "fire_control", "audio"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0].erase(group)
+		_assert_rejected(documents, group + ": missing required field")
+	for field: String in ["recoil_cycle_s", "recoil_kick_s", "minimum_reload_s", "hull_recoil_decay_per_s", "muzzle_flash_s", "muzzle_flash_range_m", "cannon_audio_range_m", "cannon_audio_unit_size_m"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["main_gun"].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+		documents = _documents()
+		documents["tanks"]["tanks"][0]["main_gun"][field] = 0
+		_assert_rejected(documents, field + ": expected positive")
+	for value: float in [0.0, 1.0, -0.1, 1.1]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["main_gun"]["recoil_kick_cycle_ratio"] = value
+		_assert_rejected(documents, "recoil_kick_cycle_ratio: expected open_ratio")
+	for field: String in ["recoil_initial_ratio", "cannon_volume"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["main_gun"][field] = 1.1
+		_assert_rejected(documents, field + ": expected ratio")
+	for field: String in ["hull_recoil_velocity_mps", "muzzle_flash_energy"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["main_gun"][field] = -1
+		_assert_rejected(documents, field + ": expected nonnegative")
+	for field: String in ["moving_speed_threshold_mps", "turning_threshold_dps"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["fire_control"].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+	var documents: Dictionary = _documents()
+	documents["tanks"]["tanks"][0]["turret"].erase("elevation_rate_dps")
+	_assert_rejected(documents, "elevation_rate_dps: missing required field")
+	documents = _documents()
+	documents["tanks"]["tanks"][0]["main_gun"]["muzzle_flash_color"] = [1, 2, 0]
+	_assert_rejected(documents, "muzzle_flash_color[1]: expected ratio")
+
+func test_running_gear_required_fields_and_ranges() -> void:
+	var fields: Array[String] = ["track_width_m", "roadwheel_radius_m", "sprocket_radius_m", "idler_radius_m", "track_uv_per_m", "track_uv_axis", "track_uv_sign", "wheel_rotation_sign"]
+	var documents: Dictionary = _documents()
+	documents["tanks"]["tanks"][0].erase("running_gear")
+	_assert_rejected(documents, "running_gear: missing required field")
+	for field: String in fields:
+		documents = _documents()
+		documents["tanks"]["tanks"][0]["running_gear"].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+	for field: String in ["track_width_m", "roadwheel_radius_m", "sprocket_radius_m", "idler_radius_m", "track_uv_per_m"]:
+		for invalid: Variant in [0, -1, true, "0.5"]:
+			documents = _documents()
+			documents["tanks"]["tanks"][0]["running_gear"][field] = invalid
+			_assert_rejected(documents, field + ": expected positive")
+	for invalid: Variant in ["x", "V", 1, true]:
+		documents = _documents()
+		documents["tanks"]["tanks"][0]["running_gear"]["track_uv_axis"] = invalid
+		_assert_rejected(documents, "track_uv_axis: expected uv_axis")
+	for field: String in ["track_uv_sign", "wheel_rotation_sign"]:
+		for invalid: Variant in [0, 2, -2, 0.5, true, "-1"]:
+			documents = _documents()
+			documents["tanks"]["tanks"][0]["running_gear"][field] = invalid
+			_assert_rejected(documents, field + ": expected direction_sign")
+	documents = _documents()
+	documents["tanks"]["_meta"]["version"] = 3
+	_assert_rejected(documents, "unsupported version")
+
+
+func test_weapon_cones_and_coax_data() -> void:
+	var documents: Dictionary = _documents()
+	var coax: Dictionary = documents["weapons"]["weapons"][1]
+	assert_eq(coax["rpm"], 600.0)
+	assert_eq(coax["spread_deg"], 0.18)
+	assert_eq(coax["range_m"], 350.0)
+	coax["spread_deg"] = 90.0
+	_assert_rejected(documents, "spread_deg: expected cone")
+	documents = _documents()
+	documents["tanks"]["tanks"][0]["fire_control"]["moving_cone_deg"] = 90
+	_assert_rejected(documents, "moving_cone_deg: expected cone")
+
+func test_running_gear_accepts_both_axes_and_direction_signs() -> void:
+	for axis: String in ["u", "v"]:
+		for direction: int in [-1, 1]:
+			var documents: Dictionary = _documents()
+			var gear: Dictionary = documents["tanks"]["tanks"][0]["running_gear"]
+			gear["track_uv_axis"] = axis
+			gear["track_uv_sign"] = direction
+			gear["wheel_rotation_sign"] = direction
+			var catalog := DataCatalog.new()
+			assert_true(catalog.load_sources(_sources(documents)), str(catalog.get_errors()))
+
+func test_suspension_required_fields_and_ranges() -> void:
+	var shape: Dictionary = DataSchema.record_shape("tanks")["suspension"]
+	for field: String in shape:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["suspension"].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+		documents = _documents()
+		documents["tanks"]["tanks"][0]["suspension"][field] = -1
+		_assert_rejected(documents, field + ": expected")
+	for field: String in ["max_pitch_deg", "max_roll_deg", "maximum_ground_angle_deg"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["suspension"][field] = 90
+		_assert_rejected(documents, field + ": expected acute_angle")
+	for invalid: Variant in [0, 1.1, true, "0.25"]:
+		var documents: Dictionary = _documents()
+		documents["tanks"]["tanks"][0]["suspension"]["minimum_normal_alignment"] = invalid
+		_assert_rejected(documents, "minimum_normal_alignment: expected positive_ratio")
+	var documents: Dictionary = _documents()
+	documents["tanks"]["tanks"][0]["suspension"]["wheels_per_side"] = 8.5
+	_assert_rejected(documents, "wheels_per_side: expected positive_int")
+	documents = _documents()
+	documents["tanks"]["tanks"][0].erase("suspension")
+	_assert_rejected(documents, "suspension: missing required field")
 
 
 func test_tank_collision_vectors() -> void:

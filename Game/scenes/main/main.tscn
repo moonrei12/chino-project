@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/tank/tiger_tank.tscn" id="2_tiger"]
 [ext_resource type="Script" path="res://systems/core/topdown_camera.gd" id="3_camera"]
+[ext_resource type="Script" path="res://systems/core/camera_tuner_panel.gd" id="4_tuner"]
 
 [sub_resource type="Environment" id="Env_1"]
 background_mode = 1
@@ -66,3 +67,7 @@ offset_left = 16.0
 offset_top = 12.0
 offset_right = 800.0
 offset_bottom = 40.0
+
+[node name="CameraTuner" type="CanvasLayer" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("4_tuner")
+camera = NodePath("../Camera")

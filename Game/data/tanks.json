@@ -1,7 +1,7 @@
 {
   "_meta": {
     "table": "tanks",
-    "version": 3,
+    "version": 5,
     "note": "더미 수치. 단위: 미터, 초, kg, 도"
   },
   "tanks": [
@@ -14,15 +14,84 @@
         "max_speed_mps": 12.61,
         "reverse_speed_mps": 2.22,
         "accel_mps2": 1.742,
-        "brake_mps2": 6.0,
+        "brake_mps2": 5.0,
         "turn_rate_dps": 26.0,
         "pivot_turn": true,
-        "_note": "도로 45.4 km/h, 후진 8 km/h, 가속·선회가속은 TigerI.asset 값. yaw_accel은 rad/s². brake·마찰·선회 감소·차체 충돌 박스는 테스트용 더미",
+        "_note": "도로 45.4 km/h, 후진 8 km/h, 가속·선회가속은 TigerI.asset 값. yaw_accel은 rad/s². brake 5.0·마찰(관성 감속) 1.8은 셔먼 TigerDrive 기본값(BrakingDeceleration·CoastingDeceleration). 선회 감소 0.44는 원본 MaximumTurnLateralAcceleration 3.2 m/s²에 맞춘 값(최고속 12.61 m/s에서 v·ω ≈ 3.2). 차체 충돌 박스는 더미",
         "yaw_accel": 2.2,
-        "friction_decel_mps2": 1.0,
-        "moving_turn_reduction": 0.65,
+        "friction_decel_mps2": 1.8,
+        "moving_turn_reduction": 0.44,
         "collision_size_m": [3.56, 1.8, 6.3],
-        "collision_center_m": [0.0, 0.9, 0.0]
+        "collision_center_m": [0.0, 1.2, 0.0]
+      },
+      "jolt_drive": {
+        "center_of_mass_y_m": 0.45,
+        "pivot_threshold_mps": 0.1,
+        "inner_track_ratio": 0.6,
+        "engine": {
+          "min_rpm": 500,
+          "max_rpm": 4000,
+          "max_torque_nm": 1150,
+          "torque_curve": [[0, 0.8], [0.66, 1], [1, 0.8]],
+          "inertia_kg_m2": 0.5,
+          "angular_damping": 0.2
+        },
+        "transmission": {
+          "gear_ratios": [4, 3, 2, 1.5],
+          "reverse_gear_ratios": [-4, -3],
+          "shift_down_rpm": 1000,
+          "shift_up_rpm": 3500,
+          "switch_time_s": 0.15,
+          "clutch_release_time_s": 0.18,
+          "switch_latency_s": 0.5,
+          "clutch_strength": 45
+        },
+        "tracks": {
+          "inertia_kg_m2": 240,
+          "angular_damping": 0.05,
+          "max_brake_torque_nm": 79000,
+          "differential_ratio": 11.5
+        },
+        "wheel_friction": {
+          "longitudinal": [[0, 0.85], [0.06, 1.2], [0.2, 1.0]],
+          "lateral_deg": [[0, 0.7], [3, 0.9], [20, 0.55], [90, 0.4]],
+          "pivot_lateral_scale": 0.1,
+          "slip_speed_floor_mps": 0.001,
+          "solver_iterations": 8
+        },
+        "_note": "Jolt TrackedVehicleController 기본 RPM·토크 곡선과 TankTest 안쪽 비율. 57t에 맞춰 토크·차동비·제동력과 궤도 관성 조정, 짧은 변속과 속도 제한으로 Tiger 조작감 유지. 슬립 0에서도 경사 정지 마찰 확보. 충돌체 하단 0.30m, 질량 중심 0.45m."
+      },
+      "running_gear": {
+        "track_width_m": 2.84,
+        "roadwheel_radius_m": 0.415,
+        "sprocket_radius_m": 0.535,
+        "idler_radius_m": 0.495,
+        "wheel_rotation_sign": -1,
+        "track_uv_per_m": 0.475,
+        "track_uv_axis": "v",
+        "track_uv_sign": -1,
+        "_note": "폭·반지름은 Unity TigerDrive/TigerTrackVisuals. UV는 현 GLB 바닥 구간 Δv/Δz≈0.475/m 실측 근사. 양쪽 V 방향 동일, 전진(-Z)은 -X 회전·음수 V 오프셋. 메시 변경 시 재보정"
+      },
+      "suspension": {
+        "wheels_per_side": 8,
+        "wheel_radius_m": 0.415,
+        "tread_contact_padding_m": 0.105,
+        "maximum_compression_m": 0.14,
+        "maximum_droop_m": 0.045,
+        "frequency_hz": 1.55,
+        "damping_ratio": 0.78,
+        "maximum_spring_load": 4.0,
+        "rebound_damping_scale": 1.0,
+        "anti_roll_strength": 0.15,
+        "maximum_ground_angle_deg": 60.0,
+        "minimum_normal_alignment": 0.25,
+        "visual_response": 24.0,
+        "accel_pitch_deg_per_mps2": 1.2,
+        "lateral_roll_deg_per_mps2": 1.5,
+        "max_pitch_deg": 34.0,
+        "max_roll_deg": 24.0,
+        "recoil_pitch_kick_dps": 12.0,
+        "_note": "Unity TigerDrive/TigerTrackVisuals 수치. TANK-009는 주파수·감쇠·하중 상한·안티롤을 접지력에 사용. visual_response와 시각 기울기·킥은 TANK-007 참조용."
       },
       "turret": {
         "turn_rate_dps": 19.0,
@@ -144,8 +213,23 @@
       },
       "main_gun": {
         "reload_s": 6.0,
+        "minimum_reload_s": 0.1,
         "recoil_m": 0.23,
-        "muzzle_velocity_mps": 773
+        "muzzle_velocity_mps": 773,
+        "recoil_cycle_s": 0.72,
+        "recoil_kick_s": 0.055,
+        "recoil_kick_cycle_ratio": 0.3,
+        "recoil_initial_ratio": 0.08,
+        "hull_recoil_velocity_mps": 0.82,
+        "hull_recoil_decay_per_s": 8.0,
+        "muzzle_flash_s": 0.08,
+        "muzzle_flash_energy": 8.0,
+        "muzzle_flash_range_m": 12.0,
+        "muzzle_flash_color": [1.0, 0.65, 0.25],
+        "cannon_volume": 0.85,
+        "cannon_audio_range_m": 350.0,
+        "cannon_audio_unit_size_m": 20.0,
+        "_note": "Unity의 주퇴 0.72s, 차체 0.82m/s. TANK-009는 포구 위치에 질량×속도 임펄스 적용. hull_recoil_decay_per_s는 호출 호환용."
       },
       "fire_control": {
         "stationary_cone_deg": 2.46,
@@ -153,6 +237,8 @@
         "turret_turning_cone_deg": 3.44,
         "shrink_dps": 105,
         "grow_dps": 150,
+        "moving_speed_threshold_mps": 0.3,
+        "turning_threshold_dps": 1.0,
         "_note": "TigerI.asset FireControl 일부"
       },
       "audio": {
