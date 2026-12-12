@@ -1,5 +1,9 @@
 ## TANK-001: Jolt CharacterBody3D adapter. Forward is hull-local -Z.
+class_name TankController
 extends CharacterBody3D
+
+## Post-collision measured motion, emitted once per physics step for visual adapters.
+signal motion_sampled(forward_speed_mps: float, yaw_rate_rps: float, delta: float)
 
 @export var tank_id: String = "tank_tiger_test"
 
@@ -37,6 +41,7 @@ func _physics_process(delta: float) -> void:
 	if _model == null:
 		return
 	_model.step(InputRouter.tank_movement(), delta)
+	var yaw_before: float = rotation.y
 	rotate_y(_model.angular_speed_rps * delta)
 	var forward: Vector3 = -global_basis.z
 	var vertical_speed: float = velocity.y
@@ -46,3 +51,8 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	move_and_slide()
 	_model.limit_speed_to_motion(velocity.dot(forward))
+	# Displacement includes travel up to an impact; input/desired speed would spin
+	# the running gear while blocked. Sample within this tick, excluding teleports.
+	var forward_speed: float = get_position_delta().dot(forward) / delta
+	var yaw_rate: float = angle_difference(yaw_before, rotation.y) / delta
+	motion_sampled.emit(forward_speed, yaw_rate, delta)

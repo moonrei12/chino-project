@@ -40,7 +40,7 @@ if DataDB.has_record("wpn_mp40"):
 
 | 파일 / 지원 버전 | 필수 컬렉션 / ID 접두어 |
 |---|---|
-| `tanks.json` / 3 | `tanks` / `tank_` |
+| `tanks.json` / 4 | `tanks` / `tank_` |
 | `crew.json` / 1 | `roles` / `crew_role_`, `crew` / `crew_` (`crew_role_` 제외) |
 | `weapons.json` / 1 | `weapons` / `wpn_`, `ammo` / `ammo_` |
 | `enemies.json` / 1 | `enemies` / `enemy_`, `destructible_props` / `prop_` |
@@ -69,7 +69,7 @@ if DataDB.has_record("wpn_mp40"):
 
 ## 차체 기동 (TANK-001)
 
-`tanks.json` 버전 3의 `hull` 필드는 아래와 같으며 모두 필수입니다. 버전 2의 선택 필드였던 `yaw_accel`도 필수로 변경했습니다.
+`tanks.json` 버전 3에서 도입한 `hull` 필드는 아래와 같으며 버전 4에서도 모두 필수입니다. 버전 2의 선택 필드였던 `yaw_accel`도 필수로 변경했습니다.
 
 | 필드 | 단위 / 제약 | 용도 |
 |---|---|---|
@@ -92,6 +92,29 @@ if DataDB.has_record("wpn_mp40"):
 `tank_controller.gd`는 프로젝트의 Jolt `CharacterBody3D`에 모델 출력을 적용하고, 중력은 프로젝트 설정을 사용합니다. 충돌로 막힌 속도는 `limit_speed_to_motion()` 인터페이스로 모델에 되돌립니다. `tank_id`로 DataDB를 조회하고 `data_reloaded`에서 속도를 보존하되 새 한계로 제한하며 충돌 박스를 다시 구성합니다. 박스 크기·중심은 첫 물리 틱 전에 JSON에서 적용합니다. `tiger_tank.tscn`에는 GLB 모델과 기존 전조등 두 개가 있으며 메인 씬의 `Tiger`와 카메라 추적 대상이 이 인스턴스를 가리킵니다.
 
 `test_tank_drive_model.gd`는 전후진 한계, 제자리 선회·각관성, 주행 선회 감쇠, 마찰 정지, 반대 입력 제동, 30/60/144 FPS 분할 일관성, 설정 교체, 충돌 피드백을 검사합니다. `test_data_db.gd`는 새 필드의 필수 여부·범위·벡터 형식을 검사합니다.
+
+## 궤도 UV와 바퀴 회전 (TANK-008)
+
+`tanks.json` 버전 4는 각 전차에 다음 `running_gear` 객체를 필수로 추가합니다. 수치는 `tank_tiger_test` 기준입니다.
+
+| 필드 | 단위 / 제약 | 값 / 용도 |
+|---|---|---|
+| `track_width_m` | m, 양수 | 2.84 — 좌우 궤도 중심 간격 |
+| `roadwheel_radius_m` | m, 양수 | 0.415 — 좌우 전륜 8개씩 |
+| `sprocket_radius_m` | m, 양수 | 0.535 — 앞 구동륜 |
+| `idler_radius_m` | m, 양수 | 0.495 — 뒤 유도륜 |
+| `wheel_rotation_sign` | -1 또는 +1 | -1 — 전진 거리의 부모 공간 X축 회전 부호 |
+| `track_uv_per_m` | UV/m, 양수 | 0.475 — 이동 1 m당 텍스처 오프셋 크기 |
+| `track_uv_axis` | `u` 또는 `v` | `v` — 궤도 길이 방향 UV축 |
+| `track_uv_sign` | -1 또는 +1 | -1 — 전진 시 UV 오프셋 부호 |
+
+폭과 반지름은 Unity `TigerDrive.cs` / `TigerTrackVisuals.cs`에서 가져왔습니다. Godot의 전진은 로컬 -Z, 양의 yaw는 좌회전이므로 좌우 궤도 속도는 각각 `v - yaw_rate * width / 2`, `v + yaw_rate * width / 2`입니다. `TankController.motion_sampled`는 매 물리 틱 `move_and_slide()` 뒤 실제 변위의 전방 투영과 같은 틱의 yaw 변화량을 초당 속도로 전달합니다. 입력을 놓아도 관성 주행을 따라가며, 벽에 막히면 궤도도 멈춥니다. 충돌 순간에는 접촉점까지 이동한 거리만 반영합니다.
+
+`TrackMotionModel`은 좌우 부호 있는 누적 거리를 각각 64비트 float로 적분합니다. 바퀴는 `부호 × 거리 / 반지름`을 TAU로 감싼 라디안, UV는 `부호 × 거리 × track_uv_per_m`을 1로 감싼 오프셋입니다. `TrackVisuals`는 최초 basis에 X축 회전을 곱해 바퀴 피벗과 위치를 유지합니다. 궤도 표면 재질은 좌우·전차 인스턴스마다 복제하고 원본 텍스처와 노멀 맵을 보존합니다. DataDB 리로드는 누적 거리를 유지하며 새 보정값을 적용합니다.
+
+현재 GLB의 `Track_L` 바닥 안쪽 가장자리는 `(z, v) = (-2.110003, -3.875553)`에서 `(1.701173, -2.068388)`로 이어집니다. 따라서 `Δv / Δz ≈ 0.474175 UV/m`이며, 오른쪽 바닥도 약 0.474~0.476입니다. 상부와 굴곡 구간은 UV 밀도가 조금 달라 0.475를 바닥 접지 구간 기준 근사값으로 사용합니다. 양쪽 모두 U는 폭, V는 길이 방향이고 V의 진행 방향도 같습니다. 전진 중 바닥 궤도 무늬는 차체에 대해 +Z로 움직여야 하므로 재질 오프셋은 음수 V입니다. 바퀴의 바닥점도 음수 X 회전으로 +Z 이동합니다. GLB나 UV를 교체하면 이 비율과 두 부호를 다시 확인해야 합니다. 이 구현은 고정 궤도 메시의 UV 이동이며 서스펜션 변형이나 개별 링크 이동은 포함하지 않습니다.
+
+2026-12-12 Godot 4.8 검증: 전체 **64 passed, 0 failed**, 입력 스모크 **0 failures**. `test_track_motion_model.gd`는 전후진·정지, 양방향 제자리 선회, 주행 선회, 반지름별 각도, UV축·부호·랩핑, 프레임 분할, 리로드, 장거리 적분 정밀도를 검사합니다. 입력 스모크는 20개 바퀴의 실제 회전·피벗, 좌우 UV, 관성 주행·후진·벽 충돌 정지, 재로드 시 위상 보존과 전차별 재질 독립성을 검사합니다. 헤드리스 실행에서 환경의 로그 경로 쓰기/루트 인증서 경고가 있었으나 테스트 종료 코드는 모두 0입니다. 화면상 애니메이션의 육안 검수는 별도입니다.
 
 ## 카메라와 PC 입력 (CORE-003, CORE-004)
 

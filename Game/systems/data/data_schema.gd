@@ -3,7 +3,7 @@ class_name DataSchema
 extends RefCounted
 
 const VERSIONS: Dictionary = {
-	"tanks": 3, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
+	"tanks": 4, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
 	"camera": 1,
 }
 const COLLECTIONS: Dictionary = {
@@ -33,6 +33,12 @@ static func record_shape(collection: String) -> Dictionary:
 				"turn_rate_dps": "positive", "pivot_turn": "bool", "yaw_accel": "positive",
 				"friction_decel_mps2": "positive", "moving_turn_reduction": "ratio",
 				"collision_size_m": "positive_vector3", "collision_center_m": "vector3",
+			},
+			"running_gear": {
+				"track_width_m": "positive", "roadwheel_radius_m": "positive",
+				"sprocket_radius_m": "positive", "idler_radius_m": "positive",
+				"wheel_rotation_sign": "direction_sign", "track_uv_per_m": "positive",
+				"track_uv_axis": "uv_axis", "track_uv_sign": "direction_sign",
 			},
 			"turret": {"turn_rate_dps": "positive", "elevation_min": "number", "elevation_max": "number", "elevation_rate_dps?": "positive"},
 			"armor": {"hull": armor_side, "turret": armor_side, "slope_deg": {"hull_front": "number", "hull_rear": "number"}},
@@ -109,6 +115,8 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 		"nonnegative_int": valid = numeric and value >= 0 and value == floor(value)
 		"stat": valid = numeric and value >= 0 and value <= 100
 		"ratio": valid = numeric and value >= 0 and value <= 1
+		"direction_sign": valid = numeric and (value == -1.0 or value == 1.0)
+		"uv_axis": valid = value is String and value in ["u", "v"]
 		"vector3", "positive_vector3":
 			valid = value is Array and value.size() == 3
 			if valid:
