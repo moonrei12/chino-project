@@ -4,6 +4,7 @@ extends RefCounted
 
 const VERSIONS: Dictionary = {
 	"tanks": 2, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
+	"camera": 1,
 }
 const COLLECTIONS: Dictionary = {
 	"tanks": {"tanks": "tank_"},
@@ -11,6 +12,7 @@ const COLLECTIONS: Dictionary = {
 	"weapons": {"weapons": "wpn_", "ammo": "ammo_"},
 	"enemies": {"enemies": "enemy_", "destructible_props": "prop_"},
 	"buildings": {"materials": "mat_", "buildings": "bld_", "underground": "ug_"},
+	"camera": {"cameras": "camera_"},
 }
 
 
@@ -18,6 +20,11 @@ static func record_shape(collection: String) -> Dictionary:
 	var explosion: Dictionary = {"radius_m": "nonnegative", "damage": "nonnegative", "impulse": "nonnegative"}
 	var armor_side: Dictionary = {"front": "nonnegative", "side": "nonnegative", "rear": "nonnegative", "roof": "nonnegative"}
 	var shapes: Dictionary = {
+		"cameras": {
+			"id": "string", "default_height_m": "positive", "min_height_m": "positive",
+			"max_height_m": "positive", "zoom_step_m": "positive", "follow_speed": "positive",
+			"pitch_deg": "camera_pitch", "fov_deg": "camera_fov",
+		},
 		"tanks": {
 			"id": "string", "name": "string", "model": "string", "mass_kg": "positive", "hp": "positive",
 			"hull": {"max_speed_mps": "positive", "reverse_speed_mps": "nonnegative", "accel_mps2": "positive", "brake_mps2": "positive", "turn_rate_dps": "positive", "pivot_turn": "bool", "yaw_accel?": "positive"},
@@ -95,6 +102,8 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 		"positive_int": valid = numeric and value > 0 and value == floor(value)
 		"nonnegative_int": valid = numeric and value >= 0 and value == floor(value)
 		"stat": valid = numeric and value >= 0 and value <= 100
+		"camera_pitch": valid = numeric and value > 0 and value < 90
+		"camera_fov": valid = numeric and value >= 1 and value <= 179
 		"weapon_type": valid = value is String and value in ["cannon", "mg", "smg", "rifle", "pistol"]
 		"footprint":
 			valid = value is Array and value.size() == 2

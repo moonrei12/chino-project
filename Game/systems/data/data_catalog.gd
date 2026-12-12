@@ -187,6 +187,13 @@ func _resolve_reference(id: String, marker: String, segments: Array, location: S
 
 
 func _validate_constraints(record: Dictionary, collection: String, path: String) -> void:
+	if collection == "cameras":
+		var low: Variant = record.get("min_height_m")
+		var high: Variant = record.get("max_height_m")
+		var initial: Variant = record.get("default_height_m")
+		if (low is int or low is float) and (high is int or high is float) and (initial is int or initial is float):
+			if low > high or initial < low or initial > high:
+				_errors.append(path + ": expected min_height_m <= default_height_m <= max_height_m")
 	if collection == "weapons":
 		var required: Array[String] = ["rpm", "damage", "penetration", "magazine"]
 		if record.get("type") is String and record["type"] == "cannon":

@@ -9,10 +9,11 @@
 | `weapons.json` | 전차·보병 무기, 포탄(폭발 반경/충격량 포함) | TANK-003, COMBAT-* |
 | `enemies.json` | 좀비 2종(부위별 체력, 절단 효과, 깔림 폭발), 파괴 가능한 소품 | AI-*, COMBAT-002/003, DEST-002 |
 | `buildings.json` | 재질, 건물(층 목록, 지지 기둥 수), 지하 구역 | MAP-003, DEST-003, WORLD-001 |
+| `camera.json` | 탑다운 카메라 (`camera_topdown`) 높이·줌·추적·각도 | CORE-004 |
 
 ## 공통 규칙
 - 최상위에 `_meta` (table, version, note). 형식이 바뀌면 `version`을 올립니다.
-- ID는 `snake_case`, 접두어: `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`.
+- ID는 `snake_case`, 접두어: `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`, `camera_`.
 - 다른 테이블 참조는 ID 문자열로 합니다 (예: `weapon_id: "wpn_mp40"`). 로더(DATA-002)가 존재 여부를 검사합니다.
 - `"same_as:<id>"` 값은 같은 컬렉션(예: `enemies.json`의 `enemies` 배열)의 다른 항목에서 동일한 경로의 필드를 깊은 복사한다는 뜻입니다. 다른 컬렉션을 대상으로 삼을 수 없습니다.
 - 단위: 거리 m, 속도 m/s, 시간 s, 각도 deg, 질량 kg.
@@ -20,7 +21,7 @@
 
 ## 로드와 조회
 
-`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 5개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
+`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 6개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
 
 ```gdscript
 var tank: Dictionary = DataDB.get_record("tank_tiger_test")
@@ -44,6 +45,7 @@ if DataDB.has_record("wpn_mp40"):
 | `weapons.json` / 1 | `weapons` / `wpn_`, `ammo` / `ammo_` |
 | `enemies.json` / 1 | `enemies` / `enemy_`, `destructible_props` / `prop_` |
 | `buildings.json` / 1 | `materials` / `mat_`, `buildings` / `bld_`, `underground` / `ug_` |
+| `camera.json` / 1 | `cameras` / `camera_` |
 
 - 루트는 객체, 각 컬렉션은 객체 배열이어야 합니다. 빈 컬렉션도 허용하지만 참조 대상이 사라지면 참조 검증에 실패합니다.
 - `_meta.table`은 파일명과 일치해야 하며 `_meta.version`은 위 지원 버전과 정확히 일치하는 정수, `_meta.note`는 비어 있지 않은 문자열입니다. 자동 버전 마이그레이션은 하지 않습니다.
@@ -64,6 +66,30 @@ if DataDB.has_record("wpn_mp40"):
 | 건물 `wall_material` | `materials` |
 
 전체 파일의 ID를 먼저 수집하므로 파일/항목 순서는 참조 검사에 영향을 주지 않습니다. 참조 ID가 존재해도 대상 컬렉션이 틀리면 거절합니다.
+
+## 카메라와 PC 입력 (CORE-003, CORE-004)
+
+`camera.json`의 `cameras` 배열에는 메인 씬이 사용하는 `camera_topdown` 레코드가 있습니다. 아래 필드는 모두 필수이며 숫자는 유한값이어야 합니다.
+
+| 필드 | 단위 / 제약 | 용도 |
+|---|---|---|
+| `default_height_m` | m, 양수 | 시작 시 대상보다 높은 상대 고도 |
+| `min_height_m`, `max_height_m` | m, 양수 | 줌 한계. `min <= default <= max` |
+| `zoom_step_m` | m, 양수 | 휠 1칸당 고도 변화. 위로 확대, 아래로 축소 |
+| `follow_speed` | 1/s, 양수 | 추적 보간 가중치 `1 - exp(-follow_speed * delta)` |
+| `pitch_deg` | deg, `0 < 값 < 90` | 수평에서 아래로 기울인 고정 각도 (현재 60도) |
+| `fov_deg` | deg, 1~179 | Camera3D 시야각 |
+
+`TopdownCameraModel`은 설정을 주입받는 RefCounted 순수 로직입니다. `topdown_camera.gd`는 DataDB를 조회하고 `data_reloaded` 시 현재 줌을 보존하면서 새 범위로 제한합니다. 메인 씬의 Camera는 Tiger를 추적하며, 추적 중심에 고도와 고정 각도에서 계산한 오프셋을 더합니다. `cutaway_height`는 월드 Y 기준 속성만 노출합니다 (`INF`는 제한 없음). 실제 층별 가림 처리는 WORLD-001 범위입니다.
+
+입력 키와 마우스 버튼 매핑은 `project.godot`의 `[input]`에 있습니다. WASD/좌·우클릭/Tab/숫자 1~4/휠/Esc를 사용하며, `turret_aim`은 버튼 이벤트가 없는 마우스 위치 액션입니다. 추가 입력 튜닝 수치는 없습니다. 게임패드 전용 조작·조준은 구현하지 않습니다.
+
+- `InputMode`는 전차/분대 모드 전이와 모드별 액션 허용 여부를 계산하고 `mode_changed(from, to)`를 발행합니다.
+- `InputRouter.mode()`, `set_mode()`, `mode_changed`로 모드를 조회·변경·구독합니다. 새 런은 전차 모드로 시작합니다.
+- `tank_movement()`는 `(선회, 전진)` 축을 반환합니다. `is_action_pressed(action)`은 연속 사격 등에 쓰며 RUN 이외와 다른 모드의 액션에는 false를 반환합니다.
+- 처리되지 않은 누름 이벤트는 `action_requested(action)`으로 전달합니다. 분대 모드의 숫자키는 `squad_selected(slot)` (1~4), 우클릭은 `squad_move_requested(ground_position)`을 발행합니다. 전차 모드의 우클릭은 `fire_coax`만 전달합니다.
+- `zoom_requested(steps)`는 양수가 확대이며 휠의 소수 스텝도 보존합니다. 일시정지는 항상 처리 가능한 GameState가 `pause` 액션으로 전담합니다.
+- `mouse_ground_position()`은 현재 Viewport 마우스와 활성 Camera3D를 사용해 y=0 교점 또는 null을 반환합니다. 포탑은 `turret_aim` 버튼을 폴링하는 대신 이 좌표를 사용합니다. `GroundProjection.screen_to_ground()`와 `ray_to_ground()`는 노드 없이 테스트할 수 있으며 카메라 없음/평행/역방향 교점은 유효한 이동 명령으로 보내지 않습니다.
 
 ## same_as
 
@@ -90,4 +116,10 @@ godot --headless --path Game --import
 godot --headless --path Game --script res://tests/run_tests.gd
 ```
 
-Godot 4.8 헤드리스로 30개 테스트 통과(2026-12-12). `test_autoload_failure_signal_and_recovery`의 `crew.json: missing required file` 오류 로그는 의도된 것입니다.
+Godot 4.8 헤드리스로 전체 41개 테스트 통과(2026-12-12, CORE-003/004 포함). `test_autoload_failure_signal_and_recovery`의 `crew.json: missing required file` 오류 로그는 의도된 것입니다.
+
+입력 모드·액션 매핑은 `test_input_mode.gd`, 화면/광선의 지면 투영은 `test_ground_projection.gd`, 카메라 줌 한계·30/60/144 FPS 추적·고정 각도·재설정은 `test_topdown_camera.gd`에서 검증합니다. 실제 메인 씬과 오토로드의 연결은 다음 별도 스모크 테스트로 확인합니다 (Tab/키 반복, 우클릭 모드 분리, 휠 줌, Esc 일시정지·복귀, 새 런 모드 초기화, Camera3D와 순수 투영 결과 비교):
+
+```text
+godot --headless --path Game --script res://tests/smoke_input_camera.gd
+```
