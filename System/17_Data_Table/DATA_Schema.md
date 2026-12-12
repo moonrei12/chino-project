@@ -87,6 +87,8 @@ if DataDB.has_record("wpn_mp40"):
 
 `TankDriveModel`은 `step(movement, delta)`로 속도(`speed_mps`)와 각속도(`angular_speed_rps`)를 갱신하는 RefCounted입니다. 입력 x는 오른쪽 선회(+), y는 전진(+)이며 축별로 -1~1로 제한합니다. 전진은 차체 로컬 -Z이고 오른쪽 선회는 Y축 음의 회전입니다. 제동 중 0에 도달하면 남은 시간에 반대 방향으로 가속합니다. 입력을 놓으면 전후진 속도는 마찰로, 선회 속도는 `yaw_accel`로 0에 접근합니다.
 
+현재 값은 셔먼 게임 TigerDrive 기본값에 맞췄습니다(2026-12-12): `brake_mps2` 5.0(BrakingDeceleration), `friction_decel_mps2` 1.8(CoastingDeceleration, 최고속에서 손을 떼면 약 7초에 정지), `moving_turn_reduction` 0.44(원본 MaximumTurnLateralAcceleration 3.2 m/s²: 최고속 12.61 m/s에서 v·ω ≈ 3.2). 원본의 DriveResponseSeconds·DirectionChangeDelay(스로틀 지연)는 아직 옮기지 않았습니다.
+
 주행 선회 배율은 `1 - moving_turn_reduction * 속도비`입니다. 속도비는 현재 방향의 최고 속도에 대한 절댓값 비율(0~1)입니다. `pivot_turn=false`이면 배율에 속도비를 한 번 더 곱해 정지 중 선회를 막습니다. 선회 관성은 감쇠 전 각속도에서 계산하므로 입력이 일정한 구간을 여러 프레임으로 나누어도 최종 속도와 각속도가 같습니다. 노드의 위치·회전 적분과 충돌 해결은 고정 물리 틱에서 수행합니다.
 
 `tank_controller.gd`는 프로젝트의 Jolt `CharacterBody3D`에 모델 출력을 적용하고, 중력은 프로젝트 설정을 사용합니다. 충돌로 막힌 속도는 `limit_speed_to_motion()` 인터페이스로 모델에 되돌립니다. `tank_id`로 DataDB를 조회하고 `data_reloaded`에서 속도를 보존하되 새 한계로 제한하며 충돌 박스를 다시 구성합니다. 박스 크기·중심은 첫 물리 틱 전에 JSON에서 적용합니다. `tiger_tank.tscn`에는 GLB 모델과 기존 전조등 두 개가 있으며 메인 씬의 `Tiger`와 카메라 추적 대상이 이 인스턴스를 가리킵니다.
