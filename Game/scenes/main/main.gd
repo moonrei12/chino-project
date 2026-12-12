@@ -1,18 +1,20 @@
-## CORE-001: 개발용 메인 씬. 바로 런을 시작하고 상태·시드를 표시한다.
-## 메뉴(CORE-002 이후 UI), 전차 조작(TANK-001)은 각 작업에서 교체한다.
 extends Node3D
 
-@onready var _label: Label = $HUD/Status
-
+@onready var district: Node3D = $Southwark
+@onready var tiger: CharacterBody3D = $Tiger
 
 func _ready() -> void:
-	GameState.state_changed.connect(func(_a, _b): _refresh())
-	InputRouter.mode_changed.connect(func(_a, _b): _refresh())
-	GameState.start_run()
-	_refresh()
+	var map: Dictionary = preload("res://data/locations/southwark.json").data
+	GameState.start_run(int(map.seed))
+	$Daylight.light_energy = map.sun_energy
+	$WorldEnvironment.environment.ambient_light_energy = map.sky_energy
+	get_viewport().screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+	district.start(tiger,$Camera,Rng.fresh("southwark"))
+	$HUD/Readout.bind(tiger)
+	$Camera.far = 155.0
 
-
-func _refresh() -> void:
-	_label.text = "상태: %s   시드: %d   모드: %s   (Tab: 모드 / 휠: 줌 / Esc: 일시정지)" % [
-		GameStateMachine.state_name(GameState.state()), GameState.run_seed,
-		"전차 조종" if InputRouter.mode() == InputMode.Mode.TANK else "분대 지휘"]
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_R:
+		if not $CameraTuner.visible and GameState.state()==GameState.State.RUN:
+			GameState.end_run(&"abandoned")
+			get_tree().reload_current_scene.call_deferred()

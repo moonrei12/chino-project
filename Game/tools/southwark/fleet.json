@@ -1,0 +1,34 @@
+{
+  "saloon": {
+    "HIGH": 343990,
+    "GAME": 1282
+  },
+  "cab": {
+    "HIGH": 343942,
+    "GAME": 1282
+  },
+  "van": {
+    "HIGH": 344914,
+    "GAME": 1294
+  },
+  "bus": {
+    "HIGH": 339412,
+    "GAME": 1044
+  },
+  "bag": {
+    "HIGH": 12868,
+    "GAME": 176
+  },
+  "barrier": {
+    "HIGH": 109000,
+    "GAME": 272
+  },
+  "bin": {
+    "HIGH": 12544,
+    "GAME": 168
+  },
+  "cabin": {
+    "HIGH": 15514,
+    "GAME": 698
+  }
+}
