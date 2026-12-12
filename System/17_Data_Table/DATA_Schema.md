@@ -10,10 +10,11 @@
 | `enemies.json` | 좀비 2종(부위별 체력, 절단 효과, 깔림 폭발), 파괴 가능한 소품 | AI-*, COMBAT-002/003, DEST-002 |
 | `buildings.json` | 재질, 건물(층 목록, 지지 기둥 수), 지하 구역 | MAP-003, DEST-003, WORLD-001 |
 | `camera.json` | 탑다운 카메라 (`camera_topdown`) 높이·줌·추적·각도 | CORE-004 |
+| `effects.json` | 효과 엔진 설정(상한 스위치)과 수정 대상 키·단위·상한 | CREW-005 |
 
 ## 공통 규칙
 - 최상위에 `_meta` (table, version, note). 형식이 바뀌면 `version`을 올립니다.
-- ID는 `snake_case`, 접두어: `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`, `camera_`.
+- ID는 `snake_case`, 접두어: `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`, `camera_`, `fxset_`, `fxkey_`.
 - 다른 테이블 참조는 ID 문자열로 합니다 (예: `weapon_id: "wpn_mp40"`). 로더(DATA-002)가 존재 여부를 검사합니다.
 - `"same_as:<id>"` 값은 같은 컬렉션(예: `enemies.json`의 `enemies` 배열)의 다른 항목에서 동일한 경로의 필드를 깊은 복사한다는 뜻입니다. 다른 컬렉션을 대상으로 삼을 수 없습니다.
 - 단위: 거리 m, 속도 m/s, 시간 s, 각도 deg, 질량 kg.
@@ -21,7 +22,7 @@
 
 ## 로드와 조회
 
-`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 6개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
+`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 7개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
 
 ```gdscript
 var tank: Dictionary = DataDB.get_record("tank_tiger_test")
@@ -46,6 +47,7 @@ if DataDB.has_record("wpn_mp40"):
 | `enemies.json` / 1 | `enemies` / `enemy_`, `destructible_props` / `prop_` |
 | `buildings.json` / 1 | `materials` / `mat_`, `buildings` / `bld_`, `underground` / `ug_` |
 | `camera.json` / 1 | `cameras` / `camera_` |
+| `effects.json` / 1 | `effect_settings` / `fxset_`, `effect_keys` / `fxkey_` |
 
 - 루트는 객체, 각 컬렉션은 객체 배열이어야 합니다. 빈 컬렉션도 허용하지만 참조 대상이 사라지면 참조 검증에 실패합니다.
 - `_meta.table`은 파일명과 일치해야 하며 `_meta.version`은 위 지원 버전과 정확히 일치하는 정수, `_meta.note`는 비어 있지 않은 문자열입니다. 자동 버전 마이그레이션은 하지 않습니다.
@@ -116,6 +118,84 @@ if DataDB.has_record("wpn_mp40"):
 - 처리되지 않은 누름 이벤트는 `action_requested(action)`으로 전달합니다. 분대 모드의 숫자키는 `squad_selected(slot)` (1~4), 우클릭은 `squad_move_requested(ground_position)`을 발행합니다. 전차 모드의 우클릭은 `fire_coax`만 전달합니다.
 - `zoom_requested(steps)`는 양수가 확대이며 휠의 소수 스텝도 보존합니다. 일시정지는 항상 처리 가능한 GameState가 `pause` 액션으로 전담합니다.
 - `mouse_ground_position()`은 현재 Viewport 마우스와 활성 Camera3D를 사용해 y=0 교점 또는 null을 반환합니다. 포탑은 `turret_aim` 버튼을 폴링하는 대신 이 좌표를 사용합니다. `GroundProjection.screen_to_ground()`와 `ray_to_ground()`는 노드 없이 테스트할 수 있으며 카메라 없음/평행/역방향 교점은 유효한 이동 명령으로 보내지 않습니다.
+
+## 효과 엔진 (CREW-005)
+
+캐릭터 특성·약점, 장비·아이템 효과를 한 형식으로 처리합니다. 순수 로직은 [`EffectEngine`](../../Game/systems/crew/effect_engine.gd), 오토로드 `Effects`가 DataDB 설정과 이벤트 버스를 연결하고 RUN 상태에서 게임 시간을 흘립니다. 엔진은 난수를 쓰지 않습니다.
+
+### effects.json
+
+| 컬렉션 | 필드 | 뜻 |
+|---|---|---|
+| `effect_settings` (`fxset_default`) | `caps_enabled` bool | 상한 적용 여부. **밸런스 테스트 동안 `false`** (2026-12-12 결정) |
+| | `item_stat_bonus_cap` 0 이상 | 장비(item 출처)로 오르는 능력치 합계 상한 (+15). `caps_enabled`일 때만 |
+| `effect_keys` (`fxkey_<키>`) | `name` | 표시 이름 |
+| | `unit` `pct`/`pts` | `pct`: 퍼센트 숫자(-15 = -15%), 결과 = 기본값 × (1 + 합/100). `pts`: 점수, 결과 = 기본값 + 합 |
+| | `cap_min?`, `cap_max?` 수 | 키별 상한(기획서 표 값). `cap_min <= cap_max` 검사. `caps_enabled`일 때만 합친 값에 적용 |
+
+수정 대상 키: 기획서 표 20개(`fuel_use` … `xp`), 추가로 `damage_taken`, `max_hp`, `inventory_slots`, `morale`, 능력치 8개 `stat_aim`, `stat_driving`, `stat_mechanic`, `stat_scavenge`, `stat_medic`, `stat_strength`, `stat_speech`, `stat_morale`. 새 키가 필요하면 여기와 JSON에 함께 추가합니다.
+
+### 효과 형식
+
+특성·약점·장비는 "출처"(source) 하나가 효과 배열을 가집니다. `Effects.engine.add_source(주인ID, 출처ID, origin, effects)`로 붙이고, 아이템을 잃거나 벗으면 `remove_source`로 뗍니다. `origin`은 `innate`(능력치·특성·약점·기본 소지품, 잃지 않음) 또는 `item`(잃을 수 있음)입니다. 검증에 실패하면 출처 전체를 붙이지 않고 오류 목록을 돌려줍니다. 특성·아이템 데이터 테이블(traits.json 등)은 DATA-003에서 이 형식으로 만듭니다.
+
+| 필드 | 대상 kind | 뜻 |
+|---|---|---|
+| `id` | 전부 | 출처 안에서 유일한 이름 |
+| `kind` | 전부 | `modifier` 수치 보정, `unlock` 행동 해금, `reveal` 정보 공개, `trigger` 조건 발동, `active` 사용형 |
+| `key`, `value` | modifier | 수정 대상 키와 값 (단위는 키의 `unit`) |
+| `subtype?` | modifier, output/grant | 무기 종류·장소 태그 등 세부 대상. 있으면 조회 `subtype`이 같을 때만 적용, 없으면 전부에 적용 |
+| `scope?` | modifier | `self`(기본), `squad`(등록된 모든 주인), `nearby`(조회 `nearby` 목록과 자신). self가 아니면 아우라 |
+| `aura_group` | 아우라 | 같은 그룹 아우라는 절댓값이 가장 큰 1개만 적용 |
+| `action` | unlock | 해금 행동 이름 (`auto_revive`, `silent_open` 등) |
+| `reveal` | reveal | 공개 태그 (`poi_garage` 등) |
+| `on`, `match?` | trigger | 이벤트 종류와 payload 조건. 값 `"$self"`는 효과 주인, `"$other"`는 다른 대상, 배열은 그중 하나 |
+| `output` | trigger, active | `{key, value}`. 엔진은 `effect_fired` 시그널만 내고 반영은 해당 시스템(사기는 CREW-004)이 함 |
+| `grant` | trigger, active | `{key, value, subtype?, duration_s 또는 until}` 시간 제한 보정. 같은 효과가 다시 발동하면 쌓지 않고 새로 고침 |
+| `uses?` | unlock, trigger, active | `{count, per: "run"/"day"}`. `day_passed`에서 하루 횟수, `run_started`에서 전부 초기화 |
+| `when?` | 전부 | `seat`, `location_tags`(하나라도), `states`(전부), `not_states`(하나도 없음), `has_source`, `lacks_source` |
+| `_xxx` | 전부 | 주석 |
+
+예: 대니얼 연비 운전 `{"id": "fuel_road", "kind": "modifier", "key": "fuel_use", "value": -15, "when": {"seat": "crew_role_driver", "location_tags": ["road"]}}`, 매기 노안 `{"id": "aim", "kind": "modifier", "key": "stat_aim", "value": -10, "when": {"lacks_source": "eqp_reading_glasses"}}`, 소피 수면 부족 `{"id": "tired", "kind": "trigger", "on": "day_passed", "match": {"rested": false}, "grant": {"key": "stat_aim", "value": -10, "until": "rested"}}`.
+
+### 조회
+
+- 주인의 상황은 `add_owner` / `set_context(주인, {seat, location_tags, states})`로 저장합니다. 조회 `ctx`는 이번 계산에만 덮어씁니다 (`subtype`, `nearby` 포함).
+- `breakdown(주인, 키, ctx)` → `{innate, item, aura, timed, raw, total, capped}`. 화면에서 고유·아이템 보정을 따로 표시할 때 씁니다. `modifier()`는 `total`, `apply(주인, 키, 기본값, ctx)`는 단위에 맞춰 적용한 값입니다.
+- 같은 키는 더합니다. 아우라는 그룹별 최댓값 1개. 아우라 조건은 아우라를 내는 주인의 상황으로 판단합니다(클로이가 전차장일 때).
+- 상한(`caps_enabled`)이 켜지면: 능력치 키(`stat_*`)의 item 합을 `item_stat_bonus_cap`으로 자른 뒤, 총합을 키의 `cap_min`/`cap_max`로 자릅니다. `raw`는 자르기 전 값입니다.
+- `has_unlock` / `consume_unlock` / `unlocks`, `reveals()`, `activate(주인, 출처, 효과ID)`, `uses_left`.
+- 시그널: `effect_fired(owner_id, source_id, effect_id, output, event_payload)`, `modifiers_changed(owner_id)`.
+
+## 이벤트 버스 (CORE-008)
+
+순수 로직은 [`GameEventBus`](../../Game/systems/core/game_event_bus.gd), 오토로드 `Events`가 감쌉니다. `GameState`의 런 시작·종료를 `run_started` / `run_ended`로 다시 알립니다.
+
+```gdscript
+Events.emit_event(&"crew_died", {"crew_id": "crew_maggie_hollis"})
+Events.subscribe(&"day_passed", func(type: StringName, payload: Dictionary) -> void: pass)
+Events.register_type(&"fuel_empty", ["tank_id"])   # 다른 시스템이 새 종류 추가
+```
+
+- 등록된 종류만 보낼 수 있고 필수 payload 키가 빠지면 `false`(아무에게도 전달 안 함). `subscribe(&"*", ...)`는 전부 받습니다.
+- 구독자가 처리 중에 보낸 이벤트는 현재 이벤트의 모든 구독자가 끝난 뒤 순서대로 전달합니다. payload는 읽기 전용 사본입니다.
+
+| 종류 | 필수 키 |
+|---|---|
+| `run_started` / `run_ended` | `seed` / `result` |
+| `day_passed` | `day`, `rested`(그날 휴식 여부) |
+| `rested` | `crew_ids` |
+| `crew_downed`, `crew_revived`, `crew_died`, `squad_separated`, `squad_rejoined` | `crew_id` |
+| `npc_died` | `npc_id` |
+| `horde_spotted` | `size` |
+| `looted` | `crew_id`, `target` |
+| `survivor_attacked` | `crew_id`, `npc_id` |
+| `zone_changed` | `from_zone`, `to_zone`, `toward_goal` |
+| `item_gained`, `item_lost`, `item_used` | `crew_id`, `item_id` |
+| `seat_changed` | `crew_id`, `seat` |
+| `food_eaten` | `crew_id`, `item_id`, `food_kind` |
+
+테스트: `test_game_event_bus.gd`(전달·거부·큐 순서·읽기 전용·해지), `test_effect_engine.gd`(합산, 상한 켜기/끄기, 고유/아이템 구분과 장비 능력치 상한, 좌석·장소 조건, subtype, 아우라 최댓값, 출처 없음 약점, 트리거 output·grant·until, 시간 만료, 하루/런 횟수, 공개·해금, 검증), `test_data_db.gd`(effects.json 단위·상한 순서·스위치 필수).
 
 ## same_as
 

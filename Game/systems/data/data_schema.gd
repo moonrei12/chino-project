@@ -4,7 +4,7 @@ extends RefCounted
 
 const VERSIONS: Dictionary = {
 	"tanks": 3, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
-	"camera": 1,
+	"camera": 1, "effects": 1,
 }
 const COLLECTIONS: Dictionary = {
 	"tanks": {"tanks": "tank_"},
@@ -13,6 +13,7 @@ const COLLECTIONS: Dictionary = {
 	"enemies": {"enemies": "enemy_", "destructible_props": "prop_"},
 	"buildings": {"materials": "mat_", "buildings": "bld_", "underground": "ug_"},
 	"camera": {"cameras": "camera_"},
+	"effects": {"effect_settings": "fxset_", "effect_keys": "fxkey_"},
 }
 
 
@@ -62,6 +63,8 @@ static func record_shape(collection: String) -> Dictionary:
 		"destructible_props": {"id": "string", "name": "string", "hp": "positive", "mass_kg": "positive", "pieces": "positive_int", "crushable": "bool", "on_destroyed?": {"explode": "bool", "radius_m": "nonnegative", "damage": "nonnegative", "impulse": "nonnegative", "fire_light": "bool"}},
 		"materials": {"id": "string", "hp_per_m2": "positive", "debris": "string"},
 		"buildings": {"id": "string", "name": "string", "footprint_m": "footprint", "floors": "floors", "wall_material": "ref:materials", "support_columns": "nonnegative_int", "enterable": "bool", "basement_access?": "string"},
+		"effect_settings": {"id": "string", "caps_enabled": "bool", "item_stat_bonus_cap": "nonnegative"},
+		"effect_keys": {"id": "string", "name": "string", "unit": "effect_unit", "cap_min?": "number", "cap_max?": "number"},
 		"underground": {"id": "string", "name": "string", "floor": "int", "access": ["string"], "tank_passable": "bool"},
 	}
 	return shapes[collection]
@@ -116,6 +119,7 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 					validate(value[i], "positive" if shape == "positive_vector3" else "number", "%s[%d]" % [path, i], ids, errors)
 		"camera_pitch": valid = numeric and value > 0 and value < 90
 		"camera_fov": valid = numeric and value >= 1 and value <= 179
+		"effect_unit": valid = value is String and value in ["pct", "pts"]
 		"weapon_type": valid = value is String and value in ["cannon", "mg", "smg", "rifle", "pistol"]
 		"footprint":
 			valid = value is Array and value.size() == 2
