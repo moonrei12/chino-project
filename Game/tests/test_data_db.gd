@@ -42,6 +42,8 @@ func test_shipped_data_and_lookup() -> void:
 	var catalog := DataCatalog.new()
 	assert_true(catalog.load_sources(_sources(_documents())), str(catalog.get_errors()))
 	assert_true(catalog.has_record("tank_tiger_test"))
+	assert_true(catalog.has_record("camera_topdown"))
+	assert_eq(catalog.get_records("cameras").size(), 1)
 	assert_eq(catalog.get_records("crew").size(), 4)
 	assert_eq(catalog.get_records("roles").size(), 4)
 	assert_eq(catalog.get_records("ammo").size(), 2)
@@ -74,12 +76,36 @@ func test_invalid_json_reports_file_and_line() -> void:
 
 
 func test_missing_file_and_unknown_file() -> void:
+	for table: String in ["tanks", "crew", "weapons", "enemies", "buildings", "camera"]:
+		var missing: Dictionary = _documents()
+		missing.erase(table)
+		_assert_rejected(missing, table + ".json: missing required file")
 	var documents: Dictionary = _documents()
-	documents.erase("weapons")
-	_assert_rejected(documents, "weapons.json: missing required file")
-	documents = _documents()
 	documents["typo"] = {}
 	_assert_rejected(documents, "typo.json: unknown data file")
+
+
+func test_camera_required_fields_and_ranges() -> void:
+	for field: String in ["default_height_m", "min_height_m", "max_height_m", "zoom_step_m", "follow_speed", "pitch_deg", "fov_deg"]:
+		var documents: Dictionary = _documents()
+		documents["camera"]["cameras"][0].erase(field)
+		_assert_rejected(documents, field + ": missing required field")
+		documents = _documents()
+		documents["camera"]["cameras"][0][field] = 0
+		_assert_rejected(documents, field + ": expected")
+	for values: Array in [[40, 10, 22], [10, 40, 5], [10, 40, 50]]:
+		var documents: Dictionary = _documents()
+		var camera: Dictionary = documents["camera"]["cameras"][0]
+		camera["min_height_m"] = values[0]
+		camera["max_height_m"] = values[1]
+		camera["default_height_m"] = values[2]
+		_assert_rejected(documents, "expected min_height_m <= default_height_m <= max_height_m")
+	var documents: Dictionary = _documents()
+	documents["camera"]["cameras"][0]["pitch_deg"] = 90
+	_assert_rejected(documents, "pitch_deg: expected camera_pitch")
+	documents = _documents()
+	documents["camera"]["cameras"][0]["fov_deg"] = 180
+	_assert_rejected(documents, "fov_deg: expected camera_fov")
 
 
 func test_root_metadata_and_version() -> void:

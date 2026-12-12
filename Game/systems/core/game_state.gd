@@ -56,8 +56,8 @@ func toggle_pause() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		toggle_pause()
+	if event.is_action_pressed("pause") and toggle_pause():
+		get_viewport().set_input_as_handled()
 
 
 func _on_machine_state_changed(from: GameStateMachine.State, to: GameStateMachine.State) -> void:
