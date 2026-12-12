@@ -206,6 +206,11 @@ func _validate_constraints(record: Dictionary, collection: String, path: String)
 		for field: String in required:
 			if not record.has(field):
 				_errors.append(path + "." + field + ": required for weapon type")
+	if collection == "effect_keys":
+		var cap_low: Variant = record.get("cap_min")
+		var cap_high: Variant = record.get("cap_max")
+		if (cap_low is int or cap_low is float) and (cap_high is int or cap_high is float) and cap_low > cap_high:
+			_errors.append(path + ": cap_min exceeds cap_max")
 	if collection == "tanks" and record.get("turret") is Dictionary:
 		var turret: Dictionary = record["turret"]
 		var low: Variant = turret.get("elevation_min")

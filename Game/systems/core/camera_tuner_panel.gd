@@ -1,4 +1,4 @@
-## CORE-009: 파일 I/O와 GUI 어댑터. 편집/검증 규칙은 CameraTunerModel에 둔다.
+## CORE-010: 파일 I/O와 GUI 어댑터. 편집/검증 규칙은 CameraTunerModel에 둔다.
 extends CanvasLayer
 
 @export var camera: Camera3D

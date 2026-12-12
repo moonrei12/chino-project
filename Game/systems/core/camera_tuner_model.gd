@@ -1,4 +1,4 @@
-## CORE-009: UI 표시 규칙과 문서 변환/검증. 파일 I/O와 노드는 사용하지 않는다.
+## CORE-010: UI 표시 규칙과 문서 변환/검증. 파일 I/O와 노드는 사용하지 않는다.
 class_name CameraTunerModel
 extends RefCounted
 

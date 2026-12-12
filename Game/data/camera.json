@@ -2,7 +2,7 @@
   "_meta": {
     "table": "camera",
     "version": 3,
-    "note": "CORE-008 PC quarter-view action camera tuning (pitch 45, yaw 45)"
+    "note": "CORE-009 PC quarter-view action camera tuning (pitch 45, yaw 45)"
   },
   "cameras": [
     {

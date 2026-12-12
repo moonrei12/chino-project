@@ -56,3 +56,5 @@
 | `GameState` | `systems/core/game_state.gd` | 런 시작/종료, 일시정지, 상태 시그널 |
 | `DataDB` | `systems/data/data_db.gd` | JSON 로드·스키마/참조 검증, ID 조회, 디버그 창 복귀 시 핫 리로드 |
 | `InputRouter` | `systems/core/input_router.gd` | PC 입력 어댑터. 전차 조종 ↔ 분대 지휘 모드(`mode()`, `mode_changed`), 마우스→지면 좌표(`mouse_ground_position()`), 줌·분대 명령 시그널 |
+| `Events` | `systems/core/game_events.gd` | 게임 이벤트 버스(CORE-008). `Events.emit_event(&"crew_died", {...})`, `Events.subscribe(type, callback)` |
+| `Effects` | `systems/crew/effect_service.gd` | 효과 엔진(CREW-005). `Effects.engine.add_source()`, `breakdown()`, `apply()`. 상한은 `effects.json`의 `caps_enabled` |

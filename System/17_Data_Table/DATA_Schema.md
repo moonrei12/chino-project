@@ -9,11 +9,12 @@
 | `weapons.json` | 전차·보병 무기, 포탄(폭발 반경/충격량 포함) | TANK-003, COMBAT-* |
 | `enemies.json` | 좀비 2종(부위별 체력, 절단 효과, 깔림 폭발), 파괴 가능한 소품 | AI-*, COMBAT-002/003, DEST-002 |
 | `buildings.json` | 재질, 건물(층 목록, 지지 기둥 수), 지하 구역 | MAP-003, DEST-003, WORLD-001 |
-| `camera.json` | 탑다운 카메라 (`camera_topdown`) 높이·줌·추적·각도·시야 앞당김·흔들림 | CORE-004, CORE-008 |
+| `camera.json` | 탑다운 카메라 (`camera_topdown`) 높이·줌·추적·각도·시야 앞당김·흔들림 | CORE-004, CORE-009 |
+| `effects.json` | 효과 엔진 설정(상한 스위치)과 수정 대상 키·단위·상한 | CREW-005 |
 
 ## 공통 규칙
 - 최상위에 `_meta` (table, version, note). 형식이 바뀌면 `version`을 올립니다.
-- ID는 `snake_case`, 접두어: `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`, `camera_`.
+- ID는 `snake_case`, 접두어: `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`, `camera_`, `fxset_`, `fxkey_`.
 - 다른 테이블 참조는 ID 문자열로 합니다 (예: `weapon_id: "wpn_mp40"`). 로더(DATA-002)가 존재 여부를 검사합니다.
 - `"same_as:<id>"` 값은 같은 컬렉션(예: `enemies.json`의 `enemies` 배열)의 다른 항목에서 동일한 경로의 필드를 깊은 복사한다는 뜻입니다. 다른 컬렉션을 대상으로 삼을 수 없습니다.
 - 단위: 거리 m, 속도 m/s, 시간 s, 각도 deg, 질량 kg.
@@ -21,7 +22,7 @@
 
 ## 로드와 조회
 
-`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 6개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
+`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 7개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
 
 ```gdscript
 var tank: Dictionary = DataDB.get_record("tank_tiger_test")
@@ -46,6 +47,7 @@ if DataDB.has_record("wpn_mp40"):
 | `enemies.json` / 1 | `enemies` / `enemy_`, `destructible_props` / `prop_` |
 | `buildings.json` / 1 | `materials` / `mat_`, `buildings` / `bld_`, `underground` / `ug_` |
 | `camera.json` / 3 | `cameras` / `camera_` |
+| `effects.json` / 1 | `effect_settings` / `fxset_`, `effect_keys` / `fxkey_` |
 
 - 루트는 객체, 각 컬렉션은 객체 배열이어야 합니다. 빈 컬렉션도 허용하지만 참조 대상이 사라지면 참조 검증에 실패합니다.
 - `_meta.table`은 파일명과 일치해야 하며 `_meta.version`은 위 지원 버전과 정확히 일치하는 정수, `_meta.note`는 비어 있지 않은 문자열입니다. 자동 버전 마이그레이션은 하지 않습니다.
@@ -229,11 +231,11 @@ TANK-001의 `TankDriveModel`과 단위 테스트는 기존 조작감의 비교 �
 
 `Suspension` 노드는 바퀴의 휴지 위치를 캐시하고 `position.y`에 압축량을 더합니다. 차체와 포탑은 물리 자세를 그대로 따릅니다. 이전 시각 모델과 그 단위 테스트는 보존합니다. `visual_response`, `accel_pitch_deg_per_mps2`, `lateral_roll_deg_per_mps2`, `max_pitch_deg`, `max_roll_deg`, `recoil_pitch_kick_dps`는 TANK-009 이후 미사용(참조용)입니다.
 
-## 카메라와 PC 입력 (CORE-003, CORE-004, CORE-008)
+## 카메라와 PC 입력 (CORE-003, CORE-004, CORE-009)
 
 `camera.json`의 `cameras` 배열에는 메인 씬이 사용하는 `camera_topdown` 레코드가 있습니다. 아래 필드는 모두 필수이며 숫자는 유한값이어야 합니다.
 
-CORE-009의 F2 카메라 조정 패널은 변경값을 즉시 미리보기하며, 저장 시 `camera_topdown`의 편집 대상 필드만 갱신합니다. 다른 필드·레코드·`_meta`와 키 순서는 보존하고 탭 들여쓰기로 직렬화합니다. 쓰기 전에 다른 데이터 파일과 함께 `DataCatalog`로 스키마·참조·카메라 제약을 검증하며, 실패하면 파일을 쓰지 않고 빨간 오류를 표시합니다. 성공한 저장은 `DataDB.reload()`까지 확인합니다. `되돌리기`는 파일값, `기본값`은 게임 시작 시 DataDB 값으로 복구하며, 테스트는 주입한 임시 저장 경로를 사용합니다. 패널에서 시작한 마우스 누름은 놓을 때까지 사격 폴링을 차단하며, 패널 위 조준·휠 줌·분대 명령도 차단합니다. WASD와 F2는 계속 사용할 수 있습니다.
+CORE-010의 F2 카메라 조정 패널은 변경값을 즉시 미리보기하며, 저장 시 `camera_topdown`의 편집 대상 필드만 갱신합니다. 다른 필드·레코드·`_meta`와 키 순서는 보존하고 탭 들여쓰기로 직렬화합니다. 쓰기 전에 다른 데이터 파일과 함께 `DataCatalog`로 스키마·참조·카메라 제약을 검증하며, 실패하면 파일을 쓰지 않고 빨간 오류를 표시합니다. 성공한 저장은 `DataDB.reload()`까지 확인합니다. `되돌리기`는 파일값, `기본값`은 게임 시작 시 DataDB 값으로 복구하며, 테스트는 주입한 임시 저장 경로를 사용합니다. 패널에서 시작한 마우스 누름은 놓을 때까지 사격 폴링을 차단하며, 패널 위 조준·휠 줌·분대 명령도 차단합니다. WASD와 F2는 계속 사용할 수 있습니다.
 
 | 필드 | 단위 / 제약 | 용도 |
 |---|---|---|
@@ -274,6 +276,84 @@ DataDB의 `data_reloaded` 시 현재 줌을 보존하면서 새 범위로 제한
 - `zoom_requested(steps)`는 양수가 확대이며 휠의 소수 스텝도 보존합니다. 일시정지는 항상 처리 가능한 GameState가 `pause` 액션으로 전담합니다.
 - `mouse_ground_position()`은 현재 Viewport 마우스와 활성 Camera3D를 사용해 y=0 교점 또는 null을 반환합니다. 포탑은 `turret_aim` 버튼을 폴링하는 대신 이 좌표를 사용합니다. `GroundProjection.screen_to_ground()`와 `ray_to_ground()`는 노드 없이 테스트할 수 있으며 카메라 없음/평행/역방향 교점은 유효한 이동 명령으로 보내지 않습니다.
 
+## 효과 엔진 (CREW-005)
+
+캐릭터 특성·약점, 장비·아이템 효과를 한 형식으로 처리합니다. 순수 로직은 [`EffectEngine`](../../Game/systems/crew/effect_engine.gd), 오토로드 `Effects`가 DataDB 설정과 이벤트 버스를 연결하고 RUN 상태에서 게임 시간을 흘립니다. 엔진은 난수를 쓰지 않습니다.
+
+### effects.json
+
+| 컬렉션 | 필드 | 뜻 |
+|---|---|---|
+| `effect_settings` (`fxset_default`) | `caps_enabled` bool | 상한 적용 여부. **밸런스 테스트 동안 `false`** (2026-12-12 결정) |
+| | `item_stat_bonus_cap` 0 이상 | 장비(item 출처)로 오르는 능력치 합계 상한 (+15). `caps_enabled`일 때만 |
+| `effect_keys` (`fxkey_<키>`) | `name` | 표시 이름 |
+| | `unit` `pct`/`pts` | `pct`: 퍼센트 숫자(-15 = -15%), 결과 = 기본값 × (1 + 합/100). `pts`: 점수, 결과 = 기본값 + 합 |
+| | `cap_min?`, `cap_max?` 수 | 키별 상한(기획서 표 값). `cap_min <= cap_max` 검사. `caps_enabled`일 때만 합친 값에 적용 |
+
+수정 대상 키: 기획서 표 20개(`fuel_use` … `xp`), 추가로 `damage_taken`, `max_hp`, `inventory_slots`, `morale`, 능력치 8개 `stat_aim`, `stat_driving`, `stat_mechanic`, `stat_scavenge`, `stat_medic`, `stat_strength`, `stat_speech`, `stat_morale`. 새 키가 필요하면 여기와 JSON에 함께 추가합니다.
+
+### 효과 형식
+
+특성·약점·장비는 "출처"(source) 하나가 효과 배열을 가집니다. `Effects.engine.add_source(주인ID, 출처ID, origin, effects)`로 붙이고, 아이템을 잃거나 벗으면 `remove_source`로 뗍니다. `origin`은 `innate`(능력치·특성·약점·기본 소지품, 잃지 않음) 또는 `item`(잃을 수 있음)입니다. 검증에 실패하면 출처 전체를 붙이지 않고 오류 목록을 돌려줍니다. 특성·아이템 데이터 테이블(traits.json 등)은 DATA-003에서 이 형식으로 만듭니다.
+
+| 필드 | 대상 kind | 뜻 |
+|---|---|---|
+| `id` | 전부 | 출처 안에서 유일한 이름 |
+| `kind` | 전부 | `modifier` 수치 보정, `unlock` 행동 해금, `reveal` 정보 공개, `trigger` 조건 발동, `active` 사용형 |
+| `key`, `value` | modifier | 수정 대상 키와 값 (단위는 키의 `unit`) |
+| `subtype?` | modifier, output/grant | 무기 종류·장소 태그 등 세부 대상. 있으면 조회 `subtype`이 같을 때만 적용, 없으면 전부에 적용 |
+| `scope?` | modifier | `self`(기본), `squad`(등록된 모든 주인), `nearby`(조회 `nearby` 목록과 자신). self가 아니면 아우라 |
+| `aura_group` | 아우라 | 같은 그룹 아우라는 절댓값이 가장 큰 1개만 적용 |
+| `action` | unlock | 해금 행동 이름 (`auto_revive`, `silent_open` 등) |
+| `reveal` | reveal | 공개 태그 (`poi_garage` 등) |
+| `on`, `match?` | trigger | 이벤트 종류와 payload 조건. 값 `"$self"`는 효과 주인, `"$other"`는 다른 대상, 배열은 그중 하나 |
+| `output` | trigger, active | `{key, value}`. 엔진은 `effect_fired` 시그널만 내고 반영은 해당 시스템(사기는 CREW-004)이 함 |
+| `grant` | trigger, active | `{key, value, subtype?, duration_s 또는 until}` 시간 제한 보정. 같은 효과가 다시 발동하면 쌓지 않고 새로 고침 |
+| `uses?` | unlock, trigger, active | `{count, per: "run"/"day"}`. `day_passed`에서 하루 횟수, `run_started`에서 전부 초기화 |
+| `when?` | 전부 | `seat`, `location_tags`(하나라도), `states`(전부), `not_states`(하나도 없음), `has_source`, `lacks_source` |
+| `_xxx` | 전부 | 주석 |
+
+예: 대니얼 연비 운전 `{"id": "fuel_road", "kind": "modifier", "key": "fuel_use", "value": -15, "when": {"seat": "crew_role_driver", "location_tags": ["road"]}}`, 매기 노안 `{"id": "aim", "kind": "modifier", "key": "stat_aim", "value": -10, "when": {"lacks_source": "eqp_reading_glasses"}}`, 소피 수면 부족 `{"id": "tired", "kind": "trigger", "on": "day_passed", "match": {"rested": false}, "grant": {"key": "stat_aim", "value": -10, "until": "rested"}}`.
+
+### 조회
+
+- 주인의 상황은 `add_owner` / `set_context(주인, {seat, location_tags, states})`로 저장합니다. 조회 `ctx`는 이번 계산에만 덮어씁니다 (`subtype`, `nearby` 포함).
+- `breakdown(주인, 키, ctx)` → `{innate, item, aura, timed, raw, total, capped}`. 화면에서 고유·아이템 보정을 따로 표시할 때 씁니다. `modifier()`는 `total`, `apply(주인, 키, 기본값, ctx)`는 단위에 맞춰 적용한 값입니다.
+- 같은 키는 더합니다. 아우라는 그룹별 최댓값 1개. 아우라 조건은 아우라를 내는 주인의 상황으로 판단합니다(클로이가 전차장일 때).
+- 상한(`caps_enabled`)이 켜지면: 능력치 키(`stat_*`)의 item 합을 `item_stat_bonus_cap`으로 자른 뒤, 총합을 키의 `cap_min`/`cap_max`로 자릅니다. `raw`는 자르기 전 값입니다.
+- `has_unlock` / `consume_unlock` / `unlocks`, `reveals()`, `activate(주인, 출처, 효과ID)`, `uses_left`.
+- 시그널: `effect_fired(owner_id, source_id, effect_id, output, event_payload)`, `modifiers_changed(owner_id)`.
+
+## 이벤트 버스 (CORE-008)
+
+순수 로직은 [`GameEventBus`](../../Game/systems/core/game_event_bus.gd), 오토로드 `Events`가 감쌉니다. `GameState`의 런 시작·종료를 `run_started` / `run_ended`로 다시 알립니다.
+
+```gdscript
+Events.emit_event(&"crew_died", {"crew_id": "crew_maggie_hollis"})
+Events.subscribe(&"day_passed", func(type: StringName, payload: Dictionary) -> void: pass)
+Events.register_type(&"fuel_empty", ["tank_id"])   # 다른 시스템이 새 종류 추가
+```
+
+- 등록된 종류만 보낼 수 있고 필수 payload 키가 빠지면 `false`(아무에게도 전달 안 함). `subscribe(&"*", ...)`는 전부 받습니다.
+- 구독자가 처리 중에 보낸 이벤트는 현재 이벤트의 모든 구독자가 끝난 뒤 순서대로 전달합니다. payload는 읽기 전용 사본입니다.
+
+| 종류 | 필수 키 |
+|---|---|
+| `run_started` / `run_ended` | `seed` / `result` |
+| `day_passed` | `day`, `rested`(그날 휴식 여부) |
+| `rested` | `crew_ids` |
+| `crew_downed`, `crew_revived`, `crew_died`, `squad_separated`, `squad_rejoined` | `crew_id` |
+| `npc_died` | `npc_id` |
+| `horde_spotted` | `size` |
+| `looted` | `crew_id`, `target` |
+| `survivor_attacked` | `crew_id`, `npc_id` |
+| `zone_changed` | `from_zone`, `to_zone`, `toward_goal` |
+| `item_gained`, `item_lost`, `item_used` | `crew_id`, `item_id` |
+| `seat_changed` | `crew_id`, `seat` |
+| `food_eaten` | `crew_id`, `item_id`, `food_kind` |
+
+테스트: `test_game_event_bus.gd`(전달·거부·큐 순서·읽기 전용·해지), `test_effect_engine.gd`(합산, 상한 켜기/끄기, 고유/아이템 구분과 장비 능력치 상한, 좌석·장소 조건, subtype, 아우라 최댓값, 출처 없음 약점, 트리거 output·grant·until, 시간 만료, 하루/런 횟수, 공개·해금, 검증), `test_data_db.gd`(effects.json 단위·상한 순서·스위치 필수).
+
 ## same_as
 
 `enemy_zombie_runner.limbs = "same_as:enemy_zombie_walker"`는 워커의 `limbs` 전체를 복사합니다. 중첩 필드에도 쓸 수 있습니다. 예를 들어 `attack.damage`의 마커는 대상의 `attack.damage`, `limbs[0].hp`의 마커는 대상의 `limbs[0].hp`를 복사합니다. 배열의 원소 대응은 인덱스 기준입니다.
@@ -301,7 +381,7 @@ godot --headless --path Game --script res://tests/run_tests.gd
 
 Godot 4.8 헤드리스로 전체 53개 테스트 통과(2026-12-12, TANK-001 포함). `test_autoload_failure_signal_and_recovery`의 `crew.json: missing required file` 오류 로그는 의도된 것입니다.
 
-CORE-008 검증(2026-12-12): Godot 4.8 임포트 종료 코드 0, 전체 60개 단위 테스트 통과, 입력/카메라/기동 스모크 0 failures. 카메라 테스트는 70도 오프셋·14~32m 줌·앞당김 데드존/비례/합산 한계/null 복귀·30/60/144 FPS 분할·trauma 누적/감쇠/결정성/제곱 진폭·focus 보존을 검사합니다. 스모크에는 CharacterBody3D 속도/Node3D 위치 차분, delta=0 줌, 선택적 발사 신호와 대상/Weapons 교체 검증을 추가했습니다. 실행 환경의 인증서 저장소/로그 파일 접근 오류는 있었으나 테스트 실패는 없었습니다. 마우스 앞당김의 실제 화면 체감은 헤드리스 검증 범위에 포함되지 않습니다.
+CORE-009(액션 카메라) 검증(2026-12-12): Godot 4.8 임포트 종료 코드 0, 전체 60개 단위 테스트 통과, 입력/카메라/기동 스모크 0 failures. 카메라 테스트는 70도 오프셋·14~32m 줌·앞당김 데드존/비례/합산 한계/null 복귀·30/60/144 FPS 분할·trauma 누적/감쇠/결정성/제곱 진폭·focus 보존을 검사합니다. 스모크에는 CharacterBody3D 속도/Node3D 위치 차분, delta=0 줌, 선택적 발사 신호와 대상/Weapons 교체 검증을 추가했습니다. 실행 환경의 인증서 저장소/로그 파일 접근 오류는 있었으나 테스트 실패는 없었습니다. 마우스 앞당김의 실제 화면 체감은 헤드리스 검증 범위에 포함되지 않습니다.
 
 입력 모드·액션 매핑은 `test_input_mode.gd`, 화면/광선의 지면 투영은 `test_ground_projection.gd`, 카메라 줌 한계·30/60/144 FPS 추적·고정 각도·재설정은 `test_topdown_camera.gd`에서 검증합니다. 실제 메인 씬과 오토로드의 연결은 다음 별도 스모크 테스트로 확인합니다 (Tab/키 반복, 우클릭 모드 분리, 휠 줌, Esc 일시정지·복귀, 새 런 모드 초기화, Camera3D와 순수 투영 결과 비교). TANK-001에서는 충돌 박스·모델·전조등 연결, 실제 D/W/S 입력의 제자리 선회·로컬 전진·제동 후 후진·마찰 정지, DataDB 리로드 시 충돌 박스 교체와 속도 보존, Jolt 벽 충돌과 후진 이탈까지 확장했습니다. 2026-12-12 실행 결과는 0 failures입니다:
 

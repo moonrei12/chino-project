@@ -1,4 +1,4 @@
-## CORE-004/008: 카메라 순수 로직. DataDB에서 검증한 설정을 주입한다.
+## CORE-004/009: 카메라 순수 로직. DataDB에서 검증한 설정을 주입한다.
 class_name TopdownCameraModel
 extends RefCounted
 

@@ -615,3 +615,19 @@ func test_autoload_failure_signal_and_recovery() -> void:
 	assert_true(db.reload_if_changed())
 	assert_true(db.get_errors().is_empty())
 	db.free()
+
+
+func test_effect_tables_validate_units_and_cap_order() -> void:
+	var catalog := DataCatalog.new()
+	assert_true(catalog.load_sources(_sources(_documents())), str(catalog.get_errors()))
+	assert_eq(catalog.get_record("fxset_default")["caps_enabled"], false)
+	assert_eq(catalog.get_record("fxkey_move")["cap_min"], -20)
+	var documents: Dictionary = _documents()
+	documents["effects"]["effect_keys"][0]["unit"] = "percent"
+	_assert_rejected(documents, "unit: expected effect_unit")
+	documents = _documents()
+	documents["effects"]["effect_keys"][0]["cap_max"] = -30
+	_assert_rejected(documents, "cap_min exceeds cap_max")
+	documents = _documents()
+	documents["effects"]["effect_settings"][0].erase("caps_enabled")
+	_assert_rejected(documents, "caps_enabled: missing required field")

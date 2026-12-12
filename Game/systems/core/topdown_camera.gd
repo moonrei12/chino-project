@@ -1,4 +1,4 @@
-## CORE-004/008: 카메라 노드 어댑터. 층별 가림 처리는 WORLD-001에서 구현한다.
+## CORE-004/009: 카메라 노드 어댑터. 층별 가림 처리는 WORLD-001에서 구현한다.
 extends Camera3D
 
 @export var target: Node3D
