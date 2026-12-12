@@ -4,6 +4,10 @@ extends SceneTree
 var _checks := TestCase.new()
 
 
+class TestWeapons extends Node:
+	signal main_fired(ammo_id: StringName, muzzle_position: Vector3)
+
+
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -108,10 +112,72 @@ func _run() -> void:
 	_checks.assert_eq(router.tank_movement(), Vector2(0, 1))
 	_key(KEY_W, false)
 	await _check_tank_motion(tiger, db)
+	_check_action_camera(camera, config)
 	for failure: String in _checks.failures:
 		printerr("FAIL runtime input/camera: " + failure)
 	print("Runtime input/camera smoke: %d failures" % _checks.failures.size())
 	quit(0 if _checks.failures.is_empty() else 1)
+
+
+func _check_action_camera(camera: Camera3D, config: Dictionary) -> void:
+	camera.set_process(false)
+	var original_target: Node3D = camera.target
+	var body := CharacterBody3D.new()
+	current_scene.add_child(body)
+	var weapons := TestWeapons.new()
+	weapons.name = "Weapons"
+	body.add_child(weapons)
+	camera.target = body
+	camera._update_camera(0.0)
+	_checks.assert_eq(camera._model.look_ahead, Vector3.ZERO, "new target resets look-ahead")
+	body.velocity = Vector3(10, 0, 0)
+	camera._update_camera(0.1)
+	var expected: float = 10.0 * config["look_ahead_velocity_factor"] * (1.0 - exp(-config["look_ahead_speed"] * 0.1))
+	_checks.assert_true(camera._model.look_ahead.is_equal_approx(Vector3.RIGHT * expected), "CharacterBody3D velocity")
+	# 인수가 있는 신호도 느슨하게 연결하며, 갱신/리로드로 중복 연결하지 않는다.
+	camera._reload_config()
+	weapons.main_fired.emit(&"ammo_test", Vector3.ZERO)
+	_checks.assert_true(is_equal_approx(camera._model.trauma, config["fire_shake_strength"]), "main_fired shakes once")
+	var focus_before: Vector3 = camera._focus
+	camera._update_camera(0.0)
+	_checks.assert_eq(camera._focus, focus_before, "render shake does not alter focus")
+	_checks.assert_true(not camera._model.shake_offset().is_zero_approx())
+	_checks.assert_true(camera.global_position.is_equal_approx(camera._focus + camera._model.look_ahead + camera._model.offset() + camera._model.shake_offset()))
+	_checks.assert_true(is_zero_approx(camera.global_rotation.y), "yaw remains fixed")
+	_checks.assert_eq(camera.cutaway_height, INF)
+	# 일반 Node3D는 위치 차분. 중간 delta=0 줌 갱신이 차분을 삼키지 않는다.
+	var plain := Node3D.new()
+	current_scene.add_child(plain)
+	camera.target = plain
+	camera._update_camera(0.0)
+	camera._model.step(Vector3.ZERO, Vector3.ZERO, null, Vector3.ZERO, 10.0)
+	weapons.main_fired.emit(&"ammo_test", Vector3.ZERO)
+	_checks.assert_eq(camera._model.trauma, 0.0, "old target weapons disconnected")
+	plain.position.x += 1.0
+	camera._on_zoom_requested(1.0)
+	camera._on_zoom_requested(-1.0)
+	camera._update_camera(0.1)
+	_checks.assert_true(camera._model.look_ahead.is_equal_approx(Vector3.RIGHT * expected), "position difference fallback survives zoom")
+	var no_signal := Node.new()
+	no_signal.name = "Weapons"
+	plain.add_child(no_signal)
+	camera._update_camera(0.0)
+	_checks.assert_eq(camera._model.trauma, 0.0, "Weapons without main_fired is optional")
+	no_signal.free()
+	var late_weapons := TestWeapons.new()
+	late_weapons.name = "Weapons"
+	plain.add_child(late_weapons)
+	camera._update_camera(0.0)
+	late_weapons.main_fired.emit(&"ammo_test", Vector3.ZERO)
+	_checks.assert_true(is_equal_approx(camera._model.trauma, config["fire_shake_strength"]), "late Weapons connects")
+	late_weapons.free()
+	camera._update_camera(0.0)
+	plain.free()
+	camera._update_camera(0.1)
+	camera.target = original_target
+	camera._update_camera(0.0)
+	camera.set_process(true)
+	body.free()
 
 
 func _physics_ticks(count: int) -> void:
