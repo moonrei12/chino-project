@@ -46,6 +46,7 @@
 - 처음 받았거나 에셋이 바뀌면: `godot --headless --path Game --import`
 - 테스트: `godot --headless --path Game --script res://tests/run_tests.gd` (종료 코드 0이면 통과)
   - 새 테스트는 `Game/tests/test_*.gd`에 `extends TestCase`로 만들고 `test_`로 시작하는 함수를 씁니다.
+  - 실제 입력 이벤트 경로 확인: `godot --headless --path Game --script res://tests/smoke_input_camera.gd` (0 failures면 통과)
 - PR 전에 테스트를 돌리고 결과를 PR 본문에 적습니다.
 
 ## 오토로드 (전역)
@@ -54,3 +55,4 @@
 | `Rng` | `systems/core/rng_service.gd` | 시드 난수. `Rng.stream("map")`처럼 시스템별 스트림 사용 |
 | `GameState` | `systems/core/game_state.gd` | 런 시작/종료, 일시정지, 상태 시그널 |
 | `DataDB` | `systems/data/data_db.gd` | JSON 로드·스키마/참조 검증, ID 조회, 디버그 창 복귀 시 핫 리로드 |
+| `InputRouter` | `systems/core/input_router.gd` | PC 입력 어댑터. 전차 조종 ↔ 분대 지휘 모드(`mode()`, `mode_changed`), 마우스→지면 좌표(`mouse_ground_position()`), 줌·분대 명령 시그널 |

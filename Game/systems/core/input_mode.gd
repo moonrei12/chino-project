@@ -15,9 +15,12 @@ const SQUAD_ACTIONS: Array[StringName] = [
 ]
 const SHARED_ACTIONS: Array[StringName] = [&"toggle_mode", &"zoom_in", &"zoom_out", &"pause"]
 
+## 읽기 전용. 변경은 transition()/toggle()로만 해서 mode_changed가 항상 발생하게 한다.
 var mode: Mode = Mode.TANK:
 	get:
 		return _mode
+	set(_value):
+		push_error("InputMode.mode is read-only; use transition()")
 
 var _mode: Mode = Mode.TANK
 
