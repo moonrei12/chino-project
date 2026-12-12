@@ -10,9 +10,11 @@ func test_initial_height_and_fixed_pitch_frame_target() -> void:
 	var config: Dictionary = _config()
 	var model := TopdownCameraModel.new(config)
 	assert_eq(model.height, config["default_height_m"])
-	assert_eq(model.height, 22.0)
-	assert_true(model.offset().is_equal_approx(Vector3(0.0, 22.0, 22.0 / tan(deg_to_rad(70.0)))))
-	assert_eq(model.rotation().y, 0.0, "north stays up")
+	assert_eq(model.height, 12.0)
+	var diagonal: Vector3 = Basis(Vector3.UP, deg_to_rad(45.0)) * Vector3(0.0, 12.0, 12.0 / tan(deg_to_rad(45.0)))
+	assert_true(model.offset().is_equal_approx(diagonal), "quarter-view offset")
+	assert_true(model.offset().x > 0.0 and model.offset().z > 0.0, "camera sits on the +X/+Z diagonal")
+	assert_true(is_equal_approx(model.rotation().y, deg_to_rad(config["yaw_deg"])), "screen yaw is fixed")
 	assert_eq(model.rotation().z, 0.0)
 	var forward: Vector3 = -Basis.from_euler(model.rotation()).z
 	assert_true(forward.is_equal_approx(-model.offset().normalized()))
@@ -30,10 +32,10 @@ func test_zoom_direction_fractional_steps_and_limits() -> void:
 	assert_eq(model.height, config["default_height_m"])
 	model.zoom(1000.0)
 	assert_eq(model.height, config["min_height_m"])
-	assert_eq(model.height, 14.0)
+	assert_eq(model.height, 8.0)
 	model.zoom(-1000.0)
 	assert_eq(model.height, config["max_height_m"])
-	assert_eq(model.height, 32.0)
+	assert_eq(model.height, 20.0)
 
 
 func test_follow_is_frame_rate_independent_and_no_overshoot() -> void:
@@ -93,7 +95,7 @@ func test_velocity_look_ahead_and_combined_limit() -> void:
 	assert_true(combined.is_equal_approx(Vector3.RIGHT * config["look_ahead_total_max_m"]))
 	var diagonal: Vector3 = model.look_ahead_offset(Vector3.ZERO, Vector3.RIGHT * 100, Vector3.FORWARD * 100)
 	assert_true(diagonal.is_equal_approx((Vector3.RIGHT * config["look_ahead_mouse_max_m"] + Vector3.FORWARD * config["look_ahead_velocity_max_m"]).limit_length(config["look_ahead_total_max_m"])))
-	assert_true(model.look_ahead_offset(Vector3.ZERO, Vector3.RIGHT * 100, Vector3.LEFT * 100).is_equal_approx(Vector3.RIGHT * 3.0))
+	assert_true(model.look_ahead_offset(Vector3.ZERO, Vector3.RIGHT * 100, Vector3.LEFT * 100).is_equal_approx(Vector3.RIGHT * (config["look_ahead_mouse_max_m"] - config["look_ahead_velocity_max_m"])))
 
 
 func test_step_frame_partition_consistency_and_null_return() -> void:

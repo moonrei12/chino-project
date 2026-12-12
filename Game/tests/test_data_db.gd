@@ -104,6 +104,12 @@ func test_camera_required_fields_and_ranges() -> void:
 	documents["camera"]["cameras"][0]["pitch_deg"] = 90
 	_assert_rejected(documents, "pitch_deg: expected camera_pitch")
 	documents = _documents()
+	documents["camera"]["cameras"][0].erase("yaw_deg")
+	_assert_rejected(documents, "yaw_deg: missing required field")
+	documents = _documents()
+	documents["camera"]["cameras"][0]["yaw_deg"] = "45"
+	_assert_rejected(documents, "yaw_deg: expected number")
+	documents = _documents()
 	documents["camera"]["cameras"][0]["fov_deg"] = 180
 	_assert_rejected(documents, "fov_deg: expected camera_fov")
 	documents = _documents()

@@ -45,7 +45,7 @@ if DataDB.has_record("wpn_mp40"):
 | `weapons.json` / 1 | `weapons` / `wpn_`, `ammo` / `ammo_` |
 | `enemies.json` / 1 | `enemies` / `enemy_`, `destructible_props` / `prop_` |
 | `buildings.json` / 1 | `materials` / `mat_`, `buildings` / `bld_`, `underground` / `ug_` |
-| `camera.json` / 2 | `cameras` / `camera_` |
+| `camera.json` / 3 | `cameras` / `camera_` |
 
 - 루트는 객체, 각 컬렉션은 객체 배열이어야 합니다. 빈 컬렉션도 허용하지만 참조 대상이 사라지면 참조 검증에 실패합니다.
 - `_meta.table`은 파일명과 일치해야 하며 `_meta.version`은 위 지원 버전과 정확히 일치하는 정수, `_meta.note`는 비어 있지 않은 문자열입니다. 자동 버전 마이그레이션은 하지 않습니다.
@@ -99,18 +99,19 @@ if DataDB.has_record("wpn_mp40"):
 
 | 필드 | 단위 / 제약 | 용도 |
 |---|---|---|
-| `default_height_m` | m, 양수 | 시작 시 대상보다 높은 상대 고도 (22m) |
-| `min_height_m`, `max_height_m` | m, 양수 | 줌 한계 14~32m. `min <= default <= max` |
+| `default_height_m` | m, 양수 | 시작 시 대상보다 높은 상대 고도 (12m, 낮은 쿼터뷰) |
+| `min_height_m`, `max_height_m` | m, 양수 | 줌 한계 8~20m. `min <= default <= max` |
 | `zoom_step_m` | m, 양수 | 휠 1칸당 고도 변화. 위로 확대, 아래로 축소 |
 | `follow_speed` | 1/s, 양수 | 추적 보간 가중치 `1 - exp(-follow_speed * delta)` (12) |
-| `pitch_deg` | deg, `0 < 값 < 90` | 수평에서 아래로 기울인 고정 각도 (70도), yaw 0으로 북쪽 고정 |
-| `fov_deg` | deg, 1~179 | Camera3D 시야각 |
-| `look_ahead_mouse_max_m` | m, 0 이상 | 마우스 방향 최대 앞당김 (6m), 0이면 끔 |
+| `pitch_deg` | deg, `0 < 값 < 90` | 수평에서 아래로 기울인 고정 각도 (45도, 쿼터뷰) |
+| `yaw_deg` | deg, 유한 숫자 | 화면 고정 요 (45도). 카메라는 대상 기준 `회전(Y, yaw) × (0, h, h/tan(pitch))` 위치에서 `(-pitch, yaw, 0)`으로 내려다봅니다 |
+| `fov_deg` | deg, 1~179 | Camera3D 시야각 (55도, 원근감) |
+| `look_ahead_mouse_max_m` | m, 0 이상 | 마우스 방향 최대 앞당김 (4m), 0이면 끔 |
 | `look_ahead_mouse_deadzone_m` | m, 0 이상 | 전차와 마우스 지면 좌표의 XZ 거리가 이 값 이하면 앞당김 없음 (2m) |
 | `look_ahead_mouse_full_distance_m` | m, 양수, deadzone보다 큼 | 최대 앞당김에 도달하는 거리 (20m), 데드존부터 선형 비례 |
 | `look_ahead_velocity_factor` | s, 0 이상 | 수평 속도에 곱할 앞당김 시간 (0.15s) |
 | `look_ahead_velocity_max_m` | m, 0 이상 | 속도 성분 최대 길이 (3m) |
-| `look_ahead_total_max_m` | m, 0 이상 | 마우스+속도 합산 최대 길이 (7m) |
+| `look_ahead_total_max_m` | m, 0 이상 | 마우스+속도 합산 최대 길이 (5m) |
 | `look_ahead_speed` | 1/s, 양수 | 앞당김의 독립 지수 보간 속도 (8) |
 | `shake_max_offset_m` | m, 0 이상 | trauma=1일 때 최대 이동 길이 (0.5m), 0이면 이동 흔들림 끔 |
 | `shake_max_roll_deg` | deg, 0 이상 | trauma=1일 때 최대 roll (0.3도), 0이면 회전 흔들림 끔 |
@@ -120,7 +121,7 @@ if DataDB.has_record("wpn_mp40"):
 
 `TopdownCameraModel`은 설정을 주입받는 RefCounted 순수 로직입니다. `look_ahead_offset(tank_pos, mouse_pos_or_null, velocity)`는 지면 XZ에서 마우스와 속도 오프셋을 계산하고 합산 길이를 제한합니다. `step(focus, tank_pos, mouse_pos_or_null, velocity, delta)`는 전차 중심 추적과 앞당김을 각각 지수 보간하며, 반환하는 focus에는 앞당김이나 흔들림이 섞이지 않습니다. 입력이 일정한 구간의 프레임 분할 결과는 같습니다. null 마우스는 마우스 성분만 0으로 복귀시키며 이동 성분은 유지합니다.
 
-노드의 공개 `shake(strength: float)`는 모델의 trauma를 누적해 0~1로 제한합니다(음수 입력은 무시). 모델은 delta로 trauma를 선형 감쇠하고 `최대 이동량 * trauma² * 노이즈`를 계산합니다. 렌더 전용 `FastNoiseLite`의 seed=0, frequency=1은 고정이며 누적 시간과 축별 채널로 샘플링해 게임플레이 Rng를 소비하지 않습니다. 이동 벡터는 최대 길이를 제한하며 roll에도 trauma²를 곱합니다. 노드는 `_focus + look_ahead + 고도/각도 오프셋 + shake_offset()`을 최종 위치로 적용하고 yaw는 항상 0으로 유지합니다.
+노드의 공개 `shake(strength: float)`는 모델의 trauma를 누적해 0~1로 제한합니다(음수 입력은 무시). 모델은 delta로 trauma를 선형 감쇠하고 `최대 이동량 * trauma² * 노이즈`를 계산합니다. 렌더 전용 `FastNoiseLite`의 seed=0, frequency=1은 고정이며 누적 시간과 축별 채널로 샘플링해 게임플레이 Rng를 소비하지 않습니다. 이동 벡터는 최대 길이를 제한하며 roll에도 trauma²를 곱합니다. 노드는 `_focus + look_ahead + 고도/각도 오프셋 + shake_offset()`을 최종 위치로 적용하고 yaw는 항상 `yaw_deg`로 고정합니다. 마우스→지면 투영은 Camera3D 변환을 그대로 쓰므로 요 회전 후에도 정확하며, 스모크 테스트가 화면 중앙→초점, 지면→화면→지면 왕복을 확인합니다.
 
 `topdown_camera.gd`는 `InputRouter.mouse_ground_position()`을 사용하며 헤드리스, 창 포커스 없음, 뷰포트 밖 마우스 또는 null 교점은 마우스 앞당김을 해제합니다. `CharacterBody3D.velocity`를 우선 사용하고 일반 Node3D는 위치 차분으로 속도를 구합니다. 휠/핫 리로드의 delta=0 갱신은 차분 기준을 소비하지 않습니다. 대상 교체 시 추적 중심과 앞당김을 초기화합니다. 대상의 `Weapons` 자식에 `main_fired` 시그널이 있으면 연결해 `fire_shake_strength`를 적용하며, 신호 인수는 무시합니다. 노드/신호가 없으면 동작을 생략하고 대상·Weapons 교체 시 이전 연결을 해제합니다.
 
