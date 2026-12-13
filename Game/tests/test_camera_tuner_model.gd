@@ -94,3 +94,22 @@ func test_valid_save_and_all_sources_validation() -> void:
 	prepared = CameraTunerModel.prepare_save(sources, {"fov_deg": 62.0})
 	assert_true(not prepared["errors"].is_empty())
 	assert_true(not prepared.has("text"), "other files must validate too")
+
+
+func test_reconcile_heights_keeps_order_and_edited_value() -> void:
+	var base: Dictionary = {"min_height_m": 8.0, "default_height_m": 24.0, "max_height_m": 34.0, "fov_deg": 50.0}
+	var raised: Dictionary = base.duplicate()
+	raised["default_height_m"] = 40.0
+	raised = CameraTunerModel.reconcile_heights(raised, "default_height_m")
+	assert_eq([raised["min_height_m"], raised["default_height_m"], raised["max_height_m"]], [8.0, 40.0, 40.0])
+	var low_floor: Dictionary = base.duplicate()
+	low_floor["min_height_m"] = 30.0
+	low_floor = CameraTunerModel.reconcile_heights(low_floor, "min_height_m")
+	assert_eq([low_floor["min_height_m"], low_floor["default_height_m"], low_floor["max_height_m"]], [30.0, 30.0, 34.0])
+	var low_ceiling: Dictionary = base.duplicate()
+	low_ceiling["max_height_m"] = 5.0
+	low_ceiling = CameraTunerModel.reconcile_heights(low_ceiling, "max_height_m")
+	assert_eq([low_ceiling["min_height_m"], low_ceiling["default_height_m"], low_ceiling["max_height_m"]], [5.0, 5.0, 5.0])
+	assert_eq(low_ceiling["fov_deg"], 50.0)
+	var prepared: Dictionary = CameraTunerModel.prepare_save(_sources(), raised)
+	assert_eq(prepared["errors"], [], "reconciled heights save")
