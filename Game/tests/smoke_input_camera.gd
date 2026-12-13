@@ -267,7 +267,14 @@ func _check_camera_tuner(camera: Camera3D, router: Node, db: Node) -> void:
 	_checks.assert_eq(saved["cameras"][0]["fov_deg"], 65.0)
 	_checks.assert_eq(saved["cameras"][0]["follow_speed"], 1000.0)
 	tuner._sliders["min_height_m"].value = 25.0
-	_checks.assert_true(not tuner.save_config(), "min > default refuses save")
+	_checks.assert_eq(tuner._values["default_height_m"], 25.0, "raising min pushes default height up")
+	_checks.assert_eq(tuner._numbers["default_height_m"].value, 25.0, "pushed height is shown")
+	_checks.assert_true(tuner.save_config(), "min above old default still saves")
+	var pushed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(temp_path))
+	_checks.assert_eq([pushed["cameras"][0]["min_height_m"], pushed["cameras"][0]["default_height_m"]], [25.0, 25.0])
+	saved_bytes = FileAccess.get_file_as_bytes(temp_path)
+	tuner._numbers["look_ahead_mouse_deadzone_m"].value = 20.0
+	_checks.assert_true(not tuner.save_config(), "deadzone >= full distance refuses save")
 	_checks.assert_eq(FileAccess.get_file_as_bytes(temp_path), saved_bytes, "invalid save preserves existing bytes")
 	_checks.assert_eq(tuner._status.get_theme_color("font_color"), Color.RED, "validation error is red")
 	_checks.assert_true(tuner.revert_config(), "revert uses injected file")
@@ -276,7 +283,7 @@ func _check_camera_tuner(camera: Camera3D, router: Node, db: Node) -> void:
 	_checks.assert_eq(camera.fov, config["fov_deg"], "defaults retain startup values after save")
 	_checks.assert_eq(camera._model.height, config["default_height_m"])
 	tuner.save_path = temp_path + ".invalid"
-	tuner._sliders["min_height_m"].value = 25.0
+	tuner._numbers["look_ahead_mouse_deadzone_m"].value = 20.0
 	_checks.assert_true(not tuner.save_config())
 	_checks.assert_true(not FileAccess.file_exists(tuner.save_path), "invalid save never creates destination")
 	tuner.restore_defaults()

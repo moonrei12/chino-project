@@ -103,20 +103,24 @@ func _add_button(parent: Control, text: String, node_name: String, callback: Cal
 
 func _on_value_changed(value: float, field: String) -> void:
 	_values[field] = value
+	_values = CameraTunerModel.reconcile_heights(_values, field)
 	_sync_controls()
 	_preview(field == "default_height_m")
 
 
 func _sync_controls() -> void:
 	for field: String in CameraTunerModel.FIELDS:
+		# 숫자 칸이나 높이 자동 맞춤으로 슬라이더 범위를 넘으면 범위를 넓혀 값이 잘리지 않게 한다.
+		if _values[field] > _sliders[field].max_value:
+			_sliders[field].max_value = _values[field]
 		_sliders[field].set_value_no_signal(_values[field])
 		_numbers[field].set_value_no_signal(_values[field])
 
 
 func _preview(reset_height: bool = true) -> bool:
-	var prepared: Dictionary = CameraTunerModel.prepare_save(_sources, _values)
+	var prepared: Dictionary = CameraTunerModel.prepare_save(_sources, _values, false)
 	if not prepared["errors"].is_empty():
-		_show_status("\n".join(prepared["errors"]), true)
+		_show_status("미리보기 멈춤(값 오류): " + "\n".join(prepared["errors"]), true)
 		return false
 	camera.apply_config(prepared["record"], reset_height)
 	_show_status("미리보기 적용됨 · 저장 전", false)

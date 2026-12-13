@@ -49,6 +49,31 @@ static func display_range(field: String, file_value: float) -> Dictionary:
 	return bounds
 
 
+## 높이 세 값이 min <= default <= max를 늘 지키도록 나머지 둘을 밀어준다.
+## 방금 바꾼 값(changed_field)은 그대로 두고, 높이 외 필드면 기본 높이를 기준으로 맞춘다.
+static func reconcile_heights(values: Dictionary, changed_field: String = "default_height_m") -> Dictionary:
+	var result: Dictionary = values.duplicate()
+	if not (result.has("min_height_m") and result.has("default_height_m") and result.has("max_height_m")):
+		return result
+	var low: float = result["min_height_m"]
+	var initial: float = result["default_height_m"]
+	var high: float = result["max_height_m"]
+	match changed_field:
+		"min_height_m":
+			initial = maxf(initial, low)
+			high = maxf(high, initial)
+		"max_height_m":
+			initial = minf(initial, high)
+			low = minf(low, initial)
+		_:
+			low = minf(low, initial)
+			high = maxf(high, initial)
+	result["min_height_m"] = low
+	result["default_height_m"] = initial
+	result["max_height_m"] = high
+	return result
+
+
 static func values_from_record(record: Dictionary) -> Dictionary:
 	var values: Dictionary = {}
 	for field: String in FIELDS:
@@ -80,16 +105,22 @@ static func serialize(document: Dictionary) -> String:
 
 ## Every data file participates, including reference and cross-field constraints.
 ## Failure deliberately returns no writable text.
-static func prepare_save(sources: Dictionary, values: Dictionary) -> Dictionary:
+## check_original=false는 슬라이더 미리보기용: 원본 검증을 건너뛰어 카탈로그를 한 번만 만든다.
+static func prepare_save(sources: Dictionary, values: Dictionary, check_original: bool = true) -> Dictionary:
 	var catalog := DataCatalog.new()
-	if not catalog.load_sources(sources):
-		return {"errors": catalog.get_errors()}
-	if not catalog.has_record(RECORD_ID):
-		return {"errors": ["camera.json: camera_topdown 레코드가 없습니다."]}
-	var document: Dictionary = JSON.parse_string(sources["camera.json"])
+	if check_original:
+		if not catalog.load_sources(sources):
+			return {"errors": catalog.get_errors()}
+		if not catalog.has_record(RECORD_ID):
+			return {"errors": ["camera.json: camera_topdown 레코드가 없습니다."]}
+	var document: Variant = JSON.parse_string(sources.get("camera.json", ""))
+	if not document is Dictionary:
+		return {"errors": ["camera.json: JSON을 읽을 수 없습니다."]}
 	var candidate: String = serialize(update_document(document, values))
 	var updated_sources: Dictionary = sources.duplicate()
 	updated_sources["camera.json"] = candidate
 	if not catalog.load_sources(updated_sources):
 		return {"errors": catalog.get_errors()}
+	if not catalog.has_record(RECORD_ID):
+		return {"errors": ["camera.json: camera_topdown 레코드가 없습니다."]}
 	return {"errors": [], "text": candidate, "record": catalog.get_record(RECORD_ID)}
