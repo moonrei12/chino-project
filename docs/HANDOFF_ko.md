@@ -31,7 +31,7 @@ Claude가 하던 작업을 Codex가 이어받기 위한 문서입니다. 규칙�
 - 작업표: [System/PROGRESS.md](../System/PROGRESS.md) (시스템별 표). 마일스톤: [System/GOALS.md](../System/GOALS.md).
 - 상태 값: `대기 / 진행 / 검토 / 수정 / 완료 / 보류 / 취소`. 표가 "구현 목록(완료·진행·예정)"의 원본입니다. README의 진행 현황 웹 페이지는 Claude가 만든 것이라 Codex는 고칠 수 없으니 PROGRESS.md만 고칩니다.
 - ID 접두어: `CORE` 코어, `MAP` 맵, `WORLD` 심리스, `TANK` 전차, `CREW` 승무원, `MOUNT` 승하차, `EXPL` 탐색, `COMBAT` 전투, `AI` 적 AI, `LOOT`, `INV`, `NPC`, `ECON`, `PROG`, `EVENT`, `SUI` UI, `DATA`, `DEST` 파괴, `LIGHT` 조명, `VFX` 시각효과, `DOC` 문서.
-- 새 작업은 해당 접두어의 **다음 번호**로 PROGRESS.md에 행을 추가합니다. 이미 쓰인 번호: TANK는 016까지(012~014 비어 있지만 건너뜀), CORE 010, CREW 006, VFX 001.
+- 새 작업은 해당 접두어의 **다음 번호**로 PROGRESS.md에 행을 추가합니다. 이미 쓰인 번호: TANK는 016까지(012~014 비어 있지만 건너뜀), CORE 010, CREW 007, VFX 001.
 - 브랜치: `codex/<ID>-<짧은설명>` (Claude는 `claude/<ID>-...`). 커밋 첫 줄 `[ID] 무엇을 했는지`.
 
 ## 4. 브랜치 현황 (2026-12-13)
@@ -96,28 +96,28 @@ Claude가 하던 작업을 Codex가 이어받기 위한 문서입니다. 규칙�
 - 복사본: `chino-project\Art\10_Icon\Item\` — **아직 커밋 안 됨**(약 60 MB). 커밋할지 사용자에게 물어볼 것.
 - 휴대폰 갤러리(Claude 페이지): https://claude.ai/artifact/EXTQHEbRsANW3X9R1osXvZ
 
-### 8.3 캐릭터 애니메이션 (여자 경관, 최신 v11)
+### 8.3 캐릭터 애니메이션 (여자 경관, 최신 v12)
 
 - 작업 폴더: `D:\work space\tank\art\character-model_3D\female_officer_anim\`
-  - 최신 블렌드: `CM_FemaleOfficer_v11.blend` (47개 동작), 내보내기 `export_v11\` (동작별 `anim_female_<이름>.glb`, 전체 `crew_female_officer.glb`, `manifest.json`, `report.txt`), 미리보기 `anim_preview_v11.png`, 뷰어 `viewer\female_officer_viewer_v11.glb`
+  - 최신 블렌드: `CM_FemaleOfficer_v12.blend` (48개 동작), 내보내기 `export_v12\` (동작별 `anim_female_<이름>.glb`, 전체 `crew_female_officer.glb`, `manifest.json`, `report.txt`), 미리보기 `anim_preview_v12.png`, 뷰어 `viewer\female_officer_viewer_v12.glb`
   - 휴대폰 뷰어(Claude 페이지): https://claude.ai/artifact/UnHi4SaNAse74V95JKw3Uf
 - 공용 골격 `CM_Skeleton_Human`. Arthur Bell(남자 대원)도 같은 골격: `art\character-model_3D\arthur_anim_gpt\` (v03).
 - **Mixamo 일괄 변환**
   1. 사용자가 Mixamo FBX(30 fps, In Place, Without Skin)를 `D:\work space\tank\art\anima\` 최상위에 넣음. 하위 폴더(팩 압축 해제본)는 읽지 않으므로 팩 동작은 새 이름으로 최상위에 복사해서 씀.
-  2. `female_officer_anim\tools\anim_import\import_anims.bat` 실행 (v11을 가리키도록 2026-12-13 수정함. 이전 판은 `import_anims_v10_backup.bat`). 이미 처리한 파일은 건너뜀, 전체 재처리는 `--force`.
-  3. 이름 지정·건너뛰기는 `tools\anim_import\map.json` (`null` = 건너뜀). 사용법은 같은 폴더 `README_ko.md`.
-  4. `export_v11\report.txt`의 FLAG(발 미끄러짐, 바닥 관통, 팔 교차 등) 확인 후 미리보기 이미지와 함께 보고.
+  2. `female_officer_anim\tools\anim_import\import_anims_v12.bat`로 새 동작을 추가합니다. 기존 `import_anims.bat`는 v11용입니다.
+  3. 이름과 반복 설정은 `work/v12/map_v12.json`을 따릅니다. [CREW-007 기록](CREW-007_ko.md)에 추가할 파일명과 검증 결과가 있습니다.
+  4. `export_v12\report.txt`의 FLAG(발 미끄러짐, 바닥 관통, 팔 교차 등) 확인 후 미리보기 이미지와 함께 보고.
   - 현재 이름: `run` = Slow Run(3.13 m/s), `sprint` = Fast Run(5.66 m/s). 권총·소총 변형 둘 다 유지. `Run And Throw Grenade` → `throw_run`(던지기 공용, `release` 이벤트 프레임 23). 건너뜀: 호 달리기 4종, Run Forward/Backward, Run Look Back.
 - **Blender 사용법**
   - 경로 `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`. 항상 헤드리스(`-b`)로, **복사본**에서 작업. 사용자가 열어 둔 Blender 창은 건드리지 않음.
   - 버전마다 새 파일(`_v12.blend`, `export_v12\`)을 만들고 이전 버전은 남김.
   - 동작 하나를 고칠 때는 "실제 사람이 어떻게 움직이는지"(보행·달리기 연구 기준) 근거로 다시 만들고 **전/후 비교 이미지·영상**을 보고.
   - 작업은 약 40분 단위로 끊기. 전환(블렌드) 다듬기에 끝없이 매달리지 않기.
-  - 예: `& $blender -b "CM_FemaleOfficer_v11.blend" --python-exit-code 1 -P script.py -- <인자>`
+  - 예: `& $blender -b "CM_FemaleOfficer_v12.blend" --python-exit-code 1 -P script.py -- <인자>`
 
 ## 9. 남은 일 (우선순위 순 제안)
 
-1. **빠진 애니메이션** (Mixamo로 받아 변환): 무기 없는 걷기, 사망, 앉기(웅크리기) 세트, 엄폐, 줍기, 둘러보기, 문 열기, 사다리, 뛰어내리기, 제자리 90° 회전.
+1. **빠진 애니메이션** (CREW-007 진행 중). v12에 뛰어내리기 `jump_down` 추가 및 검증 완료. 기존 맨손 `walk` 유지. Mixamo 걷기 비교본, 사망, 웅크리기 세트, 엄폐, 줍기, 둘러보기, 문 열기, 사다리, 제자리 좌우 90° 회전 원본이 필요합니다. [파일명과 QA](CREW-007_ko.md).
 2. 걷기/대기 → 달리기 전환 때 **발이 바닥에 파묻힘**(최대 약 67 mm)과 손이 몸을 뚫음. 아직 안 고침.
 3. 여자 경관 머리카락이 머리를 뚫고 깃과 겹치는 문제 (사용자가 중간에 멈춘 작업, 미해결).
 4. 로컬 전용 브랜치(VFX-001 오염, CREW-006 대원 이동, TANK-016, 로컬 main의 TANK-011) 정리 — 아래 미결 3번 결정 후.
@@ -125,6 +125,8 @@ Claude가 하던 작업을 Codex가 이어받기 위한 문서입니다. 규칙�
 6. 기획 `[확정]` 내용(아이템·장비·전차 규칙)을 `Game/data/` JSON으로 옮기는 DATA 작업.
 
 ## 10. 미결 사항 (사용자가 정할 것)
+
+CREW-007에서 새 기획 결정은 없습니다. 기존 멈추기 A/B를 모두 보존했습니다. 남은 동작은 Mixamo 원본 확보 후 진행합니다.
 
 1. **멈추기 동작 A/B**: `run_stop_a`와 `run_stop_b` 중 선택. 추천은 B.
 2. **원래 역할 보너스**: 대원이 원래 역할 좌석에 앉을 때 보너스를 줄지 미정 (지금은 없음).
