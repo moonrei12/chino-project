@@ -1,0 +1,298 @@
+extends Node3D
+# One continuous shell, one permanent core, 16 independent bays and one curved frontage.
+const MODEL=preload("res://assets/borough/Borough_Apex.glb")
+const FINISH=preload("res://scripts/borough_apex.gdshader")
+const R=2.12
+const HALF=1.836
+const BACK=-17.64615
+const H=3.48
+const DEPTH=3.
+const TILE=["Portland","Stock","Slate"]
+var materials={}
+var mask=0
+var glass_state=0
+var glass=[[],[],[]]
+var facade_ids=[]
+var core_body:StaticBody3D
+var hull=[]
+var g
+var debris=preload("res://scripts/shop_debris.gd").new()
+
+func build(game):
+	g=game
+	debris.setup()
+	prepare_glass_rain()
+	var model=MODEL.instantiate()
+	add_child(model)
+	for obj in model.find_children("*","MeshInstance3D",true,false):
+		var type=String(obj.name).get_slice("_",1)
+		var section=String(obj.name).get_slice("_",0)
+		var state=["Intact","Cracked","Shattered"].find(section)
+		if state>=0:glass[state].append(obj)
+		obj.material_override=finish(type)
+		obj.set_meta("apex_clip",true)
+		if type=="Clear":obj.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	set_glass(0)
+	for i in 31:
+		var a=deg_to_rad(-60.+4.*i)
+		hull.append(Vector3(sin(a),0,cos(a))*R)
+	var back_x=HALF+10.8
+	hull.append(Vector3(back_x,0,BACK))
+	hull.append(Vector3(-back_x,0,BACK))
+	set_meta("screen_wall",AABB(Vector3(-13.,0,BACK),Vector3(26.,13.5,20.1)))
+	var upper=solid(hull,H,8.24)
+	upper.set_meta("catalog","UpperStorey")
+	var core_half=(-BACK-1.76)/sqrt(3.)
+	var core=[Vector3(0,0,-1.76),Vector3(core_half,0,BACK),Vector3(-core_half,0,BACK)]
+	core_body=solid(core,0,H)
+	core_body.set_meta("catalog","BuildingCore")
+	# The nose has its own depth stop. Connecting it to the back vertices
+	# directly would intrude into the 3 m recess along each sloping wall.
+	var nose=CollisionShape3D.new()
+	nose.shape=prism([Vector3(-.55,0,-.88),Vector3(.55,0,-.88),Vector3(.55,0,-2.74),Vector3(-.55,0,-2.74)],0,H)
+	core_body.add_child(nose)
+	# The arc sits in front of the two straight rows.
+	register(0)
+	register(-1)
+	register(1)
+
+func finish(kind:String):
+	if materials.has(kind):return materials[kind]
+	var m=ShaderMaterial.new()
+	if kind=="Clear":
+		var glass_shader=Shader.new()
+		glass_shader.code=FINISH.code.replace("if(!FRONT_FACING)", "ALPHA=.16+.10*pow(1.-abs(dot(NORMAL,VIEW)),2.)+.80*spider; if(!FRONT_FACING)")
+		m.shader=glass_shader
+	else:m.shader=FINISH
+	m.set_shader_parameter("weather",preload("res://assets/borough/Variation.png"))
+	m.set_shader_parameter("surface_id",{"Portland":1,"Stock":2,"Slate":3,"Glass":4,"Clear":5,"Brass":6,"Display":7}.get(kind,0))
+	if kind=="Display":
+		m.set_shader_parameter("stone",preload("res://assets/borough/Stockroom.png"))
+	elif kind in TILE:
+		m.set_shader_parameter("tiled",true)
+		for prop in [["stone",""],["bump_map","_cast"],["orm","_packed"]]:
+			m.set_shader_parameter(prop[0],load("res://assets/borough/"+kind+prop[1]+".png"))
+		m.set_shader_parameter("relief",1.28 if kind=="Stock" else 1.12)
+	elif kind in ["Glass","Clear","Iron"]:
+		m.set_shader_parameter("rough",.37 if kind=="Iron" else .19)
+		m.set_shader_parameter("metal",.49 if kind=="Iron" else .22)
+	elif kind in ["Light","Goods","Wood"]:
+		m.set_shader_parameter("glow",{"Light":3.6,"Goods":.63,"Wood":.10}[kind])
+	# Use a single material for intact, broken and temporarily occluded views.
+	m=g.cover.variant(m)
+	m.set_meta("apex_clip",true)
+	m.set_shader_parameter("breached",mask)
+	materials[kind]=m
+	return m
+
+func set_glass(state:int):
+	glass_state=clampi(state,0,2)
+	for i in 3:
+		for part in glass[i]:part.visible=i==glass_state
+
+var cracked:=0
+var shattered:=0
+func break_pane(bay:Dictionary,state:int):
+	var slot:int=bay.slot
+	var bit:=1<<slot
+	if (shattered & bit)!=0 or (state==1 and (cracked & bit)!=0):return
+	cracked|=bit
+	if state==2:
+		shattered|=bit
+		var p:Vector3=bay.at+Vector3.UP*1.47
+		g._burst(p,14,Color("9baeb1"),true)
+	if slot==0:set_glass(maxi(glass_state,state))
+	for k in ["Clear","Glass"]:
+		if not materials.has(k):continue
+		materials[k].set_shader_parameter("cracked",cracked)
+		materials[k].set_shader_parameter("missing_glass",shattered)
+
+func prism(loop:Array,bottom:float,top:float):
+	var pts=PackedVector3Array()
+	for p in loop:
+		pts.append(p+Vector3.UP*bottom)
+		pts.append(p+Vector3.UP*top)
+	var shape=ConvexPolygonShape3D.new()
+	shape.points=pts
+	shape.margin=.003
+	return shape
+
+func solid(loop:Array,bottom:float,top:float):
+	var b=g._static(global_position,Vector3.ONE,g.HARD)
+	b.basis=global_basis
+	b.get_child(0).shape=prism(loop,bottom,top)
+	return b
+
+func arc(depth:float):
+	var front=R-depth
+	var loop=[Vector3(-HALF,0,R-DEPTH)]
+	for j in 31:
+		var p:Vector3=hull[j]
+		loop.append(Vector3(p.x,0,minf(front,p.z)))
+	loop.append(Vector3(HALF,0,R-DEPTH))
+	return prism(loop,0,H)
+
+func register(side:int):
+	var id=g.facades.faces.size()
+	facade_ids.append(id)
+	var n=global_basis*(-Vector3(sin(side*PI/3.),0,cos(side*PI/3.)))
+	var t=n.cross(Vector3.UP)
+	var span=HALF*2 if side==0 else 2.7
+	var bays=[]
+	var count=1 if side==0 else 8
+	var at=global_position-n*R+t*side*10.8
+	for j in count:
+		var order=7-j if side<0 else j
+		var mid=at+t*((j+.5)-count*.5)*span
+		var body=g._static(mid+n*1.5+Vector3.UP*H*.5,Vector3(span,H,DEPTH),g.WALL)
+		body.basis=Basis(t,Vector3.UP,-n)
+		if side==0:
+			body.global_transform=global_transform
+			body.get_child(0).shape=arc(0.)
+		body.set_meta("outer_bay",id)
+		body.set_meta("outer_index",j)
+		var slot=0 if side==0 else (1 if side<0 else 9)+order
+		var bay={"body":body,"at":mid,"depth":0.,"art":null,"slot":slot,"rect":g._rect(mid+n*1.5,t.abs()*span+n.abs()*3.)}
+		bays.append(bay)
+		g.facades.cells.append(bay)
+	g.facades.faces.append({"at":at,"n":n,"t":t,"span":span,"bays":bays,"parents":[],"prototype":false,"apex":self})
+
+# Prepare the three distinct lining layouts once. Keep visibility, dust and
+# cutout state per bay, sharing only static MultiMesh buffers and materials.
+var ready_lining={}
+func prepare_lining():
+	var layouts={}
+	for id in facade_ids:
+		var f=g.facades.faces[id]
+		for bay in f.bays:
+			var slot:int=bay.slot
+			var key=2 if slot==0 else slot%2
+			var part:Node3D
+			if layouts.has(key):
+				part=layouts[key].duplicate(0)
+				g.add_child(part)
+			else:
+				part=g.facades.lining(bay.at,f.n,f.span,slot,false)
+				part.hide()
+				layouts[key]=part
+			part.transform=Transform3D(Basis(f.n,Vector3.UP,f.n.cross(Vector3.UP)),bay.at)
+			ready_lining[slot]=part
+
+func damage(face:Dictionary,index:int,previous:float):
+	var bay=face.bays[index]
+	var slot=bay.slot
+	var d:float=bay.depth
+	var n:Vector3=face.n
+	var body:StaticBody3D=bay.body
+	var left=DEPTH-d
+	if left<.005:body.collision_layer=0
+	elif slot==0:body.get_child(0).shape=arc(d)
+	else:
+		body.position=bay.at+n*(DEPTH+d)*.5+Vector3.UP*H*.5
+		body.get_child(0).shape.size=Vector3(face.span,H,left)
+	body.force_update_transform()
+	bay.rect=g._rect(bay.at+n*(DEPTH+d)*.5,n.abs()*left+face.t.abs()*face.span)
+	mask|=1<<slot
+	for m in materials.values():m.set_shader_parameter("breached",mask)
+	if bay.art==null:
+		bay.art=ready_lining[slot]
+		bay.art.show()
+		g.cover.add(bay.art,AABB(Vector3(-.15,0,-face.span*.5),Vector3(3.2,3.55,face.span)),true)
+	bay.art.scale.x=d/DEPTH
+	bay.art.get_node("Dust").restart()
+	for k in range(maxi(0,index-1),mini(index+2,face.bays.size())):
+		var item=face.bays[k]
+		if item.art:
+			item.art.get_node("Left").visible=k==0 or face.bays[k-1].depth<item.depth-.01
+			item.art.get_node("Right").visible=k+1==face.bays.size() or face.bays[k+1].depth<item.depth-.01
+	if slot==0:
+		set_glass(2)
+		# At the round nose the first returns overlap the curved bay.
+		for s in [1,2]:
+			g.facades.open(facade_ids[s],7 if s==1 else 0,d)
+	if mask&1:
+		var central=g.facades.faces[facade_ids[0]].bays[0]
+		central.art.get_node("Left").hide()
+		central.art.get_node("Right").hide()
+		for side in [1,2]:
+			var adjacent=g.facades.faces[facade_ids[side]].bays[7 if side==1 else 0]
+			if adjacent.art:adjacent.art.get_node("Right" if side==1 else "Left").hide()
+	debris.place(g,slot,bay.at,n,d)
+	g.concrete.pieces.masonry(g,bay.at+n*previous,n,face.span,d-previous)
+	g.dirty_grid=true
+
+func shell_entry(start:Vector3,end:Vector3):
+	var lo=0.
+	var hi=1.
+	for plane in [Vector4(.8660254,0,.5,2.26),Vector4(-.8660254,0,.5,2.26),Vector4(0,0,1,2.32),Vector4(0,0,-1,-BACK),Vector4(0,1,0,11.22),Vector4(0,-1,0,0)]:
+		var normal=Vector3(plane.x,plane.y,plane.z)
+		var a=start.dot(normal)-plane.w
+		var b=end.dot(normal)-plane.w
+		if a>0 and b>0:return null
+		if a>0.:lo=maxf(lo,a/(a-b))
+		if b>0.:hi=minf(hi,a/(a-b))
+		if hi<lo:return null
+	return start.lerp(end,lo)
+
+# Visual damage only. Each bit corresponds to one ground-floor shop bay.
+var upper_broken:=0
+var upper_cracks:=0
+var glass_rain:Array[GPUParticles3D]=[]
+
+func prepare_glass_rain():
+	var mesh=PrismMesh.new()
+	mesh.size=Vector3(.082,.155,.007)
+	var finish_glass=StandardMaterial3D.new()
+	finish_glass.albedo_color=Color("b7cbd0")
+	finish_glass.roughness=.16
+	finish_glass.metallic=.32
+	mesh.material=finish_glass
+	var motion=ParticleProcessMaterial.new()
+	motion.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	motion.emission_box_extents=Vector3(.36,.49,.02)
+	motion.direction=Vector3(0,.14,1)
+	motion.spread=41.
+	motion.initial_velocity_min=.73
+	motion.initial_velocity_max=2.45
+	motion.gravity=Vector3(0,-10.5,0)
+	motion.angle_min=-172.
+	motion.angle_max=172.
+	motion.angular_velocity_min=-590.
+	motion.angular_velocity_max=590.
+	motion.scale_min=.31
+	motion.scale_max=1.18
+	for i in 2:
+		var p=GPUParticles3D.new()
+		p.emitting=false
+		p.one_shot=true
+		p.explosiveness=.96
+		p.amount=16
+		p.lifetime=.87
+		p.local_coords=true
+		p.visibility_aabb=AABB(Vector3(-3,-7,-1),Vector3(6,10,5))
+		p.process_material=motion
+		p.draw_pass_1=mesh
+		p.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(p)
+		glass_rain.append(p)
+
+func shock_window(f:Dictionary,index:int,direct:bool):
+	var bay:Dictionary=f.bays[index]
+	var bit:=1<<int(bay.slot)
+	if (upper_broken&bit)!=0:return
+	if not direct:
+		if (upper_cracks&bit)!=0:return
+		upper_cracks|=bit
+	else:
+		upper_broken|=bit
+		upper_cracks&=~bit
+		for p in glass_rain:
+			if p.emitting:continue
+			var pos:Vector3=bay.at-f.n*.17+Vector3.UP*5.76
+			p.global_transform=Transform3D(Basis(f.t,Vector3.UP,-f.n),pos)
+			p.reset_physics_interpolation()
+			p.restart()
+			break
+	var m:ShaderMaterial=materials["Glass"]
+	m.set_shader_parameter("upper_broken",upper_broken)
+	m.set_shader_parameter("upper_cracks",upper_cracks)

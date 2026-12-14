@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+CHECK arc_collision true 
+CHECK left_return true [-0.14242392778397, 1.92, 1, 515]
+CHECK limit true 3.0
+DONE failures=0

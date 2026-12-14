@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://by4bcd1tvtco4"
+
+[deps]
+
+files=["res://_qa/route_wall.x.translation", "res://_qa/route_wall.z.translation", "res://_qa/route_wall.s.translation", "res://_qa/route_wall.lateral.translation", "res://_qa/route_wall.speed.translation", "res://_qa/route_wall.yaw.translation", "res://_qa/route_wall.braking.translation"]
+
+source_file="res://_qa/route_wall.csv"
+dest_files=["res://_qa/route_wall.x.translation", "res://_qa/route_wall.z.translation", "res://_qa/route_wall.s.translation", "res://_qa/route_wall.lateral.translation", "res://_qa/route_wall.speed.translation", "res://_qa/route_wall.yaw.translation", "res://_qa/route_wall.braking.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

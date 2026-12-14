@@ -1,0 +1,33 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+CHECK glance true 
+CHECK start true 
+CHECK slow_glass_0 true [0.52533410489559, 0.0, 1, 1]
+CHECK brake_preserves true 
+CHECK idle_preserves true 
+CHECK glass_before_wall true [1, 0, 0.5]
+CHECK crush_0 true [515, 0.86976090192795, 0.0]
+CHECK solid_and_partial true [0, 3]
+CHECK exit true [2.64175653457642, 515]
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+CHECK glance true 
+CHECK start true 
+CHECK slow_glass_1 false [0.52537707611918, 0.0, 16, 8]
+CHECK brake_preserves false 
+CHECK idle_preserves false 
+CHECK glass_before_wall false [16, 28, 0.0]
+CHECK crush_1 true [28, 0.86976090192795, 0.0]
+CHECK solid_and_partial true [0, 3]
+CHECK exit true [2.64176487922668, 28]
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+CHECK glance true 
+CHECK start true 
+CHECK slow_glass_2 true [0.5253534950316, 0.0, 4096, 4096]
+CHECK brake_preserves true 
+CHECK idle_preserves true 
+CHECK glass_before_wall true [4096, 0, 0.49999997019768]
+CHECK crush_2 true [14336, 0.86976090192795, 0.0]
+CHECK solid_and_partial true [0, 3]
+CHECK exit true [2.64175987243652, 14336]
+DONE failures=4

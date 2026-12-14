@@ -1,0 +1,29 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK lighting true 
+CHECK glass_final_play true 
+CHECK row found true 
+POT Row4_Trim sides=24 normal dirs=24 triangles=14692
+CHECK round normals true 
+COVER 0 (25.29919, 0.0, 14.37614) (30.79138, 14.57, 15.78691)
+CHECK glass_final_row true 
+CHECK glass_final_row_side true 
+CHECK glass_final_street true 
+CHECK glass_final_detail true 
+CHECK glass_final_lit true 
+CHECK bend found true 
+POT Row0_Trim sides=24 normal dirs=24 triangles=14356
+CHECK round normals true 
+COVER 0 (9.56181, 0.0, -10.25439) (13.12997, 12.42, -6.935598)
+CHECK glass_final_bend true 
+CHECK glass_final_bend_side true 
+CHECK apex found true 
+COVER 0 (-11.75427, 0.0, -18.18187) (-12.38364, 13.13516, -36.4218)
+CHECK glass_final_apex true 
+CHECK glass_final_apex_side true 
+CHECK glass_final_night true 
+CHECK lights true 2
+CHECK glass_final_day true 
+DONE failures=0

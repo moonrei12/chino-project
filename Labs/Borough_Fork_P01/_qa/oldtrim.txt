@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 21
+CHECK oldtrim_angle true 
+CHECK oldtrim_corner true 
+CHECK oldtrim_front true 
+CHECK oldtrim_detail true 
+CHECK oldtrim_sky true 
+CHECK oldtrim_shop true 
+CHECK oldtrim_upper true 
+DONE failures=0

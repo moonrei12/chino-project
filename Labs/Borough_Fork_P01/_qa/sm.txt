@@ -1,0 +1,282 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+CORE API HASH: 1042805133
+EDITOR API HASH: 4070343878
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://fork.tscn remapped: res://fork.tscn
+Loading resource: res://scripts/fork.gd remapped: res://scripts/fork.gd
+Loading resource: res://common.tres remapped: res://common.tres
+Loading resource: res://scripts/common.gd remapped: res://scripts/common.gd
+Completed load for: 'res://scripts/common.gd' remapped 'res://scripts/common.gd' at thread -1
+Completed load for: 'res://common.tres' remapped 'res://common.tres' at thread -1
+Loading resource: res://scripts/cloud.gdshader remapped: res://scripts/cloud.gdshader
+Completed load for: 'res://scripts/cloud.gdshader' remapped 'res://scripts/cloud.gdshader' at thread -1
+Loading resource: res://assets/motion/heavy_report.wav remapped: res://assets/motion/heavy_report.wav
+Loading resource: res://.godot/imported/heavy_report.wav-4dbb01636b1ece0a466d3e3f9b920850.sample remapped: res://.godot/imported/heavy_report.wav-4dbb01636b1ece0a466d3e3f9b920850.sample
+Completed load for: 'res://assets/motion/heavy_report.wav' remapped 'res://assets/motion/heavy_report.wav' at thread -1
+Loading resource: res://assets/motion/rumble.wav remapped: res://assets/motion/rumble.wav
+Loading resource: res://.godot/imported/rumble.wav-39ef4d2c59aa9b1db0e0795c4c0bc973.sample remapped: res://.godot/imported/rumble.wav-39ef4d2c59aa9b1db0e0795c4c0bc973.sample
+Completed load for: 'res://assets/motion/rumble.wav' remapped 'res://assets/motion/rumble.wav' at thread -1
+Loading resource: res://systems/southwark/road.gdshader remapped: res://systems/southwark/road.gdshader
+Completed load for: 'res://systems/southwark/road.gdshader' remapped 'res://systems/southwark/road.gdshader' at thread -1
+Loading resource: res://assets/southwark/break.png remapped: res://assets/southwark/break.png
+Loading resource: res://.godot/imported/break.png-c08ba889fd8abda48d76abb3ade4acce.ctex remapped: res://.godot/imported/break.png-c08ba889fd8abda48d76abb3ade4acce.ctex
+Completed load for: 'res://assets/southwark/break.png' remapped 'res://assets/southwark/break.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger.glb remapped: res://assets/tanks/tiger/tiger.glb
+Loading resource: res://.godot/imported/tiger.glb-8950ec9c60fdadf331512400f2a39d0a.scn remapped: res://.godot/imported/tiger.glb-8950ec9c60fdadf331512400f2a39d0a.scn
+Loading resource: res://assets/tanks/tiger/tiger_finish.tres remapped: res://assets/tanks/tiger/tiger_finish.tres
+Loading resource: res://assets/tanks/tiger/tiger_finish.gdshader remapped: res://assets/tanks/tiger/tiger_finish.gdshader
+Completed load for: 'res://assets/tanks/tiger/tiger_finish.gdshader' remapped 'res://assets/tanks/tiger/tiger_finish.gdshader' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tiger131_Color.png remapped: res://assets/tanks/tiger/tiger_Tiger131_Color.png
+Loading resource: res://.godot/imported/tiger_Tiger131_Color.png-a82a10d38ce29271a2497bc7796cdc03.s3tc.ctex remapped: res://.godot/imported/tiger_Tiger131_Color.png-a82a10d38ce29271a2497bc7796cdc03.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tiger131_Color.png' remapped 'res://assets/tanks/tiger/tiger_Tiger131_Color.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tiger131_Normal.png remapped: res://assets/tanks/tiger/tiger_Tiger131_Normal.png
+Loading resource: res://.godot/imported/tiger_Tiger131_Normal.png-825585844419f07fac0abbb83b51f32f.s3tc.ctex remapped: res://.godot/imported/tiger_Tiger131_Normal.png-825585844419f07fac0abbb83b51f32f.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tiger131_Normal.png' remapped 'res://assets/tanks/tiger/tiger_Tiger131_Normal.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tiger131_ORM.png remapped: res://assets/tanks/tiger/tiger_Tiger131_ORM.png
+Loading resource: res://.godot/imported/tiger_Tiger131_ORM.png-9e2fc9d41deed64e7701b8b51eed9bf8.s3tc.ctex remapped: res://.godot/imported/tiger_Tiger131_ORM.png-9e2fc9d41deed64e7701b8b51eed9bf8.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tiger131_ORM.png' remapped 'res://assets/tanks/tiger/tiger_Tiger131_ORM.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tiger131_Wear.png remapped: res://assets/tanks/tiger/tiger_Tiger131_Wear.png
+Loading resource: res://.godot/imported/tiger_Tiger131_Wear.png-65558c83a0e7af3a49057990f5b10d77.bptc.ctex remapped: res://.godot/imported/tiger_Tiger131_Wear.png-65558c83a0e7af3a49057990f5b10d77.bptc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tiger131_Wear.png' remapped 'res://assets/tanks/tiger/tiger_Tiger131_Wear.png' at thread -1
+Completed load for: 'res://assets/tanks/tiger/tiger_finish.tres' remapped 'res://assets/tanks/tiger/tiger_finish.tres' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tread_Color.png remapped: res://assets/tanks/tiger/tiger_Tread_Color.png
+Loading resource: res://.godot/imported/tiger_Tread_Color.png-96db47596342c0fea42c8aa77e898b87.s3tc.ctex remapped: res://.godot/imported/tiger_Tread_Color.png-96db47596342c0fea42c8aa77e898b87.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tread_Color.png' remapped 'res://assets/tanks/tiger/tiger_Tread_Color.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tread_ORM.png remapped: res://assets/tanks/tiger/tiger_Tread_ORM.png
+Loading resource: res://.godot/imported/tiger_Tread_ORM.png-667f2828f2c9d6091792f9a4ba0006f7.s3tc.ctex remapped: res://.godot/imported/tiger_Tread_ORM.png-667f2828f2c9d6091792f9a4ba0006f7.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tread_ORM.png' remapped 'res://assets/tanks/tiger/tiger_Tread_ORM.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tread_Normal.png remapped: res://assets/tanks/tiger/tiger_Tread_Normal.png
+Loading resource: res://.godot/imported/tiger_Tread_Normal.png-f6c0a307ce932f3334481b814ec7a59d.s3tc.ctex remapped: res://.godot/imported/tiger_Tread_Normal.png-f6c0a307ce932f3334481b814ec7a59d.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tread_Normal.png' remapped 'res://assets/tanks/tiger/tiger_Tread_Normal.png' at thread -1
+Completed load for: 'res://assets/tanks/tiger/tiger.glb' remapped 'res://assets/tanks/tiger/tiger.glb' at thread -1
+Loading resource: res://assets/people/crew_young_man.glb remapped: res://assets/people/crew_young_man.glb
+Loading resource: res://.godot/imported/crew_young_man.glb-a70697ecd0b513672cfa3a7d3e61d770.scn remapped: res://.godot/imported/crew_young_man.glb-a70697ecd0b513672cfa3a7d3e61d770.scn
+Loading resource: res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg remapped: res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg
+Loading resource: res://.godot/imported/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg-d3bc439427fbfa4d43de4c8539e6bc4b.ctex remapped: res://.godot/imported/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg-d3bc439427fbfa4d43de4c8539e6bc4b.ctex
+Completed load for: 'res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg' remapped 'res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg' at thread -1
+Loading resource: res://assets/people/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg remapped: res://assets/people/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg
+Loading resource: res://.godot/imported/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg-3f62ec2ea78fc55f4095ebd041565feb.ctex remapped: res://.godot/imported/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg-3f62ec2ea78fc55f4095ebd041565feb.ctex
+Completed load for: 'res://assets/people/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg' remapped 'res://assets/people/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg' at thread -1
+Loading resource: res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg remapped: res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg
+Loading resource: res://.godot/imported/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg-e4e576e427f658036fb1bcae016066bc.ctex remapped: res://.godot/imported/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg-e4e576e427f658036fb1bcae016066bc.ctex
+Completed load for: 'res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg' remapped 'res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg' at thread -1
+Completed load for: 'res://assets/people/crew_young_man.glb' remapped 'res://assets/people/crew_young_man.glb' at thread -1
+Loading resource: res://scripts/fork_road.gdshader remapped: res://scripts/fork_road.gdshader
+Completed load for: 'res://scripts/fork_road.gdshader' remapped 'res://scripts/fork_road.gdshader' at thread -1
+Loading resource: res://assets/southwark/asphalt.png remapped: res://assets/southwark/asphalt.png
+Loading resource: res://.godot/imported/asphalt.png-8e8f1c1d4703431e4fcc06ecbe33f2d6.ctex remapped: res://.godot/imported/asphalt.png-8e8f1c1d4703431e4fcc06ecbe33f2d6.ctex
+Completed load for: 'res://assets/southwark/asphalt.png' remapped 'res://assets/southwark/asphalt.png' at thread -1
+Loading resource: res://assets/southwark/asphalt_normal.png remapped: res://assets/southwark/asphalt_normal.png
+Loading resource: res://.godot/imported/asphalt_normal.png-32e6429b13a03728fc3576f6e0d44ab0.ctex remapped: res://.godot/imported/asphalt_normal.png-32e6429b13a03728fc3576f6e0d44ab0.ctex
+Completed load for: 'res://assets/southwark/asphalt_normal.png' remapped 'res://assets/southwark/asphalt_normal.png' at thread -1
+Loading resource: res://assets/southwark/asphalt_orm.png remapped: res://assets/southwark/asphalt_orm.png
+Loading resource: res://.godot/imported/asphalt_orm.png-909fc4becc4531a0415910ce85f18d96.ctex remapped: res://.godot/imported/asphalt_orm.png-909fc4becc4531a0415910ce85f18d96.ctex
+Completed load for: 'res://assets/southwark/asphalt_orm.png' remapped 'res://assets/southwark/asphalt_orm.png' at thread -1
+Loading resource: res://textures/paving_albedo.png remapped: res://textures/paving_albedo.png
+Loading resource: res://.godot/imported/paving_albedo.png-3be9cac5becc1950e50bc9b3e2842b4a.ctex remapped: res://.godot/imported/paving_albedo.png-3be9cac5becc1950e50bc9b3e2842b4a.ctex
+Completed load for: 'res://textures/paving_albedo.png' remapped 'res://textures/paving_albedo.png' at thread -1
+Loading resource: res://systems/southwark/plume.gdshader remapped: res://systems/southwark/plume.gdshader
+Completed load for: 'res://systems/southwark/plume.gdshader' remapped 'res://systems/southwark/plume.gdshader' at thread -1
+Loading resource: res://assets/people/walk.res remapped: res://assets/people/walk.res
+Loading resource: res://scripts/pedestrian.gdshader remapped: res://scripts/pedestrian.gdshader
+Completed load for: 'res://scripts/pedestrian.gdshader' remapped 'res://scripts/pedestrian.gdshader' at thread -1
+Completed load for: 'res://assets/people/walk.res' remapped 'res://assets/people/walk.res' at thread -1
+Loading resource: res://scripts/vehicles.json remapped: res://scripts/vehicles.json
+Completed load for: 'res://scripts/vehicles.json' remapped 'res://scripts/vehicles.json' at thread -1
+Loading resource: res://assets/southwark/surfaces.png remapped: res://assets/southwark/surfaces.png
+Loading resource: res://.godot/imported/surfaces.png-d921b9f3eb688c9be5c946a4f30f6905.ctex remapped: res://.godot/imported/surfaces.png-d921b9f3eb688c9be5c946a4f30f6905.ctex
+Completed load for: 'res://assets/southwark/surfaces.png' remapped 'res://assets/southwark/surfaces.png' at thread -1
+Loading resource: res://assets/southwark/frontages.png remapped: res://assets/southwark/frontages.png
+Loading resource: res://.godot/imported/frontages.png-ba7e1e8cdcc6ce92b0b4893617a7b927.ctex remapped: res://.godot/imported/frontages.png-ba7e1e8cdcc6ce92b0b4893617a7b927.ctex
+Completed load for: 'res://assets/southwark/frontages.png' remapped 'res://assets/southwark/frontages.png' at thread -1
+Loading resource: res://systems/southwark/surfaces.gdshader remapped: res://systems/southwark/surfaces.gdshader
+Completed load for: 'res://systems/southwark/surfaces.gdshader' remapped 'res://systems/southwark/surfaces.gdshader' at thread -1
+Loading resource: res://assets/southwark/surfaces_normal.png remapped: res://assets/southwark/surfaces_normal.png
+Loading resource: res://.godot/imported/surfaces_normal.png-376d63eb569193b4bdfabdf6c93e14c6.ctex remapped: res://.godot/imported/surfaces_normal.png-376d63eb569193b4bdfabdf6c93e14c6.ctex
+Completed load for: 'res://assets/southwark/surfaces_normal.png' remapped 'res://assets/southwark/surfaces_normal.png' at thread -1
+Loading resource: res://assets/southwark/surfaces_orm.png remapped: res://assets/southwark/surfaces_orm.png
+Loading resource: res://.godot/imported/surfaces_orm.png-d531d8099388dd01329a05a27c1a1f35.ctex remapped: res://.godot/imported/surfaces_orm.png-d531d8099388dd01329a05a27c1a1f35.ctex
+Completed load for: 'res://assets/southwark/surfaces_orm.png' remapped 'res://assets/southwark/surfaces_orm.png' at thread -1
+Loading resource: res://assets/southwark/frontages_normal.png remapped: res://assets/southwark/frontages_normal.png
+Loading resource: res://.godot/imported/frontages_normal.png-685094f91556dd6aa1b8523e7a0d5e60.ctex remapped: res://.godot/imported/frontages_normal.png-685094f91556dd6aa1b8523e7a0d5e60.ctex
+Completed load for: 'res://assets/southwark/frontages_normal.png' remapped 'res://assets/southwark/frontages_normal.png' at thread -1
+Loading resource: res://assets/southwark/frontages_orm.png remapped: res://assets/southwark/frontages_orm.png
+Loading resource: res://.godot/imported/frontages_orm.png-ed2ab3340589da26a23ef701ba8aff29.ctex remapped: res://.godot/imported/frontages_orm.png-ed2ab3340589da26a23ef701ba8aff29.ctex
+Completed load for: 'res://assets/southwark/frontages_orm.png' remapped 'res://assets/southwark/frontages_orm.png' at thread -1
+Loading resource: res://systems/southwark/iron.gdshader remapped: res://systems/southwark/iron.gdshader
+Completed load for: 'res://systems/southwark/iron.gdshader' remapped 'res://systems/southwark/iron.gdshader' at thread -1
+Loading resource: res://assets/southwark/iron_normal.png remapped: res://assets/southwark/iron_normal.png
+Loading resource: res://.godot/imported/iron_normal.png-a1f4b526416e54c577d4e7be59e5ee3c.ctex remapped: res://.godot/imported/iron_normal.png-a1f4b526416e54c577d4e7be59e5ee3c.ctex
+Completed load for: 'res://assets/southwark/iron_normal.png' remapped 'res://assets/southwark/iron_normal.png' at thread -1
+Loading resource: res://assets/southwark/iron_orm.png remapped: res://assets/southwark/iron_orm.png
+Loading resource: res://.godot/imported/iron_orm.png-a728fe88ef093513e7a1f0cddf9300b5.ctex remapped: res://.godot/imported/iron_orm.png-a728fe88ef093513e7a1f0cddf9300b5.ctex
+Completed load for: 'res://assets/southwark/iron_orm.png' remapped 'res://assets/southwark/iron_orm.png' at thread -1
+Loading resource: res://systems/southwark/glazing.gdshader remapped: res://systems/southwark/glazing.gdshader
+Completed load for: 'res://systems/southwark/glazing.gdshader' remapped 'res://systems/southwark/glazing.gdshader' at thread -1
+Loading resource: res://systems/southwark/contact.gdshader remapped: res://systems/southwark/contact.gdshader
+Completed load for: 'res://systems/southwark/contact.gdshader' remapped 'res://systems/southwark/contact.gdshader' at thread -1
+Loading resource: res://assets/southwark/bus.png remapped: res://assets/southwark/bus.png
+Loading resource: res://.godot/imported/bus.png-526fd58f8c9a8e45347268eaaee5d32f.ctex remapped: res://.godot/imported/bus.png-526fd58f8c9a8e45347268eaaee5d32f.ctex
+Completed load for: 'res://assets/southwark/bus.png' remapped 'res://assets/southwark/bus.png' at thread -1
+Loading resource: res://systems/southwark/foliage.gdshader remapped: res://systems/southwark/foliage.gdshader
+Completed load for: 'res://systems/southwark/foliage.gdshader' remapped 'res://systems/southwark/foliage.gdshader' at thread -1
+Loading resource: res://assets/southwark/plane_tree.png remapped: res://assets/southwark/plane_tree.png
+Loading resource: res://.godot/imported/plane_tree.png-787fb4ca2ec2341a2dfb710857c1ed06.ctex remapped: res://.godot/imported/plane_tree.png-787fb4ca2ec2341a2dfb710857c1ed06.ctex
+Completed load for: 'res://assets/southwark/plane_tree.png' remapped 'res://assets/southwark/plane_tree.png' at thread -1
+Loading resource: res://assets/southwark/fleet/saloon.glb remapped: res://assets/southwark/fleet/saloon.glb
+Loading resource: res://.godot/imported/saloon.glb-0b70a8a62db5d4d9ba2ecddf950ec41b.scn remapped: res://.godot/imported/saloon.glb-0b70a8a62db5d4d9ba2ecddf950ec41b.scn
+Completed load for: 'res://assets/southwark/fleet/saloon.glb' remapped 'res://assets/southwark/fleet/saloon.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/cab.glb remapped: res://assets/southwark/fleet/cab.glb
+Loading resource: res://.godot/imported/cab.glb-88d4e999a0fadd303472153e90306e5f.scn remapped: res://.godot/imported/cab.glb-88d4e999a0fadd303472153e90306e5f.scn
+Completed load for: 'res://assets/southwark/fleet/cab.glb' remapped 'res://assets/southwark/fleet/cab.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/van.glb remapped: res://assets/southwark/fleet/van.glb
+Loading resource: res://.godot/imported/van.glb-4fe355983957b6f8cff237c11210abc9.scn remapped: res://.godot/imported/van.glb-4fe355983957b6f8cff237c11210abc9.scn
+Completed load for: 'res://assets/southwark/fleet/van.glb' remapped 'res://assets/southwark/fleet/van.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/bus.glb remapped: res://assets/southwark/fleet/bus.glb
+Loading resource: res://.godot/imported/bus.glb-e26ca5a01d5e35f349d10338730335bb.scn remapped: res://.godot/imported/bus.glb-e26ca5a01d5e35f349d10338730335bb.scn
+Completed load for: 'res://assets/southwark/fleet/bus.glb' remapped 'res://assets/southwark/fleet/bus.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/barrier.glb remapped: res://assets/southwark/fleet/barrier.glb
+Loading resource: res://.godot/imported/barrier.glb-54e771dcd504f23d8587585bdfddbead.scn remapped: res://.godot/imported/barrier.glb-54e771dcd504f23d8587585bdfddbead.scn
+Completed load for: 'res://assets/southwark/fleet/barrier.glb' remapped 'res://assets/southwark/fleet/barrier.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/bin.glb remapped: res://assets/southwark/fleet/bin.glb
+Loading resource: res://.godot/imported/bin.glb-63eb5b4fbcccc8daa376d849faeb83aa.scn remapped: res://.godot/imported/bin.glb-63eb5b4fbcccc8daa376d849faeb83aa.scn
+Completed load for: 'res://assets/southwark/fleet/bin.glb' remapped 'res://assets/southwark/fleet/bin.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/bag.glb remapped: res://assets/southwark/fleet/bag.glb
+Loading resource: res://.godot/imported/bag.glb-df831c2a1f93e5a0f76d3a018f5041b6.scn remapped: res://.godot/imported/bag.glb-df831c2a1f93e5a0f76d3a018f5041b6.scn
+Completed load for: 'res://assets/southwark/fleet/bag.glb' remapped 'res://assets/southwark/fleet/bag.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/cabin.glb remapped: res://assets/southwark/fleet/cabin.glb
+Loading resource: res://.godot/imported/cabin.glb-b7d7a01f022fc1040e076df5cbdc1637.scn remapped: res://.godot/imported/cabin.glb-b7d7a01f022fc1040e076df5cbdc1637.scn
+Completed load for: 'res://assets/southwark/fleet/cabin.glb' remapped 'res://assets/southwark/fleet/cabin.glb' at thread -1
+Loading resource: res://systems/southwark/coachwork.gdshader remapped: res://systems/southwark/coachwork.gdshader
+Loading resource: res://systems/southwark/buckle.gdshaderinc remapped: res://systems/southwark/buckle.gdshaderinc
+Completed load for: 'res://systems/southwark/buckle.gdshaderinc' remapped 'res://systems/southwark/buckle.gdshaderinc' at thread -1
+Completed load for: 'res://systems/southwark/coachwork.gdshader' remapped 'res://systems/southwark/coachwork.gdshader' at thread -1
+Loading resource: res://assets/southwark/fleet/fleet_color.png remapped: res://assets/southwark/fleet/fleet_color.png
+Loading resource: res://.godot/imported/fleet_color.png-17611087739e853594a46456a8af41d7.ctex remapped: res://.godot/imported/fleet_color.png-17611087739e853594a46456a8af41d7.ctex
+Completed load for: 'res://assets/southwark/fleet/fleet_color.png' remapped 'res://assets/southwark/fleet/fleet_color.png' at thread -1
+Loading resource: res://assets/southwark/fleet/fleet_orm.png remapped: res://assets/southwark/fleet/fleet_orm.png
+Loading resource: res://.godot/imported/fleet_orm.png-e524e699935946a9b5c24915854daad3.ctex remapped: res://.godot/imported/fleet_orm.png-e524e699935946a9b5c24915854daad3.ctex
+Completed load for: 'res://assets/southwark/fleet/fleet_orm.png' remapped 'res://assets/southwark/fleet/fleet_orm.png' at thread -1
+Loading resource: res://assets/southwark/fleet/fleet_norm.png remapped: res://assets/southwark/fleet/fleet_norm.png
+Loading resource: res://.godot/imported/fleet_norm.png-5cabdc0c65787628ad4fe7e88f4fb80e.ctex remapped: res://.godot/imported/fleet_norm.png-5cabdc0c65787628ad4fe7e88f4fb80e.ctex
+Completed load for: 'res://assets/southwark/fleet/fleet_norm.png' remapped 'res://assets/southwark/fleet/fleet_norm.png' at thread -1
+Loading resource: res://assets/people/fall_skin.res remapped: res://assets/people/fall_skin.res
+Completed load for: 'res://assets/people/fall_skin.res' remapped 'res://assets/people/fall_skin.res' at thread -1
+Loading resource: res://systems/southwark/bus_skin.gdshader remapped: res://systems/southwark/bus_skin.gdshader
+Completed load for: 'res://systems/southwark/bus_skin.gdshader' remapped 'res://systems/southwark/bus_skin.gdshader' at thread -1
+Loading resource: res://scripts/airburst.gdshader remapped: res://scripts/airburst.gdshader
+Completed load for: 'res://scripts/airburst.gdshader' remapped 'res://scripts/airburst.gdshader' at thread -1
+Loading resource: res://scripts/pressure.gdshader remapped: res://scripts/pressure.gdshader
+Completed load for: 'res://scripts/pressure.gdshader' remapped 'res://scripts/pressure.gdshader' at thread -1
+Loading resource: res://scripts/after_smoke.gdshader remapped: res://scripts/after_smoke.gdshader
+Completed load for: 'res://scripts/after_smoke.gdshader' remapped 'res://scripts/after_smoke.gdshader' at thread -1
+Loading resource: res://scripts/prop_catalog.json remapped: res://scripts/prop_catalog.json
+Completed load for: 'res://scripts/prop_catalog.json' remapped 'res://scripts/prop_catalog.json' at thread -1
+Loading resource: res://scripts/spark_tail.gdshader remapped: res://scripts/spark_tail.gdshader
+Completed load for: 'res://scripts/spark_tail.gdshader' remapped 'res://scripts/spark_tail.gdshader' at thread -1
+Completed load for: 'res://scripts/fork.gd' remapped 'res://scripts/fork.gd' at thread -1
+Completed load for: 'res://fork.tscn' remapped 'res://fork.tscn' at thread -1
+Loading resource: res://assets/motion/bov_step_0_0.wav remapped: res://assets/motion/bov_step_0_0.wav
+Loading resource: res://.godot/imported/bov_step_0_0.wav-3fc065ebfbbe191404c30455bc1a588a.sample remapped: res://.godot/imported/bov_step_0_0.wav-3fc065ebfbbe191404c30455bc1a588a.sample
+Completed load for: 'res://assets/motion/bov_step_0_0.wav' remapped 'res://assets/motion/bov_step_0_0.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_0_1.wav remapped: res://assets/motion/bov_step_0_1.wav
+Loading resource: res://.godot/imported/bov_step_0_1.wav-919e826e79fde2491b0fd1ca888f743c.sample remapped: res://.godot/imported/bov_step_0_1.wav-919e826e79fde2491b0fd1ca888f743c.sample
+Completed load for: 'res://assets/motion/bov_step_0_1.wav' remapped 'res://assets/motion/bov_step_0_1.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_0_2.wav remapped: res://assets/motion/bov_step_0_2.wav
+Loading resource: res://.godot/imported/bov_step_0_2.wav-8305aceb46a9abad0287f0c1c0ac3db8.sample remapped: res://.godot/imported/bov_step_0_2.wav-8305aceb46a9abad0287f0c1c0ac3db8.sample
+Completed load for: 'res://assets/motion/bov_step_0_2.wav' remapped 'res://assets/motion/bov_step_0_2.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_0_3.wav remapped: res://assets/motion/bov_step_0_3.wav
+Loading resource: res://.godot/imported/bov_step_0_3.wav-2fa2701e1adda815f1f7b26d9bca94bc.sample remapped: res://.godot/imported/bov_step_0_3.wav-2fa2701e1adda815f1f7b26d9bca94bc.sample
+Completed load for: 'res://assets/motion/bov_step_0_3.wav' remapped 'res://assets/motion/bov_step_0_3.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_0_4.wav remapped: res://assets/motion/bov_step_0_4.wav
+Loading resource: res://.godot/imported/bov_step_0_4.wav-24e7c982707f7b68eb295d14ae9b8072.sample remapped: res://.godot/imported/bov_step_0_4.wav-24e7c982707f7b68eb295d14ae9b8072.sample
+Completed load for: 'res://assets/motion/bov_step_0_4.wav' remapped 'res://assets/motion/bov_step_0_4.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_0_0.wav remapped: res://assets/motion/bov_rub_0_0.wav
+Loading resource: res://.godot/imported/bov_rub_0_0.wav-373c99da920776c108e46a084152ed4d.sample remapped: res://.godot/imported/bov_rub_0_0.wav-373c99da920776c108e46a084152ed4d.sample
+Completed load for: 'res://assets/motion/bov_rub_0_0.wav' remapped 'res://assets/motion/bov_rub_0_0.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_0_1.wav remapped: res://assets/motion/bov_rub_0_1.wav
+Loading resource: res://.godot/imported/bov_rub_0_1.wav-de2ce83f131f0bf14a79727d58b60ca5.sample remapped: res://.godot/imported/bov_rub_0_1.wav-de2ce83f131f0bf14a79727d58b60ca5.sample
+Completed load for: 'res://assets/motion/bov_rub_0_1.wav' remapped 'res://assets/motion/bov_rub_0_1.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_0_2.wav remapped: res://assets/motion/bov_rub_0_2.wav
+Loading resource: res://.godot/imported/bov_rub_0_2.wav-ab2391cc20343aab4bf069e02cbae0c4.sample remapped: res://.godot/imported/bov_rub_0_2.wav-ab2391cc20343aab4bf069e02cbae0c4.sample
+Completed load for: 'res://assets/motion/bov_rub_0_2.wav' remapped 'res://assets/motion/bov_rub_0_2.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_0_3.wav remapped: res://assets/motion/bov_rub_0_3.wav
+Loading resource: res://.godot/imported/bov_rub_0_3.wav-ed1084b24eb5c986e8776a28721d8b35.sample remapped: res://.godot/imported/bov_rub_0_3.wav-ed1084b24eb5c986e8776a28721d8b35.sample
+Completed load for: 'res://assets/motion/bov_rub_0_3.wav' remapped 'res://assets/motion/bov_rub_0_3.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_1_0.wav remapped: res://assets/motion/bov_step_1_0.wav
+Loading resource: res://.godot/imported/bov_step_1_0.wav-44dd99d96cd808db3e526454f09c871d.sample remapped: res://.godot/imported/bov_step_1_0.wav-44dd99d96cd808db3e526454f09c871d.sample
+Completed load for: 'res://assets/motion/bov_step_1_0.wav' remapped 'res://assets/motion/bov_step_1_0.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_1_1.wav remapped: res://assets/motion/bov_step_1_1.wav
+Loading resource: res://.godot/imported/bov_step_1_1.wav-d4baa82abc04fc8af450cca5ad8f34af.sample remapped: res://.godot/imported/bov_step_1_1.wav-d4baa82abc04fc8af450cca5ad8f34af.sample
+Completed load for: 'res://assets/motion/bov_step_1_1.wav' remapped 'res://assets/motion/bov_step_1_1.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_1_2.wav remapped: res://assets/motion/bov_step_1_2.wav
+Loading resource: res://.godot/imported/bov_step_1_2.wav-c790dc7f3d0576fc09e2c79a2d14b416.sample remapped: res://.godot/imported/bov_step_1_2.wav-c790dc7f3d0576fc09e2c79a2d14b416.sample
+Completed load for: 'res://assets/motion/bov_step_1_2.wav' remapped 'res://assets/motion/bov_step_1_2.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_1_3.wav remapped: res://assets/motion/bov_step_1_3.wav
+Loading resource: res://.godot/imported/bov_step_1_3.wav-0a9e99a142523442b819850c0f6a15b4.sample remapped: res://.godot/imported/bov_step_1_3.wav-0a9e99a142523442b819850c0f6a15b4.sample
+Completed load for: 'res://assets/motion/bov_step_1_3.wav' remapped 'res://assets/motion/bov_step_1_3.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_1_4.wav remapped: res://assets/motion/bov_step_1_4.wav
+Loading resource: res://.godot/imported/bov_step_1_4.wav-4b76e1b744c937e95752d4231593c300.sample remapped: res://.godot/imported/bov_step_1_4.wav-4b76e1b744c937e95752d4231593c300.sample
+Completed load for: 'res://assets/motion/bov_step_1_4.wav' remapped 'res://assets/motion/bov_step_1_4.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_1_0.wav remapped: res://assets/motion/bov_rub_1_0.wav
+Loading resource: res://.godot/imported/bov_rub_1_0.wav-5b8a203b6e9fd4da57d5d84cc997f575.sample remapped: res://.godot/imported/bov_rub_1_0.wav-5b8a203b6e9fd4da57d5d84cc997f575.sample
+Completed load for: 'res://assets/motion/bov_rub_1_0.wav' remapped 'res://assets/motion/bov_rub_1_0.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_1_1.wav remapped: res://assets/motion/bov_rub_1_1.wav
+Loading resource: res://.godot/imported/bov_rub_1_1.wav-04a415563f83174b00fa060aa6e82437.sample remapped: res://.godot/imported/bov_rub_1_1.wav-04a415563f83174b00fa060aa6e82437.sample
+Completed load for: 'res://assets/motion/bov_rub_1_1.wav' remapped 'res://assets/motion/bov_rub_1_1.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_1_2.wav remapped: res://assets/motion/bov_rub_1_2.wav
+Loading resource: res://.godot/imported/bov_rub_1_2.wav-a426bcb6f449b0200504fdd158b6797c.sample remapped: res://.godot/imported/bov_rub_1_2.wav-a426bcb6f449b0200504fdd158b6797c.sample
+Completed load for: 'res://assets/motion/bov_rub_1_2.wav' remapped 'res://assets/motion/bov_rub_1_2.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_1_3.wav remapped: res://assets/motion/bov_rub_1_3.wav
+Loading resource: res://.godot/imported/bov_rub_1_3.wav-8f2dfe6d88a603678d4668622e44b2df.sample remapped: res://.godot/imported/bov_rub_1_3.wav-8f2dfe6d88a603678d4668622e44b2df.sample
+Completed load for: 'res://assets/motion/bov_rub_1_3.wav' remapped 'res://assets/motion/bov_rub_1_3.wav' at thread -1
+Loading resource: res://assets/motion/bov_idle.wav remapped: res://assets/motion/bov_idle.wav
+Loading resource: res://.godot/imported/bov_idle.wav-22ce6c2879bfda22cd50ae5d28a47545.sample remapped: res://.godot/imported/bov_idle.wav-22ce6c2879bfda22cd50ae5d28a47545.sample
+Completed load for: 'res://assets/motion/bov_idle.wav' remapped 'res://assets/motion/bov_idle.wav' at thread -1
+Loading resource: res://assets/motion/bov_roll.wav remapped: res://assets/motion/bov_roll.wav
+Loading resource: res://.godot/imported/bov_roll.wav-2ff4980f34048c6b5ea8003f7f0cd690.sample remapped: res://.godot/imported/bov_roll.wav-2ff4980f34048c6b5ea8003f7f0cd690.sample
+Completed load for: 'res://assets/motion/bov_roll.wav' remapped 'res://assets/motion/bov_roll.wav' at thread -1
+Loading resource: res://assets/motion/bov_pull.wav remapped: res://assets/motion/bov_pull.wav
+Loading resource: res://.godot/imported/bov_pull.wav-59db1e21bc44d124787c70d5870d7650.sample remapped: res://.godot/imported/bov_pull.wav-59db1e21bc44d124787c70d5870d7650.sample
+Completed load for: 'res://assets/motion/bov_pull.wav' remapped 'res://assets/motion/bov_pull.wav' at thread -1
+Loading resource: res://assets/motion/fold_car.wav remapped: res://assets/motion/fold_car.wav
+Loading resource: res://.godot/imported/fold_car.wav-c0f4c4d1b56dac9d085c6ec184111cf0.sample remapped: res://.godot/imported/fold_car.wav-c0f4c4d1b56dac9d085c6ec184111cf0.sample
+Completed load for: 'res://assets/motion/fold_car.wav' remapped 'res://assets/motion/fold_car.wav' at thread -1
+Loading resource: res://assets/motion/fold_bus.wav remapped: res://assets/motion/fold_bus.wav
+Loading resource: res://.godot/imported/fold_bus.wav-382e21f91927f9e98ebba6182fe6a250.sample remapped: res://.godot/imported/fold_bus.wav-382e21f91927f9e98ebba6182fe6a250.sample
+Completed load for: 'res://assets/motion/fold_bus.wav' remapped 'res://assets/motion/fold_bus.wav' at thread -1
+Loading resource: res://assets/motion/aux_accent_0.wav remapped: res://assets/motion/aux_accent_0.wav
+Loading resource: res://.godot/imported/aux_accent_0.wav-8794a1ec830f4c302aa92b377044b7e9.sample remapped: res://.godot/imported/aux_accent_0.wav-8794a1ec830f4c302aa92b377044b7e9.sample
+Completed load for: 'res://assets/motion/aux_accent_0.wav' remapped 'res://assets/motion/aux_accent_0.wav' at thread -1
+Loading resource: res://assets/motion/aux_accent_1.wav remapped: res://assets/motion/aux_accent_1.wav
+Loading resource: res://.godot/imported/aux_accent_1.wav-e1f10ed8604391518e1e485f2d054b71.sample remapped: res://.godot/imported/aux_accent_1.wav-e1f10ed8604391518e1e485f2d054b71.sample
+Completed load for: 'res://assets/motion/aux_accent_1.wav' remapped 'res://assets/motion/aux_accent_1.wav' at thread -1
+Loading resource: res://assets/motion/aux_accent_2.wav remapped: res://assets/motion/aux_accent_2.wav
+Loading resource: res://.godot/imported/aux_accent_2.wav-ca2b5a5c0c1ec54afef85c1173a0f7df.sample remapped: res://.godot/imported/aux_accent_2.wav-ca2b5a5c0c1ec54afef85c1173a0f7df.sample
+Completed load for: 'res://assets/motion/aux_accent_2.wav' remapped 'res://assets/motion/aux_accent_2.wav' at thread -1
+Loading resource: res://assets/motion/aux_accent_3.wav remapped: res://assets/motion/aux_accent_3.wav
+Loading resource: res://.godot/imported/aux_accent_3.wav-edc4fcc47e3408f9bd07b4463f74a032.sample remapped: res://.godot/imported/aux_accent_3.wav-edc4fcc47e3408f9bd07b4463f74a032.sample
+Completed load for: 'res://assets/motion/aux_accent_3.wav' remapped 'res://assets/motion/aux_accent_3.wav' at thread -1
+BOROUGH READY [32.0, 34.5, 47.0, 38.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 20
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Leaked instance: AudioStreamWAV:9223372114600396613 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372114801723211 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372114617173840 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372115003049809 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372114818500434 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372115019827028 - Reference count: 1
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
+Orphan StringName: Master (static: 0, total: 6)
+StringName: 1 unclaimed string names at exit.
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)

@@ -1,0 +1,259 @@
+shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D finish_map:source_color,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D relief:hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D orm:filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D weather:filter_linear_mipmap,repeat_enable;
+uniform sampler2D fascia:filter_linear_mipmap_anisotropic,repeat_disable;
+instance uniform vec3 shop_power=vec3(0.);
+instance uniform float bevel=0.;
+uniform int kind=0;
+instance uniform vec3 shop_layout=vec3(0.);
+instance uniform vec4 shop_state=vec4(0.);
+instance uniform float split_panes=0.;
+instance uniform float rooms=0.;
+varying vec3 p;
+varying float salt;
+void vertex(){
+ p=VERTEX;
+ if(bevel!=0.){
+   VERTEX.x-=bevel*max(0.,-p.z-3.)*clamp((5.185+sign(bevel)*p.x)/10.37,0.,1.);
+ }
+ // Round pots keep their circular section even on narrowed street modules.
+ if(kind==0 && UV.x<-.5){
+   vec2 off=vec2(UV.x+1.,-UV.y);
+   float sx=length(MODEL_MATRIX[0].xyz);
+   float radius=min(1.,sx*1.09);
+   float shift=bevel*max(0.,-p.z+off.y-3.);
+   VERTEX.x=p.x-off.x+off.x*radius/sx-shift*clamp((5.185+sign(bevel)*(p.x-off.x))/10.37,0.,1.);
+   VERTEX.z+=off.y*(radius-1.);
+   NORMAL=normalize(NORMAL*vec3(sx,radius,1.));
+ }
+ salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+}
+void fragment(){
+ int section=1+int(clamp(floor((p.x*shop_layout.x+shop_layout.y)*shop_layout.z),0.,max(0.,shop_layout.z-1.)));
+ int bit=1<<section;
+ if(kind==3 && p.y>4. && floor(UV.x)==1.){
+    float sash_centre=(floor(p.x/2.57)+.5)*2.57;
+    bit=1<<(1+int(clamp(floor((sash_centre*shop_layout.x+shop_layout.y)*shop_layout.z),0.,max(0.,shop_layout.z-1.))));
+ }
+ #ifndef INTACT
+ if(p.y<3.48 && (int(shop_state.x)&bit)!=0)discard;
+ #endif
+ if(!FRONT_FACING) NORMAL=-NORMAL;
+ vec2 planar=vec2(p.x+p.z*.69,p.y-p.z*.62);
+ vec3 flakes=texture(weather,planar*.54+salt).rgb;
+ vec3 scale=texture(weather,vec2(planar.x*.223,p.y*.113+p.z*.13)+salt).rgb;
+ // Green stores elongated drips. Only sample its original value under water-shedding edges.
+ float drip_mask=flakes.g*smoothstep(.29,.70,scale.r);
+ flakes.g=.79*flakes.r+.21*flakes.b;
+ scale.g=.72*scale.r+.28*scale.b;
+ float age=clamp(.49*scale.r+.37*flakes.g+.14*scale.g,0.,1.);
+ float foot=smoothstep(.03,1.53,p.y);
+ vec3 base=COLOR.rgb;
+ vec3 wn=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+ float up=clamp(wn.y,0.,1.);
+ float skylight=.81+.66*up+.45*wn.y+.16*wn.x;
+ float rain=smoothstep(.33,.73,.45*scale.g+.37*flakes.r+.18*flakes.b);
+ float recess_ao=smoothstep(-.19,.105,p.z);
+ ROUGHNESS=.64+.18*age;
+ if(kind<=2){
+    vec2 tile=kind==0 ? vec2(p.x+.49*p.z,p.y-.78*p.z)*.53 : UV;
+    vec3 tex=texture(finish_map,tile).rgb;
+    vec3 maps=texture(orm,tile).rgb;
+    AO=maps.r;
+    AO_LIGHT_AFFECT=.53;
+    NORMAL_MAP=texture(relief,tile).rgb;
+    NORMAL_MAP_DEPTH=kind==0?.31:1.12;
+    ROUGHNESS=clamp(maps.g+.16*(age-.5),.42,.96);
+    float dirt=clamp(.728+age*.544,.71,1.17);
+    if(kind==0){
+        base*=mix(vec3(1.),tex*1.45,.43);
+        base*=.77;
+        float polished=step(.23,COLOR.r)*step(COLOR.b*2.1,COLOR.r)*step(.14,COLOR.g);
+        METALLIC=.51*polished;
+        ROUGHNESS=mix(ROUGHNESS,.29+age*.28,polished);
+        if(p.y<4.2 && max(COLOR.r,COLOR.b)<.12){
+            float wear=smoothstep(.57,.84,scale.g*.42+flakes.b*.58);
+            base=mix(base,vec3(.102,.074,.046),wear*.39);
+            ROUGHNESS=.32+.36*age;
+        }
+        if(p.y<3.48 && p.z<.22){
+            float deep=smoothstep(.12,1.97,-p.z);
+            base*=.78-.57*deep;
+            if((int(shop_power.y)&bit)!=0)base*=mix(vec3(.85,.52,.31),vec3(.11,.086,.078),smoothstep(1.16,3.14,p.y+.5*flakes.b));
+        }
+        if(UV.x<-.5){
+            NORMAL_MAP_DEPTH=.075;
+            float soot=smoothstep(.15,.88,.52*flakes.b+.23*flakes.r+.25*scale.r);
+            base*=mix(vec3(1.46,1.21,1.08),vec3(.65,.59,.55),soot*.78)*(1.16+.58*wn.x+.32*wn.z+.48*up);
+            ROUGHNESS=.72+.21*rain;
+        }else if(UV.x>19.){
+            // Historic joinery, Portland stone and fired brick are separate finishes.
+            METALLIC=0.;
+            vec2 local=vec2(p.x+.47*p.z+.256*p.y,p.y-.88*p.z-.24*p.x);
+            vec3 pat=texture(weather,local*vec2(1.09,.47)+salt).rgb;
+            float streak=smoothstep(.35,.77,.65*pat.r+.35*scale.b);
+            float grain=smoothstep(.26,.82,.54*pat.r+.46*flakes.b);
+            float catchment=clamp(.17+.63*up+.44*streak,0.,1.);
+            if(UV.x<39.){
+                float peel=smoothstep(.645,.81,.57*pat.r+.43*flakes.g);
+                base=mix(base*vec3(1.02,1.04,1.05),vec3(.128,.075,.041),.65*peel);
+                base*=.87+.19*grain;
+                ROUGHNESS=clamp(.53+.18*grain+.20*peel-.26*rain,.24,.86);
+                SPECULAR=.39;
+                NORMAL_MAP_DEPTH=.18;
+            }else if(UV.x<59.){
+                float film=catchment*smoothstep(.26,.72,rain*.48+grain*.52);
+                float dirtline=(1.-smoothstep(.01,.11,abs(p.z-.018)))*.22;
+                base*=mix(vec3(.76,.71,.66),vec3(1.21,1.22,1.19),grain)*(1.-dirtline-.2*film);
+                ROUGHNESS=clamp(.86+.18*(maps.g-.5)-.54*film-.13*streak,.26,.94);
+                SPECULAR=.26+.27*film;
+                NORMAL_MAP_DEPTH=.61;
+            }else{
+                base*=.69+.49*grain;
+                ROUGHNESS=.87-.25*rain;
+                NORMAL_MAP_DEPTH=.48;
+            }
+            base*=max(.32,skylight)*(.60+.52*recess_ao);
+            AO*=.54+.46*recess_ao;
+        }else if(p.y>9. && base.r>.05)base*=.81;
+    }else if(kind==1){
+        base*=mix(tex,vec3(dot(tex,vec3(.26,.59,.15))),.29)*.74;
+        float bay=abs(mod(p.x,2.57)-1.285);
+        float win=abs(mod(p.y-3.975,3.19)-1.595);
+        float mark=(1.-smoothstep(.6,1.16,bay))*smoothstep(4.,4.39,p.y);
+        float runs=(1.-smoothstep(.02,.16,abs(bay-.69)))*smoothstep(.85,1.44,win);
+        float ao=mark*(1.-smoothstep(1.18,1.52,win));
+        if(p.z>-.03)base*=1.-.42*ao-.09*runs*scale.g;
+        base*=1.-.25*(1.-smoothstep(.0,.48,abs(p.y-4.02)));
+        float runoff=smoothstep(.38,.75,scale.g+.23*(flakes.b-.51));
+        base*=.942-.22*runoff;
+        float wet=smoothstep(.32,.74,.51*rain+.49*runoff);
+        ROUGHNESS=clamp(.85+.17*(maps.g-.53)-.29*wet,.46,.96);
+        SPECULAR=.22+.14*wet;
+        if(abs(p.z)<.01 && p.y>4.){
+            float side=smoothstep(.04,.23,bay-.752);
+            float shelter=(1.-side)*(1.-smoothstep(1.03,1.36,win));
+            float sill_y=mod(p.y-3.975,3.19);
+            float beneath=smoothstep(.0,.38,sill_y)*(1.-smoothstep(.38,.51,sill_y));
+            float runoff_line=(1.-smoothstep(.01,.12,abs(bay-.78)))*beneath;
+            base*=1.21-.38*shelter-.29*beneath*(1.-side)-.14*runoff_line*drip_mask;
+            AO*=1.-.49*shelter;
+        }
+    }else{
+        base*=tex*vec3(.55,.56,.63);
+        vec3 film=texture(weather,p.xz*.33+salt).rgb;
+        float tracks=texture(weather,vec2(p.x*.36+p.z*.057,p.z*.21)).r;
+        base+=vec3(.032,.029,.021)*smoothstep(.41,.73,film.r*.51+tracks*.49);
+        base*=.85+.14*film.b;
+        float coping=1.-smoothstep(.23,1.14,min(abs(p.z+.19),abs(abs(p.x)-4.98)));
+        float run=smoothstep(.22,.82,film.r*.59+tracks*.41);
+        base*=1.-coping*.38-.27*run;
+        // Mineral slate has a broad highlight, even in grazing backlight.
+        ROUGHNESS=.56+.29*film.b-.115*run;
+        SPECULAR=.27+.07*run;
+    }
+    base*=dirt*(.73+.27*foot);
+ }else{
+    float mode=floor(UV.x);
+    vec2 uv=vec2(fract(UV.x),UV.y);
+    vec3 reflected=mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL);
+    vec2 sky=vec2(atan(reflected.x,reflected.z),reflected.y);
+    float cloud=texture(weather,sky*.57+p.xy*.013).r;
+    float sheen=smoothstep(-.62,.43,sky.y+.29*cloud);
+    float bars=smoothstep(.31,.48,abs(fract(sky.x*6.+.23*cloud)-.5));
+    vec3 mirror=mix(vec3(.014,.013,.011),vec3(.079,.094,.107),sheen)*(.71+.49*cloud-.09*bars);
+    float key=fract(sin(floor(p.x/2.57)*31.+floor((p.y-4.)/3.19)*23.2+salt)*217.7);
+    ROUGHNESS=.17+.21*age;
+    SPECULAR=.32;
+    if(mode<1.5){
+        // The seed is constant across a whole window. Pane reflections move with the view.
+        vec3 eye=normalize(transpose(mat3(MODEL_MATRIX))*mat3(INV_VIEW_MATRIX)*VIEW);
+        vec2 back=uv-eye.xy*vec2(.157,-.116);
+        vec2 grid=uv*vec2(3.,4.);
+        vec2 cell=floor(grid);
+        float pane=fract(sin(dot(cell,vec2(13.43,19.13))+key*31.)*861.);
+        float edge=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
+        float recess=smoothstep(.0,.13,edge);
+        float fresnel=pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),3.);
+        float open=.055+.28*key+.045*sin(back.y*4.7+key*3.);
+        float cloth=1.-smoothstep(open,open+.023,min(back.x+.065*key,1.-back.x));
+        float fabric_x=back.x+.009*sin(back.y*4.2+key*7.)+.012*sin(back.x*19.+key*11.+back.y);
+        float fold=.47+.177*sin(fabric_x*(76.+16.*key)+key*9.)+.089*cos(fabric_x*155.+key);
+        float blind=step(.415,key)*step(key,.64)*(1.-smoothstep(.25+.34*key,.26+.34*key,back.y));
+        float slat=.28+.038*sin(back.y*107.);
+        vec2 lamp=(back-vec2(.38+.25*key,.69))*vec2(1.35,1.);
+        float pool=1./(1.+12.*dot(lamp,lamp));
+        int address=int(clamp(floor((p.y-4.)/3.19),0.,2.))*4+int(clamp(floor(p.x/2.57)+2.,0.,3.));
+        float warm=(p.y>4. && (int(rooms)&(1<<address))!=0 && (int(shop_state.w)&bit)==0)?1.:0.;
+        float textile=cloth*(.3+.7*fold)+blind*slat;
+        vec3 room=mix(vec3(.004,.005,.007),vec3(.067,.055,.044),textile);
+        float silhouette=smoothstep(.746,.753,back.y+.026*key)*(1.-smoothstep(.21,.215,abs(back.x-.34)));
+        float vase=(1.-smoothstep(.038,.045,abs(back.x-.39)))*smoothstep(.657,.671,back.y)*(1.-smoothstep(.76,.79,back.y));
+        room+=warm*vec3(.51,.198,.059)*(.59+.72*textile)*pool;
+        room*=1.-step(.46,key)*max(silhouette,vase)*.82*(1.-.68*cloth);
+        float smear=smoothstep(.24,.77,scale.r*.37+.63*flakes.b);
+        // The local probe and SSR carry reflections. Only dirt and indoor light are emissive.
+        float dirt=smoothstep(.48,.78,.47*flakes.g+.53*scale.r);
+        base=vec3(.026,.032,.037)+.026*dirt;
+        EMISSION=(room+vec3(.009,.012,.015)*smear)*(.42+.58*recess);
+        ROUGHNESS=.085+.112*dirt+.078*pane+.1*(1.-recess);
+        SPECULAR=.43+.16*pane+.14*fresnel;
+    }else if(mode<3.5){
+        if((int(shop_power.x)&bit)!=0){EMISSION=base*2.85;}else{base=vec3(.076,.068,.055);}
+    }else if(mode<4.5){
+        float foil=texture(fascia,uv).r;
+        base=mix(base*.84,vec3(.81,.58,.247),foil);
+        METALLIC=foil*.63;
+        EMISSION=vec3(.39,.21,.065)*foil;
+        ROUGHNESS=.43;
+    }else{
+        float drip=smoothstep(.29,.79,.58*scale.g+.42*flakes.b);
+        float border=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
+        float clear=smoothstep(.0,.093,border+.025*(flakes.g-.5));
+        float patina=texture(weather,vec2(p.z*.39,p.x*.29)+salt).r;
+        float panel=fract(sin(floor(p.z*.581+.53)*3.2+floor(p.x*1.53)*7.3)*949.);
+        float film=clamp(.61*drip+.53*patina-.24+.18*panel,0.,1.);
+        base*=vec3(.18,.204,.23)*(.39+.77*film)*(.41+.59*clear);
+        EMISSION=mirror*(.62+.18*panel+.41*film)*(.42+.58*clear);
+        ROUGHNESS=.25+.37*film;
+        SPECULAR=.29;
+        if(p.z<-.4 && p.y>9.){
+            base=vec3(.035,.042,.047)*(.36+.96*film);
+            EMISSION=mirror*.28*(.17+.79*clear);
+            METALLIC=.24;
+            SPECULAR=.68;
+            ROUGHNESS=.108+.216*film+.12*(1.-clear);
+        }
+    }
+ }
+ #ifndef INTACT
+ if(kind==3 && p.y>=3.48 && (shop_state.w+split_panes)>0.){
+    
+    float mode=floor(UV.x);
+    bool pane=((mode==1. && p.y<7.) || (mode==5. && p.y<8.));
+    if(pane){
+        int cracked=int(split_panes);
+        int broken=int(shop_state.w);
+        // Five ground bays correspond to four sashes. A central impact reaches its nearest sash.
+        if(mode==1. && abs(p.x-1.285)<.78){
+            int centre=1<<(1+int(floor(shop_layout.y*shop_layout.z)));
+            if((broken&centre)!=0)broken|=bit;
+            if((cracked&centre)!=0)cracked|=bit;
+        }
+        if(((cracked|broken)&bit)!=0){
+            vec2 q=vec2(fract(UV.x)-.48,UV.y-.54);
+            float radial=length(q)+.17*(flakes.b-.5);
+            float spoke=abs(sin(atan(q.y,q.x)*5.+radial*3.+.77*flakes.r));
+            if((broken&bit)!=0 && radial<.36+.19*scale.g+.07*spoke)discard;
+            float seam=(1.-smoothstep(.015,.062,spoke))*(1.-smoothstep(.16,.61,radial));
+            base=mix(base,vec3(.62,.7,.73),seam);
+            EMISSION+=.19*vec3(seam);
+        }
+    }
+ }
+ #endif
+ ALBEDO=base;
+}

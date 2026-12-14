@@ -1,0 +1,294 @@
+extends "res://scripts/main.gd"
+
+# Bearings are expressed in the player's saved camera frame.
+const APPROACH=38.5
+const WEST=62.5
+const EAST=2.5
+const SPINE=32.5
+const PILOT=2.12
+const WIDTHS=preload("res://scripts/roadbed.gd").FORK_HALF
+var plaza:Node3D
+
+func point(x:float,z:float,bearing:float=APPROACH)->Vector3:
+	return Vector3(x,0.,z).rotated(Vector3.UP,deg_to_rad(bearing))
+
+func _ready():
+	fork_mode=true
+	super._ready()
+	get_node("Apex").prepare_lining()
+	if "fork_swarm" in OS.get_cmdline_user_args():
+		preload("res://scripts/fork_swarm.gd").spawn(self,600)
+	title.text="[color=#ffbf6e][font_size=15]DAY 01    /    SOUTHWARK[/font_size][/color]\n[font_size=23]BOROUGH   ·   SE1[/font_size]"
+	print("BOROUGH READY ",view_panel.values," pose ",tank.position," props ",props.size()," cover ",cover.groups.size())
+
+func _set_night(value:bool):
+	super._set_night(value)
+	if not value:
+		sun.light_color=Color("ffe2bf")
+		sun.light_energy=1.58
+		env.ambient_light_energy=.49
+
+func _make_tank():
+	super._make_tank()
+	tank.transform=Transform3D(Basis(Vector3.UP,deg_to_rad(APPROACH)),point(0,19))
+	turret.rotation.y=0.
+	pan_target=tank.rotation.y
+	tank.reset_physics_interpolation()
+
+func _make_map():
+	var surf=ShaderMaterial.new()
+	surf.shader=preload("res://scripts/fork_road.gdshader")
+	surf.set_shader_parameter("half_width",WIDTHS)
+	surf.set_shader_parameter("weather",preload("res://assets/borough/Variation.png"))
+	surf.set_shader_parameter("tar",preload("res://assets/southwark/asphalt.png"))
+	surf.set_shader_parameter("road_normal",preload("res://assets/southwark/asphalt_normal.png"))
+	surf.set_shader_parameter("road_orm",preload("res://assets/southwark/asphalt_orm.png"))
+	surf.set_shader_parameter("slab",preload("res://textures/paving_albedo.png"))
+	add_child(roadbed)
+	roadbed.fork_layout=true
+	roadbed.setup(surf)
+	sidewalks(surf)
+	sun.rotation_degrees=Vector3(-44,68,0)
+	sun.light_color=Color("ffe2bf")
+	sun.light_energy=1.58
+	sun.light_angular_distance=1.45
+	sun.directional_shadow_max_distance=79.
+	env.ambient_light_color=Color("bdc9df")
+	env.ambient_light_energy=.49
+	env.tonemap_exposure=.89
+	env.ssao_intensity=2.25
+	env.ssao_radius=.83
+	env.ssr_enabled=true
+	env.ssr_max_steps=48
+	env.glow_intensity=.29
+	get_viewport().msaa_3d=Viewport.MSAA_2X
+	plaza=kit.root(self,"PublicRealm",Vector3.ZERO)
+	landmark()
+	streetscape()
+	for side in [-1,1]:
+		var a=WEST if side<0 else EAST
+		var outer=WIDTHS.y+3.05 if side<0 else WIDTHS.z+3.25
+		for j in 5:
+			var s=6.7+j*10.4
+			if side==1 and j==2:
+				market(point(outer,-s,a),a)
+			else:
+				terrace(point(side*outer,-s,a),a-90*side,10.34,5+j+side)
+		for j in 5:
+			terrace(point(side*(WIDTHS.x+3.35),6.+j*10.5),APPROACH-90*side,10.4,j+side+1)
+		for s in [6.,14.,24.,34.,44.]:
+			post(point(side*(outer-2.41),-s,a),a,s==14.)
+		for s in [5.,14.,26.,35.]:
+			post(point(side*(WIDTHS.x+.62),s),APPROACH,s==14.)
+		for s in [18.3,24.,32.,40.]:
+			post(point(-side*(WIDTHS.y+1.11 if side<0 else WIDTHS.z+.61),-s,a),a,false,true)
+		for s in [3.,9.,17.,27.,39.]:
+			post(point(side*(WIDTHS.x+.34),s),APPROACH,false,true)
+	street.k=kit
+	street.rng=rng
+	street.actors=self
+	street.smoke_material=ShaderMaterial.new()
+	street.smoke_material.shader=preload("res://systems/southwark/plume.gdshader")
+	for v in [[WIDTHS.z-1.03,18.,EAST,"bus",.025],[.44-WIDTHS.y,15.,WEST,"estate",-.23],[.48-WIDTHS.y,28.,WEST,"taxi",.12]]:
+		street._vehicle(point(v[0],-v[1],v[2]),deg_to_rad(v[2])+v[4],v[3])
+	for n in get_children():
+		if n.is_in_group("street_props"):
+			for txt in n.find_children("*","Label3D",true,false):txt.hide()
+			var sz=n.get_meta("size")
+			_register_prop(n.get_meta("kind"),n,sz.x*.5,sz.z*.5,false)
+	for c in [[APPROACH,42.,1],[EAST,43.,-1],[WEST,43.,-1]]:
+		var at=point(0,c[1]*c[2],c[0])
+		var count=7 if c[0]==APPROACH else 6
+		var stop=_static(at+Vector3.UP*.8,Vector3((2*count+1)*1.41,1.6,.42),HARD)
+		stop.rotation.y=deg_to_rad(c[0])
+		stop.set_meta("map_edge",true)
+		for j in range(-count,count+1):
+			var t=at+point(j*1.41,0,c[0])
+			kit.box(plaza,t+Vector3.UP*.52,Vector3(1.39,1.04,.5),"adafa9",Vector3(0,stop.rotation.y,0))
+			kit.box(plaza,t+Vector3.UP*.74,Vector3(1.4,.32,.54),"af4329" if j%2 else "ded7b6",Vector3(0,stop.rotation.y,0))
+	kit.flush()
+
+func post(p:Vector3,deg:float,is_signal=false,short=false):
+	var h=.92 if short else (3.25 if is_signal else 4.65)
+	kit.cyl(plaza,p+Vector3.UP*h*.5,.082,h,"273033")
+	kit.cyl(plaza,p+Vector3.UP*.31,.138,.62,"262d2e")
+	kit.cyl(plaza,p+Vector3.UP*(h-.16),.105,.077,"b4af94")
+	if short:return
+	if is_signal:
+		kit.box(plaza,p+Vector3.UP*2.85,Vector3(.4,1.26,.31),"212628",Vector3(0,deg_to_rad(deg),0))
+		for i in 3:
+			kit.part(plaza,kit.globe,p+Vector3.UP*(3.23-i*.38)+point(0,.157,deg),Vector3(.235,.235,.08),"!ed4220" if i==0 else "3c4040",Vector3(0,deg_to_rad(deg),0))
+	else:
+		kit.cyl(plaza,p+Vector3.UP*(h+.09),.164,.43,"!ffcc83")
+		kit.cyl(plaza,p+Vector3.UP*(h+.34),.245,.105,"273033")
+
+func solid(n:Node3D,at:Vector3,sz:Vector3):
+	var b=_static(n.to_global(at),sz,HARD)
+	b.rotation.y=n.rotation.y
+	b.set_meta("blockout",n.name)
+
+func terrace(at:Vector3,ang:float,w:float,idx:int):
+	var n=kit.root(self,"Terrace",at,deg_to_rad(ang))
+	var h=10.6+float(idx%3)*2.15
+	var wall="brick"
+	var paint=["234941","622f31","283b49","423936"][idx%4]
+	kit.box(n,Vector3(0,h*.5,-5),Vector3(w,h,10.),wall)
+	kit.box(n,Vector3(0,h+.12,-5),Vector3(w+.06,.27,10.2),"roof")
+	kit.box(n,Vector3(0,h+.48,-.02),Vector3(w,.8,.31),"ad957b")
+	kit.box(n,Vector3(0,h+.95,-.02),Vector3(w+.1,.19,.49),"c9bda7")
+	kit.box(n,Vector3(2,h+.59,-5.1),Vector3(2.2,.87,1.43),"797a73")
+	for j in 2:
+		var x=(j*2.-1.)*(w*.5-.52)
+		kit.box(n,Vector3(x,h+.81,-2.9),Vector3(.94,1.7,1.3),"brick")
+		for z in [-3.23,-2.65]:kit.cyl(n,Vector3(x,h+1.84,z),.18,.61,"90553b")
+	kit.box(n,Vector3(0,1.93,.07),Vector3(w-.26,3.86,.19),paint)
+	kit.box(n,Vector3(0,3.68,.23),Vector3(w,.16,.46),"c6b397")
+	for j in 4:
+		var x=(float(j)-1.5)*w/4.
+		kit.box(n,Vector3(x,1.68,.18),Vector3(2.21,2.6,.09),"+393b33" if (j+idx)%3 else "+9b7049")
+		kit.box(n,Vector3(x,2.5,.26),Vector3(2.26,.1,.08),paint)
+		kit.box(n,Vector3(x,1.65,.26),Vector3(.085,2.7,.085),paint)
+		for level in (3 if h>14. else 2):
+			window(n,x,5.55+level*3.19,0.,1.28,1.96)
+	if idx%2==0:
+		kit.box(n,Vector3(0,3.15,.68),Vector3(w-.45,.15,1.32),paint,Vector3(.24,0,0))
+	solid(n,Vector3(0,h*.5,-4.91),Vector3(w,h,10.2))
+	n.set_meta("screen_wall",AABB(Vector3(-w*.5,0,-10),Vector3(w,h+1,.28+10)))
+
+func window(n:Node3D,x:float,y:float,z:float,w:float,h:float):
+	kit.box(n,Vector3(x,y,z+.035),Vector3(w+.16,h+.16,.11),"c0b6a0")
+	kit.box(n,Vector3(x,y,z+.106),Vector3(w,h,.055),"+39474c")
+	kit.box(n,Vector3(x,y,z+.15),Vector3(.06,h,.055),"bfb9ab")
+	kit.box(n,Vector3(x,y,z+.15),Vector3(w,.07,.055),"cbc1ac")
+	kit.box(n,Vector3(x,y-h*.5-.1,z+.1),Vector3(w+.42,.15,.35),"cbbba3")
+	kit.box(n,Vector3(x,y+h*.5+.146,z+.105),Vector3(w+.36,.18,.32),"c3b293")
+
+func streetscape():
+	# Continue the terraces behind the corner, without moving the playable limits.
+	for side in [-1.,1.]:
+		var a=WEST if side<0 else EAST
+		var inner=WIDTHS.y+2.58 if side<0. else WIDTHS.z+2.08
+		var outer=WIDTHS.y+3.05 if side<0 else WIDTHS.z+3.25
+		for j in 3:
+			terrace(point(-side*inner,-(45.5+10.5*j),a),a+90.*side,10.46,j+6)
+		for j in 2:
+			terrace(point(side*outer,-(58.8+10.5*j),a),a-90.*side,10.47,j+1)
+		terrace(point(0,-73.,a),a,23.,3)
+	# Street clutter stays below the swept body.
+	var shop=get_node("Apex")
+	var dice=RandomNumberGenerator.new()
+	dice.seed=793
+	for i in range(37):
+		var p=shop.to_global(Vector3(dice.randfn(.17,.66),.096+dice.randf()*.011,2.61+dice.randf()*1.14))
+		var l=dice.randf_range(.09,.304)
+		var paper="d7d0ba" if i%3 else "9b8b76"
+		var rot=Vector3(.019,dice.randf()*TAU,.012)
+		kit.box(plaza,p,Vector3(l*.72,.005,l),paper,rot)
+		if i%2==1:
+			kit.box(plaza,p+Vector3.UP*.004,Vector3(l*.55,.002,l*.146),"81786a",rot)
+	for i in 172:
+		var side=1. if dice.randf()>.5 else -1.
+		var a=side*dice.randf_range(1.05,13.7)
+		var p=shop.to_global(Vector3(a,.1,dice.randf_range(2.41,3.88)).rotated(Vector3.UP,side*PI/3.))
+		var w=dice.randf_range(.02,.082)
+		kit.box(plaza,p,Vector3(w,.006,w*1.46),["836233","815a30","655337","605844"][i%4],Vector3(.034,dice.randf()*TAU,.08))
+	for side in [-1.,1.]:
+		var edge=WIDTHS.y if side<0. else WIDTHS.z
+		var bearing=WEST if side<0. else EAST
+		for dist in [17.7,28.4,36.6]:
+			var p=point(-side*(edge-.38),-dist,bearing)
+			var a=Vector3(0,deg_to_rad(bearing),0)
+			kit.box(plaza,p+Vector3.UP*.006,Vector3(.43,.012,.66),"34312d",a)
+			for j in range(-4,5):
+				kit.box(plaza,p+Vector3.UP*.014+point(0,j*.065,bearing),Vector3(.35,.009,.021),"706556",a)
+
+func landmark():
+	# Shift the apex along the two inward normals. Leave both pavements intact.
+	var west_offset=WIDTHS.y+4.7
+	var east_offset=WIDTHS.z+4.2
+	var origin=point((west_offset-east_offset)/sqrt(3.),-west_offset-east_offset,SPINE)
+	var n=preload("res://scripts/borough_apex.gd").new()
+	n.name="Apex"
+	add_child(n)
+	n.position=origin
+	n.rotation.y=deg_to_rad(SPINE)
+	n.build(self)
+	var z=preload("res://scripts/borough_apex.gd").BACK-6.
+	kit.box(n,Vector3(0,4.,z),Vector3(24.,8.,12.),"brick")
+	kit.box(n,Vector3(0,8.12,z),Vector3(24.,.24,12.),"roof")
+	solid(n,Vector3(0,4.,z),Vector3(24,8,12))
+
+func market(at:Vector3,ang:float):
+	var n=kit.root(self,"Market",at,deg_to_rad(ang-90))
+	kit.box(n,Vector3(0,4.15,-6.06),Vector3(10.34,8.3,10.),"202926")
+	kit.box(n,Vector3(0,8.37,-5.25),Vector3(10.34,.19,11.1),"roof")
+	kit.box(n,Vector3(0,6.7,-.38),Vector3(10.34,3.44,1.38),"23524b")
+	for i in 11:
+		kit.box(n,Vector3((i-5)*.79,7.31,.33),Vector3(.695,1.68,.11),"+849891")
+	for side in [-1,1]:
+		for i in 3:
+			var h=7.9-.64*i
+			kit.box(n,Vector3(side*(4.82-.48*i),h*.5,.39+i*.11),Vector3(.54,h,.84),"b9b091")
+		kit.box(n,Vector3(side*3.37,2.52,.44),Vector3(.47,5.04,1.06),"205248")
+		for i in 3:
+			kit.box(n,Vector3(side*(3.5+i*.55),.36,.96),Vector3(.54,.72,.66),"91633e")
+			kit.box(n,Vector3(side*(3.5+i*.55),.76,.96),Vector3(.49,.12,.56),"d59734")
+		solid(n,Vector3(side*4.1,3.,.06),Vector3(2.,6.,1.9))
+	for y in [5.1,6.32,8.45]:
+		kit.box(n,Vector3(0,y,.52),Vector3(10.34,.22,1.13),"c3bc9e")
+	for i in range(-3,4):
+		kit.box(n,Vector3(i*.86,4.73,.08),Vector3(.52,.085,.4),"!ffb256")
+	solid(n,Vector3(0,4.15,-6.06),Vector3(10.34,8.3,10.))
+	n.set_meta("screen_wall",AABB(Vector3(-5.17,0,-11.1),Vector3(10.34,8.6,12.2)))
+
+# Clip the same three pavement wedges used by the surface shader. A shallow
+# bevel carries the track supports over the lip, outside the hull collision mask.
+func cut_poly(poly:Array,axis:Vector3,dist:float)->Array:
+	var result=[]
+	var a=poly.back()
+	for b in poly:
+		var va=axis.dot(a)-dist
+		var vb=axis.dot(b)-dist
+		if (va>=0.)!=(vb>=0.):result.append(a.lerp(b,va/(va-vb)))
+		if vb>=0.:result.append(b)
+		a=b
+	return result
+
+func sidewalks(surf:ShaderMaterial):
+	var centerline=point(1.,0.)
+	var west=point(1.,0.,WEST)
+	var east=point(1.,0.,EAST)
+	for w in [[-centerline,WIDTHS.x,-west,WIDTHS.y],[centerline,WIDTHS.x,east,WIDTHS.z],[west,WIDTHS.y,-east,WIDTHS.z]]:
+		var st=SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var layers=[]
+		var points=PackedVector3Array()
+		for y in [0.,.09]:
+			var rect=[Vector3(-53,y,-58),Vector3(-53,y,54),Vector3(53,y,54),Vector3(53,y,-58)]
+			var row=cut_poly(cut_poly(rect,w[0],w[1]+y*1.55),w[2],w[3]+y*1.55)
+			if w[0]==west:
+				var pivot=point((WIDTHS.y-WIDTHS.z)/sqrt(3.),-WIDTHS.y-WIDTHS.z-8.6,SPINE)
+				for step in range(-11,12):
+					var dir=point(0,-1.,SPINE+5.*step)
+					row=cut_poly(row,dir,pivot.dot(dir)-4.3+y*1.55)
+			layers.append(row)
+			points.append_array(PackedVector3Array(row))
+		var a=layers[0]
+		var b=layers[1]
+		assert(a.size()==b.size())
+		for i in a.size():
+			var j=(i+1)%a.size()
+			for p in [a[i],a[j],b[j],a[i],b[j],b[i]]:st.add_vertex(p)
+			if i>0 and j!=0:
+				for p in [b[0],b[i],b[j]]:st.add_vertex(p)
+		st.generate_normals()
+		var walkway=MeshInstance3D.new()
+		walkway.mesh=st.commit()
+		walkway.material_override=surf
+		add_child(walkway)
+		var shape=ConvexPolygonShape3D.new()
+		shape.points=points
+		shape.margin=.002
+		var body=_static(Vector3.ZERO,Vector3.ONE,32|4096)
+		body.get_child(0).shape=shape
+		body.set_meta("walkway",true)

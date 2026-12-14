@@ -1,0 +1,32 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (1920, 1080) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+SPAWN 0 ms 0.0 cam [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] tank (-24.16297, 0.0, -14.81066)
+CHECK clear true 
+RESULT p02_opt2_0_intact alive 0 frustum [] cuts 0 events(ms,frame) [] primitives 519208
+CHECK p02_opt2_0_intact true 
+RESULT p02_opt2_0_burst alive 0 frustum [] cuts 8 events(ms,frame) [[0.763, 7], [0.74, 113], [0.648, 219], [0.786, 325]] primitives 713868
+CHECK eight openings true 
+RESULT p02_opt2_0_settled alive 0 frustum [] cuts 8 events(ms,frame) [] primitives 713780
+CHECK stable true 
+CHECK p02_opt2_0_settled true 
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+SPAWN 115 ms 30.801 cam [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] tank (-24.16297, 0.0, -14.81066)
+CHECK clear true 
+RESULT p02_opt2_115_intact alive 115 frustum [115, 115, 115, 115, 115, 115, 115] cuts 0 events(ms,frame) [] primitives 1413448
+RESULT p02_opt2_115_burst alive 115 frustum [115, 115, 115, 115, 115, 115, 115] cuts 8 events(ms,frame) [[0.728, 25], [0.69, 127], [0.69, 228], [0.775, 330]] primitives 1608108
+CHECK eight openings true 
+RESULT p02_opt2_115_settled alive 115 frustum [115, 115, 115, 115, 115, 115, 115] cuts 8 events(ms,frame) [] primitives 1608020
+CHECK stable true 
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+SPAWN 600 ms 31.82 cam [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] tank (-24.16297, 0.0, -14.81066)
+CHECK clear true 
+RESULT p02_opt2_600_intact alive 600 frustum [443, 445, 447, 447, 448, 448, 448] cuts 0 events(ms,frame) [] primitives 5184808
+RESULT p02_opt2_600_burst alive 600 frustum [448, 448, 448, 448, 448, 448, 448] cuts 8 events(ms,frame) [[0.697, 21], [0.906, 103], [0.666, 187], [0.71, 271]] primitives 5379468
+CHECK eight openings true 
+RESULT p02_opt2_600_settled alive 600 frustum [448, 448, 448, 448, 448, 448, 448] cuts 8 events(ms,frame) [] primitives 5379380
+CHECK stable true 
+CHECK p02_opt2_600_settled true 
+DONE failures=0

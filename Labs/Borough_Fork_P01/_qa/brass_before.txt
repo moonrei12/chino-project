@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+VIEW [32.0, 34.5, 47.0, 12.5, 0.0, 0.0](1920, 1080)
+CHECK brass_before_play true 
+CHECK brass_before_door true 
+CHECK brass_before_pull true 
+CHECK brass_before_shop true 
+CHECK brass_before_nose true 
+CHECK brass_before_angle true 
+CHECK brass_before_broken true 
+DONE failures=0

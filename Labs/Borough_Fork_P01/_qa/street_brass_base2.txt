@@ -1,0 +1,14 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+CONTROL true true ["Iron", "Portland", "Interior", "Stock", "Clear", "Wood", "Glass", "Slate", "Goods", "Light", "Pot", "Paper"]
+VIEW [32.0, 34.5, 47.0, 12.5, 0.0, 0.0](1920, 1080) GPU NVIDIA GeForce RTX 3060
+COST [19.062, 6.971, 6.0, 7.159, 8.337, 6.248, 7.808] tiles 20 stored 224 tris 782185
+CHECK edited true 
+CHECK heights true 0.00001355465133
+CHECK street_brass_base2_play true 
+CHECK street_brass_base2_road true 
+CHECK street_brass_base2_wall true 
+CHECK street_brass_base2_roof true 
+DONE failures=0

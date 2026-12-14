@@ -1,0 +1,35 @@
+extends "res://tests/flight_check.gd"
+func run():
+	set_meta("recorded_keys",{})
+	await boot(false)
+	g.crowd.toggle()
+	place(Vector3(0,0,92))
+	await ticks(32)
+	var capture=AudioEffectRecord.new()
+	capture.format=AudioStreamWAV.FORMAT_16_BITS
+	AudioServer.add_bus_effect(0,capture)
+	capture.set_recording_active(true)
+	await ticks(55)
+	key(KEY_W)
+	await ticks(245)
+	key(KEY_A)
+	await ticks(50)
+	key(KEY_A,false)
+	key(KEY_W,false)
+	key(KEY_SPACE)
+	await ticks(96)
+	key(KEY_SPACE,false)
+	await ticks(62)
+	capture.set_recording_active(false)
+	var sound=capture.get_recording()
+	if sound:
+		print("SAMPLE ",sound.get_length()," s  ",sound.mix_rate," Hz")
+		check("mixer capture",sound.save_to_wav(out+"sync_sound.wav")==OK and sound.get_length()>5.)
+	else:check("no audio",false)
+	AudioServer.remove_bus_effect(0,AudioServer.get_bus_effect_count(0)-1)
+	current_scene.queue_free()
+	await process_frame
+	OS.delay_msec(280)
+	await process_frame
+	print("DONE failures=",failures)
+	quit(failures)

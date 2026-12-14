@@ -1,0 +1,29 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+CHECK lamps true 
+CHECK wind true 
+CHECK animated true 
+VIEW [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] (1920, 1080)
+CHECK window_final_play true 
+CHECK window_final_window true 
+CHECK window_final_wave true 
+CHECK window_final_off true 
+CHECK window_final_pendant true 
+CHECK window_final_day true 
+CHECK window_final_night true 
+CHECK window_final_whole true 
+CHECK landed true 
+CHECK window_final_rest true 
+GUST 39{ "Sheet": 39 } 39
+CHECK affected true 
+CHECK raised true 0.7012904882431
+CHECK window_final_gust true 
+CHECK group_moved true 
+CHECK landed_lifts true 
+CHECK rest true 0
+CHECK again true { "Sheet": 40 }
+CHECK lights_out true 
+CHECK adjacent_on true 
+DONE failures=0

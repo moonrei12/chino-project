@@ -1,0 +1,101 @@
+D:\work space\tank\Borough_Fork_P01\Borough_Source\rows.py:253: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+Row0_Stock 84
+Row0_Slate 36
+Row0_Trim 4214
+Row0_Detail 40
+Row1_Stock 120
+Row1_Slate 36
+Row1_Trim 3908
+Row1_Detail 40
+Row2_Stock 84
+Row2_Slate 36
+Row2_Trim 5078
+Row2_Detail 48
+Row3_Stock 120
+Row3_Slate 36
+Row3_Trim 3812
+Row3_Detail 40
+Row4_Stock 84
+Row4_Slate 36
+Row4_Trim 3446
+Row4_Detail 40
+Row5_Stock 120
+Row5_Slate 36
+Row5_Trim 5780
+Row5_Detail 48
+Hall_Stock 36
+Hall_Trim 15330
+Hall_Detail 280
+Annex_Stock 84
+Annex_Slate 12
+Annex_Trim 2472
+Info: Saved as "Borough_Rows.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+23:42:27 | INFO: Starting glTF 2.0 export
+23:42:27 | INFO: Extracting primitive: Annex_Slate
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Annex_Stock
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Annex_Trim
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Hall_Detail
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Hall_Stock
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Hall_Trim
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row0_Detail
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row0_Slate
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row0_Stock
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row0_Trim
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row1_Detail
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row1_Slate
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row1_Stock
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row1_Trim
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row2_Detail
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row2_Slate
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row2_Stock
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row2_Trim
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row3_Detail
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row3_Slate
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row3_Stock
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row3_Trim
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row4_Detail
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row4_Slate
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row4_Stock
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row4_Trim
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row5_Detail
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row5_Slate
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row5_Stock
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Extracting primitive: Row5_Trim
+23:42:27 | INFO: Primitives created: 1
+23:42:27 | INFO: Finished glTF 2.0 export in 0.13546156883239746 s
+
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

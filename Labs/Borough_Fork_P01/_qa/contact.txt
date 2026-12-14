@@ -1,0 +1,14 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RUN 4.8-stable (official) forward_plus  (64, 64) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 38.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 20
+CAM (18.11174, 32.0, 22.76957) euler (-46.99999, 38.5, 0.0) fov 34.5
+CHECK camera true 
+CHECK spawn true 
+TRAVEL wall end=(0.000001, 0.0, -12.3292) path=31.3292018645971 peak=34.6490560770035 max_x=0.00000143051147 overlap=0 hits=0 ticks=431
+CHECK wall_no_overlap true 
+CHECK solid_stop true 
+CHECK stopped_rotation true 0
+CHECK reverse_release true 3.86358165740967
+CHECK wall_parked true 0.0
+DONE failures=0

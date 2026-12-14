@@ -1,0 +1,19 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>버러 갈림길 · 중앙 건물</title>
+<style>
+*{box-sizing:border-box}body{background:#161919;color:#f3efdf;max-width:1240px;margin:auto;padding:3% 4% 6%;font:16px/1.65 "Malgun Gothic",sans-serif}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.06em;margin:.3em 0}h2{margin:1.6em 0 .4em;font-size:23px;letter-spacing:-.035em}small{color:#ecb372;font:bold 13px monospace;letter-spacing:.13em}p,figcaption{color:#b6bebd;margin:.4em 0 1em}img{width:100%;display:block}figure{margin:0}section{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.trip{grid-template-columns:repeat(3,1fr)}.comp{position:relative;background:#282e2d;overflow:hidden}.layer{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}.line{position:absolute;top:0;bottom:0;left:50%;border-left:2px solid #ffc36d;pointer-events:none}input{width:100%;accent-color:#efb362;margin:15px 0}summary{cursor:pointer;color:#edbb7d}a{color:#e6ae73}label{display:flex;justify-content:space-between;color:#e1dbc7} @media(max-width:630px){section{grid-template-columns:1fr}}
+</style><small>SOUTHWARK &nbsp; / &nbsp; DAY 01 &nbsp; + &nbsp; STAGE 02</small>
+<h1>버러 갈림길의 모서리 상점</h1>
+<p>Godot 4.8 실시간 렌더링 · 정면 비교는 검수용 카메라를 사용했습니다. 슬라이더를 좌우로 움직여 같은 구도에서 비교하세요.</p>
+<div class=comp><img src="Borough_front.png" alt="정밀 건물"><img class=layer id=layer src="p01_front.png" alt="기존 블록아웃"><span class=line id=split></span></div><input aria-label="전후 비교" type=range min=0 max=100 value=50 oninput="document.getElementById('layer').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)';document.getElementById('split').style.left=this.value+'%'">
+<label><a href="p01_front.png">기존 블록아웃</a><a href="Borough_front.png">정밀 모델</a></label>
+<h2>석재와 지붕</h2>
+<section data-items="Borough_upper|돌림띠와 난간, 상층 창틀;Borough_sky|슬레이트 지붕, 도머와 굴뚝;Borough_detail|곡면 코너와 깨진 상층 창;Borough_shop|점포와 진열장"></section>
+<h2>충돌에 따른 1층 변화</h2>
+<p>모서리 유리의 세 상태와 측면 한 칸의 파손을 별도로 검사했습니다. 양쪽 사진은 같은 위치에서 촬영했습니다.</p>
+<section class=trip data-items="shopstate0|정상;shopstate1|균열;shopstate2|파손"></section>
+<section data-items="side_before|측면 점포 한 칸;side_after|3m 개방 후 잔해와 내벽"></section>
+<h2>실제 주행 시점</h2>
+<p>높이 32m · 화각 34.5° · 피치 47° · 좌우 12.5° &nbsp; / &nbsp; 도로 폭 15m, 12m, 13.5m</p>
+<section data-items="apex_fork_left1|왼쪽 지선;apex_fork_right1|오른쪽 지선;apex_contact|전차가 모서리에 외벽을 밀고 멈춘 뒤;apex_fork_wall|후진 후에도 유지되는 파손"></section>
+<small>QA &nbsp; / &nbsp; <a href="apex_verified.txt">주행</a> &nbsp; <a href="side_check.txt">파손</a> &nbsp; <a href="apex_perf.txt">렌더링</a></small>
+<script>for(let sec of document.querySelectorAll('section'))for(let item of sec.dataset.items.split(';')){let [f,t]=item.split('|');sec.insertAdjacentHTML('beforeend','<figure><a href="'+f+'.png"><img src="'+f+'.png" alt="'+t+'"></a><figcaption>'+t+'</figcaption></figure>')}</script></html>

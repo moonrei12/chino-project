@@ -1,0 +1,38 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (1920, 1080) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 38.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 20
+VEH bus 2.52999997138977 x 10.6000003814697 pose (2.681549, 0.0, -18.13423) delta 0.0
+VEH car 1.9099999666214 x 4.57000017166138 pose (-14.94899, 0.0, -3.76847) delta 0.0
+VEH car 1.9099999666214 x 4.57000017166138 pose (-26.46166, 0.0, -9.806683) delta 0.0
+CAM (18.11174, 32.0, 22.76957) euler (-46.99999, 38.5, 0.0) fov 34.5
+CHECK camera true 
+CHECK spawn true 
+TRAVEL left end=(-0.039715, 0.0, -35.53782) path=54.4362601650009 peak=36.0000944137573 max_x=0.24854373931885 overlap=0 hits=0 ticks=628
+CHECK left_no_overlap true 
+CHECK left_turn true 
+CHECK left_brake true 
+TRAVEL back left path=54.5448885324004 spawn gap=0.04172230139375 drift=0.06362438201904 hits=0 overlap=0
+CHECK left_return true 
+CHECK left_parked true 0.0
+BOROUGH READY [32.0, 34.5, 47.0, 38.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 20
+CAM (18.11174, 32.0, 22.76957) euler (-46.99999, 38.5, 0.0) fov 34.5
+CHECK camera true 
+CHECK spawn true 
+TRAVEL right end=(-0.319406, 0.0, -35.80428) path=54.24174273875 peak=36.000207066536 max_x=0.31940627098083 overlap=0 hits=0 ticks=625
+CHECK right_no_overlap true 
+CHECK right_turn true 
+CHECK right_brake true 
+TRAVEL back right path=54.6950794384102 spawn gap=0.04478057846427 drift=0.31940627098083 hits=0 overlap=0
+CHECK right_return true 
+CHECK right_parked true 0.0
+BOROUGH READY [32.0, 34.5, 47.0, 38.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 20
+CAM (18.11174, 32.0, 22.76957) euler (-46.99999, 38.5, 0.0) fov 34.5
+CHECK camera true 
+CHECK spawn true 
+TRAVEL wall end=(0.000001, 0.0, -12.3292) path=31.3292018645971 peak=34.6490560770035 max_x=0.00000143051147 overlap=0 hits=0 ticks=431
+CHECK wall_no_overlap true 
+CHECK solid_stop true 
+CHECK wall_parked true 0.0
+DONE failures=0

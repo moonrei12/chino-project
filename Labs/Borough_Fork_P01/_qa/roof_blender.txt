@@ -1,0 +1,102 @@
+D:\work space\tank\Borough_Fork_P01\Borough_Source\apex.py:681: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.use_nodes:m.use_nodes=True
+SHOP_SOCKETS 34
+APEX_GEOMETRY 44 objects 89611 triangles
+Info: Packed 10 file(s)
+Info: Saved as "Borough_Apex.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+23:31:47 | INFO: Starting glTF 2.0 export
+23:31:47 | INFO: Extracting primitive: Arcade_Portland
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Core_Interior
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Core_Stock
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Cornice_Iron
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Cornice_Portland
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Cracked_Clear
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Cracked_Wood
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Dormer_Glass
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Dormer_Iron
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Dormer_Portland
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Dormer_Slate
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Dormer_Wood
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Fenestration_Portland
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Fenestration_Wood
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Intact_Clear
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Masonry_Portland
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Masonry_Stock
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Quoins_Portland
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Rainwater_Iron
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Rear_Stock
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Roof_Glass
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Roof_Iron
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Roof_Litter
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Roof_Slate
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Shattered_Clear
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Shop_Clear
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Showcase_Brass
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Showcase_Clear
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Showcase_Display
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Showcase_Goods
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Showcase_Iron
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Showcase_Light
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Showcase_Portland
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Showcase_Wood
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Stacks_Iron
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Stacks_Portland
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Stacks_Pot
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Stacks_Stock
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Upper_Drape
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Upper_Glass
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Upper_Iron
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Upper_Paper
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Upper_Stock
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Extracting primitive: Upper_Wood
+23:31:47 | INFO: Primitives created: 1
+23:31:47 | INFO: Finished glTF 2.0 export in 0.30948662757873535 s
+
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

@@ -1,0 +1,31 @@
+00:03.359  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+MODEL Slate
+D:\work space\tank\Borough_Fork_P01\Borough_Source\bake_relief.py:74: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not mat.use_nodes:mat.use_nodes=True
+BAKE NORMAL Slate 903168 GPU
+Info: Baking map saved to internal image, save it externally or pack it
+RANGE NORMAL 0.7325794696807861 1.0000100135803223 0.9917937517166138
+BAKE AO Slate 903168 GPU
+Info: Baking map saved to internal image, save it externally or pack it
+RANGE AO 0.0 1.0 0.9728214144706726
+FINISHED Slate
+MODEL Portland
+BAKE NORMAL Portland 819200 GPU
+Info: Baking map saved to internal image, save it externally or pack it
+RANGE NORMAL 0.8019123077392578 1.0000100135803223 0.9953965544700623
+BAKE AO Portland 819200 GPU
+Info: Baking map saved to internal image, save it externally or pack it
+RANGE AO 0.20000000298023224 1.0 0.9909404516220093
+FINISHED Portland
+MODEL Stock
+BAKE NORMAL Stock 991232 GPU
+Info: Baking map saved to internal image, save it externally or pack it
+RANGE NORMAL 0.7367858290672302 1.0000100135803223 0.9777816534042358
+BAKE AO Stock 991232 GPU
+Info: Baking map saved to internal image, save it externally or pack it
+RANGE AO 0.0 1.0 0.9372974634170532
+FINISHED Stock
+Info: Saved as "Borough_Relief.blend"
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

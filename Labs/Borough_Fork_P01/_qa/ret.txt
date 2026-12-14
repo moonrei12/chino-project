@@ -1,0 +1,22 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (1920, 1080) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+CAM (6.297196, 32.0, 28.40481) euler (-47.0, 12.5, 0.0) fov 34.5
+CHECK camera true 
+CHECK no_legacy_deck true 
+CHECK spawn true 
+TRAVEL wall end=(0.000003, 0.0, -19.49119) path=38.4911881718381 peak=36.0000107288361 max_x=0.00000381469727 overlap=0 hits=0 ticks=481
+CHECK wall_no_overlap true 
+CHECK solid_stop true 2.88849804931641
+CHECK exposed_core true 515
+CHECK adjacent true 
+CHECK contact true 
+CHECK clear_and_persistent true 
+CHECK fork_wall true 
+CHECK rubble_reentry true [0.01679294928908, 0, 6.37745237350464]
+CHECK rubble_retained true 
+CHECK exit_again true 
+CHECK wall_parked true 0.0
+DONE failures=0

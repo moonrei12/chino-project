@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://d1k2ds8bvayhi"
+
+[deps]
+
+files=["res://_qa/wide_route_right.x.translation", "res://_qa/wide_route_right.z.translation", "res://_qa/wide_route_right.s.translation", "res://_qa/wide_route_right.lateral.translation", "res://_qa/wide_route_right.speed.translation", "res://_qa/wide_route_right.yaw.translation", "res://_qa/wide_route_right.braking.translation"]
+
+source_file="res://_qa/wide_route_right.csv"
+dest_files=["res://_qa/wide_route_right.x.translation", "res://_qa/wide_route_right.z.translation", "res://_qa/wide_route_right.s.translation", "res://_qa/wide_route_right.lateral.translation", "res://_qa/wide_route_right.speed.translation", "res://_qa/wide_route_right.yaw.translation", "res://_qa/wide_route_right.braking.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,5 @@
+.godot/
+_qa/*.png
+_qa/*.mp4
+_qa/*.avi
+*.tmp

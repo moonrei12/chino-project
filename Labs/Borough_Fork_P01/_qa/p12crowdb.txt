@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (1920, 1080) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+RESULT p12crowdb_600 frames 348 view [535, 535, 535, 535, 535, 535] remaining 600 displacement 0.0 cam [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+CHECK fixed view true 
+CHECK active true 
+CHECK p12crowdb_600 true 
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+RESULT p12crowdb_115 frames 408 view [115, 115, 115, 115, 115, 115] remaining 115 displacement 0.0 cam [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+CHECK fixed view true 
+CHECK active true 
+CHECK p12crowdb_115 true 
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+RESULT p12crowdb_60 frames 423 view [60, 60, 60, 60, 60, 60] remaining 60 displacement 0.0 cam [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+CHECK fixed view true 
+CHECK active true 
+CHECK p12crowdb_60 true 
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+RESULT p12crowdb_0 frames 423 view [0, 0, 0, 0, 0, 0] remaining 0 displacement 0.0 cam [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+CHECK fixed view true 
+CHECK active true 
+CHECK p12crowdb_0 true 
+DONE failures=0

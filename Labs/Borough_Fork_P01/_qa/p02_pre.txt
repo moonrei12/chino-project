@@ -1,0 +1,32 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (1920, 1080) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+SPAWN 0 ms 0.0 cam [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] tank (-24.16297, 0.0, -14.81066)
+CHECK clear true 
+RESULT p02_pre_0_intact alive 0 frustum [] cuts 0 events(ms,frame) [] primitives 463406
+CHECK p02_pre_0_intact true 
+RESULT p02_pre_0_burst alive 0 frustum [] cuts 8 events(ms,frame) [[5.321, 7], [1.827, 111], [1.779, 215], [2.076, 321]] primitives 629852
+CHECK eight openings true 
+RESULT p02_pre_0_settled alive 0 frustum [] cuts 8 events(ms,frame) [] primitives 629764
+CHECK stable true 
+CHECK p02_pre_0_settled true 
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+SPAWN 115 ms 13.908 cam [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] tank (-24.16297, 0.0, -14.81066)
+CHECK clear true 
+RESULT p02_pre_115_intact alive 115 frustum [115, 115, 115, 115, 115, 115, 115] cuts 0 events(ms,frame) [] primitives 1357646
+RESULT p02_pre_115_burst alive 115 frustum [115, 115, 115, 115, 115, 115, 115] cuts 8 events(ms,frame) [[4.939, 25], [2.709, 125], [1.747, 225], [1.828, 325]] primitives 1524092
+CHECK eight openings true 
+RESULT p02_pre_115_settled alive 115 frustum [115, 115, 115, 115, 115, 115, 115] cuts 8 events(ms,frame) [] primitives 1524004
+CHECK stable true 
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+SPAWN 600 ms 13.34 cam [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] tank (-24.16297, 0.0, -14.81066)
+CHECK clear true 
+RESULT p02_pre_600_intact alive 600 frustum [393, 394, 394, 394, 394, 394, 394] cuts 0 events(ms,frame) [] primitives 5129006
+RESULT p02_pre_600_burst alive 600 frustum [394, 394, 394, 394, 394, 394, 394] cuts 8 events(ms,frame) [[4.848, 21], [1.804, 104], [1.897, 188], [1.684, 271]] primitives 5295452
+CHECK eight openings true 
+RESULT p02_pre_600_settled alive 600 frustum [395, 395, 395, 396, 396, 396, 396] cuts 8 events(ms,frame) [] primitives 5295364
+CHECK stable true 
+CHECK p02_pre_600_settled true 
+DONE failures=0

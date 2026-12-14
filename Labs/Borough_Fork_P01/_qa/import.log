@@ -1,0 +1,573 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started 프로젝트 초기화 (5 steps)
+[   0% ] first_scan_filesystem | 파일 구조 스캔 중...
+[  16% ] first_scan_filesystem | 전역 클래스 이름을 불러오는 중...
+[  33% ] first_scan_filesystem | GDExtensions 검증 중...
+[  50% ] first_scan_filesystem | 오토로드 스크립트를 만드는 중...
+[  66% ] first_scan_filesystem | 플러그인을 초기화 중...
+[  83% ] first_scan_filesystem | 파일 스캔 시작 중...
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started 전역 클래스를 등록하는 중... (156 steps)
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started 액션 스캔 중... (107 steps)
+[   0% ] _update_scan_actions | aux_accent_0.wav
+[   0% ] _update_scan_actions | aux_accent_1.wav
+[   1% ] _update_scan_actions | aux_accent_2.wav
+[   2% ] _update_scan_actions | aux_accent_3.wav
+[   3% ] _update_scan_actions | bov_idle.wav
+[   4% ] _update_scan_actions | bov_pull.wav
+[   5% ] _update_scan_actions | bov_roll.wav
+[   6% ] _update_scan_actions | bov_rub_0_0.wav
+[   7% ] _update_scan_actions | bov_rub_0_1.wav
+[   8% ] _update_scan_actions | bov_rub_0_2.wav
+[   9% ] _update_scan_actions | bov_rub_0_3.wav
+[  10% ] _update_scan_actions | bov_rub_1_0.wav
+[  11% ] _update_scan_actions | bov_rub_1_1.wav
+[  12% ] _update_scan_actions | bov_rub_1_2.wav
+[  12% ] _update_scan_actions | bov_rub_1_3.wav
+[  13% ] _update_scan_actions | bov_step_0_0.wav
+[  14% ] _update_scan_actions | bov_step_0_1.wav
+[  15% ] _update_scan_actions | bov_step_0_2.wav
+[  16% ] _update_scan_actions | bov_step_0_3.wav
+[  17% ] _update_scan_actions | bov_step_0_4.wav
+[  18% ] _update_scan_actions | bov_step_1_0.wav
+[  19% ] _update_scan_actions | bov_step_1_1.wav
+[  20% ] _update_scan_actions | bov_step_1_2.wav
+[  21% ] _update_scan_actions | bov_step_1_3.wav
+[  22% ] _update_scan_actions | bov_step_1_4.wav
+[  23% ] _update_scan_actions | crack.wav
+[  24% ] _update_scan_actions | fold_bus.wav
+[  25% ] _update_scan_actions | fold_car.wav
+[  25% ] _update_scan_actions | heavy_report.wav
+[  26% ] _update_scan_actions | links_0.wav
+[  27% ] _update_scan_actions | links_1.wav
+[  28% ] _update_scan_actions | motor.wav
+[  29% ] _update_scan_actions | road_grit.wav
+[  30% ] _update_scan_actions | rolling.wav
+[  31% ] _update_scan_actions | rumble.wav
+[  32% ] _update_scan_actions | squeak_0_0.wav
+[  33% ] _update_scan_actions | squeak_0_1.wav
+[  34% ] _update_scan_actions | squeak_0_2.wav
+[  35% ] _update_scan_actions | squeak_0_3.wav
+[  36% ] _update_scan_actions | squeak_1_0.wav
+[  37% ] _update_scan_actions | squeak_1_1.wav
+[  37% ] _update_scan_actions | squeak_1_2.wav
+[  38% ] _update_scan_actions | squeak_1_3.wav
+[  39% ] _update_scan_actions | step_0_0.wav
+[  40% ] _update_scan_actions | step_0_1.wav
+[  41% ] _update_scan_actions | step_0_2.wav
+[  42% ] _update_scan_actions | step_0_3.wav
+[  43% ] _update_scan_actions | step_0_4.wav
+[  44% ] _update_scan_actions | step_1_0.wav
+[  45% ] _update_scan_actions | step_1_1.wav
+[  46% ] _update_scan_actions | step_1_2.wav
+[  47% ] _update_scan_actions | step_1_3.wav
+[  48% ] _update_scan_actions | step_1_4.wav
+[  49% ] _update_scan_actions | strain.wav
+[  50% ] _update_scan_actions | tour_idle.wav
+[  50% ] _update_scan_actions | tour_load.wav
+[  51% ] _update_scan_actions | track_roll0.wav
+[  52% ] _update_scan_actions | track_roll1.wav
+[  53% ] _update_scan_actions | track_rub0.wav
+[  54% ] _update_scan_actions | track_rub1.wav
+[  55% ] _update_scan_actions | crew_young_man.glb
+[  56% ] _update_scan_actions | crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg
+[  57% ] _update_scan_actions | crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg
+[  58% ] _update_scan_actions | crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg
+[  59% ] _update_scan_actions | bag.glb
+[  60% ] _update_scan_actions | barrier.glb
+[  61% ] _update_scan_actions | bin.glb
+[  62% ] _update_scan_actions | bus.glb
+[  62% ] _update_scan_actions | cab.glb
+[  63% ] _update_scan_actions | cabin.glb
+[  64% ] _update_scan_actions | fleet_color.png
+[  65% ] _update_scan_actions | fleet_norm.png
+[  66% ] _update_scan_actions | fleet_orm.png
+[  67% ] _update_scan_actions | saloon.glb
+[  68% ] _update_scan_actions | van.glb
+[  69% ] _update_scan_actions | asphalt.png
+[  70% ] _update_scan_actions | asphalt_normal.png
+[  71% ] _update_scan_actions | asphalt_orm.png
+[  72% ] _update_scan_actions | break.png
+[  73% ] _update_scan_actions | bus.png
+[  74% ] _update_scan_actions | frontages.png
+[  75% ] _update_scan_actions | frontages_normal.png
+[  75% ] _update_scan_actions | frontages_orm.png
+[  76% ] _update_scan_actions | iron_normal.png
+[  77% ] _update_scan_actions | iron_orm.png
+[  78% ] _update_scan_actions | plane_tree.png
+[  79% ] _update_scan_actions | surfaces.png
+[  80% ] _update_scan_actions | surfaces_normal.png
+[  81% ] _update_scan_actions | surfaces_orm.png
+[  82% ] _update_scan_actions | tiger.glb
+[  83% ] _update_scan_actions | tiger_Tiger131_Color.png
+[  84% ] _update_scan_actions | tiger_Tiger131_Normal.png
+[  85% ] _update_scan_actions | tiger_Tiger131_ORM.png
+[  86% ] _update_scan_actions | tiger_Tiger131_Wear.png
+[  87% ] _update_scan_actions | tiger_Tread_Color.png
+[  87% ] _update_scan_actions | tiger_Tread_Normal.png
+[  88% ] _update_scan_actions | tiger_Tread_ORM.png
+[  89% ] _update_scan_actions | target_ingame.webp
+[  90% ] _update_scan_actions | asphalt_albedo.png
+[  91% ] _update_scan_actions | asphalt_normal.png
+[  92% ] _update_scan_actions | asphalt_rough.png
+[  93% ] _update_scan_actions | brick_albedo.png
+[  94% ] _update_scan_actions | brick_normal.png
+[  95% ] _update_scan_actions | brick_rough.png
+[  96% ] _update_scan_actions | paving_albedo.png
+[  97% ] _update_scan_actions | paving_normal.png
+[  98% ] _update_scan_actions | paving_rough.png
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started 애셋 (다시) 가져오는 중 (107 steps)
+[   0% ] reimport | 다시 가져올 파일을 준비 중...
+[   0% ] reimport | 다시 가져올 파일을 준비 중...
+[   1% ] reimport | 다시 가져올 파일을 준비 중...
+[   2% ] reimport | 다시 가져올 파일을 준비 중...
+[   3% ] reimport | 다시 가져올 파일을 준비 중...
+[   4% ] reimport | 다시 가져올 파일을 준비 중...
+[   5% ] reimport | 다시 가져올 파일을 준비 중...
+[   6% ] reimport | 다시 가져올 파일을 준비 중...
+[   7% ] reimport | 다시 가져올 파일을 준비 중...
+[   8% ] reimport | 다시 가져올 파일을 준비 중...
+[   9% ] reimport | 다시 가져올 파일을 준비 중...
+[  10% ] reimport | 다시 가져올 파일을 준비 중...
+[  11% ] reimport | 다시 가져올 파일을 준비 중...
+[  12% ] reimport | 다시 가져올 파일을 준비 중...
+[  12% ] reimport | 다시 가져올 파일을 준비 중...
+[  13% ] reimport | 다시 가져올 파일을 준비 중...
+[  14% ] reimport | 다시 가져올 파일을 준비 중...
+[  15% ] reimport | 다시 가져올 파일을 준비 중...
+[  16% ] reimport | 다시 가져올 파일을 준비 중...
+[  17% ] reimport | 다시 가져올 파일을 준비 중...
+[  18% ] reimport | 다시 가져올 파일을 준비 중...
+[  19% ] reimport | 다시 가져올 파일을 준비 중...
+[  20% ] reimport | 다시 가져올 파일을 준비 중...
+[  21% ] reimport | 다시 가져올 파일을 준비 중...
+[  22% ] reimport | 다시 가져올 파일을 준비 중...
+[  23% ] reimport | 다시 가져올 파일을 준비 중...
+[  24% ] reimport | 다시 가져올 파일을 준비 중...
+[  25% ] reimport | 다시 가져올 파일을 준비 중...
+[  25% ] reimport | 다시 가져올 파일을 준비 중...
+[  26% ] reimport | 다시 가져올 파일을 준비 중...
+[  27% ] reimport | 다시 가져올 파일을 준비 중...
+[  28% ] reimport | 다시 가져올 파일을 준비 중...
+[  29% ] reimport | 다시 가져올 파일을 준비 중...
+[  30% ] reimport | 다시 가져올 파일을 준비 중...
+[  31% ] reimport | 다시 가져올 파일을 준비 중...
+[  32% ] reimport | 다시 가져올 파일을 준비 중...
+[  33% ] reimport | 다시 가져올 파일을 준비 중...
+[  34% ] reimport | 다시 가져올 파일을 준비 중...
+[  35% ] reimport | 다시 가져올 파일을 준비 중...
+[  36% ] reimport | 다시 가져올 파일을 준비 중...
+[  37% ] reimport | 다시 가져올 파일을 준비 중...
+[  37% ] reimport | 다시 가져올 파일을 준비 중...
+[  38% ] reimport | 다시 가져올 파일을 준비 중...
+[  39% ] reimport | 다시 가져올 파일을 준비 중...
+[  40% ] reimport | 다시 가져올 파일을 준비 중...
+[  41% ] reimport | 다시 가져올 파일을 준비 중...
+[  42% ] reimport | 다시 가져올 파일을 준비 중...
+[  43% ] reimport | 다시 가져올 파일을 준비 중...
+[  44% ] reimport | 다시 가져올 파일을 준비 중...
+[  45% ] reimport | 다시 가져올 파일을 준비 중...
+[  46% ] reimport | 다시 가져올 파일을 준비 중...
+[  47% ] reimport | 다시 가져올 파일을 준비 중...
+[  48% ] reimport | 다시 가져올 파일을 준비 중...
+[  49% ] reimport | 다시 가져올 파일을 준비 중...
+[  50% ] reimport | 다시 가져올 파일을 준비 중...
+[  50% ] reimport | 다시 가져올 파일을 준비 중...
+[  51% ] reimport | 다시 가져올 파일을 준비 중...
+[  52% ] reimport | 다시 가져올 파일을 준비 중...
+[  53% ] reimport | 다시 가져올 파일을 준비 중...
+[  54% ] reimport | 다시 가져올 파일을 준비 중...
+[  55% ] reimport | 다시 가져올 파일을 준비 중...
+[  56% ] reimport | 다시 가져올 파일을 준비 중...
+[  57% ] reimport | 다시 가져올 파일을 준비 중...
+[  58% ] reimport | 다시 가져올 파일을 준비 중...
+[  59% ] reimport | 다시 가져올 파일을 준비 중...
+[  60% ] reimport | 다시 가져올 파일을 준비 중...
+[  61% ] reimport | 다시 가져올 파일을 준비 중...
+[  62% ] reimport | 다시 가져올 파일을 준비 중...
+[  62% ] reimport | 다시 가져올 파일을 준비 중...
+[  63% ] reimport | 다시 가져올 파일을 준비 중...
+[  64% ] reimport | 다시 가져올 파일을 준비 중...
+[  65% ] reimport | 다시 가져올 파일을 준비 중...
+[  66% ] reimport | 다시 가져올 파일을 준비 중...
+[  67% ] reimport | 다시 가져올 파일을 준비 중...
+[  68% ] reimport | 다시 가져올 파일을 준비 중...
+[  69% ] reimport | 다시 가져올 파일을 준비 중...
+[  70% ] reimport | 다시 가져올 파일을 준비 중...
+[  71% ] reimport | 다시 가져올 파일을 준비 중...
+[  72% ] reimport | 다시 가져올 파일을 준비 중...
+[  73% ] reimport | 다시 가져올 파일을 준비 중...
+[  74% ] reimport | 다시 가져올 파일을 준비 중...
+[  75% ] reimport | 다시 가져올 파일을 준비 중...
+[  75% ] reimport | 다시 가져올 파일을 준비 중...
+[  76% ] reimport | 다시 가져올 파일을 준비 중...
+[  77% ] reimport | 다시 가져올 파일을 준비 중...
+[  78% ] reimport | 다시 가져올 파일을 준비 중...
+[  79% ] reimport | 다시 가져올 파일을 준비 중...
+[  80% ] reimport | 다시 가져올 파일을 준비 중...
+[  81% ] reimport | 다시 가져올 파일을 준비 중...
+[  82% ] reimport | 다시 가져올 파일을 준비 중...
+[  83% ] reimport | 다시 가져올 파일을 준비 중...
+[  84% ] reimport | 다시 가져올 파일을 준비 중...
+[  85% ] reimport | 다시 가져올 파일을 준비 중...
+[  86% ] reimport | 다시 가져올 파일을 준비 중...
+[  87% ] reimport | 다시 가져올 파일을 준비 중...
+[  87% ] reimport | 다시 가져올 파일을 준비 중...
+[  88% ] reimport | 다시 가져올 파일을 준비 중...
+[  89% ] reimport | 다시 가져올 파일을 준비 중...
+[  90% ] reimport | 다시 가져올 파일을 준비 중...
+[  91% ] reimport | 다시 가져올 파일을 준비 중...
+[  92% ] reimport | 다시 가져올 파일을 준비 중...
+[  93% ] reimport | 다시 가져올 파일을 준비 중...
+[  94% ] reimport | 다시 가져올 파일을 준비 중...
+[  95% ] reimport | 다시 가져올 파일을 준비 중...
+[  96% ] reimport | 다시 가져올 파일을 준비 중...
+[  97% ] reimport | 다시 가져올 파일을 준비 중...
+[  98% ] reimport | 다시 가져올 파일을 준비 중...
+[   0% ] reimport | 다시 가져오기 전 작업을 수행 중...
+[   0% ] preload_reimporting_scene | Started 다시 불러오기를 위해 씬 준비 중 (1 steps)
+[   0% ] preload_reimporting_scene | 씬 [비었음] 분석 중
+[  50% ] preload_reimporting_scene | 준비가 완료되었습니다.
+[ DONE ] preload_reimporting_scene
+
+[   0% ] reimport | surfaces.png
+[   0% ] reimport | plane_tree.png
+[   1% ] reimport | iron_orm.png
+[   2% ] reimport | iron_normal.png
+[   3% ] reimport | frontages_orm.png
+[   4% ] reimport | frontages_normal.png
+[   5% ] reimport | frontages.png
+[   6% ] reimport | bus.png
+[   7% ] reimport | break.png
+[   8% ] reimport | asphalt_orm.png
+[   9% ] reimport | asphalt_normal.png
+[  10% ] reimport | asphalt.png
+[  11% ] reimport | fleet_orm.png
+[  12% ] reimport | fleet_norm.png
+[  12% ] reimport | fleet_color.png
+[  13% ] reimport | crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg
+[  14% ] reimport | crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg
+[  15% ] reimport | crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg
+[  16% ] reimport | paving_rough.png
+[  17% ] reimport | paving_normal.png
+[  18% ] reimport | paving_albedo.png
+[  19% ] reimport | brick_rough.png
+[  20% ] reimport | brick_normal.png
+[  21% ] reimport | brick_albedo.png
+[  22% ] reimport | asphalt_rough.png
+[  23% ] reimport | asphalt_normal.png
+[  24% ] reimport | asphalt_albedo.png
+[  25% ] reimport | target_ingame.webp
+[  25% ] reimport | tiger_Tread_ORM.png
+[  26% ] reimport | tiger_Tread_Normal.png
+[  27% ] reimport | tiger_Tread_Color.png
+[  28% ] reimport | tiger_Tiger131_Wear.png
+[  29% ] reimport | tiger_Tiger131_ORM.png
+[  30% ] reimport | tiger_Tiger131_Normal.png
+[  31% ] reimport | tiger_Tiger131_Color.png
+[  32% ] reimport | surfaces_orm.png
+[  33% ] reimport | surfaces_normal.png
+[  34% ] reimport | surfaces.png
+[  35% ] reimport | plane_tree.png
+[  36% ] reimport | iron_orm.png
+[  37% ] reimport | iron_normal.png
+[  37% ] reimport | frontages_orm.png
+[  38% ] reimport | frontages_normal.png
+[  39% ] reimport | frontages.png
+[  40% ] reimport | bus.png
+[  41% ] reimport | break.png
+[  42% ] reimport | asphalt_orm.png
+[  43% ] reimport | asphalt_normal.png
+[  44% ] reimport | asphalt.png
+[  45% ] reimport | fleet_orm.png
+[  46% ] reimport | fleet_norm.png
+[  47% ] reimport | fleet_color.png
+[  48% ] reimport | crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg
+[  49% ] reimport | crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg
+[  50% ] reimport | crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg
+[  50% ] reimport | paving_rough.png
+[  51% ] reimport | paving_normal.png
+[  52% ] reimport | paving_albedo.png
+[  53% ] reimport | brick_rough.png
+[  54% ] reimport | brick_normal.png
+[  55% ] reimport | brick_albedo.png
+[  56% ] reimport | asphalt_rough.png
+[  57% ] reimport | asphalt_normal.png
+[  58% ] reimport | asphalt_albedo.png
+[  59% ] reimport | target_ingame.webp
+[  60% ] reimport | tiger_Tread_ORM.png
+[  61% ] reimport | tiger_Tread_Normal.png
+[  62% ] reimport | tiger_Tread_Color.png
+[  62% ] reimport | tiger_Tiger131_Wear.png
+[  63% ] reimport | tiger_Tiger131_ORM.png
+[  64% ] reimport | tiger_Tiger131_Normal.png
+[  65% ] reimport | tiger_Tiger131_Color.png
+[  66% ] reimport | surfaces_orm.png
+[  67% ] reimport | surfaces_normal.png
+[  68% ] reimport | step_1_1.wav
+[  69% ] reimport | step_1_2.wav
+[  70% ] reimport | step_1_3.wav
+[  71% ] reimport | step_1_4.wav
+[  72% ] reimport | strain.wav
+[  73% ] reimport | tour_idle.wav
+[  74% ] reimport | tour_load.wav
+[  75% ] reimport | track_roll0.wav
+[  75% ] reimport | track_roll1.wav
+[  76% ] reimport | track_rub0.wav
+[  77% ] reimport | track_rub1.wav
+[  78% ] reimport | heavy_report.wav
+[  79% ] reimport | fold_car.wav
+[  80% ] reimport | fold_bus.wav
+[  81% ] reimport | crack.wav
+[  82% ] reimport | bov_step_1_4.wav
+[  83% ] reimport | bov_step_1_3.wav
+[  84% ] reimport | bov_step_1_2.wav
+[  85% ] reimport | bov_step_1_1.wav
+[  86% ] reimport | bov_step_1_0.wav
+[  87% ] reimport | bov_step_0_4.wav
+[  87% ] reimport | bov_step_0_3.wav
+[  88% ] reimport | bov_step_0_2.wav
+[  89% ] reimport | bag.glb
+[   0% ] import | Started 씬 가져오기 (104 steps)
+[   0% ] import | 씬 가져오는 중...
+[   1% ] import | 커스텀 스크립트 실행 중...
+[  99% ] import | 저장 중...
+[ DONE ] import
+
+[  90% ] reimport | tiger.glb
+[   0% ] import | Started 씬 가져오기 (104 steps)
+[   0% ] import | 씬 가져오는 중...
+[   1% ] import | 커스텀 스크립트 실행 중...
+[  99% ] import | 저장 중...
+[ DONE ] import
+
+[  91% ] reimport | crew_young_man.glb
+[   0% ] import | Started 씬 가져오기 (104 steps)
+[   0% ] import | 씬 가져오는 중...
+[   1% ] import | 커스텀 스크립트 실행 중...
+[  99% ] import | 저장 중...
+[ DONE ] import
+
+[  92% ] reimport | barrier.glb
+[   0% ] import | Started 씬 가져오기 (104 steps)
+[   0% ] import | 씬 가져오는 중...
+[   1% ] import | 커스텀 스크립트 실행 중...
+[  99% ] import | 저장 중...
+[ DONE ] import
+
+[  93% ] reimport | bin.glb
+[   0% ] import | Started 씬 가져오기 (104 steps)
+[   0% ] import | 씬 가져오는 중...
+[   1% ] import | 커스텀 스크립트 실행 중...
+[  99% ] import | 저장 중...
+[ DONE ] import
+
+[  94% ] reimport | bus.glb
+[   0% ] import | Started 씬 가져오기 (104 steps)
+[   0% ] import | 씬 가져오는 중...
+[   1% ] import | 커스텀 스크립트 실행 중...
+[  99% ] import | 저장 중...
+[ DONE ] import
+
+[  95% ] reimport | cab.glb
+[   0% ] import | Started 씬 가져오기 (104 steps)
+[   0% ] import | 씬 가져오는 중...
+[   1% ] import | 커스텀 스크립트 실행 중...
+[  99% ] import | 저장 중...
+[ DONE ] import
+
+[  96% ] reimport | cabin.glb
+[   0% ] import | Started 씬 가져오기 (104 steps)
+[   0% ] import | 씬 가져오는 중...
+[   1% ] import | 커스텀 스크립트 실행 중...
+[  99% ] import | 저장 중...
+[ DONE ] import
+
+[  97% ] reimport | saloon.glb
+[   0% ] import | Started 씬 가져오기 (104 steps)
+[   0% ] import | 씬 가져오는 중...
+[   1% ] import | 커스텀 스크립트 실행 중...
+[  99% ] import | 저장 중...
+[ DONE ] import
+
+[  98% ] reimport | van.glb
+[   0% ] import | Started 씬 가져오기 (104 steps)
+[   0% ] import | 씬 가져오는 중...
+[   1% ] import | 커스텀 스크립트 실행 중...
+[  99% ] import | 저장 중...
+[ DONE ] import
+
+[  99% ] reimport | 애셋 가져오기 마무리 중...
+[ DONE ] reimport
+
+[   0% ] reimport | Started 애셋 (다시) 가져오는 중 (107 steps)
+[   0% ] reimport | 다시 가져오기 후 작업을 수행 중...
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started 편집기를 불러오는 중 (5 steps)
+[   0% ] loading_editor_layout | 편집기 레이아웃을 불러오는 중...
+[  16% ] loading_editor_layout | 독을 불러오는 중...
+[ DONE ] loading_editor_layout
+

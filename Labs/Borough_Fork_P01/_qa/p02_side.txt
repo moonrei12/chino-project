@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 33
+CHECK glass_0 true 
+CHECK glass_1 true 
+CHECK glass_2 true 
+CHECK intact true 
+CHECK depth true 0.7199998497963
+CHECK local_only true 
+CHECK depth true 1.70000028610229
+CHECK local_only true 
+CHECK depth true 3.0
+CHECK local_only true 
+CHECK no_heal true 
+CHECK covered true 1.0
+CHECK restored true 
+DONE failures=0
