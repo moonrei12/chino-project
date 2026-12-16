@@ -105,6 +105,8 @@ func _index_document(table: String, document: Variant) -> void:
 		if not rows is Array:
 			_errors.append(filename + "." + collection + ": expected array")
 			continue
+		var rule: Variant = groups[collection]
+		var prefixes: Array = rule.keys() if rule is Dictionary else [rule]
 		for i: int in rows.size():
 			var path: String = "%s.%s[%d]" % [filename, collection, i]
 			var row: Variant = rows[i]
@@ -115,8 +117,11 @@ func _index_document(table: String, document: Variant) -> void:
 			if not id is String:
 				_errors.append(path + ".id: expected string")
 				continue
-			var prefix: String = groups[collection]
-			var valid_id: bool = id.begins_with(prefix) and id.length() > prefix.length()
+			var valid_id: bool = false
+			for prefix: String in prefixes:
+				if id.begins_with(prefix) and id.length() > prefix.length():
+					valid_id = true
+					break
 			valid_id = valid_id and id_pattern.search(id) != null
 			if collection == "crew" and id.begins_with("crew_role_"):
 				valid_id = false
@@ -187,6 +192,16 @@ func _resolve_reference(id: String, marker: String, segments: Array, location: S
 
 
 func _validate_constraints(record: Dictionary, collection: String, path: String) -> void:
+	if collection == "items":
+		var id: String = record["id"]
+		var prefix: String = id.get_slice("_", 0) + "_"
+		if record.get("category") not in DataSchema.ITEM_CATEGORIES[prefix]:
+			_errors.append(path + ".category: invalid category for " + prefix)
+		if record.has("slot") != (prefix == "eqp_"):
+			_errors.append(path + ".slot: required only for equipment")
+		var icon_dir: String = DataSchema.ITEM_ICON_DIR
+		if record.get("icon") not in [icon_dir + id + ".png", icon_dir + "_missing.png"]:
+			_errors.append(path + ".icon: expected item PNG or shared placeholder")
 	if collection == "cameras":
 		var low: Variant = record.get("min_height_m")
 		var high: Variant = record.get("max_height_m")

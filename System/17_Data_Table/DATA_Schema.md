@@ -11,6 +11,7 @@
 | `buildings.json` | 재질, 건물(층 목록, 지지 기둥 수), 지하 구역 | MAP-003, DEST-003, WORLD-001 |
 | `camera.json` | 탑다운 카메라 (`camera_topdown`) 높이·줌·추적·각도·시야 앞당김·흔들림 | CORE-004, CORE-009 |
 | `effects.json` | 효과 엔진 설정(상한 스위치)과 수정 대상 키·단위·상한 | CREW-005 |
+| `items.json` | 아이템·장비의 이름, 분류, 아이콘, 장비 부위, 겹침 수와 무게 | INV-002 |
 
 ## MAP-001 · LIGHT-001 사우스워크 시범 구역
 
@@ -33,7 +34,7 @@
 
 ## 공통 규칙
 - 최상위에 `_meta` (table, version, note). 형식이 바뀌면 `version`을 올립니다.
-- ID는 `snake_case`, 접두어: `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`, `camera_`, `fxset_`, `fxkey_`.
+- ID는 `snake_case`이며 접두어는 `tank_`, `crew_`, `crew_role_`, `wpn_`, `ammo_`, `enemy_`, `prop_`, `bld_`, `mat_`, `ug_`, `camera_`, `fxset_`, `fxkey_`, `food_`, `spc_`, `med_`, `eqp_`입니다.
 - 다른 테이블 참조는 ID 문자열로 합니다 (예: `weapon_id: "wpn_mp40"`). 로더(DATA-002)가 존재 여부를 검사합니다.
 - `"same_as:<id>"` 값은 같은 컬렉션(예: `enemies.json`의 `enemies` 배열)의 다른 항목에서 동일한 경로의 필드를 깊은 복사한다는 뜻입니다. 다른 컬렉션을 대상으로 삼을 수 없습니다.
 - 단위: 거리 m, 속도 m/s, 시간 s, 각도 deg, 질량 kg.
@@ -41,7 +42,7 @@
 
 ## 로드와 조회
 
-`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 현재 필수 파일은 위의 7개이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
+`DataDB`는 시작할 때 `res://data/` 바로 아래의 모든 `.json` 파일을 읽습니다. 위 표의 파일은 모두 필수이며, 누락 파일이나 등록하지 않은 JSON 파일은 오류입니다. 스키마 정의는 [`DataSchema`](../../Game/systems/data/data_schema.gd), 파싱·검증·조회 순수 로직은 [`DataCatalog`](../../Game/systems/data/data_catalog.gd)에 있습니다. 새 테이블/필드를 추가할 때 이 문서와 `DataSchema`를 함께 갱신합니다.
 
 ```gdscript
 var tank: Dictionary = DataDB.get_record("tank_tiger_test")
@@ -67,6 +68,7 @@ if DataDB.has_record("wpn_mp40"):
 | `buildings.json` / 1 | `materials` / `mat_`, `buildings` / `bld_`, `underground` / `ug_` |
 | `camera.json` / 3 | `cameras` / `camera_` |
 | `effects.json` / 1 | `effect_settings` / `fxset_`, `effect_keys` / `fxkey_` |
+| `items.json` / 1 | `items` / `food_`, `spc_`, `med_`, `eqp_`, `ammo_`, `tank_` |
 
 - 루트는 객체, 각 컬렉션은 객체 배열이어야 합니다. 빈 컬렉션도 허용하지만 참조 대상이 사라지면 참조 검증에 실패합니다.
 - `_meta.table`은 파일명과 일치해야 하며 `_meta.version`은 위 지원 버전과 정확히 일치하는 정수, `_meta.note`는 비어 있지 않은 문자열입니다. 자동 버전 마이그레이션은 하지 않습니다.
@@ -87,6 +89,24 @@ if DataDB.has_record("wpn_mp40"):
 | 건물 `wall_material` | `materials` |
 
 전체 파일의 ID를 먼저 수집하므로 파일/항목 순서는 참조 검사에 영향을 주지 않습니다. 참조 ID가 존재해도 대상 컬렉션이 틀리면 거절합니다.
+
+## 아이템·장비 아이콘 (INV-002)
+
+[`items.json`](../../Game/data/items.json)은 `_meta.table`이 `items`이고 `_meta.version`이 1입니다. `DataDB.get_records("items")`로 목록을, `DataDB.get_record("food_canned")`로 한 항목을 조회합니다.
+
+| `items[]` 필드 | 형식과 제약 |
+|---|---|
+| `id` | 전역 고유 ID. `ammo_`와 `tank_`는 기존 `ammo`, `tanks` 컬렉션과 접두어를 공유합니다. |
+| `name` | 비어 있지 않은 한국어 표시 이름 |
+| `category` | `food_` → `food`, `spc_` → `special` 또는 `material`, `med_` → `medicine`, `eqp_` → `equipment`, `ammo_` → `ammo`, `tank_` → `tank_supply` |
+| `icon` | `res://assets/icons/items/<id>.png`. 원본이 없는 경우에만 같은 폴더의 `_missing.png`를 지정합니다. |
+| `slot` | `eqp_`에만 필수. `head`, `body`, `hands`, `feet`, `waist`, `back`, `accessory`, `weapon_attach` 중 하나 |
+| `stack?` | 한 칸에 쌓을 수 있는 개수 또는 발수. 양의 정수 |
+| `weight_kg?` | 양수. 탄약과 건전지는 `stack` 한 묶음의 무게이며 나머지는 한 개의 무게입니다. |
+
+기획 v19에서 제안 단계이거나 정해지지 않은 수치는 생략합니다. 전차 보급품의 점유 칸 수는 겹침 수에 포함하지 않습니다. 건전지(`eqp_battery`)는 전자 장비용 소모품으로, `accessory`는 아이콘 분류에만 씁니다.
+
+`DataCatalog`가 ID와 아이콘 경로의 대응을 검사하고 `DataDB`는 교체 전에 `Texture2D` 리소스의 존재를 확인합니다. 에디터에서는 PNG 원본도 확인합니다. [아이콘 테스트](../../Game/tests/test_items_icons.gd)는 256×256 크기, 알파와 밉맵, 누락 시 이전 데이터 보존을 검사합니다. 게임용 PNG는 무손실로 임포트하며 UI는 프로젝트 기본 선형 필터를 따릅니다.
 
 ## 차체 기동 (TANK-001)
 

@@ -62,13 +62,21 @@ func _reload_snapshot(snapshot: Dictionary) -> bool:
 	_observed_sources = snapshot["sources"]
 	_observed_read_errors.assign(snapshot["errors"])
 	_last_errors = _observed_read_errors.duplicate()
-	if _last_errors.is_empty() and not _catalog.load_sources(_observed_sources):
-		_last_errors = _catalog.get_errors()
+	var candidate := DataCatalog.new()
+	if _last_errors.is_empty() and not candidate.load_sources(_observed_sources):
+		_last_errors = candidate.get_errors()
+	for item: Dictionary in candidate.get_records("items"):
+		var icon: String = item["icon"]
+		# A stale .import can still resolve in the editor. Exports only ship the imported texture.
+		var missing_source: bool = OS.has_feature("editor") and not FileAccess.file_exists(icon)
+		if missing_source or not ResourceLoader.exists(icon, "Texture2D"):
+			_last_errors.append("items.json.items(%s).icon: missing texture %s" % [item["id"], icon])
 	if not _last_errors.is_empty():
 		for message: String in _last_errors:
 			push_error("DataDB: " + message)
 		reload_failed.emit(get_errors())
 		return false
+	_catalog = candidate
 	_loaded = true
 	data_reloaded.emit()
 	return true

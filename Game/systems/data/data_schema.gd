@@ -4,8 +4,13 @@ extends RefCounted
 
 const VERSIONS: Dictionary = {
 	"tanks": 5, "crew": 1, "weapons": 1, "enemies": 1, "buildings": 1,
-	"camera": 3, "effects": 1,
+	"camera": 3, "effects": 1, "items": 1,
 }
+const ITEM_CATEGORIES: Dictionary = {
+	"food_": ["food"], "spc_": ["special", "material"], "med_": ["medicine"],
+	"eqp_": ["equipment"], "ammo_": ["ammo"], "tank_": ["tank_supply"],
+}
+const ITEM_ICON_DIR: String = "res://assets/icons/items/"
 const COLLECTIONS: Dictionary = {
 	"tanks": {"tanks": "tank_"},
 	"crew": {"roles": "crew_role_", "crew": "crew_"},
@@ -14,6 +19,7 @@ const COLLECTIONS: Dictionary = {
 	"buildings": {"materials": "mat_", "buildings": "bld_", "underground": "ug_"},
 	"camera": {"cameras": "camera_"},
 	"effects": {"effect_settings": "fxset_", "effect_keys": "fxkey_"},
+	"items": {"items": ITEM_CATEGORIES},
 }
 
 
@@ -21,6 +27,10 @@ static func record_shape(collection: String) -> Dictionary:
 	var explosion: Dictionary = {"radius_m": "nonnegative", "damage": "nonnegative", "impulse": "nonnegative"}
 	var armor_side: Dictionary = {"front": "nonnegative", "side": "nonnegative", "rear": "nonnegative", "roof": "nonnegative"}
 	var shapes: Dictionary = {
+		"items": {
+			"id": "string", "name": "string", "category": "string", "icon": "string",
+			"slot?": "item_slot", "stack?": "positive_int", "weight_kg?": "positive",
+		},
 		"cameras": {
 			"id": "string", "default_height_m": "positive", "min_height_m": "positive",
 			"max_height_m": "positive", "zoom_step_m": "positive", "follow_speed": "positive",
@@ -200,6 +210,7 @@ static func validate(value: Variant, shape: Variant, path: String, ids: Dictiona
 		"camera_pitch": valid = numeric and value > 0 and value < 90
 		"camera_fov": valid = numeric and value >= 1 and value <= 179
 		"effect_unit": valid = value is String and value in ["pct", "pts"]
+		"item_slot": valid = value is String and value in ["head", "body", "hands", "feet", "waist", "back", "accessory", "weapon_attach"]
 		"weapon_type": valid = value is String and value in ["cannon", "mg", "smg", "rifle", "pistol"]
 		"footprint":
 			valid = value is Array and value.size() == 2
