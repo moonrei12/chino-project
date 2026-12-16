@@ -1,6 +1,6 @@
 extends RefCounted
 # Reproducible street load. Keep the saved camera, fill streets from the player out.
-static func spawn(g,count:int)->bool:
+static func spawn(g,count:int,combat:=false)->bool:
 	var candidates:Array[Vector3]=[]
 	var eye:Vector3=g.tank.position
 	var rng:=RandomNumberGenerator.new()
@@ -8,6 +8,7 @@ static func spawn(g,count:int)->bool:
 	for row in range(-36,37):
 		for col in range(-36,37):
 			var p:=eye+Vector3((col+.5*(row&1))*1.095+rng.randf_range(-.055,.055),0.,row*.99+rng.randf_range(-.05,.05))
+			if combat and (p.distance_to(eye)<9. or p.distance_to(eye)>15. or (row+2*col)%4!=0):continue
 			if g.roadbed.edge(p)<.44 or absf(p.x)>47.5:continue
 			if p.dot(g.point(0,1))>40. or p.dot(g.point(0,-1,g.WEST))>41. or p.dot(g.point(0,-1,g.EAST))>41.:continue
 			if g.crowd.blocked[g.crowd.index(g.crowd.cell(p))]:continue
@@ -23,7 +24,14 @@ static func spawn(g,count:int)->bool:
 	if candidates.size()<count:
 		push_error("Fork street capacity %d / %d"%[candidates.size(),count])
 		return false
-	candidates.sort_custom(func(a:Vector3,b:Vector3):return a.distance_squared_to(eye)<b.distance_squared_to(eye))
+	if combat:
+		# Spread the first arrivals around the street instead of filling a single ring.
+		for i in range(candidates.size()-1,0,-1):
+			var j=rng.randi_range(0,i)
+			var tmp=candidates[i]
+			candidates[i]=candidates[j]
+			candidates[j]=tmp
+	else:candidates.sort_custom(func(a:Vector3,b:Vector3):return a.distance_squared_to(eye)<b.distance_squared_to(eye))
 	candidates.resize(count)
 	g.crowd.alive.fill(false)
 	if not g.crowd.enabled:g.crowd.toggle()

@@ -1,4 +1,5 @@
 extends RefCounted
+var displayed:Array[Transform3D]=[]
 var hp=PackedFloat32Array()
 var time=PackedFloat32Array()
 var duration=PackedFloat32Array()
@@ -7,6 +8,7 @@ var motion_rng=RandomNumberGenerator.new()
 var axis=PackedVector3Array()
 
 func _init(n:int):
+	displayed.resize(n)
 	hp.resize(n)
 	hp.fill(100.)
 	time.resize(n)

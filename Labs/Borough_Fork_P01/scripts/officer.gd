@@ -1,6 +1,8 @@
 extends RefCounted
 # Borough's default dismounted player. The other labs and crowd keep their original rigs.
 const MODEL=preload("res://assets/people/crew_female_officer.glb")
+const RELOAD=["pistol_reload","rifle_reload"]
+var crew=preload("res://scripts/chloe.gd").new()
 const READY=["pistol_idle","rifle_idle"]
 const AIM=["pistol_aim","rifle_aiming_idle"]
 const FIRE=["pistol_shoot","firing_rifle"]
@@ -24,6 +26,7 @@ var reticle:Control
 func setup(game):
 	g=game
 	avatar=MODEL.instantiate()
+	avatar.scale *= 1.2  # Visual only, keep the foot collider and camera unchanged.
 	avatar.name="FemaleOfficer"
 	g.foot.add_child(avatar)
 	g.walker=avatar
@@ -41,7 +44,7 @@ func setup(game):
 		gear.append(art)
 		lights.append(art.flash)
 		sounds.append(art.sound)
-		for name in [AIM[k],FIRE[k]]:
+		for name in [AIM[k],FIRE[k],RELOAD[k]]:
 			var pose=anim.get_animation(name).duplicate()
 			for i in range(pose.get_track_count()-1,-1,-1):
 				var bone=rig.find_bone(pose.track_get_path(i).get_subname(0))
@@ -49,7 +52,7 @@ func setup(game):
 					bone=rig.get_bone_parent(bone)
 				if bone<0:
 					pose.remove_track(i)
-			pose.loop_mode=Animation.LOOP_NONE if name==FIRE[k] else Animation.LOOP_LINEAR
+			pose.loop_mode=Animation.LOOP_NONE if name!=AIM[k] else Animation.LOOP_LINEAR
 			lib.add_animation(name,pose)
 	for name in anim.get_animation_list():
 		if name in READY or name in AIM or name.ends_with("_run") or name.ends_with("_walk") or name.ends_with("_backward") or name in ["run","walk","idle","pistol_strafe","pistol_strafe_b","rifle_strafe_b"]:
@@ -71,10 +74,18 @@ func setup(game):
 	g.foot_col.position.y=.92
 
 func apply_overlay():
-	if moving and overlay.is_playing() and g.on_foot:
+	if (moving or crew.reloading>=0) and overlay.is_playing() and g.on_foot:
 		overlay.advance(anim.get_process_delta_time())
 
+func reload_mag():
+	if g.view_panel.panel.visible or g.life.disabled:return
+	if crew.begin(mode,anim.get_animation(RELOAD[mode]).length):
+		g.surface_hits.cancel()
+		overlay.play(RELOAD[mode])
+		overlay.advance(0.)
+
 func reset_input():
+	crew.cancel()
 	aiming=false
 	grace=0.
 	pulse=0.
@@ -85,11 +96,16 @@ func reset_input():
 	g.pending_fire=false
 
 func mount_change():
+	crew.show_card=false
 	reset_input()
 	g.foot.velocity=Vector3.ZERO
 	anim.active=g.on_foot
 	reticle.hide()
 	if g.on_foot:
+		hit_timer=0.
+		if g.get_meta("combat_waiting",false):
+			g.set_meta("combat_waiting",false)
+			if not g.crowd.enabled:g.crowd.toggle()
 		face=-g.tank.basis.z
 		face.y=0.
 		face=face.normalized()
@@ -129,6 +145,21 @@ func aim_at_pointer():
 	if delta.length_squared()>.01:face=delta.normalized()
 
 func update(dt):
+	crew.step(dt)
+	if g.get_meta("foot_combat",false) and g.crowd.enabled and crew.cooldown<=0. and crew.hp>0:
+		for i in g.wave.capacity:
+			if g.wave.down[i]!=0. or g.wave.harm.time[i]>0.:continue
+			if g.wave.pos[i].distance_squared_to(g.foot.position)>.95*.95:continue
+			crew.hp=maxi(0,crew.hp-10)
+			crew.cooldown=1.
+			break
+	if crew.hp<=0:
+		reset_input()
+		g.foot.velocity=Vector3.ZERO
+		reticle.hide()
+		if anim.current_animation!=READY[mode]:anim.play(READY[mode])
+		return
+	hit_timer=maxf(0.,hit_timer-dt)
 	var blocked=g.view_panel.panel.visible or g.bench or g.life.disabled
 	equip(g.surface_hits.selected)
 	grace=maxf(0.,grace-dt)
@@ -146,7 +177,7 @@ func update(dt):
 	if not blocked and g.mouse_active:aim_at_pointer()
 	avatar.rotation.y=atan2(face.x,face.z)
 	var dir=face.cross(Vector3.UP)*axis.x-face*axis.y
-	var engaged=aiming or grace>0. or g.surface_hits.queued or g.surface_hits.held
+	var engaged=crew.reloading>=0 or aiming or grace>0. or g.surface_hits.queued or g.surface_hits.held
 	var fast=not engaged and g._held(KEY_SHIFT)
 	var body:CharacterBody3D=g.foot
 	body.velocity=dir*(4.6 if fast else 1.65)
@@ -174,7 +205,9 @@ func update(dt):
 				rate=-axis.x*(1.62 if fast else .59)
 	elif engaged:
 		label=AIM[mode]
-	if moving and engaged:
+	if crew.reloading>=0:
+		if not moving:label=READY[mode]
+	elif moving and engaged:
 		if overlay.current_animation!=FIRE[mode] and overlay.current_animation!=AIM[mode]:overlay.play(AIM[mode])
 	else:
 		overlay.stop()
@@ -186,6 +219,7 @@ func update(dt):
 	stride_rate=rate
 
 func fire(direction:Vector3):
+	crew.mags[mode][0]-=1
 	var flat=Vector3(direction.x,0,direction.z)
 	if flat.length_squared()>.0001:face=flat.normalized()
 	avatar.rotation.y=atan2(face.x,face.z)
@@ -200,26 +234,29 @@ func fire(direction:Vector3):
 		player.seek(0.,true)
 	if not g.motors.muted:sounds[mode].play()
 
-# Only the existing game crowd participates. Surface queries cap the visible segment.
-func crowd_pick(start:Vector3,ray:Vector3,limit:float):
-	var result={}
-	if not g.crowd.enabled:return result
-	for pool in [g.crowd,g.wave]:
-		if not pool:continue
-		var many=pool==g.wave
-		for i in pool.pos.size():
-			if (pool.down[i]>0. if many else not pool.alive[i]):continue
-			var base:Vector3=pool.pos[i]
-			var relative=base-start
-			var t=clampf((relative.x*ray.x+relative.z*ray.z)/maxf(.0001,ray.x*ray.x+ray.z*ray.z),0.,limit)
-			var delta:Vector3=ray*t-relative
-			if t<.02 or t>=limit or delta.y<.04 or delta.y>1.8 or delta.x*delta.x+delta.z*delta.z>.1156:continue
-			limit=t
-			result={"point":start+ray*t,"pool":pool,"index":i,"type":"crowd"}
-	return result
+const Zones=preload("res://scripts/zombie_zones.gd")
+var zones=Zones.new()
+var hit_note=""
+var hit_timer=0.
+var last_zone=-1
+var last_actor=-1
+var hits=0
+
+func crowd_pick(start:Vector3,ray:Vector3,limit:float)->Dictionary:
+	return zones.pick(g,start,ray,limit)
 
 func contact(hit,dir):
 	var unit=hit.pool
-	var i=hit.index
-	if unit.harm.hurt(i,50. if mode==0 else 75.,dir):
+	var i:int=hit.index
+	last_zone=hit.zone
+	last_actor=i
+	hits+=1
+	var dead=unit.harm.hurt(i,Zones.DAMAGE[mode][last_zone],dir)
+	if dead:
 		g.flights.collapse(unit,i,dir,.95,false)
+	else:
+		# A brief flinch leaves the walker upright for the next animation frame.
+		unit.harm.duration[i]=.24
+		unit.harm.time[i]=.24
+	hit_timer=.85
+	hit_note=Zones.NAMES[last_zone]+"   /   "+("DOWN" if dead else "%d HP"%roundi(unit.harm.hp[i]))

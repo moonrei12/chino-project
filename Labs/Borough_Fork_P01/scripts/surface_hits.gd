@@ -25,6 +25,7 @@ var images={}
 var panel_sets={}
 var stock=preload('res://scripts/shop_stock.gd').new()
 var cue=Label.new()
+var card=preload("res://scripts/crew_card.gd").new()
 var clips=[]
 var dust=MultiMeshInstance3D.new()
 var bits=[]
@@ -42,6 +43,9 @@ func setup(game):
 	cue.add_theme_constant_override("outline_size",5)
 	cue.add_theme_color_override("font_outline_color",Color("181613"))
 	g.hud.get_parent().add_child(cue)
+	g.hud.get_parent().add_child(card)
+	card.bind(g.officer.crew)
+	card.hide()
 	var style=StyleBoxFlat.new()
 	style.bg_color=Color("101620df")
 	style.border_width_left=3
@@ -96,12 +100,20 @@ func press():
 func step(dt):
 	delay=maxf(0.,delay-dt)
 	cue.visible=g.on_foot and not g.view_panel.panel.visible
+	card.visible=cue.visible
+	if card.visible:card.queue_redraw()
 	if not cue.visible or g.life.disabled or g.bench:
 		cancel()
 		return
 	var size=get_viewport().get_visible_rect().size
 	cue.position=Vector2(256.,size.y-90.)
-	cue.text="OFFICER   /   "+("[1  PISTOL]    2  RIFLE" if selected==Mode.PISTOL else "1  PISTOL    [2  RIFLE]")+"     ·     RMB  AIM     ·     LMB  FIRE     ·     "+("F  BOARD" if g.foot.position.distance_to(g.tank.position)<=5. else "RETURN TO TANK")
+	var crew=g.officer.crew
+	cue.text=("[1  PISTOL]    2  RIFLE" if selected==Mode.PISTOL else "1  PISTOL    [2  RIFLE]")+"    "+crew.status(selected)+"     ·     RMB  AIM     ·     LMB  FIRE     ·     "+("F  BOARD" if g.foot.position.distance_to(g.tank.position)<=5. else "RETURN TO TANK")
+	if g.officer and g.officer.hit_timer>0.:cue.text+="     ·     "+g.officer.hit_note
+	if g.wave and g.wave.fork_streets and g.crowd.enabled:cue.text+="     ·     Z "+str(g.wave.remaining)
+	if not crew.available(selected):
+		cancel()
+		return
 	if delay>0. or not (held or queued):return
 	queued=false
 	delay=.31 if selected==Mode.PISTOL else .16
@@ -126,6 +138,9 @@ func step(dt):
 	var cap=source.distance_to(seen.point) if seen else offset.length()+.12
 	person=g.officer.crowd_pick(source,dir,cap)
 	if person:
+		# Preserve the visible face under the pointer unless another actor intercepted.
+		if target.get("type")=="crowd" and person.pool==target.pool and person.index==target.index:
+			person.zone=target.zone
 		g.officer.contact(person,dir)
 		return
 	if seen and seen.type!="blocked":apply(seen,selected)

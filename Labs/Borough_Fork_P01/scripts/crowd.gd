@@ -255,7 +255,8 @@ func _draw() -> void:
 			if absf(p.x+20)<9 and absf(p.z-20)<9: p.y=.24
 			if roadbed and roadbed.active:p.y+=roadbed.height_at(p)
 			var pose=Transform3D(Basis(Vector3.UP,heading[i]).scaled_local(Vector3(1.04,1.005,1.04)),p)
-			people.set_instance_transform(n,harm.pose(i,pose) if harm.time[i]>0. else pose)
+			harm.displayed[i]=harm.pose(i,pose) if harm.time[i]>0. else pose
+			people.set_instance_transform(n,harm.displayed[i])
 			people.set_instance_custom_data(n,Color(walk[i]/TAU,.31+.03*(i%7),0))
 			if prior[n]!=i:
 				people.set_instance_color(n,colors[i])

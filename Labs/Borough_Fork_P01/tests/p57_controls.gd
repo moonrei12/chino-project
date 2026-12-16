@@ -19,7 +19,7 @@ func path_segment(label,forward,side,ticks_count,dir,fast=false):
 	var distance:Vector3=g.foot.position-start
 	var axis=dir.cross(Vector3.UP)*side+dir*forward
 	var expected=axis.normalized()*ticks_count*(4.6 if fast else 1.65)/60.
-	check(label,g.walker.global_basis.z.dot(dir)>.999 and distance.distance_to(expected)<.011,[distance,expected,g.movement.current_animation,g.movement.get_playing_speed()])
+	check(label,g.walker.global_basis.z.normalized().dot(dir)>.999 and distance.distance_to(expected)<.011,[distance,expected,g.movement.current_animation,g.movement.get_playing_speed()])
 
 func run():
 	var tag=OS.get_cmdline_user_args()[0]
@@ -33,9 +33,17 @@ func run():
 	g.view_panel._load_settings()
 	g.view_panel.apply(g.view_panel.saved.duplicate())
 	await ticks(80)
+	var base_height=g.camera.position.y-g.tank.position.y
+	var base_view=g.camera.basis
+	var base_fov=g.camera.fov
+	var original_settings=g.view_panel.values.duplicate()
 	await tap(KEY_F)
 	await ticks(12)
 	check("exited",g.on_foot)
+	var foot_height=g.camera.position.y-g.foot.position.y
+	check("foot_height",is_equal_approx(foot_height,base_height*.70),[base_height,foot_height])
+	check("foot_view",g.camera.basis.is_equal_approx(base_view) and g.camera.fov==base_fov)
+	check("avatar_scale",g.walker.scale.is_equal_approx(Vector3.ONE*1.2),g.walker.scale)
 	var pos=g.tank.position
 	var ahead=-g.tank.global_basis.z
 	var right=g.tank.global_basis.x
@@ -80,6 +88,8 @@ func run():
 	check("parked",g.tank.position.distance_to(pos)<.01)
 	await tap(KEY_F)
 	check("boarded",not g.on_foot)
+	var restored=g.camera.position.y-g.tank.position.y
+	check("restored",is_equal_approx(restored,base_height) and g.view_panel.values==original_settings,restored)
 	current_scene.queue_free()
 	await process_frame
 	await process_frame

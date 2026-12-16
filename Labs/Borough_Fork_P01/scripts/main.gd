@@ -797,7 +797,7 @@ func _make_hud() -> void:
 	layer.add_child(guide)
 	var meter=preload("res://scripts/integrity_hud.gd").new()
 	layer.add_child(meter)
-	meter.bind(life)
+	meter.bind(life,self)
 	layer.add_child(hud)
 	title=RichTextLabel.new()
 	title.position=Vector2(28,23)
@@ -876,6 +876,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		pointer_uv=event.position/get_viewport().get_visible_rect().size
 		mouse_active=true
 	if event is InputEventKey and event.pressed and not event.echo:
+		if officer and on_foot:
+			if officer.crew.hp<=0:
+				if event.physical_keycode==KEY_R:pending_reset=true
+				return
+			if event.physical_keycode==KEY_TAB:
+				officer.crew.show_card=not officer.crew.show_card
+				return
+			if event.physical_keycode==KEY_R:
+				officer.reload_mag()
+				return
 		if surface_hits and on_foot and event.physical_keycode in [KEY_1,KEY_2]:
 			surface_hits.select_mode(event.physical_keycode-KEY_1)
 			return
@@ -1959,17 +1969,22 @@ func _process(dt: float) -> void:
 		if fork_mode:
 			population.text="P56   /   WASD   DRIVE     F   EXIT     SPACE   BRAKE     R   RESET     C   CAMERA     N   LIGHT"
 			if on_foot:
-				population.text="MOUSE   TURN     W   FORWARD     S   BACK     A / D   STRAFE     SHIFT   RUN     F   BOARD     Z   CROWD"
+				population.text="MOUSE   TURN     W   FORWARD     S   BACK     A / D   STRAFE     SHIFT   RUN     F   BOARD     R   RELOAD     TAB   STATS     Z   CROWD"
 				speed_label.text="ON FOOT"
 			if board_time>0.:population.text=board_note
 			if wave and not on_foot:population.text="STRESS   /   %d IN VIEW    %d ALIVE    R RESET   C CAMERA   F3 FPS"%[on_screen,alive]
+			if get_meta("foot_combat",false) and not on_foot:population.text="F   EXIT     /     ZOMBIES   %02d     R   RESET"%wave.remaining
 			hud.text="BOROUGH FORK   /   P01     %d FPS"%Engine.get_frames_per_second()
 		title.visible=not diagnostic
 		title.get_node("../Accent").visible=not diagnostic
 
 func _update_camera(weight: float) -> void:
 	var target=foot.position if on_foot else tank.position-shot_pose.lag
-	var offset=view_panel.offset
+	var offset:Vector3=view_panel.offset
+	if on_foot and officer and not inspect_side:
+		# Dolly along the view axis around the 0.8 m look target, leaving the saved camera intact.
+		var pivot=Vector3.UP*0.8
+		offset=pivot+(offset-pivot)*((offset.y*0.70-pivot.y)/(offset.y-pivot.y))
 	target+=view_panel.pan
 	if inspect_side:
 		target=tank.position if not on_foot else foot.position

@@ -24,13 +24,16 @@ func run():
 	var p=g.foot.position+Vector3.FORWARD*3.
 	crowd.pos[0]=p
 	crowd.alive[0]=true
+	crowd._draw()
 	g.pointer_uv=g.camera.unproject_position(p+Vector3.UP)/root.get_visible_rect().size
 	s.press()
 	s.step(.4)
-	check("single_actor",crowd.harm.hp[0]==50.,[s.last,crowd.harm.hp[0]])
+	check("single_actor",crowd.harm.hp[0]==66.,[s.last,crowd.harm.hp[0]])
 	s.select_mode(1)
 	g.officer.equip(1)
 	s.press()
+	s.step(.4)
+	check("mixed",crowd.alive[0] and crowd.harm.hp[0]==16.,crowd.harm.hp[0])
 	s.step(.4)
 	check("fall",not crowd.alive[0],[s.last,crowd.harm.hp[0]])
 	crowd.enabled=false

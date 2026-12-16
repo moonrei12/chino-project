@@ -35,7 +35,14 @@ func _ready():
 		_update_camera(1.)
 		camera.reset_physics_interpolation()
 		print("WINDOW REVIEW ",shop.fixtures.size()," sockets")
-	if "fork_swarm" in OS.get_cmdline_user_args():
+	if "foot_combat" in OS.get_cmdline_user_args():
+		if preload("res://scripts/fork_swarm.gd").spawn(self,18,true):
+			officer.zones.prepare(crowd.WALK)
+			crowd.toggle()
+			wave.group.hide()
+			set_meta("combat_waiting",true)
+			set_meta("foot_combat",true)
+	elif "fork_swarm" in OS.get_cmdline_user_args():
 		preload("res://scripts/fork_swarm.gd").spawn(self,600)
 	title.text="[color=#ffbf6e][font_size=15]DAY 01    /    SOUTHWARK[/font_size][/color]\n[font_size=23]BOROUGH   ·   SE1[/font_size]"
 	surface_hits=preload("res://scripts/surface_hits.gd").new()

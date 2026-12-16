@@ -281,7 +281,8 @@ func step(dt:float,target:Vector3,tank:Node3D,driving:bool):
 			if absf(p.x+20)<9.0 and absf(p.z-20)<9.0: p.y=.24
 		if area.has_point(Vector2(p.x,p.z)):p.y+=surface.height_at(p)
 		var pose:=Transform3D(b.scaled_local(Vector3(h*build_width[i],h,h*(.52+.49*build_width[i]))),p)
-		people.set_instance_transform(i,harm.pose(i,pose) if down[i]==0. and harm.time[i]>0. else pose)
+		harm.displayed[i]=harm.pose(i,pose) if down[i]==0. and harm.time[i]>0. else pose
+		people.set_instance_transform(i,harm.displayed[i])
 		people.set_instance_custom_data(i,Color(phase[i],.31+.027*(i%8),0))
 		if frame==1: people.reset_instance_physics_interpolation(i)
 
