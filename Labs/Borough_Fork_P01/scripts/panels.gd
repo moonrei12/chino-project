@@ -6,6 +6,11 @@ var cells:Array[AABB]=[]
 var revision=0
 var dy:float
 var hard:bool
+# Fixed vehicle-local samples. Only the blend weights, side pressure and
+# contact depth change during a crush. Keep original double precision for h.
+var rest_h:=PackedFloat64Array()
+var fold_mid:=PackedVector3Array()
+var fold_end:=PackedVector3Array()
 
 func setup(g,p):
 	var profile=p.profile
@@ -26,7 +31,20 @@ func setup(g,p):
 		body.transform=p.node.transform
 		dy=0.
 	body.set_meta("panel_vehicle",p.node.get_instance_id())
+	var span=half.z*2./profile.rows
 	for i in profile.points.size():
+		var z=-half.z+span*((i>>1)+.5)
+		var h=half.y*2.
+		if not profile.heavy:
+			var u=z*profile.spec.front_sign/half.z
+			h=lerpf(h,profile.spec.contact.nose,smoothstep(.32,.86,u))
+			h=lerpf(h,profile.spec.contact.tail,smoothstep(.52,.92,-u))
+		rest_h.append(h)
+		if not profile.fleet and not profile.heavy:
+			var side=-1. if i%2==0 else 1.
+			var q=Vector3(half.x*side*.72,h,z)
+			fold_mid.append(profile._fold(q,false,false))
+			fold_end.append(profile._fold(q,false,true))
 		var col=CollisionShape3D.new()
 		col.shape=BoxShape3D.new()
 		body.add_child(col)
@@ -48,12 +66,19 @@ func refresh(f):
 		var width=half.x
 		var length=span
 		var z=-half.z+span*(row+.5)
-		var h=half.y*2.
-		if not f.heavy:
-			var u=z*f.spec.front_sign/half.z
-			h=lerpf(h,f.spec.contact.nose,smoothstep(.32,.86,u))
-			h=lerpf(h,f.spec.contact.tail,smoothstep(.52,.92,-u))
-		if depth>0. or f.depth[i^1]>0.:
+		var h:=rest_h[i]
+		if f.fleet:
+			var fold=smoothstep(.015,.96,depth)
+			if hard:
+				h*=1.-.16*fold
+				width-=.34*fold
+			else:
+				h=maxf(.34,h*(1.-.55*smoothstep(0.,.6,depth)-.19*smoothstep(.32,1.,depth)))
+			if row==0 or row==f.rows-1:
+				var shift=fold*(.49 if hard else .22)
+				length-=shift
+				z-=signf(z)*shift*.5
+		elif depth>0. or f.depth[i^1]>0.:
 			var top=f.parts[0].get_blend_shape_value(i)
 			var lower=f.parts[0].get_blend_shape_value(i+n)
 			if f.heavy:
@@ -65,17 +90,26 @@ func refresh(f):
 			else:
 				# Use the same roof/rail fold samples and blend weights as the model.
 				var q=Vector3(half.x*side*.72,h,z)
-				var mid=f._fold(q,false,false)
-				var end=f._fold(q,false,true)
+				var mid:=fold_mid[i]
+				var end:=fold_end[i]
 				h=clampf(h+(mid.y-h)*top+(end.y-mid.y)*lower,.42,h)
 				# Bent trim may flare visually, never grow the collider inside the pusher.
 				width+=clampf((mid.x-q.x)*top*side+(end.x-mid.x)*lower*side,-.12,.12 if body.collision_layer==32 else 0.)
-		var size=Vector3(width,maxf(.06,h-floor_y),length)
-		var center=Vector3(side*width*.5,floor_y+size.y*.5,z)
+		if f.panel_motion:
+			width=maxf(.36,width-f.panel_motion.side_inset(side,z))
+			if depth>.0:h=maxf(.34,h-f.tread_sink(Vector3(half.x*side*.72,h,z)))
+		var size:=Vector3(width,maxf(.06,h-floor_y),length)
+		var center:=Vector3(side*width*.5,floor_y+size.y*.5,z)
+		# Compare the final shape, including cross-panel deformation and
+		# tread depth. An unchanged cell must not trigger a Jolt rebuild.
+		var shape:=cols[i]
+		var next_position:=center-Vector3.UP*dy
+		var resized:=cells[i].size!=size
+		var shifted:=shape.position!=next_position
+		if not resized and not shifted:continue
 		cells[i]=AABB(center-size*.5,size)
-		var shape=cols[i]
-		shape.shape.size=size
-		shape.position=center-Vector3.UP*dy
+		if resized:shape.shape.size=size
+		if shifted:shape.position=next_position
 		shape.force_update_transform()
 	body.force_update_transform()
 

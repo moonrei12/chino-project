@@ -1,0 +1,42 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 18
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 296 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 72 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 18 cover 35
+CHECK exited true 
+CHECK turn_in_place true [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0), &"pistol_idle", 1.0]
+CHECK turn_in_place true [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0), &"pistol_idle", 1.0]
+CHECK turn_in_place true [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0), &"pistol_idle", 1.0]
+CHECK turn_in_place true [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0), &"pistol_idle", 1.0]
+CHECK cursor_at_feet true 
+CHECK forward true [(-0.154075, 0.0, -0.193694), (-0.154072, 0.0, -0.193696), &"pistol_walk", 0.77999997138977]
+CHECK turn_with_W_held true [(0.150651, 0.0, -0.119836), (0.150652, 0.0, -0.119834), &"pistol_walk", 0.77999997138977]
+CHECK back true [(-0.150651, 0.0, 0.119836), (-0.150652, 0.0, 0.119834), &"pistol_walk_backward", 1.12000000476837]
+CHECK left true [(-0.154075, 0.0, -0.193694), (-0.154072, 0.0, -0.193696), &"pistol_strafe", 0.68000000715256]
+CHECK right true [(0.154075, 0.0, 0.193694), (0.154072, 0.0, 0.193696), &"pistol_strafe_b", 0.68000000715256]
+CHECK normalised true [(0.015564, 0.0, -0.136614), (0.015565, 0.0, -0.136616), &"pistol_walk", 0.77999997138977]
+CHECK diagonal_return true [(-0.015564, 0.0, 0.136614), (-0.015565, 0.0, 0.136616), &"pistol_walk_backward", 1.12000000476837]
+CHECK run true [(-0.23863, 0.0, -0.3), (-0.238631, 0.0, -0.3), &"pistol_run", 1.36000001430511]
+CHECK reverse_run true [(0.238629, 0.0, 0.300001), (0.238631, 0.0, 0.3), &"pistol_run_backward", 1.33000004291534]
+CHECK rifle_side true [(0.107608, 0.0, -0.085597), (0.107609, 0.0, -0.085596), &"rifle_strafe_b", -0.58999997377396]
+CHECK reversed true 
+CHECK rifle_other_side true [(-0.107608, 0.0, 0.085597), (-0.107609, 0.0, 0.085596), &"rifle_strafe_b", 0.58999997377396]
+CHECK normal true 
+CHECK moving_and_firing true [(-0.222552, 0.0, -0.27978), (-0.222549, 0.0, -0.279782), &"rifle_walk", 1.27999997138977]
+CHECK fire true [0, 2]
+START p57_controls_turns true (64, 64) true true 1 false
+CHECK turn0 true [(-0.205433, 0.0, -0.258259), (-0.20543, 0.0, -0.258261), &"rifle_walk", 1.27999997138977]
+CHECK turn1 true [(0.205433, 0.0, 0.258259), (0.20543, 0.0, 0.258261), &"rifle_walk", 1.27999997138977]
+CHECK turn2 true [(-0.205433, 0.0, -0.258259), (-0.20543, 0.0, -0.258261), &"rifle_walk", 1.27999997138977]
+CHECK turn3 true [(0.205433, 0.0, 0.258259), (0.20543, 0.0, 0.258261), &"rifle_walk", 1.27999997138977]
+CHECK turn4 true [(-0.205433, 0.0, -0.258259), (-0.20543, 0.0, -0.258261), &"rifle_walk", 1.27999997138977]
+CHECK turn5 true [(0.205433, 0.0, 0.258259), (0.20543, 0.0, 0.258261), &"rifle_walk", 1.27999997138977]
+CHECK turn6 true [(-0.205433, 0.0, -0.258259), (-0.20543, 0.0, -0.258261), &"rifle_walk", 1.27999997138977]
+CHECK turn7 true [(0.205433, 0.0, 0.258259), (0.20543, 0.0, 0.258261), &"rifle_walk", 1.27999997138977]
+CHECK turn8 true [(-0.205433, 0.0, -0.258259), (-0.20543, 0.0, -0.258261), &"rifle_walk", 1.27999997138977]
+CHECK turn9 true [(0.205433, 0.0, 0.258259), (0.20543, 0.0, 0.258261), &"rifle_walk", 1.27999997138977]
+CHECK parked true 
+CHECK boarded true 
+DONE failures=0

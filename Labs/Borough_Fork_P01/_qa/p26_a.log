@@ -1,0 +1,31 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 225 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (-4.119093, 0.0, -10.47771) props 3 cover 35
+HEAT { "heat": 2 }
+CHECK p26_a_before true 
+LAMP pendant (764.9141, 290.7237) (-10.89996, 2.3872, -16.84088) true 0
+LAMP counter (830.1099, 193.3239) (-10.71401, 1.55, -22.57743) true 10
+LAMP lantern (857.8911, 200.9614) (-9.495014, 2.376, -21.29738) true 10
+LAMP apex_room (753.7911, 176.8869) (-10.851, 6.11299, -16.76376) false 0
+LAMP room (1571.792, 468.3731) (9.344248, 5.38, -11.27126) true -1
+LAMP fascia (1547.725, 560.6052) (9.28112, 3.486963, -10.24213) false -1
+LAMP shop (1537.85, 536.6719) (9.346791, 2.345461, -12.09574) true -1
+LAMP market (1576.819, 238.3564) (10.50407, 2.185985, -24.20932) true -1
+LAMP street (1465.605, 642.8262) (7.32106, 4.74, -6.32536) true -1
+LAMP signal (1445.143, 434.4661) (6.978953, 3.23, -14.1609) false -1
+LAMP headlamp (885.4646, 562.8844) (-5.425558, 1.957, -8.335084) true -1
+LAMP vehicle_sign (44.37504, 461.6729) (-27.67048, 0.728622, -8.140045) false -1
+CHECK p26_a_after true 
+CHECK kept_dark_counter true 
+CHECK kept_dark_lantern true 
+CHECK kept_dark_pendant true 
+CHECK kept_dark_room true 
+CHECK kept_dark_room true 
+CHECK kept_dark_street true 
+CHECK kept_dark_headlamp true 
+POWER 15 { "heat": 3, "contact": 12 }
+DONE failures=0

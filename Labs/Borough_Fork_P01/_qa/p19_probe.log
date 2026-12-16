@@ -1,0 +1,34 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (2560, 1351) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK native true 
+CHECK empty true 
+CHECK renderer true true
+METRIC [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] scale 1.0 AA 1 1 2 48
+START p19_probe_junction true (2560, 1351) true true 0 false
+CHECK p19_probe_junction true 
+CHECK p19_probe_repeat true 
+FACADES [0, 1, 2, 25, 26, 15, 16]
+BAYS 29 groups 64
+CHECK damage true 
+START p19_probe_damage true (2560, 1351) true true 0 false
+CHECK p19_probe_damage true 
+GROUP sleeping=60
+START p19_probe_control true (2560, 1351) true true 0 false
+GROUP control 0 (1.341331, 11.11784, 898.0)
+START p19_probe_pieces true (2560, 1351) true true 0 false
+GROUP pieces 60 (1.285483, 11.18112, 706.0)
+START p19_probe_heaps true (2560, 1351) true true 0 false
+GROUP heaps 14 (1.334288, 10.80872, 876.0)
+START p19_probe_sides true (2560, 1351) true true 0 false
+GROUP sides 38 (1.294906, 10.59588, 835.0)
+START p19_probe_lintels true (2560, 1351) true true 0 false
+GROUP lintels 29 (1.287881, 10.9169, 859.0)
+START p19_probe_dust true (2560, 1351) true true 0 false
+GROUP dust 29 (1.406458, 11.12008, 869.0)
+START p19_probe_all true (2560, 1351) true true 0 false
+GROUP all 170 (1.084805, 9.929269, 553.0)
+START p19_probe_base true (2560, 1351) true true 0 false
+GROUP base 0 (1.411161, 11.03701, 869.0)

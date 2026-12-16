@@ -1,5 +1,7 @@
 extends RefCounted
 # Gameplay balance. All distance checks are in the map plane.
+const VEHICLE_FIRE_SECONDS=10.0
+const FIRE_FADE_SECONDS=1.2
 const CORE=6.
 const OUTER=8.
 # Game feedback only. Use the same roll for damage and motion.
@@ -53,6 +55,43 @@ func closest(g,a:Vector3,d:Vector3,length:float)->Dictionary:
 			length=dist
 	return nearest
 
+# Local cosmetic memory, independent of HP. Repeated marks at the same
+# point build up. When full, retain the strongest four distinct marks.
+func _soot(p,at:Vector3,amount:float):
+	var sites:Array=p.node.get_meta("soot_marks",[])
+	var ink=clampf(amount/177.,.07,1.)
+	var weakest=0
+	var matched=false
+	for i in sites.size():
+		var s:Vector4=sites[i]
+		if s.w<sites[weakest].w:weakest=i
+		if at.distance_squared_to(Vector3(s.x,s.y,s.z))<.22:
+			s.w=minf(1.,s.w+.52*ink)
+			sites[i]=s
+			matched=true
+			break
+	if not matched:
+		var mark=Vector4(at.x,at.y,at.z,ink)
+		if sites.size()<4:sites.append(mark)
+		elif ink>sites[weakest].w:sites[weakest]=mark
+		else:return
+	p.node.set_meta("soot_marks",sites)
+	var packed=Vector4.ZERO
+	for i in sites.size():
+		var s:Vector4=sites[i]
+		var x=clampi(roundi((s.x+3.2)*20.),0,127)
+		var y=clampi(roundi(s.y*12.5),0,63)
+		var z=clampi(roundi((s.z+8.)*8.),0,127)
+		packed[i]=(z<<17)|(y<<11)|(x<<4)|clampi(roundi(s.w*15.),1,15)
+	for part in p.deform:part.set_instance_shader_parameter(&"ash_sites",packed)
+	if p.profile:
+		for part in p.profile.parts:
+			var mat=part.material_override
+			if mat is ShaderMaterial and mat.shader==preload("res://systems/southwark/bus_skin.gdshader"):
+				part.set_instance_shader_parameter(&"ash_sites",packed)
+		if p.profile.wren and p.profile.panel_motion.bay:
+			p.profile.panel_motion.bay.set_instance_shader_parameter(&"ash_sites",packed)
+
 func apply(g,h:Dictionary)->int:
 	var count=0
 	pushed=0
@@ -75,6 +114,8 @@ func apply(g,h:Dictionary)->int:
 		if not p.hit and power>0.:
 			actor.kick(root.basis*dir,power)
 			pushed+=1
+		var soot_at=spot+Vector3.UP*clampf(local.y,0.,root.get_meta("size").y)
+		_soot(p,soot_at,amount)
 		if p.destroyed:continue
 		p.hp=maxf(0.,p.hp-amount)
 		p.destroyed=p.hp<=0.
@@ -89,13 +130,6 @@ func apply(g,h:Dictionary)->int:
 		var at=spot+Vector3.UP*clampf(root.get_meta("size").y*.64,.6,2.1)
 		g._burst(root.to_global(at),6,Color("9bb9c7"),true)
 		g._burst(root.to_global(at),4,Color("393a38"),false,-(root.basis*dir))
-		for part in p.deform:
-			part.set_instance_shader_parameter("charred",severity)
-		if p.profile:
-			for part in p.profile.parts:
-				var mat=part.material_override
-				if mat is ShaderMaterial and mat.shader==preload("res://systems/southwark/bus_skin.gdshader"):
-					part.set_instance_shader_parameter("charred",severity)
 		if not p.destroyed: continue
 		count+=1
 		vehicle_burst(g,p,root.basis*dir,amount)
@@ -105,8 +139,10 @@ func apply(g,h:Dictionary)->int:
 			if not part.visible or not part.material_override is StandardMaterial3D: continue
 			var damaged=part.material_override.duplicate()
 			damaged.emission_enabled=false
-			damaged.albedo_color*=Color(.34,.31,.29,1.)
-			damaged.roughness=.92
+			var where=root.to_local(part.to_global(part.get_aabb().get_center()))
+			var loss=1.-smoothstep(.15,1.86,where.distance_to(soot_at))
+			damaged.albedo_color*=Color.WHITE.lerp(Color(.34,.31,.29,1.),loss)
+			damaged.roughness=lerpf(damaged.roughness,.92,loss)
 			part.material_override=damaged
 		for light in root.find_children("*","Light3D",true,false):
 			light.hide()
@@ -114,13 +150,15 @@ func apply(g,h:Dictionary)->int:
 			label.hide()
 		g.motors.fold(p.kind=="bus",8.)
 		var fire_at=spot*(.91 if p.kind=="bus" else .67)+Vector3.UP*(3.38 if p.kind=="bus" else (.82 if p.rule.block else .42))
-		g.street._plume(root,fire_at)
 		g.pulse(root.to_global(fire_at+Vector3.UP*.55),.68)
 		p.flare=OmniLight3D.new()
 		p.flare.light_color=Color("ff7931")
 		p.flare.omni_range=5.3
 		p.flare.position=fire_at+Vector3.UP*.7
 		root.add_child(p.flare)
+		# Keep the flame cards and light together, separate from permanent damage.
+		p.heat=0.
+		g.street._plume(p.flare,Vector3.DOWN*.7)
 	return count
 
 # Destruction VFX are one-shot and do not recursively damage other actors.
@@ -156,6 +194,18 @@ func vehicle_burst(g,p,direction:Vector3,amount:float):
 func step(parked,dt:float):
 	for p in parked:
 		if not p.destroyed: continue
-		p.heat+=dt
-		p.flare.light_energy=(2.6+sin(p.heat*14.)*.6+sin(p.heat*21.)*.35)
 		if p.profile and not p.hit and p.profile.door: p.profile._tick_door(dt)
+		if not p.flare:continue
+		p.heat+=dt
+		# Round off sub-microsecond accumulation error at the fixed-step boundary.
+		if p.heat>=VEHICLE_FIRE_SECONDS-.000001:
+			p.heat=VEHICLE_FIRE_SECONDS
+			p.flare.hide()
+			p.flare.queue_free()
+			p.flare=null
+			continue
+		var fade=1.-smoothstep(VEHICLE_FIRE_SECONDS-FIRE_FADE_SECONDS,VEHICLE_FIRE_SECONDS,p.heat)
+		p.flare.light_energy=fade*(2.6+sin(p.heat*14.)*.6+sin(p.heat*21.)*.35)
+		if fade<1.:
+			for i in p.flare.get_child_count():
+				p.flare.get_child(i).set_instance_shader_parameter(&"fire_opacity",fade)

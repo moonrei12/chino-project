@@ -1,0 +1,14 @@
+00:02.344  blend            | Read blend: "D:\work space\tank\Borough_Fork_P01\Borough_Source\Hatch29\Wren29.blend"
+Wren_Body {'triangles': 13302, 'zero_area': 0, 'custom_normals': True, 'bad_normals': 0, 'invalid': False}
+Wren_Glass {'triangles': 888, 'zero_area': 0, 'custom_normals': False, 'bad_normals': 0, 'invalid': False}
+Pane.FrontDoor max glass mirror mm 0.0
+Pane.RearDoor max glass mirror mm 0.0
+Pane.Sail max glass mirror mm 0.0
+Wing max skin mirror mm 0.0
+Quarter max skin mirror mm 0.0
+FrontDoor max skin mirror mm 0.0
+RearDoor max skin mirror mm 0.0
+CHECK COMPLETE
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

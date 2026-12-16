@@ -23,13 +23,20 @@ var cells:Dictionary={}
 var blocks:Dictionary={}
 var groups:Dictionary={}
 var small_box:=BoxShape3D.new()
+# Additive visual layers. Keep layer 1 for the camera, lights and probes.
+const ASPHALT_RECEIVER=1<<16
+const PAVING_RECEIVER=1<<17
 var flat:=MultiMesh.new()
+# Physics keys stay stable when a rendered tile leaves the dense prefix.
+var slot_for_key:=PackedInt32Array()
+var key_for_slot:=PackedInt32Array()
 var mat:ShaderMaterial
 var indices:=PackedInt32Array()
 # Shuffle pairs independently of gameplay RNG. Each pair contains both profiles.
 enum Profile { BOWL, SPLIT }
 var pattern_rng:=RandomNumberGenerator.new()
 var last_profile:=-1
+signal surface_changed(center:Vector3)
 var events:=0
 var last_blocks:=0
 var last_ms:=0.
@@ -58,6 +65,12 @@ func setup(surface:ShaderMaterial):
 	flat.transform_format=MultiMesh.TRANSFORM_3D
 	flat.mesh=plane
 	flat.instance_count=NX*NZ+4
+	if fork_layout:
+		tiles.layers|=ASPHALT_RECEIVER
+		slot_for_key.resize(flat.instance_count)
+		for i in flat.instance_count:slot_for_key[i]=i
+		key_for_slot=slot_for_key.duplicate()
+		flat.visible_instance_count=flat.instance_count
 	tiles.multimesh=flat
 	add_child(tiles)
 	var box:=BoxShape3D.new()
@@ -87,6 +100,49 @@ func setup(surface:ShaderMaterial):
 			var i:=z*SIDE+x
 			indices.append_array(PackedInt32Array([i,i+1,i+SIDE,i+1,i+SIDE+1,i+SIDE]))
 
+# Only the convex top polygons actually built by fork.sidewalks are used.
+# A tile crossing any edge stays in the batch so the bevel has a backing.
+func exclude_under_paving(top:Array):
+	var poly:=PackedVector2Array()
+	for v:Vector3 in top:poly.append(Vector2(v.x,v.z))
+	if poly.size()<3:return
+	# Only tiles within the polygon's bounding rectangle can be covered.
+	# Round outwards, then use the original edge and corner tests in key order.
+	var bounds:=Rect2(poly[0],Vector2.ZERO)
+	for v in poly:bounds=bounds.expand(v)
+	var lo:=Vector2i(((bounds.position+Vector2(X0,Z0))/TILE).floor()).clamp(Vector2i.ZERO,Vector2i(NX,NZ))
+	var hi:=Vector2i(((bounds.end+Vector2(X0,Z0))/TILE).ceil()).clamp(Vector2i.ZERO,Vector2i(NX,NZ))
+	const PAD=HALF+.03
+	const CORNERS=[Vector2(-PAD,-PAD),Vector2(-PAD,PAD),Vector2(PAD,PAD),Vector2(PAD,-PAD)]
+	for z in range(lo.y,hi.y):
+		for x in range(lo.x,hi.x):
+			var key:int=z*NX+x
+			if slot_for_key[key]<0:continue
+			var p:=Vector2(x*TILE-X0+HALF,z*TILE-Z0+HALF)
+			if edge(Vector3(p.x,0.,p.y))>=-3.:continue
+			var covered:=true
+			for corner in CORNERS:
+				if not Geometry2D.is_point_in_polygon(p+corner,poly):
+					covered=false
+					break
+			if covered:_retire_flat(key)
+
+func _retire_flat(key:int):
+	if not fork_layout:
+		flat.set_instance_transform(key,Transform3D(Basis.IDENTITY,Vector3.DOWN*4.))
+		return
+	var slot:=slot_for_key[key]
+	if slot<0:return
+	var tail:=flat.visible_instance_count-1
+	if slot!=tail:
+		var moved:=key_for_slot[tail]
+		flat.set_instance_transform(slot,flat.get_instance_transform(tail))
+		key_for_slot[slot]=moved
+		slot_for_key[moved]=slot
+	slot_for_key[key]=-1
+	key_for_slot[tail]=-1
+	flat.visible_instance_count=tail
+
 func height_at(p:Vector3)->float:
 	if not active or not area.has_point(Vector2(p.x,p.z)):return 0.
 	var x:float=(p.x+X0)/PITCH
@@ -113,6 +169,12 @@ func edge(p:Vector3)->float:
 	return minf(minf(maxf(w.x+a,w.y+l),maxf(w.x-a,w.z-r)),tip)
 
 func paving_height(p:Vector3)->float:
+	# On the approach, both side distances exceed the kerb blend. The
+	# third distance is at least (w.y+w.z+r-l)/2. For the round nose
+	# c.y = r-l + w.y+w.z+8.6, so its distance also clears the blend.
+	# Leave a 1 cm margin for the rounded basis coefficients.
+	if absf(p.x*.78260816-p.z*.62251464)<FORK_HALF.x-.14 and p.x*.53729961+p.z*.84339144>.28-FORK_HALF.y-FORK_HALF.z:
+		return 0.
 	return .09*smoothstep(-.13,.28,-edge(p))
 
 func road_mask(x:float,z:float)->float:
@@ -187,6 +249,7 @@ func dent(p:Vector3)->bool:
 	for key:int in touched:
 		_rebuild(key%NX,int(key/NX))
 		last_blocks+=1
+	if last_blocks>0:surface_changed.emit(p)
 	last_ms=(Time.get_ticks_usec()-start)*.001
 	return last_blocks>0
 
@@ -206,11 +269,13 @@ func _rebuild(tx:int,tz:int):
 	var col:CollisionShape3D=blocks[key]
 	if not cells.has(key):
 		var visible_tile:=MeshInstance3D.new()
+		if fork_layout:visible_tile.gi_mode=GeometryInstance3D.GI_MODE_DYNAMIC
 		visible_tile.position=col.get_parent().position+Vector3(col.position.x,0.,col.position.z)
 		visible_tile.material_override=mat
+		if fork_layout:visible_tile.layers|=ASPHALT_RECEIVER
 		add_child(visible_tile)
 		cells[key]=visible_tile
-		flat.set_instance_transform(key,Transform3D(Basis.IDENTITY,Vector3.DOWN*4.))
+		_retire_flat(key)
 		var shape:=HeightMapShape3D.new()
 		shape.map_width=SIDE
 		shape.map_depth=SIDE

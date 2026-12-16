@@ -1,0 +1,24 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 19 cover 35
+RUN baseline (64, 64) cam [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] scale 1.0 cars 19 crowd false
+START p48_live_baseline true (64, 64) true true 1 false
+ROUTE baseline distance 15.234131297615 peak 20.3546431660652 overlap 0 skip false
+STREET CARS 8 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 19 cover 35
+RUN updated (64, 64) cam [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] scale 1.0 cars 19 crowd false
+START p48_live_updated true (64, 64) true true 1 false
+ROUTE updated distance 15.234131297615 peak 20.3546431660652 overlap 0 skip false
+STREET CARS 8 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 19 cover 35
+PLAY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] cars 19 auto false

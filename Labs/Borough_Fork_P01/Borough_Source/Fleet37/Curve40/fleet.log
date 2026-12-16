@@ -1,0 +1,27 @@
+00:02.937  blend            | Read blend: "D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve39\SE1_suv.blend"
+00:03.844  blend            | Read blend: "D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_suv_wheel.blend"
+Info: Saved as "SE1_suv_wheel.blend"
+{'model': 'suv', 'before': 58336, 'after': 6400, 'percent_saved': 89.0, 'wheel_centers': {'Front wheel L': [0.9399999976158142, -1.5199999809265137, 0.36000001430511475], 'Front wheel R': [-0.9399999976158142, -1.5199999809265137, 0.36000001430511475], 'Rear wheel L': [0.9399999976158142, 1.5199999809265137, 0.36000001430511475], 'Rear wheel R': [-0.9399999976158142, 1.5199999809265137, 0.36000001430511475]}, 'mesh_triangles': 334272}
+00:03.984  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:06.469  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_suv_rim.png'
+00:06.469  blend            | Read blend: "D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve39\SE1_van.blend"
+00:07.297  blend            | Read blend: "D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_van_wheel.blend"
+Info: Saved as "SE1_van_wheel.blend"
+{'model': 'van', 'before': 53728, 'after': 6400, 'percent_saved': 88.1, 'wheel_centers': {'Front wheel L': [0.9639999866485596, -1.7400000095367432, 0.3659999966621399], 'Front wheel R': [-0.9639999866485596, -1.7400000095367432, 0.3659999966621399], 'Rear wheel L': [0.9639999866485596, 1.7400000095367432, 0.3659999966621399], 'Rear wheel R': [-0.9639999866485596, 1.7400000095367432, 0.3659999966621399]}, 'mesh_triangles': 419864}
+00:09.594  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_van_rim.png'
+00:09.594  blend            | Read blend: "D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_truck.blend"
+00:10.359  blend            | Read blend: "D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_truck_wheel.blend"
+Info: Saved as "SE1_truck_wheel.blend"
+{'model': 'truck', 'before': 53512, 'after': 7680, 'percent_saved': 85.6, 'wheel_centers': {'Front wheel L': [1.0800000429153442, -2.319999933242798, 0.43299999833106995], 'Front wheel R': [-1.0800000429153442, -2.319999933242798, 0.43299999833106995], 'Rear wheel L': [1.0800000429153442, 2.319999933242798, 0.43299999833106995], 'Rear wheel R': [-1.0800000429153442, 2.319999933242798, 0.43299999833106995]}, 'mesh_triangles': 151649}
+00:12.750  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_truck_rim.png'
+00:17.312  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_truck_mapped.png'
+00:17.312  blend            | Read blend: "D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_bus.blend"
+00:18.437  blend            | Read blend: "D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_bus_wheel.blend"
+Info: Saved as "SE1_bus_wheel.blend"
+{'model': 'bus', 'before': 53512, 'after': 7680, 'percent_saved': 85.6, 'wheel_centers': {'Front wheel L': [1.1820000410079956, -3.5399999618530273, 0.47999998927116394], 'Front wheel R': [-1.1820000410079956, -3.5399999618530273, 0.47999998927116394], 'Rear wheel L': [1.1820000410079956, 3.5399999618530273, 0.47999998927116394], 'Rear wheel R': [-1.1820000410079956, 3.5399999618530273, 0.47999998927116394]}, 'mesh_triangles': 398808}
+00:21.140  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_bus_rim.png'
+00:27.500  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_bus_mapped.png'
+00:32.000  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve40\SE1_bus_stairs.png'
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

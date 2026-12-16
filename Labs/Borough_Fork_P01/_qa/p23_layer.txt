@@ -1,0 +1,29 @@
+ // A single local projection for old fixed deposits. RGBA is linear data,
+ // independent tyre rubber, rain film, dried/fresh transfer and edge grime.
+ vec2 location=escape_uv;
+ vec2 du=dFdx(location),dv=dFdy(location);
+ if(escape_enabled && all(lessThan(abs(location-.5),vec2(.5)))){
+    vec4 mark=textureGrad(escape_layer,location,du,dv);
+    #ifndef FLAT_TERRAIN
+    mark*=1.-smoothstep(.003,.09,scar);
+    if(COLOR.g<.5) mark=vec4(0.);
+    #endif
+    float road_only=smoothstep(.02,.21,edge);
+    float rubber=mark.r*road_only;
+    float water=mark.g*road_only;
+    float transfer=mark.b;
+    float fresh=smoothstep(.74,.995,transfer);
+    float grit_mask=mark.a;
+    color*=mix(vec3(1.),vec3(.48,.394,.316),grit_mask);
+    color*=1.-.76*rubber;
+    color*=mix(vec3(1.),vec3(.52,.56,.61),water);
+    vec3 pigment=mix(vec3(.057,.012,.008),vec3(.135,.008,.004),fresh);
+    color=mix(color,pigment*(.48+.68*grit.r+.23*noise.b),min(1.,transfer*1.16)*.94);
+    float coat=max(water,transfer*fresh);
+    wet_rough=mix(wet_rough,.86,max(rubber,grit_mask)*.8);
+    wet_rough=mix(wet_rough,.64,transfer);
+    wet_rough=mix(wet_rough,.137+.105*grit.b,coat);
+    spec=mix(spec,.47,coat);
+    micro*=1.+grit_mask*.31-.83*coat;
+    shadow*=1.-.12*grit_mask;
+ }

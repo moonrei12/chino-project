@@ -1,0 +1,45 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 18
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 296 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 72 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 18 cover 35
+CHECK shell_count true 
+error Row0 Stock 1 0.00003220856161
+error Row0 Stock 2 0.00003712338912
+error Row0 Slate 1 0.00004820901449
+error Row0 Slate 2 0.00007379055023
+CHECK Row0false true 
+CHECK Row0true true 
+error Row1 Stock 1 0.00003220856161
+error Row1 Stock 2 0.00003712338912
+error Row1 Slate 1 0.00004820901449
+error Row1 Slate 2 0.00007379055023
+CHECK Row1false true 
+CHECK Row1true true 
+error Row2 Stock 1 0.00003220856161
+error Row2 Stock 2 0.00003712338912
+error Row2 Slate 1 0.00004820901449
+error Row2 Slate 2 0.00007379055023
+CHECK Row2false true 
+CHECK Row2true true 
+error Row3 Stock 1 0.00003220856161
+error Row3 Stock 2 0.00003712338912
+error Row3 Slate 1 0.00004820901449
+error Row3 Slate 2 0.00007379055023
+CHECK Row3false true 
+CHECK Row3true true 
+error Row4 Stock 1 0.00003220856161
+error Row4 Stock 2 0.00003712338912
+error Row4 Slate 1 0.00004820901449
+error Row4 Slate 2 0.00007379055023
+CHECK Row4false true 
+CHECK Row4true true 
+error Row5 Stock 1 0.00003220856161
+error Row5 Stock 2 0.00003712338912
+error Row5 Slate 1 0.00004820901449
+error Row5 Slate 2 0.00007379055023
+CHECK Row5false true 
+CHECK Row5true true 
+DONE failures=0

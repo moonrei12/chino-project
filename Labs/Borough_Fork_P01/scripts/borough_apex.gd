@@ -9,9 +9,14 @@ const H=3.48
 const DEPTH=3.
 const TILE=["Portland","Stock","Slate"]
 var materials={}
+var finish_shaders={}
+var clean_shaders={}
+var clean_materials={}
+var intact_nodes={}
 var mask=0
 var glass_state=0
 var glass=[[],[],[]]
+signal bay_removed(slot:int)
 var facade_ids=[]
 var core_body:StaticBody3D
 var hull=[]
@@ -32,10 +37,19 @@ func build(game):
 		if type in ["Drape","Paper"]:
 			start_wind(obj,type)
 			continue
-		obj.material_override=finish(type)
+		var dynamic=finish(type)
+		if type=="Clear":
+			obj.material_override=dynamic
+			obj.set_meta("apex_clip",true)
+		else:
+			obj.material_override=clean_materials[type]
+			# Shader damage tests use local VERTEX.y. Keep roof and trim
+			# outside both cut bands on the fast path after a breach.
+			var box=obj.mesh.get_aabb()
+			if box.position.y<=H or (type=="Glass" and box.position.y<=7.48 and box.end.y>=4.69):
+				intact_nodes.get_or_add(type,[]).append(obj)
 		if section in ["Roof","Stacks","Dormer"]:
 			obj.set_instance_shader_parameter("weather_zone",{"Roof":1,"Stacks":2,"Dormer":3}[section])
-		obj.set_meta("apex_clip",true)
 		if type=="Clear":obj.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	set_glass(0)
 	setup_sockets()
@@ -47,6 +61,7 @@ func build(game):
 	hull.append(Vector3(-back_x,0,BACK))
 	set_meta("screen_wall",AABB(Vector3(-13.,0,BACK),Vector3(26.,13.5,20.1)))
 	var upper=solid(hull,H,8.24)
+	upper.set_meta("upper_owner",get_instance_id())
 	upper.set_meta("catalog","UpperStorey")
 	var core_half=(-BACK-1.76)/sqrt(3.)
 	var core=[Vector3(0,0,-1.76),Vector3(core_half,0,BACK),Vector3(-core_half,0,BACK)]
@@ -65,32 +80,54 @@ func build(game):
 func finish(kind:String):
 	if materials.has(kind):return materials[kind]
 	var m=ShaderMaterial.new()
-	if kind=="Clear":
-		var glass_shader=Shader.new()
-		glass_shader.code=FINISH.code.replace("if(!FRONT_FACING)", "ALPHA=.16+.10*pow(1.-abs(dot(NORMAL,VIEW)),2.)+.80*spider; if(!FRONT_FACING)")
-		m.shader=glass_shader
-	else:m.shader=FINISH
+	var id:int={"Portland":1,"Stock":2,"Slate":3,"Glass":4,"Clear":5,"Brass":6,"Display":7}.get(kind,0)
+	if not finish_shaders.has(id):
+		var shader=Shader.new()
+		var flags="#define APEX_SURFACE %d\n" % id
+		if kind=="Clear":flags+="#define APEX_TRANSPARENT\n"
+		shader.code=flags+FINISH.code
+		finish_shaders[id]=shader
+	m.shader=finish_shaders[id]
+	m.set_shader_parameter("sky_access",preload("res://assets/borough/SkyAccess.res"))
+	if kind!="Clear":
+		m.render_priority={"Slate":-12,"Stock":-10,"Portland":-8}.get(kind,-6)
 	m.set_shader_parameter("roof_age",preload("res://assets/borough/RoofAge.png"))
 	m.set_shader_parameter("weather",preload("res://assets/borough/Variation.png"))
-	m.set_shader_parameter("surface_id",{"Portland":1,"Stock":2,"Slate":3,"Glass":4,"Clear":5,"Brass":6,"Display":7}.get(kind,0))
 	if kind=="Display":
 		m.set_shader_parameter("stone",preload("res://assets/borough/Stockroom.png"))
 	elif kind in TILE:
-		m.set_shader_parameter("tiled",true)
-		for prop in [["stone",""],["bump_map","_cast"],["orm","_packed"]]:
-			m.set_shader_parameter(prop[0],load("res://assets/borough/"+kind+prop[1]+".png"))
+		var base="res://assets/borough/"+kind
+		m.set_shader_parameter("stone",load(base+".png"))
+		m.set_shader_parameter("surface_data",load(base+"_surface.res"))
 		m.set_shader_parameter("relief",1.28 if kind=="Stock" else 1.12)
 	elif kind in ["Glass","Clear","Iron"]:
 		m.set_shader_parameter("rough",.37 if kind=="Iron" else .19)
 		m.set_shader_parameter("metal",.49 if kind=="Iron" else .22)
 	elif kind in ["Light","Goods","Wood"]:
 		m.set_shader_parameter("glow",{"Light":3.6,"Goods":.63,"Wood":.0}[kind])
-	# Use a single material for intact, broken and temporarily occluded views.
-	m=g.cover.variant(m)
+	# Keep discard out of the undamaged opaque passes. Cover uses the full
+	# variant from the first fade frame and warms it with the original mesh.
+	var base_finish=m
+	m=g.cover.variant(base_finish)
+	if kind!="Clear":
+		if not clean_shaders.has(id):
+			var shader=Shader.new()
+			shader.code="#define APEX_INTACT\n"+base_finish.shader.code
+			clean_shaders[id]=shader
+		base_finish.shader=clean_shaders[id]
+		clean_materials[kind]=base_finish
 	m.set_meta("apex_clip",true)
 	m.set_shader_parameter("breached",mask)
 	materials[kind]=m
 	return m
+
+# Promote a finish only once. The permanent flag takes precedence over
+# cover's cached original, even when the facade breaks halfway through a fade.
+func promote_finish(kind:String):
+	for obj in intact_nodes.get(kind,[]):
+		obj.material_override=materials[kind]
+		obj.set_meta("apex_clip",true)
+	intact_nodes.erase(kind)
 
 func set_glass(state:int):
 	glass_state=clampi(state,0,2)
@@ -104,6 +141,7 @@ func break_pane(bay:Dictionary,state:int):
 	var bit:=1<<slot
 	if (shattered & bit)!=0 or (state==1 and (cracked & bit)!=0):return
 	cracked|=bit
+	promote_finish("Glass")
 	if state==2:
 		shattered|=bit
 		var p:Vector3=bay.at+Vector3.UP*1.47
@@ -184,6 +222,59 @@ func prepare_lining():
 				layouts[key]=part
 			part.transform=Transform3D(Basis(f.n,Vector3.UP,f.n.cross(Vector3.UP)),bay.at)
 			ready_lining[slot]=part
+	if DisplayServer.get_name()!="headless":
+		prime_damage()
+
+# A hidden instance prepares the surface, but Forward+ still needs an actual
+# draw to prepare the vertex layout, depth and shadow variants. Submit the
+# shared meshes for a single loading frame, outside the view and light volume.
+# Only the proxy bounds reach the starting view. Never change live materials.
+const WARMUP_OFFSET=Vector3.UP*2000.
+const WARMUP_BOUNDS=AABB(WARMUP_OFFSET-Vector3(3.,1.,3.),Vector3(6.,4.,6.))
+func prime_damage():
+	var batch=Node3D.new()
+	batch.name="ApexWarmup"
+	g.add_child(batch)
+	batch.position=g.tank.position-WARMUP_OFFSET
+	var known={}
+	for kind in intact_nodes:
+		for obj in intact_nodes[kind]:
+			submit_variant(batch,known,obj.mesh,materials[kind])
+	for slot in [0,1]:
+		for obj in ready_lining[slot].find_children("*","MeshInstance3D",true,false):
+			submit_variant(batch,known,obj.mesh,obj.material_override)
+	submit_variant(batch,known,debris.shapes[0],debris.material)
+	var rubble=g.concrete.pieces
+	if not rubble.pool.is_empty():
+		var chip:Mesh=rubble.pool[0].get_child(0).mesh
+		submit_variant(batch,known,chip,rubble.brick)
+		submit_variant(batch,known,chip,rubble.finish)
+	# CPU dust uses a coloured multimesh. Submit one inert quad, no simulation.
+	var dust:CPUParticles3D=ready_lining[0].get_node("Dust")
+	var sample=MultiMeshInstance3D.new()
+	var mm=MultiMesh.new()
+	mm.transform_format=MultiMesh.TRANSFORM_3D
+	mm.use_colors=true
+	mm.use_custom_data=true
+	mm.mesh=dust.mesh
+	mm.instance_count=1
+	mm.set_instance_transform(0,Transform3D.IDENTITY)
+	mm.custom_aabb=WARMUP_BOUNDS
+	sample.multimesh=mm
+	sample.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	batch.add_child(sample)
+	RenderingServer.frame_post_draw.connect(batch.queue_free,CONNECT_ONE_SHOT)
+
+func submit_variant(batch:Node3D,known:Dictionary,mesh:Mesh,mat:Material):
+	if not mesh is ArrayMesh or not mat or mesh.get_surface_count()!=1:return
+	var key=[mat.shader if mat is ShaderMaterial else mat,mesh.surface_get_format(0),mesh.surface_get_primitive_type(0)]
+	if known.has(key):return
+	known[key]=true
+	var proxy=MeshInstance3D.new()
+	proxy.mesh=mesh
+	proxy.material_override=mat
+	proxy.custom_aabb=WARMUP_BOUNDS
+	batch.add_child(proxy)
 
 func damage(face:Dictionary,index:int,previous:float):
 	var bay=face.bays[index]
@@ -199,10 +290,14 @@ func damage(face:Dictionary,index:int,previous:float):
 		body.get_child(0).shape.size=Vector3(face.span,H,left)
 	body.force_update_transform()
 	bay.rect=g._rect(bay.at+n*(DEPTH+d)*.5,n.abs()*left+face.t.abs()*face.span)
-	mask|=1<<slot
-	for lamp in fixtures:
-		if lamp.get_meta("slot")==slot:lamp.hide()
-	for m in materials.values():m.set_shader_parameter("breached",mask)
+	if (mask&(1<<slot))==0:
+		for kind in intact_nodes.keys():promote_finish(kind)
+		mask|=1<<slot
+		bay_removed.emit(slot)
+		for lamp in fixtures:
+			if lamp.get_meta("slot")==slot:lamp.hide()
+		for m in materials.values():m.set_shader_parameter("breached",mask)
+		for m in clean_materials.values():m.set_shader_parameter("breached",mask)
 	if bay.art==null:
 		bay.art=ready_lining[slot]
 		bay.art.show()
@@ -213,7 +308,7 @@ func damage(face:Dictionary,index:int,previous:float):
 		curved.set_instance_shader_parameter("curve_depth",d)
 	else:
 		bay.art.scale.x=d/DEPTH
-	bay.art.get_node("Dust").restart()
+	g.facades.restart_dust(bay.art)
 	for k in range(maxi(0,index-1),mini(index+2,face.bays.size())):
 		var item=face.bays[k]
 		if item.art:
@@ -301,6 +396,7 @@ func shock_window(f:Dictionary,index:int,direct:bool):
 		upper_broken|=bit
 		upper_cracks&=~bit
 		shed_glass(f,bay.at-f.n*.17+Vector3.UP*5.76)
+	promote_finish("Glass")
 	var m:ShaderMaterial=materials["Glass"]
 	m.set_shader_parameter("upper_broken",upper_broken)
 	m.set_shader_parameter("upper_cracks",upper_cracks)
@@ -350,6 +446,7 @@ func setup_sockets():
 		lamp.distance_fade_enabled=true
 		lamp.distance_fade_begin=44.
 		lamp.distance_fade_length=14.
+		lamp.set_meta("bulb_position",Vector3(item[2],item[3],item[4]))
 		lamp.set_meta("slot",slot)
 		lamp.set_meta("role",role)
 		add_child(lamp)
@@ -358,7 +455,7 @@ func setup_sockets():
 func shop_lights(exterior:bool,interior:bool):
 	for light in fixtures:
 		var enabled=exterior if light.get_meta("role")=="lantern" else interior
-		light.visible=enabled and not (mask & (1<<int(light.get_meta("slot"))))
+		light.visible=enabled and not light.has_meta("lamp_failed") and not (mask & (1<<int(light.get_meta("slot"))))
 
 var drape_mat:ShaderMaterial
 var hem_local:Vector3

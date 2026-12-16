@@ -1,0 +1,76 @@
+Rear curvature: symmetric, no inflections, verified (15, 41, 3)
+LOW 67 27786
+Seam -1 -1 max gap at panel anchors mm 0.00066
+Seam 1 -1 max gap at panel anchors mm 0.00066
+Seam -1 1 max gap at panel anchors mm 0.0
+Seam 1 1 max gap at panel anchors mm 0.0
+Wing-1 400
+FrontDoor-1 538
+RearDoor-1 698
+Quarter-1 320
+Wheel surround 720
+Wheel wells 144
+Sill 180
+Wing1 400
+FrontDoor1 538
+RearDoor1 698
+Quarter1 320
+Bonnet 1016
+Bumper0 1296
+Bumper1 2376
+Floor 12
+Crown 636
+Pane.Windscreen 288
+Windscreen 648
+Pane.Tailgate 448
+Tailgate 1452
+Pane.FrontDoor-1 126
+Pane.RearDoor-1 126
+Pane.Sail-1 98
+Sail-1 326
+Mirror-1 186
+Pane.FrontDoor1 126
+Pane.RearDoor1 126
+Pane.Sail1 98
+Sail1 326
+Mirror1 186
+Spoiler 466
+Aerial 144
+Park 168
+Latch 106
+Grille 382
+Valance 640
+Diffuser 264
+HeadLamp-1 728
+Pane.HeadLamp-1 152
+Fog-1 390
+Pane.Fog-1 64
+HeadLamp1 728
+Pane.HeadLamp1 152
+Fog1 390
+Pane.Fog1 64
+TailLamp-1 422
+Pane.TailLamp-1 152
+Reflector-1 160
+Pane.Reflector-1 64
+TailLamp1 422
+Pane.TailLamp1 152
+Reflector1 160
+Pane.Reflector1 64
+Plinth 48
+Type 308
+Seat-1_0 252
+Seat-1_1 252
+Seat1_0 252
+Seat1_1 252
+Dash 12
+Console 36
+RHD 332
+Shelf 12
+Wheel.-1_-1.42 1186
+Wheel.-1_1.42 1186
+Wheel.1_-1.42 1186
+Wheel.1_1.42 1186
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

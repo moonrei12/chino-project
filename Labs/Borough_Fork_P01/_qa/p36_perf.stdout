@@ -1,0 +1,36 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+STREET CARS 17 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (21.78801, 0.0, 27.39128) props 19 cover 35
+CHECK car count true 
+CHECK vehicle spacing true 0
+CHECK spawn true 
+RUN NVIDIA GeForce RTX 3060 Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (1920, 1080) 1.0 [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+CHECK p36_perf_start true 
+START p36_perf_drive false (1920, 1080) true true 0 false
+PASSAGE 32.026123046875 contacts 2 first 152 minimum 2.41730578243732 stopped 0
+CHECK approach true 
+CHECK p36_perf_fork true 
+STREET CARS 17 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (21.78801, 0.0, 27.39128) props 19 cover 35
+CHECK reset true 
+CHECK arm start true 
+CHECK arm travel true 62.5
+CHECK p36_perf_west true 
+STREET CARS 17 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (21.78801, 0.0, 27.39128) props 19 cover 35
+CHECK reset true 
+CHECK arm start true 
+CHECK arm travel true 2.5
+CHECK p36_perf_east true 
+DONE failures=0

@@ -1,6 +1,10 @@
 shader_type spatial;
+#ifdef SOLID_RETURN
+render_mode cull_back;
+#else
 render_mode cull_disabled;
-uniform sampler2D weather:repeat_enable,filter_linear_mipmap;
+#endif
+uniform sampler2D weather:repeat_enable,filter_linear;
 uniform sampler2D fracture:repeat_enable,filter_linear_mipmap;
 instance uniform float curve_depth=0.;
 varying vec3 p;
@@ -9,6 +13,7 @@ varying vec3 wn;
 varying float cavity_depth;
 void vertex(){
 	lining=VERTEX;
+#ifndef SOLID_RETURN
 	if(curve_depth>0.){
 		float theta=VERTEX.z/2.12;
 		float depth=VERTEX.x*curve_depth/3.;
@@ -18,6 +23,7 @@ void vertex(){
 		VERTEX.z=arc_radius*s;
 		NORMAL.xz=mat2(vec2(c,-s),vec2(s,c))*NORMAL.xz;
 	}
+#endif
 	p=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
 	wn=NORMAL;
 	cavity_depth=VERTEX.x;
@@ -26,9 +32,12 @@ void fragment(){
 	vec2 uv=vec2(p.x*.87-p.z*.50,p.y);
 	if(abs(wn.x)>.62)uv.x=.47*p.x+.88*p.z;
 	if(abs(wn.y)>.66)uv=p.xz;
+#ifndef SOLID_RETURN
 	if(curve_depth>0.){
 		uv=abs(wn.y)>.66 ? p.xz : vec2(lining.z*max(.18,1.-curve_depth*clamp(lining.x*.3333,0.,1.)/2.12),p.y);
-	}else if(abs(wn.x)>.62){
+	}else
+#endif
+	if(abs(wn.x)>.62){
 		uv.x=lining.z;
 	}
 	uv.x+=UV.x;

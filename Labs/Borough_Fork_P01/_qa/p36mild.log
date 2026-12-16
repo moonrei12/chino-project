@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+RUN  Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (64, 64) camera [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0]
+START p36mild_drive true (64, 64) true true 1 false
+LOW SHOCK 2.25785216097654 GOAL (0.139526, 0.0)
+CHECK mild impact and first push true 0.00179687872845
+MOTION 0 impact 2.29146967517799 car 0.31535705838615 slide 0.00201399472071 actual 1.47809330374002 drive 2.22472783997874 events 1 pressure true
+MOTION 3 impact 2.29146967517799 car 1.05221458704096 slide 0.03620323774148 actual 1.08385652303696 drive 2.31221889186187 events 1 pressure true
+MOTION 6 impact 2.29146967517799 car 1.78900418918521 slide 0.10723404880789 actual 1.72471024096012 drive 2.39959059115665 events 1 pressure true
+MOTION 12 impact 2.29146967517799 car 2.42986390451238 slide 0.33415376242023 actual 2.46785871684551 drive 2.46786395222432 events 1 pressure true
+MOTION 24 impact 2.29146967517799 car 2.62642387925887 slide 0.83979653081008 actual 2.66434729099274 drive 2.66434448458967 events 1 pressure true
+MOTION 45 impact 2.29146967517799 car 2.96819126528791 slide 1.81893777625217 actual 2.98078402876854 drive 2.98078725797264 events 1 pressure true
+MOTION 72 impact 2.29146967517799 car 3.40301602897652 slide 3.25267136908738 actual 3.3745115250349 drive 3.40301602897652 events 1 pressure true
+MOTION 105 impact 2.29146967517799 car 1.55583011110058 slide 4.80180259978909 actual 1.57494116574526 drive 1.57495025057047 events 1 pressure true
+MOTION 144 impact 2.29146967517799 car 0.0 slide 5.02268437266845 actual 0.0 drive 0.0 events 1 pressure true
+MOTION 200 impact 2.29146967517799 car 0.0 slide 5.02268437266845 actual 0.92461036518216 drive -0.92461601174551 events 1 pressure false
+CHECK side push true [0.70431992411613, 0, 5.02268437266845, 1]
+RESULT 101 slides 5.02268437266845 min 0.70431992411613 overlaps 0 events 1 pressure false
+PANEL (0.284631, 0.0) hood 0.0 boot 0.0 rolls (0.74557, 0.892405)
+CHECK correct side true 
+DONE failures=0

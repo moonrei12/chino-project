@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (14.4778, 0.0, 27.83942) props 3 cover 35
+RUN  Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (64, 64) camera [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0]
+START p36wall_drive true (64, 64) true true 1 false
+MOTION 0 impact 5.27756442805753 car 0.53270979352787 slide 0.00129408396826 actual 4.65314984321594 drive 5.12384895927942 events 1 pressure true
+MOTION 3 impact 5.27756442805753 car 1.90690533409528 slide 0.0622831475478 actual 2.11448773741722 drive 5.20496885603712 events 1 pressure true
+MOTION 6 impact 5.27756442805753 car 3.281030799237 slide 0.19198226336373 actual 3.30366812646389 drive 5.28583885984989 events 1 pressure true
+MOTION 12 impact 5.27756442805753 car 5.28238181213617 slide 0.64623312987632 actual 5.29631763696671 drive 5.2963673529432 events 1 pressure true
+MOTION 24 impact 5.27756442805753 car 5.43793315595107 slide 1.71828685107482 actual 5.43054208159447 drive 5.43793315595107 events 1 pressure true
+MOTION 45 impact 5.27756442805753 car 0.0 slide 3.50411111172273 actual 0.0 drive 0.0 events 1 pressure true
+WALL @StaticBody3D@1124:<StaticBody3D#140156866637> 3.50411111172273 45
+MOTION 72 impact 5.27756442805753 car 0.0 slide 3.50411111172273 actual 0.00341410086548 drive 0.00922222126437 events 1 pressure true
+MOTION 105 impact 5.27756442805753 car 0.0 slide 3.50411111172273 actual 0.05456540035084 drive 0.05456654941486 events 1 pressure true
+MOTION 144 impact 5.27756442805753 car 0.0 slide 3.50411111172273 actual 0.0 drive 0.0 events 1 pressure true
+MOTION 200 impact 5.27756442805753 car 0.0 slide 3.50411111172273 actual 0.15270454343408 drive -0.15272053788851 events 1 pressure false
+CHECK side push true [0.0, 0, 3.50411111172273, 1]
+RESULT 207 slides 3.50411111172273 min 0.0 overlaps 0 events 1 pressure false
+PANEL (0.57, 0.485) hood 0.0 boot 0.03500000014901 rolls (0.954333, 0.615752)
+PIN 2.18333333333333 depth 1.0 final 1.0 car (26.76797, 0.0, 18.06338)
+CHECK pin and release true 
+DONE failures=0

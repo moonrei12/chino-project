@@ -1,0 +1,320 @@
+extends "res://scripts/vehicle_contact.gd"
+# Deform the original textured mesh and fittings in the same vehicle space.
+# Shared geometry is immutable. Only the blend weights belong to each instance.
+static var library={}
+var form
+var parts=[]
+var fittings=[]
+var door:Node3D
+var door_bind:Transform3D
+var door_fall:=0.0
+var door_speed:=0.0
+var skin:Dictionary
+func _init(root:Node3D,original:Array):
+	var kind=root.get_meta("crush_type")
+	configure(root.get_meta("size"),TABLE.data[kind])
+	skin=spec.visual
+	door=root.get_node_or_null(skin.door)
+	if door: door_bind=door.transform
+	for n in original:
+		if not (n.mesh is ArrayMesh): continue
+		var frame=root.global_transform.affine_inverse()*n.global_transform
+		var key=str([n.mesh.get_instance_id(),hash(spec),half,frame])
+		if not library.has(key):
+			library[key]=_make(n.mesh.surface_get_arrays(0),frame)
+		n.mesh=library[key]
+		n.set_instance_shader_parameter("foldable",1.0)
+		parts.append(n)
+	# Decals, beacons and bus side panels must also fold instead of floating.
+	for n in root.find_children("*","MultiMeshInstance3D",true,false):
+		if door and door.is_ancestor_of(n): continue
+		if n.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: continue
+		var mm=n.multimesh
+		var st=SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var src=mm.mesh.surface_get_arrays(0)
+		var frame=root.global_transform.affine_inverse()*n.global_transform
+		# Lay the bus roof skin above the deck even at full compression.
+		var roof_skin=heavy and mm.mesh is QuadMesh and mm.instance_count==1 and mm.get_instance_transform(0).origin.y>4
+		for i in mm.instance_count:
+			var xf=frame*mm.get_instance_transform(i)
+			if roof_skin: xf.origin.y+=.06
+			var norm=xf.basis.inverse().transposed()
+			var color=mm.get_instance_color(i) if mm.use_colors else Color.WHITE
+			var index=src[Mesh.ARRAY_INDEX]
+			if index==null: index=range(src[0].size())
+			for j in index:
+				st.set_color(color)
+				st.set_uv(src[Mesh.ARRAY_TEX_UV][j])
+				st.set_normal((norm*src[Mesh.ARRAY_NORMAL][j]).normalized())
+				st.add_vertex(xf*src[0][j])
+		st.index()
+		var piece=MeshInstance3D.new()
+		var data=st.commit_to_arrays()
+		var key=str([hash(spec),half,hash(data[0]),hash(data[Mesh.ARRAY_COLOR]),hash(data[Mesh.ARRAY_TEX_UV])])
+		if not library.has(key): library[key]=_make(data,Transform3D.IDENTITY)
+		piece.mesh=library[key]
+		piece.material_override=n.material_override
+		if heavy and mm.mesh is QuadMesh and n.material_override is StandardMaterial3D:
+			var overlay=ShaderMaterial.new()
+			overlay.shader=preload("res://systems/southwark/bus_skin.gdshader")
+			overlay.set_shader_parameter("skin",n.material_override.albedo_texture)
+			overlay.set_shader_parameter("grit",preload("res://assets/southwark/asphalt.png"))
+			var off=n.material_override.uv1_offset
+			overlay.set_shader_parameter("offset",Vector2(off.x,off.y))
+			overlay.set_shader_parameter("window",1.0 if int(off.y*4) in [1,3] else 0.0)
+			piece.material_override=overlay
+		root.add_child(piece)
+		parts.append(piece)
+		n.hide()
+	for n in root.get_children():
+		if n is Label3D or n is Light3D or (n is MeshInstance3D and n.mesh is QuadMesh):
+			fittings.append([n,n.position])
+
+# Split long triangles at shared edge midpoints, keeping original UV seams.
+func _make(data:Array,frame:Transform3D)->ArrayMesh:
+	var v:Array=Array(data[0])
+	var normals:Array=Array(data[Mesh.ARRAY_NORMAL])
+	var uv:Array=Array(data[Mesh.ARRAY_TEX_UV])
+	var cols:Array=Array(data[Mesh.ARRAY_COLOR]) if data[Mesh.ARRAY_COLOR]!=null else []
+	var tan:Array=Array(data[Mesh.ARRAY_TANGENT]) if data[Mesh.ARRAY_TANGENT]!=null else []
+	var todo:Array=Array(data[Mesh.ARRAY_INDEX]) if data[Mesh.ARRAY_INDEX]!=null else range(v.size())
+	var rims=[]
+	for pt in v: rims.append(_is_tyre(frame*pt))
+	var mids={}
+	var idx=PackedInt32Array()
+	while not todo.is_empty():
+		var a=todo.pop_back()
+		var b=todo.pop_back()
+		var c=todo.pop_back()
+		var ab=v[a].distance_squared_to(v[b])
+		var bc=v[b].distance_squared_to(v[c])
+		var ca=v[c].distance_squared_to(v[a])
+		if maxf(ab,maxf(bc,ca))<(.088 if heavy else .069):
+			idx.append(c)
+			idx.append(b)
+			idx.append(a)
+			continue
+		if bc>ab and bc>=ca:
+			var tmp=a
+			a=b
+			b=c
+			c=tmp
+		elif ca>ab:
+			var tmp=c
+			c=b
+			b=a
+			a=tmp
+		var edge=Vector2i(mini(a,b),maxi(a,b))
+		if not mids.has(edge):
+			mids[edge]=v.size()
+			v.append(v[a].lerp(v[b],.5))
+			rims.append(rims[a] and rims[b])
+			normals.append(normals[a].lerp(normals[b],.5).normalized())
+			uv.append(uv[a].lerp(uv[b],.5))
+			if cols.size(): cols.append(cols[a].lerp(cols[b],.5))
+			if tan.size():
+				for j in 4: tan.append(tan[a*4+j])
+		var m=mids[edge]
+		todo.append_array([c,b,m,c,m,a])
+	var base=[]
+	base.resize(Mesh.ARRAY_MAX)
+	base[0]=PackedVector3Array(v)
+	base[Mesh.ARRAY_INDEX]=idx
+	base[Mesh.ARRAY_NORMAL]=PackedVector3Array(normals)
+	base[Mesh.ARRAY_TEX_UV]=PackedVector2Array(uv)
+	if tan.size(): base[Mesh.ARRAY_TANGENT]=PackedFloat32Array(tan)
+	if cols.size(): base[Mesh.ARRAY_COLOR]=PackedColorArray(cols)
+	var mesh=ArrayMesh.new()
+	mesh.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_RELATIVE
+	var shapes:Array[Array]=[]
+	var zeros=PackedVector3Array()
+	zeros.resize(v.size())
+	var tz=PackedFloat32Array()
+	tz.resize(tan.size())
+	var upper=PackedVector3Array()
+	var lower=PackedVector3Array()
+	var rest=PackedVector2Array()
+	var weights=[]
+	var inverse=frame.basis.inverse()
+	for k in v.size():
+		var q=frame*v[k]
+		var mid=_fold(q,rims[k],false)
+		var end=_fold(q,rims[k],true)
+		if heavy and q.y>4.24:
+			mid.y+=.065
+			end.y+=.08
+		elif rows!=6:
+			var cap=smoothstep(half.y*2-.030,half.y*2-.01,q.y)
+			mid.y+=.047*cap
+			end.y+=.064*cap
+		if heavy:
+			# Preserve the roof volume; two independent modes bend wall/end skins inward.
+			var rail=smoothstep(.08,.62,q.y)*(1.-.56*smoothstep(1.7,4.2,q.y))
+			var kink=.08*sin(9.*q.y+3.1*q.z)+.065*sin(6.4*q.y-2.*q.x)
+			var sag=rail*(.12+.3*smoothstep(.7,3.8,q.y)+kink)
+			mid=q+Vector3(-signf(q.x)*(.48+kink)*rail,-sag,.08*sin(q.y*5.)*rail)
+			end=mid+Vector3(.13*sin(5.*q.y)*rail,-sag,-signf(q.z)*(.59+kink)*rail)
+		upper.append(inverse*(mid-q))
+		lower.append(inverse*(end-mid))
+		rest.append(Vector2(q.y,1.0 if rims[k] else 0.0))
+		weights.append(_weights(q))
+	base[Mesh.ARRAY_TEX_UV2]=rest
+	for stage in 2:
+		var shifts=lower if stage else upper
+		for j in points.size():
+			mesh.add_blend_shape(("Rails_" if stage else "Roof_")+str(j))
+			var delta=[]
+			delta.resize(Mesh.ARRAY_MAX)
+			var dv=PackedVector3Array()
+			dv.resize(v.size())
+			for k in v.size(): dv[k]=shifts[k]*weights[k][j]
+			delta[0]=dv
+			delta[Mesh.ARRAY_NORMAL]=zeros
+			if tan.size(): delta[Mesh.ARRAY_TANGENT]=tz
+			shapes.append(delta)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,base,shapes)
+	return mesh
+
+# First the canopy folds; then the sill, running gear and bulkheads yield.
+# Values are tuned for the game silhouettes and are in vehicle-local metres.
+func _fold(q:Vector3,tyre:bool,final:bool)->Vector3:
+	var bus=heavy
+	var h=half.y*2
+	var y=q.y
+	var z=q.z
+	var side=signf(q.x)
+	var ax=absf(q.x)/half.x
+	var sill=skin.sill_y
+	var upper=smoothstep(sill-.15,h,y)
+	var seam=absf(sin(1.66*z+.55*q.x+sin(1.5*q.x+z*.65)*.43))
+	var crease=1.0-smoothstep(0,.42,seam)
+	var kink=sin(z*2.93+q.x*1.1)*.032+sin(q.x*3.1-z*1.62)*.034+crease*.053
+	kink+=.054*sin(1.65*z+q.x*.52) if bus else 0.0
+	var out=q
+	if tyre:
+		if not final: return q
+		var radius=skin.tyre_radius
+		var hub=skin.hub_x
+		# Tilt the rim outward around the contact patch. Keep a solid hub.
+		var dy=y-radius
+		out.x+=side*(.164+dy*.46+signf(z)*.035)
+		out.y=maxf(.018,radius*.71+dy*.61-(absf(q.x)-hub)*.36)
+		out.z+=signf(z)*.078+(absf(q.x)-hub)*.37
+		return out
+	var crumple=clampf((y-sill)/maxf(.1,h-sill),0,1)
+	if not final:
+		out.y=minf(y,sill)+maxf(0,y-sill)*(.24 if bus else .37)+kink*upper
+		out.x+=side*smoothstep(.1,.75,ax)*(.16*sin(crumple*PI)+kink*.64*upper)
+		out.z+=upper*(.083*sin(3.4*z+q.x)+.075)
+		return out
+	var lump=hardness(z)
+	var deck=skin.deck_y
+	var thick=skin.stack
+	var lower=clampf(y/(1.19 if bus else .96),0,1)
+	var top=clampf((y-(1.19 if bus else .96))/(h-(1.19 if bus else .96)),0,1.16)
+	var beam=minf(y,.24)*.89
+	out.y=beam+maxf(0.,lower-.2)*(deck-.19)+top*thick
+	out.y+=lump*lower*(.15 if bus else .18)+kink*lower*(.37+.58*top)
+	out.y+=maxf(y-h,0)*.26
+	var hinge=sin(y*(5.6 if bus else 7.2)+sin(z*3.))*smoothstep(.23,.66,y)*(1.0-upper*.9)
+	out.x+=side*smoothstep(.12,.8,ax)*(.15*lower+.083*hinge+.49*kink*lower)
+	out.z+=lower*(.046*sin(q.x*3.3+z*2.85)+clampf(z,-1,1)*(.08+.04*hinge))
+	return out
+
+func _is_tyre(q:Vector3)->bool:
+	var bus=heavy
+	var r=skin.tyre_radius
+	var axle=spec.axle_z
+	var hub=skin.hub_x
+	return absf(absf(q.x)-hub)<(.22 if bus else .17) and Vector2(absf(q.z)-axle,q.y-r).length()<r+.018
+
+func _weights(p:Vector3)->PackedFloat32Array:
+	var x=clampf(.5+p.x/(half.x*1.97),0,1)
+	# Roof load is carried across the vehicle. Keep the outer sill firm.
+	var bend=smoothstep(.88,half.y*2,p.y)
+	x=lerpf(x,smoothstep(.18,.82,x),bend*.84)
+	var z=clampf((p.z/(half.z*(1.-1./rows))+1)*.5,0,1)*(rows-1)
+	var w=PackedFloat32Array()
+	for j in rows:
+		var k=1-smoothstep(0,1,absf(z-j))
+		w.append(k*(1-x))
+		w.append(k*x)
+	return w
+
+func press(relative:Transform3D,extent:Vector3,step:float,dt:float)->float:
+	var cost=integrate(relative,extent,step,dt)
+	if changed: _refresh()
+	_tick_door(dt)
+	return cost
+
+func _tick_door(dt:float):
+	pending=false
+	if not door: return
+	var crush=depth[3]
+	if crush<.24 and door_fall<=0: return
+	if door_fall>=1: return
+	door_speed+=dt*(4.2+6.0*door_fall)
+	door_fall=minf(1.,door_fall+door_speed*dt)
+	var f=door_fall
+	door.position=door_bind.origin+Vector3(1.02*f,-.82*f*f+.04*sin(PI*f),.31*f)
+	door.rotation=Vector3(.08*f,.826-.56*f,-1.52*f)
+	pending=f<1.
+
+func _refresh():
+	for k in points.size():
+		var other=depth[k^1]
+		var roof=maxf(smoothstep(0,.56,depth[k]),smoothstep(.15,.95,other)*(.68 if heavy else .48))
+		var rails=smoothstep(.36,1,depth[k])
+		for n in parts:
+			n.set_blend_shape_value(k,roof)
+			n.set_blend_shape_value(k+points.size(),rails)
+	for item in fittings:
+		var w=_weights(item[1])
+		var d=0.0
+		for j in w.size(): d+=depth[j]*w[j]
+		item[0].position.y=item[1].y*lerpf(1.0,.36,d)
+		item[0].visible=maxf(d,.34*peak)<.12
+
+	if form: form.refresh(self)
+
+# A blocked coach never enters the roll-over pressure solver.
+func dent(point:Vector3,direction:Vector3,amount:float):
+	var side=absf(direction.x)>.65
+	var stage=0 if side else points.size()
+	for j in points.size():
+		var q=points[j]
+		var dist=absf(q.z-point.z)
+		if side and point.x*q.x<0.: continue
+		if not side and q.z*point.z<0.: continue
+		var k=(1.-smoothstep(.34,2.32,dist))
+		if not side: k*=1.-.27*minf(1.,absf(q.x-point.x))
+		if k<=0.: continue
+		var value=clampf(depth[j]+amount*k,0.,1.)
+		var delta=value-depth[j]
+		depth[j]=value
+		peak=maxf(peak,value)
+		for n in parts:
+			n.set_blend_shape_value(stage+j,n.get_blend_shape_value(stage+j)+delta)
+	for item in fittings:
+		var at=item[1]
+		if (side and at.x*point.x>0.) or (not side and at.z*point.z>0. and absf(at.z)>half.z*.8):
+			item[0].visible=false
+
+
+	if form: form.refresh(self)
+
+# Transfer permanent damage to the same probes used by the drive-over solver.
+func scar(point:Vector3,severity:float,tall:bool):
+	for k in points.size():
+		var spread=1.-smoothstep(.28,half.z*1.68,points[k].distance_to(point))
+		var amount=severity*(.245+.45*spread)*(.57 if tall else 1.)
+		var total=0.
+		for j in 3:
+			var id=k*3+j
+			probes[id]=maxf(amount,probes[id])
+			total+=probes[id]
+		depth[k]=total/3.
+		peak=maxf(peak,depth[k])
+		broken_glass[k]=depth[k]>=.19
+	_refresh()

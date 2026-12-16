@@ -3,3 +3,8 @@ _qa/*.png
 _qa/*.mp4
 _qa/*.avi
 *.tmp
+_qa/**/*.png
+_qa/**/*.jpg
+*.pck
+*.exe
+*.blend1

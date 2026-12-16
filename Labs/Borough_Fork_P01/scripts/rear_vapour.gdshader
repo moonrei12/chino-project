@@ -2,6 +2,8 @@ shader_type spatial;
 render_mode cull_disabled,depth_draw_never,specular_disabled;
 uniform sampler2D field:filter_linear,repeat_enable;
 varying flat vec3 mist;
+uniform sampler2D district_depth:hint_depth_texture,filter_nearest,repeat_disable;
+global uniform vec4 district_fx;
 void vertex(){
 	mist=INSTANCE_CUSTOM.xyz;
 	float t=mist.x;
@@ -23,6 +25,11 @@ void fragment(){
 	vec3 tint=mix(vec3(.28,.302,.32),vec3(.036,.034,.033),smoothstep(.04,.84,mist.z));
 	ALBEDO=mix(tint,vec3(.245,.255,.26),t*.52)*(.65+.59*n-.22*p.y);
 	NORMAL=normalize(vec3(p.x,-p.y,.84));
+	if(district_fx.w>.5){
+		float raw=textureLod(district_depth,SCREEN_UV,0.).r;
+		vec4 scene=INV_PROJECTION_MATRIX*vec4(SCREEN_UV*2.-1.,raw,1.);
+		ALPHA*=smoothstep(0.,.33,VERTEX.z-scene.z/max(scene.w,.00001));
+	}
 }
 void light(){
 	DIFFUSE_LIGHT+=LIGHT_COLOR*(ATTENUATION/PI)*(.46+.42*max(dot(NORMAL,LIGHT),0.));

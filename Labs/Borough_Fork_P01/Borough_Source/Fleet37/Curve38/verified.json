@@ -1,0 +1,26 @@
+{
+  "suv": {
+    "meshes": 168,
+    "wheels": 4,
+    "envelope_xyz_m": [
+      2.53,
+      4.924,
+      1.892
+    ],
+    "front_godot": -1,
+    "letters": 2,
+    "ground_m": -0.0016
+  },
+  "van": {
+    "meshes": 147,
+    "wheels": 4,
+    "envelope_xyz_m": [
+      2.566,
+      5.567,
+      2.546
+    ],
+    "front_godot": -1,
+    "letters": 2,
+    "ground_m": -0.0016
+  }
+}

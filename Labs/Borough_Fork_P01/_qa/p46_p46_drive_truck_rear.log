@@ -1,0 +1,36 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 19 cover 35
+RUN  Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (64, 64) camera [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] scale 1.0
+CHECK RT41 bus true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK RT41 truck true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK RT41 truck true 
+CHECK RT41 suv true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK spacing true { "bus": 1, "van": 3, "saloon": 8, "suv": 4, "truck": 2, "cab": 1 }
+CHECK idle true 
+START p46_truck_rear true (64, 64) true true 1 false
+FIRST 172 v 4.09745389452825 angle REAR ride false
+STROKE 0 dist=0.13486690957877 value=0.14692935993635 pressure=true force=97672.8973495364 open=(0.0, 0.044101) peak=0.14692935993635
+STROKE 25 dist=1.74676313423642 value=0.40784430503845 pressure=true force=98247.3225404314 open=(0.0, 0.035755) peak=0.40784430503845
+STROKE 50 dist=3.47364398121378 value=0.45938676595688 pressure=true force=97714.564675798 open=(0.0, 0.035) peak=0.45938676595688
+STROKE 90 dist=6.47184307791549 value=0.5109344124794 pressure=true force=96806.6372783601 open=(0.0, 0.035) peak=0.5109344124794
+STROKE 165 dist=12.8516022272646 value=0.54935508966446 pressure=true force=94944.7662649917 open=(0.0, 0.035) peak=0.54935508966446
+STROKE 230 dist=19.1482254936605 value=0.55764406919479 pressure=true force=93197.9711978118 open=(0.0, 0.035) peak=0.55764406919479
+DETAIL 4 loose 9 glass (0, 0) seats (0, 0, 0, 0)
+RESULT truck rear move 28.294282913208 slide 22.9601382135724 flank (0.0, 0.0) peak 0.55791628360748 pin 0.0 marks 552 by wheel [138, 138, 138, 138] overlap 0 secondary 0.0 secondary peak 0.0
+CHECK progressive true [0.14692935993635, 0.5109344124794]
+CHECK stationary true 
+CHECK hull clear true 
+CHECK contact true 
+CHECK no climb true 
+DONE failures=0

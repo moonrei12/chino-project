@@ -1,0 +1,32 @@
+00:02.594  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+CROSS []
+MESH {'Shell': 13226, 'Bonnet': 1232, 'EngineBay': 460, 'Windows': 520, 'LampGlass': 572, 'Wheel_FR': 624, 'Wheel_RR': 624, 'Wheel_FL': 624, 'Wheel_RL': 624} 18506 [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+21:50:14 | INFO: Starting glTF 2.0 export
+21:50:14 | INFO: Extracting primitive: Bonnet
+21:50:14 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+21:50:14 | INFO: Primitives created: 1
+21:50:14 | INFO: Extracting primitive: EngineBay
+21:50:14 | INFO: Primitives created: 1
+21:50:14 | INFO: Extracting primitive: LampGlass
+21:50:14 | INFO: Primitives created: 1
+21:50:14 | INFO: Extracting primitive: Shell
+21:50:14 | INFO: Primitives created: 1
+21:50:14 | INFO: Extracting primitive: van shared wheel 1 False
+21:50:14 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+21:50:14 | INFO: Primitives created: 1
+21:50:14 | INFO: Extracting primitive: van shared wheel -1 False
+21:50:14 | INFO: Primitives created: 1
+21:50:14 | INFO: Extracting primitive: Windows
+21:50:14 | INFO: Primitives created: 1
+21:50:14 | INFO: Finished glTF 2.0 export in 0.14886212348937988 s
+00:11.375  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\RT41\van_front.png'
+00:15.250  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\RT41\van_rear.png'
+00:19.297  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\RT41\van_mask.png'
+00:23.579  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\RT41\van_open.png'
+
+Info: Saved as "van.blend"
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

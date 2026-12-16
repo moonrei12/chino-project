@@ -1,0 +1,590 @@
+{
+  "materials": {
+    "Timber": {
+      "name": "목재",
+      "hp": 54,
+      "burn": 10,
+      "mode": "split",
+      "ratio": 0.09
+    },
+    "Tree": {
+      "name": "생목",
+      "hp": 135,
+      "burn": 17,
+      "mode": "snap",
+      "ratio": 0.23
+    },
+    "Board": {
+      "name": "골판지",
+      "hp": 12,
+      "burn": 5,
+      "mode": "fold",
+      "ratio": 0.11
+    },
+    "Paper": {
+      "name": "종이",
+      "hp": 4,
+      "burn": 3,
+      "mode": "fold",
+      "ratio": 0.07
+    },
+    "Textile": {
+      "name": "직물",
+      "hp": 28,
+      "burn": 9,
+      "mode": "fold",
+      "ratio": 0.24
+    },
+    "Bin": {
+      "name": "플라스틱",
+      "hp": 34,
+      "burn": 12,
+      "mode": "fold",
+      "ratio": 0.28
+    },
+    "Rubber": {
+      "name": "고무",
+      "hp": 20,
+      "burn": 14,
+      "mode": "fold",
+      "ratio": 0.18
+    },
+    "Glass": {
+      "name": "유리·금속",
+      "hp": 27,
+      "burn": 0,
+      "mode": "shatter",
+      "ratio": 0.13
+    },
+    "Pole": {
+      "name": "강철",
+      "hp": 105,
+      "burn": 0,
+      "mode": "tip",
+      "ratio": 0
+    },
+    "Rail": {
+      "name": "금속",
+      "hp": 65,
+      "burn": 0,
+      "mode": "tip",
+      "ratio": 0
+    },
+    "Bike": {
+      "name": "경금속",
+      "hp": 42,
+      "burn": 0,
+      "mode": "bend",
+      "ratio": 0.24
+    },
+    "Ceramic": {
+      "name": "도기",
+      "hp": 14,
+      "burn": 0,
+      "mode": "shatter",
+      "ratio": 0.1
+    },
+    "Jersey": {
+      "name": "프리캐스트 콘크리트",
+      "hp": 2,
+      "burn": 0,
+      "mode": "fracture",
+      "ratio": 0.18
+    },
+    "Column": {
+      "name": "철근콘크리트",
+      "hp": 3,
+      "burn": 0,
+      "mode": "spall",
+      "ratio": 1
+    },
+    "Shell": {
+      "name": "외벽 복합재",
+      "hp": 2,
+      "burn": 0,
+      "mode": "breach",
+      "ratio": 0
+    },
+    "Core": {
+      "name": "구조 콘크리트",
+      "hp": 0,
+      "burn": 0,
+      "mode": "fixed",
+      "ratio": 1
+    },
+    "Vehicle": {
+      "name": "차량 복합재",
+      "hp": 0,
+      "burn": 0,
+      "mode": "vehicle",
+      "ratio": 1
+    },
+    "Stock": {
+      "name": "종이 포장 묶음",
+      "hp": 23,
+      "burn": 7,
+      "mode": "stock",
+      "ratio": 0
+    },
+    "Solid": {
+      "name": "고정 금속",
+      "hp": 0,
+      "burn": 0,
+      "mode": "fixed",
+      "ratio": 1
+    },
+    "RoadConcrete": {
+      "name": "프리캐스트 콘크리트",
+      "hp": 65,
+      "burn": 0,
+      "mode": "fracture",
+      "ratio": 0.18
+    }
+  },
+  "items": {
+    "London_plane": {
+      "name": "가로수",
+      "mat": "Tree",
+      "zone": "거리",
+      "kg": 880
+    },
+    "crate": {
+      "name": "나무 운반 상자",
+      "mat": "Timber",
+      "zone": "거리",
+      "kg": 18
+    },
+    "Parcel": {
+      "name": "택배 상자",
+      "mat": "Board",
+      "zone": "거리",
+      "kg": 3
+    },
+    "Suitcase": {
+      "name": "여행 가방",
+      "mat": "Textile",
+      "zone": "거리",
+      "kg": 16
+    },
+    "Refuse": {
+      "name": "바퀴 달린 쓰레기통",
+      "mat": "Bin",
+      "zone": "거리",
+      "kg": 42
+    },
+    "Cone": {
+      "name": "안전콘",
+      "mat": "Rubber",
+      "zone": "거리",
+      "kg": 3.4
+    },
+    "Phone_box": {
+      "name": "빨간 전화 부스",
+      "mat": "Glass",
+      "zone": "거리",
+      "kg": 720
+    },
+    "Collapsed_shelter": {
+      "name": "버스 정류장 쉘터",
+      "mat": "Glass",
+      "zone": "거리",
+      "kg": 430
+    },
+    "Signals": {
+      "name": "신호등",
+      "mat": "Pole",
+      "zone": "거리",
+      "kg": 122
+    },
+    "Lantern": {
+      "name": "가로등",
+      "mat": "Pole",
+      "zone": "거리",
+      "kg": 180
+    },
+    "Bollard": {
+      "name": "볼라드",
+      "mat": "Pole",
+      "zone": "거리",
+      "kg": 54
+    },
+    "Temporary_barrier": {
+      "name": "경광등 달린 임시 차단대",
+      "mat": "RoadConcrete",
+      "zone": "거리",
+      "kg": 2900
+    },
+    "Crowd_barrier": {
+      "name": "보행자 울타리",
+      "mat": "Rail",
+      "zone": "거리",
+      "kg": 25
+    },
+    "Fallen_bicycle": {
+      "name": "넘어진 자전거",
+      "mat": "Bike",
+      "zone": "거리",
+      "kg": 14
+    },
+    "Vehicle_bus": {
+      "name": "이층 버스",
+      "mat": "Vehicle",
+      "zone": "거리",
+      "kg": 18000
+    },
+    "Vehicle_taxi": {
+      "name": "택시",
+      "mat": "Vehicle",
+      "zone": "거리",
+      "kg": 1900
+    },
+    "Vehicle_estate": {
+      "name": "승용차",
+      "mat": "Vehicle",
+      "zone": "거리",
+      "kg": 1500
+    },
+    "Vehicle_van": {
+      "name": "구급차",
+      "mat": "Vehicle",
+      "zone": "거리",
+      "kg": 3200
+    },
+    "Vehicle_patrol": {
+      "name": "경찰차",
+      "mat": "Vehicle",
+      "zone": "거리",
+      "kg": 1500
+    },
+    "Vehicle_burnt": {
+      "name": "불탄 차량",
+      "mat": "Vehicle",
+      "zone": "거리",
+      "kg": 1500
+    },
+    "Jersey": {
+      "name": "도로용 콘크리트 방호벽",
+      "mat": "Jersey",
+      "zone": "거리",
+      "kg": 4000
+    },
+    "Column": {
+      "name": "콘크리트 기둥·기초",
+      "mat": "Column",
+      "zone": "거리"
+    },
+    "Facade": {
+      "name": "건물 외벽 모듈",
+      "mat": "Shell",
+      "zone": "거리"
+    },
+    "BuildingCore": {
+      "name": "건물 구조 코어",
+      "mat": "Core",
+      "zone": "거리"
+    },
+    "ShopStock": {
+      "name": "진열 상품 한 구역",
+      "mat": "Stock",
+      "zone": "실내",
+      "kg": 26
+    },
+    "Shelf": {
+      "name": "철제 선반",
+      "mat": "Solid",
+      "zone": "실내"
+    },
+    "Delivery": {
+      "name": "입고용 골판지 상자",
+      "mat": "Board",
+      "zone": "실내외",
+      "kg": 5
+    },
+    "FruitCrate": {
+      "name": "목제 과일 상자",
+      "mat": "Timber",
+      "zone": "실내외",
+      "kg": 13
+    },
+    "Newspapers": {
+      "name": "신문 묶음",
+      "mat": "Paper",
+      "zone": "실내외",
+      "kg": 4
+    },
+    "BottlePack": {
+      "name": "유리병 묶음",
+      "mat": "Glass",
+      "zone": "실내외",
+      "kg": 9
+    },
+    "Planter": {
+      "name": "도기 화분",
+      "mat": "Ceramic",
+      "zone": "실내외",
+      "kg": 26
+    },
+    "Bench": {
+      "name": "공원 나무 벤치",
+      "mat": "Timber",
+      "zone": "거리",
+      "kg": 66
+    },
+    "Pallet": {
+      "name": "하역용 팔레트",
+      "mat": "Timber",
+      "zone": "거리",
+      "kg": 23
+    },
+    "Sandwich": {
+      "name": "입간판",
+      "mat": "Timber",
+      "zone": "거리",
+      "kg": 12
+    },
+    "Kiosk": {
+      "name": "가판대",
+      "mat": "Timber",
+      "zone": "거리",
+      "kg": 190
+    },
+    "Umbrella": {
+      "name": "접이식 파라솔",
+      "mat": "Textile",
+      "zone": "거리",
+      "kg": 14
+    },
+    "Bags": {
+      "name": "쓰레기봉투 더미",
+      "mat": "Bin",
+      "zone": "거리",
+      "kg": 7.5
+    },
+    "Basket": {
+      "name": "플라스틱 바구니",
+      "mat": "Bin",
+      "zone": "거리",
+      "kg": 1.4
+    },
+    "Sign": {
+      "name": "도로 표지판",
+      "mat": "Pole",
+      "zone": "거리",
+      "kg": 32
+    },
+    "Guard": {
+      "name": "가드레일",
+      "mat": "Rail",
+      "zone": "거리",
+      "kg": 92
+    },
+    "Trolley": {
+      "name": "쇼핑 카트",
+      "mat": "Bike",
+      "zone": "거리",
+      "kg": 23
+    },
+    "Directory": {
+      "name": "유리 안내판",
+      "mat": "Glass",
+      "zone": "거리",
+      "kg": 105
+    },
+    "Crates": {
+      "name": "음료 플라스틱 박스",
+      "mat": "Bin",
+      "zone": "거리",
+      "kg": 5
+    },
+    "Stool": {
+      "name": "나무 의자",
+      "mat": "Timber",
+      "zone": "실내",
+      "kg": 4
+    },
+    "Table": {
+      "name": "카페 탁자",
+      "mat": "Timber",
+      "zone": "실내",
+      "kg": 16
+    },
+    "Cabinet": {
+      "name": "목제 수납장",
+      "mat": "Timber",
+      "zone": "실내",
+      "kg": 63
+    },
+    "Checkout": {
+      "name": "계산대",
+      "mat": "Solid",
+      "zone": "실내"
+    },
+    "GlassCase": {
+      "name": "유리 진열장",
+      "mat": "Glass",
+      "zone": "실내",
+      "kg": 75
+    },
+    "Cups": {
+      "name": "그릇과 찻잔 묶음",
+      "mat": "Ceramic",
+      "zone": "실내",
+      "kg": 2
+    },
+    "Books": {
+      "name": "책과 잡지 더미",
+      "mat": "Paper",
+      "zone": "실내",
+      "kg": 8
+    },
+    "Curtain": {
+      "name": "커튼",
+      "mat": "Textile",
+      "zone": "실내",
+      "kg": 3
+    },
+    "Rug": {
+      "name": "접힌 러그",
+      "mat": "Textile",
+      "zone": "실내",
+      "kg": 5
+    },
+    "Laundry": {
+      "name": "의류 더미",
+      "mat": "Textile",
+      "zone": "실내",
+      "kg": 3
+    },
+    "Computer": {
+      "name": "모니터",
+      "mat": "Glass",
+      "zone": "실내",
+      "kg": 5
+    },
+    "Chair": {
+      "name": "플라스틱 의자",
+      "mat": "Bin",
+      "zone": "실내",
+      "kg": 3
+    },
+    "Fridge": {
+      "name": "상업용 냉장고",
+      "mat": "Solid",
+      "zone": "실내"
+    },
+    "Partition": {
+      "name": "목제 칸막이",
+      "mat": "Timber",
+      "zone": "실내",
+      "kg": 29
+    },
+    "Pier": {
+      "name": "교량 하부 교각",
+      "mat": "Core",
+      "zone": "거리"
+    },
+    "Stairs": {
+      "name": "콘크리트 계단",
+      "mat": "Core",
+      "zone": "실내외"
+    },
+    "Slab": {
+      "name": "바닥 슬래브",
+      "mat": "Core",
+      "zone": "실내외"
+    },
+    "Retaining": {
+      "name": "옹벽",
+      "mat": "Core",
+      "zone": "거리"
+    },
+    "BollardC": {
+      "name": "콘크리트 차단 기둥",
+      "mat": "Column",
+      "zone": "거리"
+    },
+    "WallPanel": {
+      "name": "비내력 콘크리트 패널",
+      "mat": "Shell",
+      "zone": "실내외"
+    },
+    "Vehicle_suv": {
+      "name": "SUV",
+      "mat": "Vehicle",
+      "zone": "거리",
+      "kg": 2200
+    },
+    "Vehicle_truck": {
+      "name": "트럭",
+      "mat": "Vehicle",
+      "zone": "거리",
+      "kg": 8500
+    },
+    "Roundel": {
+      "name": "지하철 표지판",
+      "mat": "Pole",
+      "zone": "거리",
+      "kg": 117
+    },
+    "Sheet": {
+      "name": "낱장 종이",
+      "mat": "Paper",
+      "zone": "거리",
+      "kg": 0.012
+    },
+    "ParcelWrap": {
+      "name": "포장지와 소지품",
+      "mat": "Paper",
+      "zone": "거리",
+      "kg": 0.04
+    },
+    "Can": {
+      "name": "음료 캔",
+      "mat": "Bike",
+      "zone": "거리",
+      "kg": 0.07
+    },
+    "Fruit": {
+      "name": "낱개 과일",
+      "mat": "Board",
+      "zone": "거리",
+      "kg": 0.19
+    },
+    "Shard": {
+      "name": "바닥 유리편",
+      "mat": "Glass",
+      "zone": "거리",
+      "kg": 0.09
+    },
+    "Chip": {
+      "name": "벽돌 파편",
+      "mat": "Ceramic",
+      "zone": "거리",
+      "kg": 0.68
+    },
+    "Drain": {
+      "name": "배수구 덮개",
+      "mat": "Solid",
+      "zone": "거리",
+      "kg": 57
+    },
+    "Grate": {
+      "name": "가로수 보호판",
+      "mat": "Solid",
+      "zone": "거리",
+      "kg": 83
+    },
+    "Tactile": {
+      "name": "점자블록",
+      "mat": "Solid",
+      "zone": "거리",
+      "kg": 22
+    },
+    "TestRail": {
+      "name": "시험 차단대",
+      "zone": "F6",
+      "kg": 23,
+      "mat": "Rail"
+    }
+  }
+}

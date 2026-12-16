@@ -1,0 +1,55 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (-4.119093, 0.0, -10.47771) props 3 cover 35
+CHECK p28_impacts_before true 
+CHECK arc true 
+CHECK rail true 
+CHECK upper true 
+CHECK foot true 
+CHECK p28_impacts_clean true 
+CLICK (797.0259, 392.6225) (-10.37601, 1.28, -16.60471) (-5.156271, 0.0, -12.80725)
+CHECK p28_impacts_crack true 
+CHECK pistol_crack true 
+CHECK p28_impacts_shards true 
+CHECK rifle_break true 
+CHECK p28_impacts_after true 
+CHECK return true 
+CHECK no_transfer true 
+HIT [1, 4, 11] last pane MG 11
+CHECK p28_impacts_coax true 
+CHECK aux true 
+CHECK release true 
+CHECK upper_break true 
+CHECK frame_loss true 
+CHECK p28_impacts_frame true 
+CHECK row true 
+CHECK row_break true 
+CAR Vehicle_bus car_glass body 5
+CHECK bus_overlays true 
+CHECK Vehicle_bus_glass true 
+CHECK Vehicle_bus_paint true 
+CHECK new_asset_override true 
+CAR Vehicle_estate car_glass body 2
+CHECK Vehicle_estate_glass true 
+CHECK Vehicle_estate_paint true 
+CHECK new_asset_override true 
+CAR Vehicle_taxi car_glass body 1
+CHECK Vehicle_taxi_glass true 
+CHECK Vehicle_taxi_paint true 
+CHECK new_asset_override true 
+SAMPLE car screen (749.2219, 616.8846) car_glass body
+CHECK p28_impacts_auto_before true 
+CHECK p28_impacts_auto_crack true 
+CHECK p28_impacts_auto_after true 
+CHECK p28_impacts_auto_settled true 
+CHECK auto_break true 
+CHECK auto_mark false 
+CHECK blend_pose true 
+CHECK tank_blocks_foot_click true 
+CHECK pool true 
+CHECK settled true 
+DONE failures=1

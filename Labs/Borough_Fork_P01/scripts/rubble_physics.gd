@@ -3,6 +3,7 @@ extends RefCounted
 const LAYER=128
 const ROAD=32
 var pool=[]
+var resting
 var cursor=0
 var generation=0
 var rng=RandomNumberGenerator.new()
@@ -11,6 +12,7 @@ var brick:StandardMaterial3D
 
 class Piece extends RigidBody3D:
 	var roadbed
+	var rest_source:Array
 	var points:PackedVector3Array
 	var born:Vector3
 	var launch_speed=0.
@@ -82,6 +84,7 @@ func create(g,i):
 				if not outside: continue
 				triangle(st,points[a],points[b],points[c],tint.darkened(rng.randf_range(0.,.23)))
 				volume+=absf(points[a].dot(points[b].cross(points[c])))/6.
+	if g.fork_mode:piece.rest_source=st.commit_to_arrays()
 	mesh.mesh=st.commit()
 	mesh.material_override=finish
 	piece.add_child(mesh)
@@ -114,6 +117,10 @@ func setup(g):
 	brick=finish.duplicate()
 	brick.albedo_color=Color("da9272")
 	for i in g.common.rubble_limit: create(g,i)
+	if g.fork_mode:
+		resting=preload("res://scripts/resting_masonry.gd").new()
+		g.add_child(resting)
+		resting.setup(pool)
 
 func scatter(g,center:Vector3,yaw:float,push:Vector3,exploded:bool,small:bool):
 	generation+=1
@@ -123,6 +130,7 @@ func scatter(g,center:Vector3,yaw:float,push:Vector3,exploded:bool,small:bool):
 	var phase=rng.randf_range(0.,TAU)
 	for i in count:
 		var b=pool[cursor]
+		if resting:resting.release(b)
 		cursor=(cursor+1)%pool.size()
 		var tier=i/cols
 		var dx=((i%cols)-.5*(cols-1))*(.65 if small else .53)
@@ -207,6 +215,7 @@ func masonry(g,at:Vector3,n:Vector3,width:float,advance:float):
 	var count:=clampi(8+roundi(advance*2.),8,14)
 	for i in count:
 		var b=pool[cursor]
+		if resting:resting.release(b)
 		cursor=(cursor+1)%pool.size()
 		var low:=i<4
 		var z:=width*((float(i%4)+.5)/4.-.5)

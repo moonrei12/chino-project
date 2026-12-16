@@ -1,0 +1,9 @@
+D:\work space\tank\Borough_Fork_P01\Borough_Source\Hatch28\second.py:49: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new(k);mat.use_nodes=True;mats[k]=mat
+Traceback (most recent call last):
+  File "D:\work space\tank\Borough_Fork_P01\Borough_Source\Hatch28\second.py", line 243, in <module>
+    oval('Latch','black',0,2.297,.742,.112,.025,1,14,.004)
+    ^^^^
+NameError: name 'oval' is not defined. Did you mean: 'eval'?
+
+Error: script failed, file: 'Borough_Source/Hatch28/second.py', exiting.

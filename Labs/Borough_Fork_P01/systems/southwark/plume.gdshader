@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never;
+instance uniform float fire_opacity=1.;
 varying float seed;
 void vertex(){
 	seed=MODEL_MATRIX[3].x*2.7;
@@ -16,5 +17,5 @@ void fragment(){
 	float fade=smoothstep(.08,.196,y)*(1.-smoothstep(.43,.98,y));
 	float blaze=(1.-smoothstep(.06,.29,y+x*.21-.179*noise))*smoothstep(.14,.78,noise);
 	ALBEDO=mix(vec3(.037,.038,.04),vec3(3.3,.67,.057)*(.6+noise),blaze);
-	ALPHA=fade*mask*clamp(noise*1.74-.39,.0,1.)*.89;
+	ALPHA=fire_opacity*fade*mask*clamp(noise*1.74-.39,.0,1.)*.89;
 }

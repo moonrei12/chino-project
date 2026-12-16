@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CAGE Wren_Body [P: (-1.137, 0.001, -2.324), S: (2.274, 1.612313, 4.630662)] [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 0.0, 0.0)] tris 13302 tangent true
+CAGE Wren_Glass [P: (-0.882518, 0.980664, -0.872498), S: (1.765037, 0.47067, 3.038807)] [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 0.0, 0.0)] tris 888 tangent true
+COOK Wren_Body tris 14530 verts 12302 shapes 16
+COOK Wren_Glass tris 888 verts 641 shapes 16
+LAMP TILES [65, 65, 65, 65]
+TRIS 15418 elapsed ms 232.714

@@ -11,6 +11,8 @@ float grain(vec2 p){
 	u=u*u*(3.-2.*u);
 	return mix(mix(hash(q),hash(q+vec2(1,0)),u.x),mix(hash(q+vec2(0,1)),hash(q+1.),u.x),u.y);
 }
+uniform sampler2D district_depth:hint_depth_texture,filter_nearest,repeat_disable;
+global uniform vec4 district_fx;
 void vertex(){
 	params=INSTANCE_CUSTOM.xyz;
 	float w=.31+(.75+.52*params.y)*pow(params.x,.72)+params.x*.54;
@@ -29,6 +31,11 @@ void fragment(){
 	ALPHA=soft*broken*params.z*(.43-.30*params.x)*(1.-smoothstep(.27,1.,params.x));
 	ALBEDO=vec3(.76,.77,.76)*(.66+.52*f-.22*p.y);
 	NORMAL=normalize(vec3(p.x,-p.y,.75));
+	if(district_fx.w>.5){
+		float raw=textureLod(district_depth,SCREEN_UV,0.).r;
+		vec4 scene=INV_PROJECTION_MATRIX*vec4(SCREEN_UV*2.-1.,raw,1.);
+		ALPHA*=smoothstep(0.,.33,VERTEX.z-scene.z/max(scene.w,.00001));
+	}
 }
 void light(){
 	DIFFUSE_LIGHT+=LIGHT_COLOR*(ATTENUATION/PI)*(.43+.49*max(dot(NORMAL,LIGHT),0.));

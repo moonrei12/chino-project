@@ -1,0 +1,1 @@
+list=[{ "base": &"SceneTree", "class": &"P14Main", "icon": "", "is_abstract": false, "is_tool": false, "language": &"GDScript", "path": "res://tests/p37_fire.gd" }]

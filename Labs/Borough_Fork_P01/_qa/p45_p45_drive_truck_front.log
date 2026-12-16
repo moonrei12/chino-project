@@ -1,0 +1,35 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 19 cover 35
+RUN  Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (64, 64) camera [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] scale 1.0
+CHECK RT41 bus true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK RT41 truck true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK RT41 truck true 
+CHECK RT41 suv true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK spacing true { "bus": 1, "van": 3, "saloon": 8, "suv": 4, "truck": 2, "cab": 1 }
+CHECK idle true 
+START p45_truck_front true (64, 64) true true 1 false
+FIRST 171 v 4.27357784879725 angle FRONT ride false
+STROKE 0 dist=0.05877748358011 value=0.1496758023129 pressure=true force=97728.9177021875 open=(0.0, 0.079427) peak=0.1496758023129
+STROKE 25 dist=1.64992884316844 value=0.39807373285294 pressure=true force=98340.4854477059 open=(0.0, 1.058162) peak=0.39807373285294
+STROKE 50 dist=3.35595979846994 value=0.42555487155914 pressure=true force=97814.6111172721 open=(0.0, 1.018338) peak=0.42555487155914
+STROKE 90 dist=6.3206235753978 value=0.45323485136032 pressure=true force=96917.4603437365 open=(0.0, 1.019157) peak=0.45323485136032
+STROKE 165 dist=12.6371729787035 value=0.47410461306572 pressure=true force=95074.570461445 open=(0.0, 1.019157) peak=0.47410461306572
+STROKE 230 dist=18.8790162086972 value=0.47867798805237 pressure=true force=93342.5161809421 open=(0.0, 1.019157) peak=0.47867798805237
+RESULT truck front move 28.295259475708 slide 22.9602841524824 flank (0.0, 0.0) peak 0.47882959246635 pin 0.0 marks 560 by wheel [140, 140, 140, 140] overlap 0 secondary 0.0 secondary peak 0.0
+CHECK progressive true [0.1496758023129, 0.45323485136032]
+CHECK stationary true 
+CHECK hull clear true 
+CHECK contact true 
+CHECK no climb true 
+DONE failures=0

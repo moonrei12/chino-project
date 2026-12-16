@@ -1,0 +1,1060 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+--Main Shader--
+   50 |  }
+   51 |  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+E  52-> }
+   53 | 
+   54 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+    7 | instance uniform vec4 chip_e=vec4(0.);
+    8 | instance uniform vec4 chip_f=vec4(0.);
+E   9-> void nearest_chip(vec3 p,vec4 slot,inout vec4 best,inout float dist2){
+   10 |  vec3 q=p-slot.xyz;
+   11 |  float r=dot(q,q);
+SHADER ERROR: Redefinition of 'p'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:9)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/borough_rows.gd:24)
+       [1] _make_map (res://scripts/fork.gd:103)
+       [2] _ready (res://scripts/main.gd:209)
+       [3] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/borough_rows.gd:24)
+       [1] _make_map (res://scripts/fork.gd:103)
+       [2] _ready (res://scripts/main.gd:209)
+       [3] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   50 |  }
+   51 |  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+E  52-> }
+   53 | 
+   54 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+    7 | instance uniform vec4 chip_e=vec4(0.);
+    8 | instance uniform vec4 chip_f=vec4(0.);
+E   9-> void nearest_chip(vec3 p,vec4 slot,inout vec4 best,inout float dist2){
+   10 |  vec3 q=p-slot.xyz;
+   11 |  float r=dot(q,q);
+SHADER ERROR: Redefinition of 'p'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:9)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] build (res://scripts/borough_rows.gd:37)
+       [2] _make_map (res://scripts/fork.gd:103)
+       [3] _ready (res://scripts/main.gd:209)
+       [4] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] build (res://scripts/borough_rows.gd:37)
+       [2] _make_map (res://scripts/fork.gd:103)
+       [3] _ready (res://scripts/main.gd:209)
+       [4] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   50 |  }
+   51 |  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+E  52-> }
+   53 | 
+   54 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+    7 | instance uniform vec4 chip_e=vec4(0.);
+    8 | instance uniform vec4 chip_f=vec4(0.);
+E   9-> void nearest_chip(vec3 p,vec4 slot,inout vec4 best,inout float dist2){
+   10 |  vec3 q=p-slot.xyz;
+   11 |  float r=dot(q,q);
+SHADER ERROR: Redefinition of 'p'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:9)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/borough_rows.gd:24)
+       [1] _make_map (res://scripts/fork.gd:103)
+       [2] _ready (res://scripts/main.gd:209)
+       [3] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/borough_rows.gd:24)
+       [1] _make_map (res://scripts/fork.gd:103)
+       [2] _ready (res://scripts/main.gd:209)
+       [3] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   50 |  }
+   51 |  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+E  52-> }
+   53 | 
+   54 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+    7 | instance uniform vec4 chip_e=vec4(0.);
+    8 | instance uniform vec4 chip_f=vec4(0.);
+E   9-> void nearest_chip(vec3 p,vec4 slot,inout vec4 best,inout float dist2){
+   10 |  vec3 q=p-slot.xyz;
+   11 |  float r=dot(q,q);
+SHADER ERROR: Redefinition of 'p'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:9)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] build (res://scripts/borough_rows.gd:37)
+       [2] _make_map (res://scripts/fork.gd:103)
+       [3] _ready (res://scripts/main.gd:209)
+       [4] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] build (res://scripts/borough_rows.gd:37)
+       [2] _make_map (res://scripts/fork.gd:103)
+       [3] _ready (res://scripts/main.gd:209)
+       [4] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   50 |  }
+   51 |  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+E  52-> }
+   53 | 
+   54 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+    7 | instance uniform vec4 chip_e=vec4(0.);
+    8 | instance uniform vec4 chip_f=vec4(0.);
+E   9-> void nearest_chip(vec3 p,vec4 slot,inout vec4 best,inout float dist2){
+   10 |  vec3 q=p-slot.xyz;
+   11 |  float r=dot(q,q);
+SHADER ERROR: Redefinition of 'p'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:9)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/borough_rows.gd:24)
+       [1] _make_map (res://scripts/fork.gd:103)
+       [2] _ready (res://scripts/main.gd:209)
+       [3] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/borough_rows.gd:24)
+       [1] _make_map (res://scripts/fork.gd:103)
+       [2] _ready (res://scripts/main.gd:209)
+       [3] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   50 |  }
+   51 |  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+E  52-> }
+   53 | 
+   54 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+    7 | instance uniform vec4 chip_e=vec4(0.);
+    8 | instance uniform vec4 chip_f=vec4(0.);
+E   9-> void nearest_chip(vec3 p,vec4 slot,inout vec4 best,inout float dist2){
+   10 |  vec3 q=p-slot.xyz;
+   11 |  float r=dot(q,q);
+SHADER ERROR: Redefinition of 'p'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:9)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] build (res://scripts/borough_rows.gd:37)
+       [2] _make_map (res://scripts/fork.gd:103)
+       [3] _ready (res://scripts/main.gd:209)
+       [4] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] build (res://scripts/borough_rows.gd:37)
+       [2] _make_map (res://scripts/fork.gd:103)
+       [3] _ready (res://scripts/main.gd:209)
+       [4] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   50 |  }
+   51 |  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+E  52-> }
+   53 | 
+   54 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+    7 | instance uniform vec4 chip_e=vec4(0.);
+    8 | instance uniform vec4 chip_f=vec4(0.);
+E   9-> void nearest_chip(vec3 p,vec4 slot,inout vec4 best,inout float dist2){
+   10 |  vec3 q=p-slot.xyz;
+   11 |  float r=dot(q,q);
+SHADER ERROR: Redefinition of 'p'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:9)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/borough_rows.gd:24)
+       [1] _make_map (res://scripts/fork.gd:103)
+       [2] _ready (res://scripts/main.gd:209)
+       [3] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/borough_rows.gd:24)
+       [1] _make_map (res://scripts/fork.gd:103)
+       [2] _ready (res://scripts/main.gd:209)
+       [3] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   50 |  }
+   51 |  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+E  52-> }
+   53 | 
+   54 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+    7 | instance uniform vec4 chip_e=vec4(0.);
+    8 | instance uniform vec4 chip_f=vec4(0.);
+E   9-> void nearest_chip(vec3 p,vec4 slot,inout vec4 best,inout float dist2){
+   10 |  vec3 q=p-slot.xyz;
+   11 |  float r=dot(q,q);
+SHADER ERROR: Redefinition of 'p'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:9)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] build (res://scripts/borough_rows.gd:37)
+       [2] _make_map (res://scripts/fork.gd:103)
+       [3] _ready (res://scripts/main.gd:209)
+       [4] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] build (res://scripts/borough_rows.gd:37)
+       [2] _make_map (res://scripts/fork.gd:103)
+       [3] _ready (res://scripts/main.gd:209)
+       [4] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   51 |  }
+   52 |  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+E  53-> }
+   54 | 
+   55 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+    7 | instance uniform vec4 chip_e=vec4(0.);
+    8 | instance uniform vec4 chip_f=vec4(0.);
+E   9-> void nearest_chip(vec3 p,vec4 slot,inout vec4 best,inout float dist2){
+   10 |  vec3 q=p-slot.xyz;
+   11 |  float r=dot(q,q);
+SHADER ERROR: Redefinition of 'p'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:9)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/borough_rows.gd:24)
+       [1] _make_map (res://scripts/fork.gd:103)
+       [2] _ready (res://scripts/main.gd:209)
+       [3] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/borough_rows.gd:24)
+       [1] _make_map (res://scripts/fork.gd:103)
+       [2] _ready (res://scripts/main.gd:209)
+       [3] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   51 |  }
+   52 |  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
+E  53-> }
+   54 | 
+   55 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+    7 | instance uniform vec4 chip_e=vec4(0.);
+    8 | instance uniform vec4 chip_f=vec4(0.);
+E   9-> void nearest_chip(vec3 p,vec4 slot,inout vec4 best,inout float dist2){
+   10 |  vec3 q=p-slot.xyz;
+   11 |  float r=dot(q,q);
+SHADER ERROR: Redefinition of 'p'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:9)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] build (res://scripts/borough_rows.gd:37)
+       [2] _make_map (res://scripts/fork.gd:103)
+       [3] _ready (res://scripts/main.gd:209)
+       [4] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] build (res://scripts/borough_rows.gd:37)
+       [2] _make_map (res://scripts/fork.gd:103)
+       [3] _ready (res://scripts/main.gd:209)
+       [4] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   38 |  return albedo * (target / max(y, .001));
+   39 | }
+E  40-> void vertex(){building=VERTEX;}
+   41 | 
+   42 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   38 |  return albedo * (target / max(y, .001));
+   39 | }
+E  40-> void vertex(){building=VERTEX;}
+   41 | 
+   42 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] finish (res://scripts/borough_apex.gd:90)
+       [1] build (res://scripts/borough_apex.gd:40)
+       [2] landmark (res://scripts/fork.gd:243)
+       [3] _make_map (res://scripts/fork.gd:104)
+       [4] _ready (res://scripts/main.gd:209)
+       [5] _ready (res://scripts/fork.gd:22)
+--Main Shader--
+   37 |  return albedo * (target / max(y, .001));
+   38 | }
+E  39-> void vertex(){building=VERTEX;}
+   40 | 
+   41 | #include "res://scripts/surface_wear.gdshaderinc"
+--res://scripts/surface_wear.gdshaderinc--
+   12 |  if(slot.w>0. && r<dist2){best=vec4(q,slot.w);dist2=r;}
+   13 | }
+E  14-> bool worn_patch(vec3 p,inout vec3 col,inout float rough,inout float metal,inout vec3 norm,mat3 mv){
+   15 |  if(chip_a.w<.5)return false;
+   16 |  float rr=.36;
+SHADER ERROR: Redefinition of 'rough'.
+   at: (null) (res://scripts/surface_wear.gdshaderinc:14)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: set_code (servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp:185)
+   GDScript backtrace (most recent call first):
+       [0] variant (res://scripts/cover_view.gd:45)
+       [1] finish (res://scripts/borough_apex.gd:111)
+       [2] build (res://scripts/borough_apex.gd:40)
+       [3] landmark (res://scripts/fork.gd:243)
+       [4] _make_map (res://scripts/fork.gd:104)
+       [5] _ready (res://scripts/main.gd:209)
+       [6] _ready (res://scripts/fork.gd:22)
+DISTRICT quality 1 night false GI false
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (-4.119093, 0.0, -10.47771) props 3 cover 35
+CHECK p25_a_before true 
+SCAN 0 1.28 ["stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone."]
+SCAN 0 5.62 ["stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone."]
+SCAN 1 1.28 ["stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone."]
+SCAN 1 5.62 ["stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone."]
+SCAN 3 1.28 ["-.", "stone.Stock", "frame.Trim", "frame.Trim", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze", "frame.Trim", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze", "frame.Trim", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze"]
+SCAN 3 5.62 ["-.", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Trim", "stone.Trim", "stone.Trim", "stone.Trim", "stone.Trim", "stone.Trim", "stone.Trim", "frame.Trim", "stone.Trim", "stone.Trim", "stone.Trim", "stone.Trim", "stone.Trim", "stone.Trim", "stone.Trim"]
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+CAR Vehicle_bus ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+CAR Vehicle_estate ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+SCRIPT ERROR: Invalid call. Nonexistent function 'max' in base 'PackedFloat32Array'.
+   at: surface (res://scripts/surface_hits.gd:141)
+   GDScript backtrace (most recent call first):
+       [0] surface (res://scripts/surface_hits.gd:141)
+       [1] vehicle_hit (res://scripts/surface_hits.gd:187)
+       [2] run (res://tests/impact_marks.gd:46)
+       [3] snap (res://tests/run.gd:67)
+CAR Vehicle_taxi ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]
+CHECK arc false 
+CHECK rail false 
+CHECK upper false 
+CHECK foot true 
+CHECK return true 
+DONE failures=3

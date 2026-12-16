@@ -5,6 +5,12 @@ config/name="Borough Fork P01"
 run/main_scene="res://fork.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
+[shader_globals]
+district_fx={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+
 [display]
 window/size/viewport_width=1920
 window/size/viewport_height=1080
@@ -16,6 +22,8 @@ common/physics_interpolation=true
 common/physics_ticks_per_second=60
 
 [layer_names]
+3d_render/layer_17="Asphalt marks"
+3d_render/layer_18="Paving marks"
 3d_physics/layer_1="Hard structure"
 3d_physics/layer_2="Breakable facade"
 3d_physics/layer_3="Tank"

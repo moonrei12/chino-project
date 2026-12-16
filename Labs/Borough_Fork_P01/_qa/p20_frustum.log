@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK native true 
+TEST false outside 54 dense 57 / 176 lamps 65 20 / 123
+GPU false base (1.085226, 10.35262, 537.0)
+CHECK p20_frustum_day_base true 
+GPU false hard (1.049548, 10.17275, 521.0)
+GPU false dense (1.109356, 10.07994, 517.0)
+GPU false sleep (1.049356, 10.15842, 537.0)
+GPU false all (1.055322, 10.24315, 521.0)
+CHECK p20_frustum_day_all true 
+GPU false repeat (1.201348, 10.26176, 537.0)
+CHECK p20_frustum_day_repeat true 
+TEST true outside 63 dense 71 / 176 lamps 65 20 / 123
+GPU true base (1.080348, 10.16084, 554.0)
+CHECK p20_frustum_night_base true 
+GPU true hard (1.208531, 10.57753, 536.0)
+GPU true dense (1.176705, 10.19709, 528.0)
+GPU true sleep (1.308792, 10.61293, 554.0)
+GPU true all (1.184896, 10.21457, 536.0)
+CHECK p20_frustum_night_all true 
+GPU true repeat (1.116452, 10.14485, 554.0)
+CHECK p20_frustum_night_repeat true 
+DONE failures=0

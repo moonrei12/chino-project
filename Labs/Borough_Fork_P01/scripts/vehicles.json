@@ -171,6 +171,7 @@
       "debris_height": 0.96,
       "hp": 275,
       "moving_kg": 8500,
+      "front_crush_required": 0.23,
       "nose": 0.89,
       "tail": 2.88,
       "flank": 2.82,

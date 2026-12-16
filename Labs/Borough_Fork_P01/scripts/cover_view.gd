@@ -52,7 +52,8 @@ func variant(src):
 func add(root:Node3D,box:AABB,recess:bool=false):
 	var nodes=root.find_children("*","GeometryInstance3D",true,false)
 	if root is GeometryInstance3D:nodes.append(root)
-	var group={"root":root,"box":box,"parts":[],"mix":0.,"hold":0.,"radius":6.8,"recess":recess}
+	var group={"root":root,"box":box,"parts":[],"mix":0.,"hold":0.,"radius":6.8,"recess":recess,
+		"broad":box.grow(4.3),"shell":root.has_method("shell_entry")}
 	for node in nodes:
 		if not (node is MeshInstance3D or node is MultiMeshInstance3D or node is Label3D):continue
 		group.parts.append({"node":node,"src":null,"variant":null})
@@ -71,11 +72,41 @@ func setup(g):
 			add(n,AABB(Vector3(-d.x,0.,-d.z),Vector3(d.x*2.,d.y+.7,d.z*2.)))
 		elif n.has_meta("screen_wall"):
 			add(n,n.get_meta("screen_wall"))
+			# Only authored, fixed buildings qualify. Newly spawned rubble and
+			# movable sections always take the normal per-tick path.
+			if g.fork_mode:groups.back().fixed_wall=true
 	for wall in g.walls:
 		add(wall.visual,AABB(Vector3(-.3,-3.75,-1.),Vector3(3.1,7.8,2.)))
 		add(wall.rubble,AABB(Vector3(-.5,0.,-1.),Vector3(2.7,7.8,2.)),true)
 
 	warm_materials(g)
+	if g.fork_mode and DisplayServer.get_name()!="headless":
+		prime_frontages()
+
+# Hidden instances alone do not compile every draw pipeline. Render the
+# visible street once with the real cut shader, its aperture still closed.
+# Restore intact materials only if no damage or active cut took ownership.
+func prime_frontages():
+	var pending=[]
+	for section in groups:
+		if section.root.get_script()!=preload("res://scripts/row_frontage.gd"):continue
+		for part in section.parts:
+			var obj=part.node
+			if not obj is MeshInstance3D:continue
+			if not obj.has_meta("damage_finish") and not obj.name.ends_with("_Glaze"):continue
+			part.src=obj.material_override
+			part.variant=variant(part.src)
+			obj.material_override=part.variant
+			pending.append([section,part])
+	RenderingServer.frame_post_draw.connect(restore_frontages.bind(pending),CONNECT_ONE_SHOT)
+
+func restore_frontages(pending:Array):
+	for pair in pending:
+		var part=pair[1]
+		if pair[0].mix>0. or not is_instance_valid(part.node):continue
+		if part.variant and part.node.material_override==part.variant:
+			part.node.material_override=part.src
+		part.variant=null
 
 # Godot Forward+ can prepare pipelines from hidden instances during map loading.
 # Use the real vertex formats, including MultiMesh colors and model attributes.
@@ -126,44 +157,86 @@ func cut_open(section:Dictionary,entry:Vector3)->bool:
 		if entry.x>=r.x and entry.z>=r.y and entry.x<=r.z and entry.z<=r.w:return true
 	return false
 
-func step(g,dt:float):
-	var center:Vector3=g.tank.global_position
-	var eye:Vector3=g.camera.global_position
-	# Inset hull samples follow the visible body, never the turret or its attachments.
-	var mesh:Transform3D=g.tank_mesh.global_transform
-	var probes:=PackedVector3Array()
-	probes.append(mesh*Vector3(0.,1.6,0.))
+# The centre is always tested first. Transform the remaining 14 points
+# only if a section needs more than a centre check this tick.
+var offsets:=PackedVector3Array()
+var probes:=PackedVector3Array()
+func _init():
+	offsets.append(Vector3(0.,1.6,0.))
 	for x:float in [-1.48,0.,1.48]:
 		for z:float in [-2.48,-1.24,0.,1.24,2.48]:
-			if x==0. and z==0.:continue
-			probes.append(mesh*Vector3(x,1.25,z))
+			if x!=0. or z!=0.:offsets.append(Vector3(x,1.25,z))
+	probes.resize(offsets.size())
+
+# A segment joining two endpoints that move <= GUARD can move at most
+# GUARD at every interpolation fraction. Test the padded WORLD bounds
+# of the original local broad phase. Do not cull actual scene geometry.
+const GUARD:=1.5
+var candidates:Array[Dictionary]=[]
+var last_eye:Vector3
+var last_center:Vector3
+var indexed:=-1
+
+func select_sections(eye:Vector3,center:Vector3):
+	if indexed==groups.size() and last_eye.distance_squared_to(eye)<GUARD*GUARD and last_center.distance_squared_to(center)<GUARD*GUARD:
+		return
+	last_eye=eye
+	last_center=center
+	indexed=groups.size()
+	candidates.clear()
+	for section:Dictionary in groups:
+		if section.has("fixed_wall") and section.mix==0. and section.hold==0.:
+			var root:Node3D=section.root
+			if not is_instance_valid(root):continue
+			var bounds:AABB=root.global_transform*section.broad
+			if bounds.grow(GUARD+.01).intersects_segment(eye,center)==null:continue
+		candidates.append(section)
+
+func step(g,dt:float):
+	var pedestrian:bool=g.on_foot and g.fork_mode
+	var center:Vector3=g.walker.global_position+Vector3.UP if pedestrian else g.tank.global_position
+	var eye:Vector3=g.camera.global_position
+	var mesh:Transform3D=g.tank_mesh.global_transform
+	var sampled:=0
+	var mounted:bool=enabled and (not g.on_foot or pedestrian)
 	active=0
-	for section in groups:
+	select_sections(eye,center)
+	for section:Dictionary in candidates:
 		var root:Node3D=section.root
 		if not is_instance_valid(root):continue
 		var hits:=0
 		var middle:=false
-		var eligible:bool=enabled and not g.on_foot and root.is_visible_in_tree()
-		if eligible and root.global_position.distance_squared_to(center)<2500.:
+		var near:=mounted and root.global_position.distance_squared_to(center)<2500.
+		# Do not skip hold timers or the final restore on a fading section.
+		if not near and section.mix==0. and section.hold==0.:continue
+		var eligible:bool=mounted and root.is_visible_in_tree()
+		if eligible and near:
 			var inv:=root.global_transform.affine_inverse()
 			var start:=inv*eye
 			var box:AABB=section.box
 			var focus:=inv*center
 			var cut:bool=section.has("cuts")
-			if box.grow(4.3).intersects_segment(start,focus)!=null:
+			var broad:AABB=section.broad
+			if broad.intersects_segment(start,focus)!=null:
+				var shell:bool=section.shell
 				var outside:bool=(cut or section.recess) and street_side(box,start,focus)
-				for i in probes.size():
+				for i in (1 if pedestrian else probes.size()):
 					# Edge probes behind an intact view of the deck must not fade
 					# the facade facing us. Keep genuine overhead and foreground hits.
 					if outside and i>0:break
-					var entry=root.shell_entry(start,inv*probes[i]) if root.has_method("shell_entry") else box.intersects_segment(start,inv*probes[i])
+					if i>=sampled:
+						probes[i]=center if pedestrian else mesh*offsets[i]
+						sampled=i+1
+					var entry=root.shell_entry(start,inv*probes[i]) if shell else box.intersects_segment(start,inv*probes[i])
 					if entry==null:continue
 					if cut and cut_open(section,root.global_transform*entry):continue
 					if section.recess and start.x<box.position.x and entry.y<3.32:continue
 					hits+=1
 					if i==0:middle=true
+					if hits>=11:break # aperture smoothstep saturates at 11
 		# Ignore a single grazing corner. Hold across brief gaps in adjacent walls.
 		var open:=middle or hits>=2
+		if not open and section.hold==0. and section.mix==0.:continue
 		if open:section.hold=.067
 		else:section.hold=maxf(0.,section.hold-dt) if eligible else 0.
 		var keep:bool=open or section.hold>0.

@@ -1,0 +1,52 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 253 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 28, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (21.78801, 0.0, 27.39128) props 7 cover 35
+CHECK five cars true 
+RUN NVIDIA GeForce RTX 3060 Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (1920, 1080) 1.0 [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+CHECK p31_visual_start true 
+TOUCH 1 141 3.45925092697144 3.38447123765945
+CHECK p31_visual_shards0 true 
+TOUCH 2 287 10.3995485305786 2.86508917808533
+CHECK p31_visual_shards1 true 
+CHECK p31_visual_shards2 true 
+TOUCH 3 472 17.2595329284668 2.59017080068588
+TOUCH 4 626 24.1709499359131 2.86910176277161
+TOUCH 5 811 31.001766204834 2.43041530251503
+CHECK p31_visual_shards3 true 
+CHIPS [1, 2, 3, 4, 5] 1014 160
+CHECK spray all true 
+PASSAGE [0, 1, 2, 3, 4] 5 42.5201797485352 1.83785811066628 0
+CHECK order true 
+CHECK clear true 
+CAR REAR 1.0 [0.82952827215195, 0.0, 0.97134464979172, 0.0, 1.0, 0.0053969877772, 0.99733549356461, 0.10126097500324]
+CHECK permanent crush true 
+CAR FRONT 1.0 [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99999964237213, 0.99999964237213]
+CHECK permanent crush true 
+CAR REAR 1.0 [0.0, 0.8407986164093, 0.0, 0.97338646650314, 0.00450510764495, 1.0, 0.09164123237133, 0.99797576665878]
+CHECK permanent crush true 
+CAR REAR 1.0 [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+CHECK permanent crush true 
+CAR REAR 1.0 [0.93272429704666, 0.63621842861176, 0.75796467065811, 1.0, 0.72000002861023, 1.0, 0.73908799886703, 0.99996763467789]
+CHECK permanent crush true 
+CHECK p31_visual_exit true 
+CHECK p31_visual_roof true 
+CHECK p31_visual_wheel true 
+WHEELS [0.37707087397575, 0.59560322761536, 0.35655996203423, 0.58852756023407] [0.01173235010356, 0.00702879345044, 0.01200000010431, 0.00712497485802]
+CHECK tyres true 
+WHEELS [0.35655996203423, 0.35655996203423, 0.35655996203423, 0.35655996203423] [0.01200000010431, 0.01200000010431, 0.01200000010431, 0.01200000010431]
+CHECK tyres true 
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 253 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 28, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (21.78801, 0.0, 27.39128) props 7 cover 35
+CHECK reset true 
+CHECK fresh true 
+CHECK fresh true 
+CHECK fresh true 
+CHECK fresh true 
+CHECK fresh true 
+DONE failures=0

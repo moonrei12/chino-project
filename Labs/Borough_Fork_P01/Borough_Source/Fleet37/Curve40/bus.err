@@ -1,0 +1,2 @@
+common:34: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+review_stage:18: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0

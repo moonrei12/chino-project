@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK dent true 
+CHECK depth true -0.30311988913877
+CHECK dent true 
+CHECK depth true -0.31608791626968
+CHECK dent true 
+CHECK depth true -0.31975372470606
+CHECK p17_ab_game true 
+CHECK p17_ab_bus_before true 
+TEST p17_ab_busbefore[X: (0.970143, 0.0, 0.242536), Y: (0.208979, 0.507519, -0.835914), Z: (-0.123091, 0.861641, 0.492366), O: (0.661568, 14.0, -10.13335)]33.0
+CHECK p17_ab_bus_after true 
+TEST p17_ab_busafter[X: (0.970143, 0.0, 0.242536), Y: (0.208979, 0.507519, -0.835914), Z: (-0.123091, 0.861641, 0.492366), O: (0.661568, 14.0, -10.13335)]33.0
+CHECK p17_ab_bus_repeat true 
+TEST p17_ab_busrepeat[X: (0.970143, 0.0, 0.242536), Y: (0.208979, 0.507519, -0.835914), Z: (-0.123091, 0.861641, 0.492366), O: (0.661568, 14.0, -10.13335)]33.0
+CHECK wet patch true 
+CHECK p17_ab_wet_before true 
+TEST p17_ab_wetbefore[X: (0.996085, 0.0, -0.088403), Y: (-0.065958, 0.665819, -0.743192), Z: (0.05886, 0.746114, 0.663212), O: (10.63042, 9.0, 17.99784)]33.0
+CHECK p17_ab_wet_after true 
+TEST p17_ab_wetafter[X: (0.996085, 0.0, -0.088403), Y: (-0.065958, 0.665819, -0.743192), Z: (0.05886, 0.746114, 0.663212), O: (10.63042, 9.0, 17.99784)]33.0
+CHECK p17_ab_wet_repeat true 
+TEST p17_ab_wetrepeat[X: (0.996085, 0.0, -0.088403), Y: (-0.065958, 0.665819, -0.743192), Z: (0.05886, 0.746114, 0.663212), O: (10.63042, 9.0, 17.99784)]33.0
+DONE failures=0

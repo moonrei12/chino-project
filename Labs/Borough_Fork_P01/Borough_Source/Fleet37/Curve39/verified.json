@@ -1,0 +1,50 @@
+{
+  "suv": {
+    "meshes": 166,
+    "wheels": 4,
+    "envelope_xyz_m": [
+      2.53,
+      4.924,
+      1.892
+    ],
+    "front_godot": -1,
+    "letters": 2,
+    "ground_m": -0.0016
+  },
+  "van": {
+    "meshes": 147,
+    "wheels": 4,
+    "envelope_xyz_m": [
+      2.566,
+      5.567,
+      2.546
+    ],
+    "front_godot": -1,
+    "letters": 2,
+    "ground_m": -0.0016
+  },
+  "truck": {
+    "meshes": 137,
+    "wheels": 4,
+    "envelope_xyz_m": [
+      2.893,
+      7.675,
+      3.129
+    ],
+    "front_godot": -1,
+    "letters": 4,
+    "ground_m": -0.001
+  },
+  "bus": {
+    "meshes": 145,
+    "wheels": 4,
+    "envelope_xyz_m": [
+      3.115,
+      10.839,
+      4.326
+    ],
+    "front_godot": 1,
+    "letters": 10,
+    "ground_m": -0.0007
+  }
+}

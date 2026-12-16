@@ -1,0 +1,519 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Accessibility: AccessKit driver loaded.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+Windows.UI.Notifications.ToastNotificationManager initialized for AppID 'Godot.BoroughForkP01.0'.
+Wacom tablet config found at "C:/Users/moonr_acl1kt3/AppData/Roaming/WTablet/Wacom_Tablet.dat", Windows Ink support is enabled.
+Accessibility: window 0 adapter created.
+Devices:
+  #0: NVIDIA NVIDIA GeForce RTX 3060 - Supported, Discrete
+Optional Vulkan device extension VK_EXT_fragment_density_map not found
+Optional Vulkan device extension VK_EXT_fragment_density_map2 not found
+Optional Vulkan device extension VK_QCOM_fragment_density_map_offset not found
+Optional Vulkan device extension VK_EXT_astc_decode_mode not found
+Optional Vulkan device extension VK_EXT_texture_compression_astc_hdr not found
+Optional Vulkan device extension VK_NV_ray_tracing_validation not found
+Optional Vulkan device extension VK_KHR_external_memory_fd not found
+Optional Vulkan device extension VK_EXT_debug_marker not found
+- Vulkan Fragment Shading Rate supported:
+  Pipeline fragment shading rate
+  Primitive fragment shading rate
+  Attachment fragment shading rate, min texel size: (16, 16), max texel size: (16, 16), max fragment size: (4, 4)
+- Vulkan Fragment Density Map not supported
+- Vulkan multiview supported:
+  max view count: 32
+  max instances: 134217727
+- Vulkan subgroup:
+  size: 32
+  min size: 32
+  max size: 32
+  stages: STAGE_VERTEX, STAGE_TESSELLATION_CONTROL, STAGE_TESSELLATION_EVALUATION, STAGE_GEOMETRY, STAGE_FRAGMENT, STAGE_COMPUTE, STAGE_RAYGEN_KHR, STAGE_ANY_HIT_KHR, STAGE_CLOSEST_HIT_KHR, STAGE_MISS_KHR, STAGE_INTERSECTION_KHR, STAGE_CALLABLE_KHR, STAGE_TASK_NV, STAGE_MESH_NV
+  supported ops: FEATURE_BASIC, FEATURE_VOTE, FEATURE_ARITHMETIC, FEATURE_BALLOT, FEATURE_SHUFFLE, FEATURE_SHUFFLE_RELATIVE, FEATURE_CLUSTERED, FEATURE_QUAD, FEATURE_PARTITIONED_NV
+  quad operations in all stages
+- Vulkan Acceleration Structure supported
+  min acceleration structure scratch offset alignment: 128
+- Vulkan Raytracing supported
+  shader group handle size: 32
+  shader group handle alignment: 32
+  shader group handle size aligned: 32
+  shader group base alignment: 64
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+Startup PSO cache (363.1 MiB)
+SDL: Init OK!
+Accessibility: window 0 adapter activated.
+Using "winink" pen tablet driver...
+Creating VMA small objects pool for memory type index 1
+Shader 'CanvasSdfShaderRD' (group 0) SHA256: de5d8cb5ef3ae3c080b87b7048cf9b0b0081267558c795112e7d23668b54e7f6
+Shader 'SkeletonShaderRD' (group 0) SHA256: 1f2102b63cea6fb37fb14861ecf6868b825d78c215882f63ee3f1943a9cde6d0
+Shader 'SortShaderRD' (group 0) SHA256: 03d2fe19c5e7786784cf7b77eabe8145aa5fb2f787dab17e52ea7577b3de0951
+Shader 'ParticlesShaderRD' (group 0) SHA256: f937d029cb327074843f6153a00a442abf4ab5973bdbbb4040aacd27336eee41
+Shader 'ParticlesCopyShaderRD' (group 0) SHA256: 3f0c2eeb234d708d5e97cb8c78a78daa7e31e3b7a9d785b44eb677309d15ece1
+Shader 'CanvasShaderRD' (group 0) SHA256: f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3
+Shader 'CanvasOcclusionShaderRD' (group 0) SHA256: 2f7654cb6c756e3f8ec96f895e7e2aa35afcd5c4cf51b08c1e1110b79e7c9fb6
+Shader 'TexBlitShaderRD' (group 0) SHA256: 4e13765cbae784a02f3cac0e3c0c1101d055b85ceb969c17013f1a1490c77273
+Shader 'ClusterRenderShaderRD' (group 0) SHA256: b04addc53ea86c420de6af04878c6c3bccc52f141f3d8c5b95e2fc53a8a64103
+Shader 'ClusterStoreShaderRD' (group 0) SHA256: 3786e94be594921b46bbcf323e70383258491c1a756d5c14cbbd82d41edfdb58
+Shader 'ClusterDebugShaderRD' (group 0) SHA256: 882448b0dfb92031dacdb32e50803c220b1fbb977e668ad1347e11b79036d505
+Shader 'SceneForwardClusteredShaderRD' (group 0) SHA256: 0bf763ae0b53d233311aad97d7c6eb3a17673def3ed22e0254ac59c3884958a4
+Shader 'SceneForwardClusteredShaderRD' (group 1) SHA256: 625ae7ea1fae7e1e49b78a8f07fe2db7f3f9f5f29b46e3b9c9bde68c67907ed8
+Shader 'SceneForwardClusteredShaderRD' (group 2) SHA256: 3a9c5db35fd09134e39a01570423b9d7bc784efda7a2e2d002921f04e4491e90
+Shader 'SceneForwardClusteredShaderRD' (group 3) SHA256: 0bbb4994dee05b7c43f8554c4715b0c58b2773b3381a457fdc27d703056381fd
+Shader 'BestFitNormalShaderRD' (group 0) SHA256: 0b8a7a364b421067b626471768ea5cc4de0d450cf893de53dd32bf7df23f3c5d
+Shader 'IntegrateDfgShaderRD' (group 0) SHA256: 0e6f7f1b9e98097d40824e9acda589ca27bbd640a4a6f2aef67f9d149a2954bc
+Shader 'TaaResolveShaderRD' (group 0) SHA256: 383e3ada016fb30afec95c3c848a6391841bf8242371dc9600321a4166382298
+Shader 'Fsr2DepthClipPassShaderRD' (group 0) SHA256: f93646223b8f2ee28458b3d2865b506836f3b7321cca0d0ee68749fd11553870
+Shader 'Fsr2ReconstructPreviousDepthPassShaderRD' (group 0) SHA256: 593161b9faa34a7498b3ade489af169229609718c1bfbda88213b04f10282f5f
+Shader 'Fsr2LockPassShaderRD' (group 0) SHA256: 86607afca7445b76da0e94c8948bf8c5c568abdd12d0ef9efa4c4cf8d85d023d
+Shader 'Fsr2AccumulatePassShaderRD' (group 0) SHA256: 09580b348b46a884240c3e7a8a577bf5b18aea24a5903437f63e179e59ae45ea
+Shader 'Fsr2RcasPassShaderRD' (group 0) SHA256: 08effd088c8275d6efc3f6475be5e59deb95a69e713d7ac358ec50d423d6df98
+Shader 'Fsr2ComputeLuminancePyramidPassShaderRD' (group 0) SHA256: fd7dfed61aa0843d37c423f9bdfc020efff5725eae10732e65432bc9abca6be3
+Shader 'Fsr2AutogenReactivePassShaderRD' (group 0) SHA256: b7a4266c0d7915cfeb25a8991c0091eb47da732004e03f544012a05bb64007d1
+Shader 'Fsr2TcrAutogenPassShaderRD' (group 0) SHA256: 9dc6083f8fb04d4acde7673c9b64e17daa719af3f46bee974158dd5dc4a23146
+Shader 'SsEffectsDownsampleShaderRD' (group 0) SHA256: 6b8ce9db1e3fed7760e9a57c3f340ff0f7058a81f6c5f7fb7feec6c8ed359029
+Shader 'SsilShaderRD' (group 0) SHA256: 011b2015ff989de5fb1ec9aad5271005f6b298b2e972b2bde44cee1f9ded6637
+Shader 'SsilImportanceMapShaderRD' (group 0) SHA256: 32f9bddc3b2accef8fbf9e3ce959b3a7d8884de9c3f3a0026bbd16366a65ab87
+Shader 'SsilBlurShaderRD' (group 0) SHA256: 2abbd13e1422b7ede851f2d7cbec21dadc7b3c61655986aaff0281866097097c
+Shader 'SsilInterleaveShaderRD' (group 0) SHA256: 09a135e2109e12be1cfd1ef20d32e593aa94533ef9c1b5575a0a094df432c336
+Shader 'SsaoShaderRD' (group 0) SHA256: d29bfaab34bb073eca78bd5d5c39b4cc94d8d1816974f64fe472789a11b50baa
+Shader 'SsaoImportanceMapShaderRD' (group 0) SHA256: 6cc4d58723372892a146614ad745cc8a407691c0503d3876f3bfd16db7ec09b6
+Shader 'SsaoBlurShaderRD' (group 0) SHA256: aac0ed0ead5c6aa88c186fb48494260e7cb5add3893adbc9fd045026b36f78dc
+Shader 'SsaoInterleaveShaderRD' (group 0) SHA256: c9ffc7758b84e5dbb9840146a4f745a13387998eb2c8fde6c134d39e9fb39520
+Shader 'ScreenSpaceReflectionDownsampleShaderRD' (group 0) SHA256: 2fdcac0f8598484bca8d02054f7c1c8b928f33182fd3201e54ded2e79a308b13
+Shader 'ScreenSpaceReflectionHizShaderRD' (group 0) SHA256: a61ee806469d83648a77c6ded5f12e3e3fd65c0df83c1058b5f7271f736d0bfd
+Shader 'ScreenSpaceReflectionShaderRD' (group 0) SHA256: 9586cceb1f0afe0a623b9e429f7e369e63de7379a323a0334522460f176e035b
+Shader 'ScreenSpaceReflectionFilterShaderRD' (group 0) SHA256: 38f1a01ecb0225f4981f179814e231edbb3943db323ee4e5244f9e218a4a9a36
+Shader 'ScreenSpaceReflectionResolveShaderRD' (group 0) SHA256: f08d6d39092b471f54d2c8793679d71c543ef53c9e541a0756a3bb866b4a48f5
+Shader 'ScreenSpaceContactShadowsShaderRD' (group 0) SHA256: 781ae1acfbf606b1d9e03fb0f890fe8533c29f0674ac0e4e5671b1c67b3c67d7
+Shader 'SubsurfaceScatteringShaderRD' (group 0) SHA256: a50a9de411213599b6d50565d6e0e4984bf80b0f2c4fa2f9360c82028420e8e0
+Shader 'SkyShaderRD' (group 0) SHA256: 058d237d055809e086495979944bccc4e191e74974178c5c9b5fdc9f4281eef6
+Shader 'VoxelGiShaderRD' (group 0) SHA256: 0f84df1ee77ed767976dd55a78ea7eb6649632cacc01cd352d04436570676a12
+Shader 'VoxelGiDebugShaderRD' (group 0) SHA256: 0daf689ca66e764d894e36b43a3b19a3ec0180218ebaf6b09408348b2df4a6bd
+Shader 'SdfgiPreprocessShaderRD' (group 0) SHA256: 1bff75284081209bf635ea2907814449f0d9d55885d72f5f7901088ca8feec3c
+Shader 'SdfgiDirectLightShaderRD' (group 0) SHA256: 344884cff2120ffbb310262e81d2a705ba6da3a6b6a4104f72e05862750e4bce
+Shader 'SdfgiIntegrateShaderRD' (group 0) SHA256: a6b07118470e4a942a873fe367b9dc2783af9bd51ca13468c1ed9591122d7108
+Shader 'GiShaderRD' (group 0) SHA256: 4fc5ee998bb531b8db852676392860890c2952da30850858a96740db61e765f0
+Shader 'GiShaderRD' (group 1) SHA256: 686bd5552a48d4aa498ce7e9ca784a78c39bfb67bcb554cfde5c1be415041a1f
+Shader 'SdfgiDebugShaderRD' (group 0) SHA256: a354832286bb35da3e4565afd2a9a40aa1997cfff1d497dcf70f1351a17e80c8
+Shader 'SdfgiDebugProbesShaderRD' (group 0) SHA256: 91f64c36429c219de2bb2a473355e87c72d581af28f8ba332c590d97ac3f278b
+Shader 'VolumetricFogShaderRD' (group 0) SHA256: 75ce2edbdba25893f0ef8365b2041be9d01273c26e38a9cd5642f3a74f23db90
+Shader 'VolumetricFogShaderRD' (group 1) SHA256: c6dd8905f2fe4433f5fb33200bb5597408020db511fa374d73decf90e1b3d79c
+Shader 'VolumetricFogShaderRD' (group 2) SHA256: 73d0896594a2e7a01ca61c5bca4e34138c633114f30e41d1c4591360880c6ef9
+Shader 'VolumetricFogShaderRD' (group 3) SHA256: cb8a31b3521c9a347fda438463c44dcb7bbd6186774b2cfe9c73c0011355108d
+Shader 'VolumetricFogProcessShaderRD' (group 0) SHA256: ce31e5e30924a3772f22634017498fc85115f32578dd31728f16e107939609d0
+Shader 'VolumetricFogProcessShaderRD' (group 1) SHA256: 033a31a349af79b69fd0ba1ae55426567e4b421bc1d62b06500f8425bc530377
+Shader 'VolumetricFogProcessShaderRD' (group 2) SHA256: 8a110de50d8beb0799b8efc2d56fff85103a6f15191d03cc1b11707e94572d71
+Shader 'VolumetricFogProcessShaderRD' (group 3) SHA256: a2121845f88e1ec693b89a021f1e5d6a47046faf7078c41b48759e9ca2ab2dbb
+Shader 'BokehDofShaderRD' (group 0) SHA256: a6484e32472e444deb9dfab3be8a67bdb05be0369fd2d8cb65fde7e088cc1932
+Shader 'CopyShaderRD' (group 0) SHA256: 9469bad684f85549e66168d285f4b5e13cfdc24c1aaa5572750f402f19a1bed2
+Shader 'CopyToFbShaderRD' (group 0) SHA256: a6ad40f1dce31a24401d8f8385b38d8c79b898c243a8078e93066f89b04d4a26
+Shader 'CubeToDpShaderRD' (group 0) SHA256: 31d0fea1b66516b8606ac966792c1c38c23e464d68596d4a8dfd4f7ea2f655fb
+Shader 'CubeToOctmapShaderRD' (group 0) SHA256: 12a4c5e54274dd00543406d07a725ee59f150e419d48b002598676279894c3df
+Shader 'OctmapDownsamplerShaderRD' (group 0) SHA256: 6875724ea7a7788d9ee6ba3d13ece8012ba8bc3762fbc887eb3e4c3d0d7a917f
+Shader 'OctmapFilterShaderRD' (group 0) SHA256: c52dbb37ca3fb890dee759d62c7f81ff9daaf903db6e385b8ad101ec8a8e8097
+Shader 'OctmapRoughnessShaderRD' (group 0) SHA256: 5f0a47589d2a99e4e182ca8f26cf4735c2994c24d773b6a1cd6256aad09a908e
+Shader 'SpecularMergeShaderRD' (group 0) SHA256: af53a9e465ea66d580e048f0d2c4ce1b7656a9e668245cf2c828698b9eaff63c
+Shader 'ShadowFrustumShaderRD' (group 0) SHA256: d66bc7882c38ed339bdcca6c6ca19290496e2ca67322bb1bebf75ae3bc546228
+Shader 'MotionVectorsShaderRD' (group 0) SHA256: 80b7af8d0d8e00d693a710add49f1311de6f71e5fab473edff72fe56f1c790b6
+Shader 'LuminanceReduceShaderRD' (group 0) SHA256: 15a9eee446657da7a069d52dc8da0986c4e7aa9978393c3817558758a51e62f8
+Shader 'SmaaEdgeDetectionShaderRD' (group 0) SHA256: ba1f7b553db8c590800d18ec57d7697dcdc80ce7ae4caf18a62ad00b2b05f7a3
+Shader 'SmaaWeightCalculationShaderRD' (group 0) SHA256: 1d571e5bdaae67fa923ee8b3a8393c899ed61ace9d07da8631bc72bff7e52dbb
+Shader 'SmaaBlendingShaderRD' (group 0) SHA256: a148f1677e513ec915399a4513361d1d53e14b22faa9ab25bd43775f07023778
+Shader 'TonemapShaderRD' (group 0) SHA256: b2a9893247ffe8016ce8197961df7ebebcea24e788dbcebc07b660680116d64f
+Shader 'VrsShaderRD' (group 0) SHA256: a1b470ab810e5cf0a3bad108f586ed46a25eca78e2dd1d6e7483889b948947b3
+Shader 'FsrUpscaleShaderRD' (group 0) SHA256: 7a5919809dff2a8d16331179dbf754531406b33871515deaf495f04be1fcde2b
+Shader 'ResolveShaderRD' (group 0) SHA256: 2c50e4a7c650a2f7b42514bf477c858236a911e1d85cad02c115710d12b78382
+Shader 'BlitShaderRD' (group 0) SHA256: e103d4823eae209223dbd79b5149bac8bb0a409582ec9ec67a90a4addcd8595f
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+CORE API HASH: 0
+EDITOR API HASH: 0
+Loading resource: res://tests/p30_drive.gd remapped: res://tests/p30_drive.gd
+Loading resource: res://scripts/shop_blaze.gdshader remapped: res://scripts/shop_blaze.gdshader
+Completed load for: 'res://scripts/shop_blaze.gdshader' remapped 'res://scripts/shop_blaze.gdshader' at thread -1
+Loading resource: res://assets/borough/Variation.png remapped: res://assets/borough/Variation.png
+Loading resource: res://.godot/imported/Variation.png-ee7461ffeee76d3bd3caf82e3ef25cfc.ctex remapped: res://.godot/imported/Variation.png-ee7461ffeee76d3bd3caf82e3ef25cfc.ctex
+Completed load for: 'res://assets/borough/Variation.png' remapped 'res://assets/borough/Variation.png' at thread -1
+Loading resource: res://scripts/ruin.gdshader remapped: res://scripts/ruin.gdshader
+Completed load for: 'res://scripts/ruin.gdshader' remapped 'res://scripts/ruin.gdshader' at thread -1
+Completed load for: 'res://tests/p30_drive.gd' remapped 'res://tests/p30_drive.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://p14_entry.tscn remapped: res://p14_entry.tscn
+Completed load for: 'res://p14_entry.tscn' remapped 'res://p14_entry.tscn' at thread -1
+Loading resource: res://fork.tscn remapped: res://fork.tscn
+Loading resource: res://scripts/fork.gd remapped: res://scripts/fork.gd
+Loading resource: res://common.tres remapped: res://common.tres
+Loading resource: res://scripts/common.gd remapped: res://scripts/common.gd
+Completed load for: 'res://scripts/common.gd' remapped 'res://scripts/common.gd' at thread -1
+Completed load for: 'res://common.tres' remapped 'res://common.tres' at thread -1
+Loading resource: res://scripts/cloud.gdshader remapped: res://scripts/cloud.gdshader
+Completed load for: 'res://scripts/cloud.gdshader' remapped 'res://scripts/cloud.gdshader' at thread -1
+Loading resource: res://assets/motion/heavy_report.wav remapped: res://assets/motion/heavy_report.wav
+Loading resource: res://.godot/imported/heavy_report.wav-4dbb01636b1ece0a466d3e3f9b920850.sample remapped: res://.godot/imported/heavy_report.wav-4dbb01636b1ece0a466d3e3f9b920850.sample
+Completed load for: 'res://assets/motion/heavy_report.wav' remapped 'res://assets/motion/heavy_report.wav' at thread -1
+Loading resource: res://assets/motion/rumble.wav remapped: res://assets/motion/rumble.wav
+Loading resource: res://.godot/imported/rumble.wav-39ef4d2c59aa9b1db0e0795c4c0bc973.sample remapped: res://.godot/imported/rumble.wav-39ef4d2c59aa9b1db0e0795c4c0bc973.sample
+Completed load for: 'res://assets/motion/rumble.wav' remapped 'res://assets/motion/rumble.wav' at thread -1
+Loading resource: res://systems/southwark/road.gdshader remapped: res://systems/southwark/road.gdshader
+Completed load for: 'res://systems/southwark/road.gdshader' remapped 'res://systems/southwark/road.gdshader' at thread -1
+Loading resource: res://assets/southwark/break.png remapped: res://assets/southwark/break.png
+Loading resource: res://.godot/imported/break.png-c08ba889fd8abda48d76abb3ade4acce.ctex remapped: res://.godot/imported/break.png-c08ba889fd8abda48d76abb3ade4acce.ctex
+Completed load for: 'res://assets/southwark/break.png' remapped 'res://assets/southwark/break.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger.glb remapped: res://assets/tanks/tiger/tiger.glb
+Loading resource: res://.godot/imported/tiger.glb-8950ec9c60fdadf331512400f2a39d0a.scn remapped: res://.godot/imported/tiger.glb-8950ec9c60fdadf331512400f2a39d0a.scn
+Loading resource: res://assets/tanks/tiger/tiger_finish.tres remapped: res://assets/tanks/tiger/tiger_finish.tres
+Loading resource: res://assets/tanks/tiger/tiger_finish.gdshader remapped: res://assets/tanks/tiger/tiger_finish.gdshader
+Completed load for: 'res://assets/tanks/tiger/tiger_finish.gdshader' remapped 'res://assets/tanks/tiger/tiger_finish.gdshader' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tiger131_Color.png remapped: res://assets/tanks/tiger/tiger_Tiger131_Color.png
+Loading resource: res://.godot/imported/tiger_Tiger131_Color.png-a82a10d38ce29271a2497bc7796cdc03.s3tc.ctex remapped: res://.godot/imported/tiger_Tiger131_Color.png-a82a10d38ce29271a2497bc7796cdc03.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tiger131_Color.png' remapped 'res://assets/tanks/tiger/tiger_Tiger131_Color.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tiger131_Normal.png remapped: res://assets/tanks/tiger/tiger_Tiger131_Normal.png
+Loading resource: res://.godot/imported/tiger_Tiger131_Normal.png-825585844419f07fac0abbb83b51f32f.s3tc.ctex remapped: res://.godot/imported/tiger_Tiger131_Normal.png-825585844419f07fac0abbb83b51f32f.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tiger131_Normal.png' remapped 'res://assets/tanks/tiger/tiger_Tiger131_Normal.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tiger131_ORM.png remapped: res://assets/tanks/tiger/tiger_Tiger131_ORM.png
+Loading resource: res://.godot/imported/tiger_Tiger131_ORM.png-9e2fc9d41deed64e7701b8b51eed9bf8.s3tc.ctex remapped: res://.godot/imported/tiger_Tiger131_ORM.png-9e2fc9d41deed64e7701b8b51eed9bf8.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tiger131_ORM.png' remapped 'res://assets/tanks/tiger/tiger_Tiger131_ORM.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tiger131_Wear.png remapped: res://assets/tanks/tiger/tiger_Tiger131_Wear.png
+Loading resource: res://.godot/imported/tiger_Tiger131_Wear.png-65558c83a0e7af3a49057990f5b10d77.bptc.ctex remapped: res://.godot/imported/tiger_Tiger131_Wear.png-65558c83a0e7af3a49057990f5b10d77.bptc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tiger131_Wear.png' remapped 'res://assets/tanks/tiger/tiger_Tiger131_Wear.png' at thread -1
+Completed load for: 'res://assets/tanks/tiger/tiger_finish.tres' remapped 'res://assets/tanks/tiger/tiger_finish.tres' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tread_Color.png remapped: res://assets/tanks/tiger/tiger_Tread_Color.png
+Loading resource: res://.godot/imported/tiger_Tread_Color.png-96db47596342c0fea42c8aa77e898b87.s3tc.ctex remapped: res://.godot/imported/tiger_Tread_Color.png-96db47596342c0fea42c8aa77e898b87.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tread_Color.png' remapped 'res://assets/tanks/tiger/tiger_Tread_Color.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tread_ORM.png remapped: res://assets/tanks/tiger/tiger_Tread_ORM.png
+Loading resource: res://.godot/imported/tiger_Tread_ORM.png-667f2828f2c9d6091792f9a4ba0006f7.s3tc.ctex remapped: res://.godot/imported/tiger_Tread_ORM.png-667f2828f2c9d6091792f9a4ba0006f7.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tread_ORM.png' remapped 'res://assets/tanks/tiger/tiger_Tread_ORM.png' at thread -1
+Loading resource: res://assets/tanks/tiger/tiger_Tread_Normal.png remapped: res://assets/tanks/tiger/tiger_Tread_Normal.png
+Loading resource: res://.godot/imported/tiger_Tread_Normal.png-f6c0a307ce932f3334481b814ec7a59d.s3tc.ctex remapped: res://.godot/imported/tiger_Tread_Normal.png-f6c0a307ce932f3334481b814ec7a59d.s3tc.ctex
+Completed load for: 'res://assets/tanks/tiger/tiger_Tread_Normal.png' remapped 'res://assets/tanks/tiger/tiger_Tread_Normal.png' at thread -1
+Completed load for: 'res://assets/tanks/tiger/tiger.glb' remapped 'res://assets/tanks/tiger/tiger.glb' at thread -1
+Loading resource: res://assets/people/crew_young_man.glb remapped: res://assets/people/crew_young_man.glb
+Loading resource: res://.godot/imported/crew_young_man.glb-a70697ecd0b513672cfa3a7d3e61d770.scn remapped: res://.godot/imported/crew_young_man.glb-a70697ecd0b513672cfa3a7d3e61d770.scn
+Loading resource: res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg remapped: res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg
+Loading resource: res://.godot/imported/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg-d3bc439427fbfa4d43de4c8539e6bc4b.ctex remapped: res://.godot/imported/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg-d3bc439427fbfa4d43de4c8539e6bc4b.ctex
+Completed load for: 'res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg' remapped 'res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_BaseColor.jpg' at thread -1
+Loading resource: res://assets/people/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg remapped: res://assets/people/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg
+Loading resource: res://.godot/imported/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg-3f62ec2ea78fc55f4095ebd041565feb.ctex remapped: res://.godot/imported/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg-3f62ec2ea78fc55f4095ebd041565feb.ctex
+Completed load for: 'res://assets/people/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg' remapped 'res://assets/people/crew_young_man_young_man_3d_model_metallic-young_man_3d_model_roughness.jpg' at thread -1
+Loading resource: res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg remapped: res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg
+Loading resource: res://.godot/imported/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg-e4e576e427f658036fb1bcae016066bc.ctex remapped: res://.godot/imported/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg-e4e576e427f658036fb1bcae016066bc.ctex
+Completed load for: 'res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg' remapped 'res://assets/people/crew_young_man_tripo_node_1ba5ad2e-ea34-43ec-a957-cc9556346341_Normal_Bake.jpg' at thread -1
+Completed load for: 'res://assets/people/crew_young_man.glb' remapped 'res://assets/people/crew_young_man.glb' at thread -1
+Loading resource: res://scripts/fork_road.gdshader remapped: res://scripts/fork_road.gdshader
+Loading resource: res://scripts/district.gdshaderinc remapped: res://scripts/district.gdshaderinc
+Completed load for: 'res://scripts/district.gdshaderinc' remapped 'res://scripts/district.gdshaderinc' at thread -1
+Completed load for: 'res://scripts/fork_road.gdshader' remapped 'res://scripts/fork_road.gdshader' at thread -1
+Loading resource: res://assets/borough/Fracture.png remapped: res://assets/borough/Fracture.png
+Loading resource: res://.godot/imported/Fracture.png-333be55c351d35c1f96f65338c60b9b2.ctex remapped: res://.godot/imported/Fracture.png-333be55c351d35c1f96f65338c60b9b2.ctex
+Completed load for: 'res://assets/borough/Fracture.png' remapped 'res://assets/borough/Fracture.png' at thread -1
+Loading resource: res://assets/southwark/asphalt.png remapped: res://assets/southwark/asphalt.png
+Loading resource: res://.godot/imported/asphalt.png-8e8f1c1d4703431e4fcc06ecbe33f2d6.ctex remapped: res://.godot/imported/asphalt.png-8e8f1c1d4703431e4fcc06ecbe33f2d6.ctex
+Completed load for: 'res://assets/southwark/asphalt.png' remapped 'res://assets/southwark/asphalt.png' at thread -1
+Loading resource: res://assets/southwark/asphalt_normal.png remapped: res://assets/southwark/asphalt_normal.png
+Loading resource: res://.godot/imported/asphalt_normal.png-32e6429b13a03728fc3576f6e0d44ab0.ctex remapped: res://.godot/imported/asphalt_normal.png-32e6429b13a03728fc3576f6e0d44ab0.ctex
+Completed load for: 'res://assets/southwark/asphalt_normal.png' remapped 'res://assets/southwark/asphalt_normal.png' at thread -1
+Loading resource: res://assets/southwark/asphalt_orm.png remapped: res://assets/southwark/asphalt_orm.png
+Loading resource: res://.godot/imported/asphalt_orm.png-909fc4becc4531a0415910ce85f18d96.ctex remapped: res://.godot/imported/asphalt_orm.png-909fc4becc4531a0415910ce85f18d96.ctex
+Completed load for: 'res://assets/southwark/asphalt_orm.png' remapped 'res://assets/southwark/asphalt_orm.png' at thread -1
+Loading resource: res://textures/paving_albedo.png remapped: res://textures/paving_albedo.png
+Loading resource: res://.godot/imported/paving_albedo.png-3be9cac5becc1950e50bc9b3e2842b4a.ctex remapped: res://.godot/imported/paving_albedo.png-3be9cac5becc1950e50bc9b3e2842b4a.ctex
+Completed load for: 'res://textures/paving_albedo.png' remapped 'res://textures/paving_albedo.png' at thread -1
+Loading resource: res://systems/southwark/plume.gdshader remapped: res://systems/southwark/plume.gdshader
+Completed load for: 'res://systems/southwark/plume.gdshader' remapped 'res://systems/southwark/plume.gdshader' at thread -1
+Loading resource: res://assets/people/walk.res remapped: res://assets/people/walk.res
+Loading resource: res://scripts/pedestrian.gdshader remapped: res://scripts/pedestrian.gdshader
+Completed load for: 'res://scripts/pedestrian.gdshader' remapped 'res://scripts/pedestrian.gdshader' at thread -1
+Completed load for: 'res://assets/people/walk.res' remapped 'res://assets/people/walk.res' at thread -1
+Loading resource: res://scripts/vehicles.json remapped: res://scripts/vehicles.json
+Completed load for: 'res://scripts/vehicles.json' remapped 'res://scripts/vehicles.json' at thread -1
+Loading resource: res://assets/southwark/surfaces.png remapped: res://assets/southwark/surfaces.png
+Loading resource: res://.godot/imported/surfaces.png-d921b9f3eb688c9be5c946a4f30f6905.ctex remapped: res://.godot/imported/surfaces.png-d921b9f3eb688c9be5c946a4f30f6905.ctex
+Completed load for: 'res://assets/southwark/surfaces.png' remapped 'res://assets/southwark/surfaces.png' at thread -1
+Loading resource: res://assets/southwark/frontages.png remapped: res://assets/southwark/frontages.png
+Loading resource: res://.godot/imported/frontages.png-ba7e1e8cdcc6ce92b0b4893617a7b927.ctex remapped: res://.godot/imported/frontages.png-ba7e1e8cdcc6ce92b0b4893617a7b927.ctex
+Completed load for: 'res://assets/southwark/frontages.png' remapped 'res://assets/southwark/frontages.png' at thread -1
+Loading resource: res://systems/southwark/surfaces.gdshader remapped: res://systems/southwark/surfaces.gdshader
+Completed load for: 'res://systems/southwark/surfaces.gdshader' remapped 'res://systems/southwark/surfaces.gdshader' at thread -1
+Loading resource: res://assets/southwark/surfaces_normal.png remapped: res://assets/southwark/surfaces_normal.png
+Loading resource: res://.godot/imported/surfaces_normal.png-376d63eb569193b4bdfabdf6c93e14c6.ctex remapped: res://.godot/imported/surfaces_normal.png-376d63eb569193b4bdfabdf6c93e14c6.ctex
+Completed load for: 'res://assets/southwark/surfaces_normal.png' remapped 'res://assets/southwark/surfaces_normal.png' at thread -1
+Loading resource: res://assets/southwark/surfaces_orm.png remapped: res://assets/southwark/surfaces_orm.png
+Loading resource: res://.godot/imported/surfaces_orm.png-d531d8099388dd01329a05a27c1a1f35.ctex remapped: res://.godot/imported/surfaces_orm.png-d531d8099388dd01329a05a27c1a1f35.ctex
+Completed load for: 'res://assets/southwark/surfaces_orm.png' remapped 'res://assets/southwark/surfaces_orm.png' at thread -1
+Loading resource: res://assets/southwark/frontages_normal.png remapped: res://assets/southwark/frontages_normal.png
+Loading resource: res://.godot/imported/frontages_normal.png-685094f91556dd6aa1b8523e7a0d5e60.ctex remapped: res://.godot/imported/frontages_normal.png-685094f91556dd6aa1b8523e7a0d5e60.ctex
+Completed load for: 'res://assets/southwark/frontages_normal.png' remapped 'res://assets/southwark/frontages_normal.png' at thread -1
+Loading resource: res://assets/southwark/frontages_orm.png remapped: res://assets/southwark/frontages_orm.png
+Loading resource: res://.godot/imported/frontages_orm.png-ed2ab3340589da26a23ef701ba8aff29.ctex remapped: res://.godot/imported/frontages_orm.png-ed2ab3340589da26a23ef701ba8aff29.ctex
+Completed load for: 'res://assets/southwark/frontages_orm.png' remapped 'res://assets/southwark/frontages_orm.png' at thread -1
+Loading resource: res://systems/southwark/iron.gdshader remapped: res://systems/southwark/iron.gdshader
+Completed load for: 'res://systems/southwark/iron.gdshader' remapped 'res://systems/southwark/iron.gdshader' at thread -1
+Loading resource: res://assets/southwark/iron_normal.png remapped: res://assets/southwark/iron_normal.png
+Loading resource: res://.godot/imported/iron_normal.png-a1f4b526416e54c577d4e7be59e5ee3c.ctex remapped: res://.godot/imported/iron_normal.png-a1f4b526416e54c577d4e7be59e5ee3c.ctex
+Completed load for: 'res://assets/southwark/iron_normal.png' remapped 'res://assets/southwark/iron_normal.png' at thread -1
+Loading resource: res://assets/southwark/iron_orm.png remapped: res://assets/southwark/iron_orm.png
+Loading resource: res://.godot/imported/iron_orm.png-a728fe88ef093513e7a1f0cddf9300b5.ctex remapped: res://.godot/imported/iron_orm.png-a728fe88ef093513e7a1f0cddf9300b5.ctex
+Completed load for: 'res://assets/southwark/iron_orm.png' remapped 'res://assets/southwark/iron_orm.png' at thread -1
+Loading resource: res://systems/southwark/glazing.gdshader remapped: res://systems/southwark/glazing.gdshader
+Completed load for: 'res://systems/southwark/glazing.gdshader' remapped 'res://systems/southwark/glazing.gdshader' at thread -1
+Loading resource: res://systems/southwark/contact.gdshader remapped: res://systems/southwark/contact.gdshader
+Completed load for: 'res://systems/southwark/contact.gdshader' remapped 'res://systems/southwark/contact.gdshader' at thread -1
+Loading resource: res://assets/southwark/bus.png remapped: res://assets/southwark/bus.png
+Loading resource: res://.godot/imported/bus.png-526fd58f8c9a8e45347268eaaee5d32f.ctex remapped: res://.godot/imported/bus.png-526fd58f8c9a8e45347268eaaee5d32f.ctex
+Completed load for: 'res://assets/southwark/bus.png' remapped 'res://assets/southwark/bus.png' at thread -1
+Loading resource: res://systems/southwark/foliage.gdshader remapped: res://systems/southwark/foliage.gdshader
+Completed load for: 'res://systems/southwark/foliage.gdshader' remapped 'res://systems/southwark/foliage.gdshader' at thread -1
+Loading resource: res://assets/southwark/plane_tree.png remapped: res://assets/southwark/plane_tree.png
+Loading resource: res://.godot/imported/plane_tree.png-787fb4ca2ec2341a2dfb710857c1ed06.ctex remapped: res://.godot/imported/plane_tree.png-787fb4ca2ec2341a2dfb710857c1ed06.ctex
+Completed load for: 'res://assets/southwark/plane_tree.png' remapped 'res://assets/southwark/plane_tree.png' at thread -1
+Loading resource: res://assets/southwark/fleet/saloon.glb remapped: res://assets/southwark/fleet/saloon.glb
+Loading resource: res://.godot/imported/saloon.glb-0b70a8a62db5d4d9ba2ecddf950ec41b.scn remapped: res://.godot/imported/saloon.glb-0b70a8a62db5d4d9ba2ecddf950ec41b.scn
+Completed load for: 'res://assets/southwark/fleet/saloon.glb' remapped 'res://assets/southwark/fleet/saloon.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/cab.glb remapped: res://assets/southwark/fleet/cab.glb
+Loading resource: res://.godot/imported/cab.glb-88d4e999a0fadd303472153e90306e5f.scn remapped: res://.godot/imported/cab.glb-88d4e999a0fadd303472153e90306e5f.scn
+Completed load for: 'res://assets/southwark/fleet/cab.glb' remapped 'res://assets/southwark/fleet/cab.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/van.glb remapped: res://assets/southwark/fleet/van.glb
+Loading resource: res://.godot/imported/van.glb-4fe355983957b6f8cff237c11210abc9.scn remapped: res://.godot/imported/van.glb-4fe355983957b6f8cff237c11210abc9.scn
+Completed load for: 'res://assets/southwark/fleet/van.glb' remapped 'res://assets/southwark/fleet/van.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/bus.glb remapped: res://assets/southwark/fleet/bus.glb
+Loading resource: res://.godot/imported/bus.glb-e26ca5a01d5e35f349d10338730335bb.scn remapped: res://.godot/imported/bus.glb-e26ca5a01d5e35f349d10338730335bb.scn
+Completed load for: 'res://assets/southwark/fleet/bus.glb' remapped 'res://assets/southwark/fleet/bus.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/barrier.glb remapped: res://assets/southwark/fleet/barrier.glb
+Loading resource: res://.godot/imported/barrier.glb-54e771dcd504f23d8587585bdfddbead.scn remapped: res://.godot/imported/barrier.glb-54e771dcd504f23d8587585bdfddbead.scn
+Completed load for: 'res://assets/southwark/fleet/barrier.glb' remapped 'res://assets/southwark/fleet/barrier.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/bin.glb remapped: res://assets/southwark/fleet/bin.glb
+Loading resource: res://.godot/imported/bin.glb-63eb5b4fbcccc8daa376d849faeb83aa.scn remapped: res://.godot/imported/bin.glb-63eb5b4fbcccc8daa376d849faeb83aa.scn
+Completed load for: 'res://assets/southwark/fleet/bin.glb' remapped 'res://assets/southwark/fleet/bin.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/bag.glb remapped: res://assets/southwark/fleet/bag.glb
+Loading resource: res://.godot/imported/bag.glb-df831c2a1f93e5a0f76d3a018f5041b6.scn remapped: res://.godot/imported/bag.glb-df831c2a1f93e5a0f76d3a018f5041b6.scn
+Completed load for: 'res://assets/southwark/fleet/bag.glb' remapped 'res://assets/southwark/fleet/bag.glb' at thread -1
+Loading resource: res://assets/southwark/fleet/cabin.glb remapped: res://assets/southwark/fleet/cabin.glb
+Loading resource: res://.godot/imported/cabin.glb-b7d7a01f022fc1040e076df5cbdc1637.scn remapped: res://.godot/imported/cabin.glb-b7d7a01f022fc1040e076df5cbdc1637.scn
+Completed load for: 'res://assets/southwark/fleet/cabin.glb' remapped 'res://assets/southwark/fleet/cabin.glb' at thread -1
+Loading resource: res://systems/southwark/coachwork.gdshader remapped: res://systems/southwark/coachwork.gdshader
+Loading resource: res://systems/southwark/buckle.gdshaderinc remapped: res://systems/southwark/buckle.gdshaderinc
+Completed load for: 'res://systems/southwark/buckle.gdshaderinc' remapped 'res://systems/southwark/buckle.gdshaderinc' at thread -1
+Loading resource: res://scripts/surface_wear.gdshaderinc remapped: res://scripts/surface_wear.gdshaderinc
+Completed load for: 'res://scripts/surface_wear.gdshaderinc' remapped 'res://scripts/surface_wear.gdshaderinc' at thread -1
+Completed load for: 'res://systems/southwark/coachwork.gdshader' remapped 'res://systems/southwark/coachwork.gdshader' at thread -1
+Loading resource: res://assets/southwark/fleet/fleet_color.png remapped: res://assets/southwark/fleet/fleet_color.png
+Loading resource: res://.godot/imported/fleet_color.png-17611087739e853594a46456a8af41d7.ctex remapped: res://.godot/imported/fleet_color.png-17611087739e853594a46456a8af41d7.ctex
+Completed load for: 'res://assets/southwark/fleet/fleet_color.png' remapped 'res://assets/southwark/fleet/fleet_color.png' at thread -1
+Loading resource: res://assets/southwark/fleet/fleet_orm.png remapped: res://assets/southwark/fleet/fleet_orm.png
+Loading resource: res://.godot/imported/fleet_orm.png-e524e699935946a9b5c24915854daad3.ctex remapped: res://.godot/imported/fleet_orm.png-e524e699935946a9b5c24915854daad3.ctex
+Completed load for: 'res://assets/southwark/fleet/fleet_orm.png' remapped 'res://assets/southwark/fleet/fleet_orm.png' at thread -1
+Loading resource: res://assets/southwark/fleet/fleet_norm.png remapped: res://assets/southwark/fleet/fleet_norm.png
+Loading resource: res://.godot/imported/fleet_norm.png-5cabdc0c65787628ad4fe7e88f4fb80e.ctex remapped: res://.godot/imported/fleet_norm.png-5cabdc0c65787628ad4fe7e88f4fb80e.ctex
+Completed load for: 'res://assets/southwark/fleet/fleet_norm.png' remapped 'res://assets/southwark/fleet/fleet_norm.png' at thread -1
+Loading resource: res://scripts/wren_body.gdshader remapped: res://scripts/wren_body.gdshader
+Completed load for: 'res://scripts/wren_body.gdshader' remapped 'res://scripts/wren_body.gdshader' at thread -1
+Loading resource: res://assets/borough/Hatch28/Wren_Color.png remapped: res://assets/borough/Hatch28/Wren_Color.png
+Loading resource: res://.godot/imported/Wren_Color.png-e7d952ab79f2e658c45ad3f812cd9606.bptc.ctex remapped: res://.godot/imported/Wren_Color.png-e7d952ab79f2e658c45ad3f812cd9606.bptc.ctex
+Completed load for: 'res://assets/borough/Hatch28/Wren_Color.png' remapped 'res://assets/borough/Hatch28/Wren_Color.png' at thread -1
+Loading resource: res://assets/borough/Hatch28/Wren_ORM.png remapped: res://assets/borough/Hatch28/Wren_ORM.png
+Loading resource: res://.godot/imported/Wren_ORM.png-9caa9856cb6d8171317ee097fbba5f32.bptc.ctex remapped: res://.godot/imported/Wren_ORM.png-9caa9856cb6d8171317ee097fbba5f32.bptc.ctex
+Completed load for: 'res://assets/borough/Hatch28/Wren_ORM.png' remapped 'res://assets/borough/Hatch28/Wren_ORM.png' at thread -1
+Loading resource: res://assets/borough/Hatch28/Wren_Normal.png remapped: res://assets/borough/Hatch28/Wren_Normal.png
+Loading resource: res://.godot/imported/Wren_Normal.png-e0fa97eb3384c25eac13e6aa1881c2c1.bptc.ctex remapped: res://.godot/imported/Wren_Normal.png-e0fa97eb3384c25eac13e6aa1881c2c1.bptc.ctex
+Completed load for: 'res://assets/borough/Hatch28/Wren_Normal.png' remapped 'res://assets/borough/Hatch28/Wren_Normal.png' at thread -1
+Loading resource: res://scripts/wren_glass.gdshader remapped: res://scripts/wren_glass.gdshader
+Completed load for: 'res://scripts/wren_glass.gdshader' remapped 'res://scripts/wren_glass.gdshader' at thread -1
+Loading resource: res://assets/borough/Hatch28/Wren_Glass.res remapped: res://assets/borough/Hatch28/Wren_Glass.res
+Completed load for: 'res://assets/borough/Hatch28/Wren_Glass.res' remapped 'res://assets/borough/Hatch28/Wren_Glass.res' at thread -1
+Loading resource: res://assets/borough/Hatch28/Wren_Body.res remapped: res://assets/borough/Hatch28/Wren_Body.res
+Completed load for: 'res://assets/borough/Hatch28/Wren_Body.res' remapped 'res://assets/borough/Hatch28/Wren_Body.res' at thread -1
+Loading resource: res://assets/people/fall_skin.res remapped: res://assets/people/fall_skin.res
+Completed load for: 'res://assets/people/fall_skin.res' remapped 'res://assets/people/fall_skin.res' at thread -1
+Loading resource: res://systems/southwark/bus_skin.gdshader remapped: res://systems/southwark/bus_skin.gdshader
+Completed load for: 'res://systems/southwark/bus_skin.gdshader' remapped 'res://systems/southwark/bus_skin.gdshader' at thread -1
+Loading resource: res://scripts/airburst.gdshader remapped: res://scripts/airburst.gdshader
+Completed load for: 'res://scripts/airburst.gdshader' remapped 'res://scripts/airburst.gdshader' at thread -1
+Loading resource: res://scripts/pressure.gdshader remapped: res://scripts/pressure.gdshader
+Completed load for: 'res://scripts/pressure.gdshader' remapped 'res://scripts/pressure.gdshader' at thread -1
+Loading resource: res://scripts/after_smoke.gdshader remapped: res://scripts/after_smoke.gdshader
+Completed load for: 'res://scripts/after_smoke.gdshader' remapped 'res://scripts/after_smoke.gdshader' at thread -1
+Loading resource: res://scripts/prop_catalog.json remapped: res://scripts/prop_catalog.json
+Completed load for: 'res://scripts/prop_catalog.json' remapped 'res://scripts/prop_catalog.json' at thread -1
+Loading resource: res://scripts/facade_fall.gdshader remapped: res://scripts/facade_fall.gdshader
+Completed load for: 'res://scripts/facade_fall.gdshader' remapped 'res://scripts/facade_fall.gdshader' at thread -1
+Loading resource: res://scripts/torn_wall.gdshader remapped: res://scripts/torn_wall.gdshader
+Completed load for: 'res://scripts/torn_wall.gdshader' remapped 'res://scripts/torn_wall.gdshader' at thread -1
+Loading resource: res://scripts/spark_tail.gdshader remapped: res://scripts/spark_tail.gdshader
+Completed load for: 'res://scripts/spark_tail.gdshader' remapped 'res://scripts/spark_tail.gdshader' at thread -1
+Loading resource: res://scripts/opal_street.gdshader remapped: res://scripts/opal_street.gdshader
+Completed load for: 'res://scripts/opal_street.gdshader' remapped 'res://scripts/opal_street.gdshader' at thread -1
+Loading resource: res://assets/borough/Borough_Rows.glb remapped: res://assets/borough/Borough_Rows.glb
+Loading resource: res://.godot/imported/Borough_Rows.glb-0fedae7b5b54c76e6120854aa4a55fad.scn remapped: res://.godot/imported/Borough_Rows.glb-0fedae7b5b54c76e6120854aa4a55fad.scn
+Completed load for: 'res://assets/borough/Borough_Rows.glb' remapped 'res://assets/borough/Borough_Rows.glb' at thread -1
+Loading resource: res://scripts/borough_rows.gdshader remapped: res://scripts/borough_rows.gdshader
+Loading resource: res://scripts/facade_sky.gdshaderinc remapped: res://scripts/facade_sky.gdshaderinc
+Completed load for: 'res://scripts/facade_sky.gdshaderinc' remapped 'res://scripts/facade_sky.gdshaderinc' at thread -1
+Completed load for: 'res://scripts/borough_rows.gdshader' remapped 'res://scripts/borough_rows.gdshader' at thread -1
+Loading resource: res://assets/borough/SkyAccess.res remapped: res://assets/borough/SkyAccess.res
+Completed load for: 'res://assets/borough/SkyAccess.res' remapped 'res://assets/borough/SkyAccess.res' at thread -1
+Loading resource: res://assets/borough/Fascia.png remapped: res://assets/borough/Fascia.png
+Loading resource: res://.godot/imported/Fascia.png-28a8c51099c5661a78ad8047c6d60cca.ctex remapped: res://.godot/imported/Fascia.png-28a8c51099c5661a78ad8047c6d60cca.ctex
+Completed load for: 'res://assets/borough/Fascia.png' remapped 'res://assets/borough/Fascia.png' at thread -1
+Loading resource: res://scripts/shop_glaze.gdshader remapped: res://scripts/shop_glaze.gdshader
+Completed load for: 'res://scripts/shop_glaze.gdshader' remapped 'res://scripts/shop_glaze.gdshader' at thread -1
+Loading resource: res://scripts/rear_vapour.gdshader remapped: res://scripts/rear_vapour.gdshader
+Completed load for: 'res://scripts/rear_vapour.gdshader' remapped 'res://scripts/rear_vapour.gdshader' at thread -1
+Loading resource: res://assets/borough/PierColor.res remapped: res://assets/borough/PierColor.res
+Completed load for: 'res://assets/borough/PierColor.res' remapped 'res://assets/borough/PierColor.res' at thread -1
+Loading resource: res://assets/borough/PierNormal.res remapped: res://assets/borough/PierNormal.res
+Completed load for: 'res://assets/borough/PierNormal.res' remapped 'res://assets/borough/PierNormal.res' at thread -1
+Loading resource: res://assets/borough/PierORM.res remapped: res://assets/borough/PierORM.res
+Completed load for: 'res://assets/borough/PierORM.res' remapped 'res://assets/borough/PierORM.res' at thread -1
+Loading resource: res://assets/borough/SoleColor.res remapped: res://assets/borough/SoleColor.res
+Completed load for: 'res://assets/borough/SoleColor.res' remapped 'res://assets/borough/SoleColor.res' at thread -1
+Loading resource: res://assets/borough/SoleNormal.res remapped: res://assets/borough/SoleNormal.res
+Completed load for: 'res://assets/borough/SoleNormal.res' remapped 'res://assets/borough/SoleNormal.res' at thread -1
+Loading resource: res://assets/borough/SoleORM.res remapped: res://assets/borough/SoleORM.res
+Completed load for: 'res://assets/borough/SoleORM.res' remapped 'res://assets/borough/SoleORM.res' at thread -1
+Loading resource: res://assets/borough/EscapeGround.res remapped: res://assets/borough/EscapeGround.res
+Completed load for: 'res://assets/borough/EscapeGround.res' remapped 'res://assets/borough/EscapeGround.res' at thread -1
+Loading resource: res://scripts/loose_page.gdshader remapped: res://scripts/loose_page.gdshader
+Completed load for: 'res://scripts/loose_page.gdshader' remapped 'res://scripts/loose_page.gdshader' at thread -1
+Loading resource: res://assets/borough/Borough_Apex.glb remapped: res://assets/borough/Borough_Apex.glb
+Loading resource: res://.godot/imported/Borough_Apex.glb-6975f2e9a1de0251e9b90fa84d30a891.scn remapped: res://.godot/imported/Borough_Apex.glb-6975f2e9a1de0251e9b90fa84d30a891.scn
+Completed load for: 'res://assets/borough/Borough_Apex.glb' remapped 'res://assets/borough/Borough_Apex.glb' at thread -1
+Loading resource: res://scripts/borough_apex.gdshader remapped: res://scripts/borough_apex.gdshader
+Completed load for: 'res://scripts/borough_apex.gdshader' remapped 'res://scripts/borough_apex.gdshader' at thread -1
+Loading resource: res://assets/borough/RoofAge.png remapped: res://assets/borough/RoofAge.png
+Loading resource: res://.godot/imported/RoofAge.png-fbb02f18d4b54940453bf919eb7102eb.bptc.ctex remapped: res://.godot/imported/RoofAge.png-fbb02f18d4b54940453bf919eb7102eb.bptc.ctex
+Completed load for: 'res://assets/borough/RoofAge.png' remapped 'res://assets/borough/RoofAge.png' at thread -1
+Loading resource: res://assets/borough/Stockroom.png remapped: res://assets/borough/Stockroom.png
+Loading resource: res://.godot/imported/Stockroom.png-1578d04204b225e9846d6df0cb5ff2e3.s3tc.ctex remapped: res://.godot/imported/Stockroom.png-1578d04204b225e9846d6df0cb5ff2e3.s3tc.ctex
+Completed load for: 'res://assets/borough/Stockroom.png' remapped 'res://assets/borough/Stockroom.png' at thread -1
+Loading resource: res://assets/borough/ShopLights.json remapped: res://assets/borough/ShopLights.json
+Completed load for: 'res://assets/borough/ShopLights.json' remapped 'res://assets/borough/ShopLights.json' at thread -1
+Loading resource: res://scripts/window_wind.gdshader remapped: res://scripts/window_wind.gdshader
+Completed load for: 'res://scripts/window_wind.gdshader' remapped 'res://scripts/window_wind.gdshader' at thread -1
+Completed load for: 'res://scripts/fork.gd' remapped 'res://scripts/fork.gd' at thread -1
+Completed load for: 'res://fork.tscn' remapped 'res://fork.tscn' at thread -1
+Loading resource: res://assets/motion/bov_step_0_0.wav remapped: res://assets/motion/bov_step_0_0.wav
+Loading resource: res://.godot/imported/bov_step_0_0.wav-3fc065ebfbbe191404c30455bc1a588a.sample remapped: res://.godot/imported/bov_step_0_0.wav-3fc065ebfbbe191404c30455bc1a588a.sample
+Completed load for: 'res://assets/motion/bov_step_0_0.wav' remapped 'res://assets/motion/bov_step_0_0.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_0_1.wav remapped: res://assets/motion/bov_step_0_1.wav
+Loading resource: res://.godot/imported/bov_step_0_1.wav-919e826e79fde2491b0fd1ca888f743c.sample remapped: res://.godot/imported/bov_step_0_1.wav-919e826e79fde2491b0fd1ca888f743c.sample
+Completed load for: 'res://assets/motion/bov_step_0_1.wav' remapped 'res://assets/motion/bov_step_0_1.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_0_2.wav remapped: res://assets/motion/bov_step_0_2.wav
+Loading resource: res://.godot/imported/bov_step_0_2.wav-8305aceb46a9abad0287f0c1c0ac3db8.sample remapped: res://.godot/imported/bov_step_0_2.wav-8305aceb46a9abad0287f0c1c0ac3db8.sample
+Completed load for: 'res://assets/motion/bov_step_0_2.wav' remapped 'res://assets/motion/bov_step_0_2.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_0_3.wav remapped: res://assets/motion/bov_step_0_3.wav
+Loading resource: res://.godot/imported/bov_step_0_3.wav-2fa2701e1adda815f1f7b26d9bca94bc.sample remapped: res://.godot/imported/bov_step_0_3.wav-2fa2701e1adda815f1f7b26d9bca94bc.sample
+Completed load for: 'res://assets/motion/bov_step_0_3.wav' remapped 'res://assets/motion/bov_step_0_3.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_0_4.wav remapped: res://assets/motion/bov_step_0_4.wav
+Loading resource: res://.godot/imported/bov_step_0_4.wav-24e7c982707f7b68eb295d14ae9b8072.sample remapped: res://.godot/imported/bov_step_0_4.wav-24e7c982707f7b68eb295d14ae9b8072.sample
+Completed load for: 'res://assets/motion/bov_step_0_4.wav' remapped 'res://assets/motion/bov_step_0_4.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_0_0.wav remapped: res://assets/motion/bov_rub_0_0.wav
+Loading resource: res://.godot/imported/bov_rub_0_0.wav-373c99da920776c108e46a084152ed4d.sample remapped: res://.godot/imported/bov_rub_0_0.wav-373c99da920776c108e46a084152ed4d.sample
+Completed load for: 'res://assets/motion/bov_rub_0_0.wav' remapped 'res://assets/motion/bov_rub_0_0.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_0_1.wav remapped: res://assets/motion/bov_rub_0_1.wav
+Loading resource: res://.godot/imported/bov_rub_0_1.wav-de2ce83f131f0bf14a79727d58b60ca5.sample remapped: res://.godot/imported/bov_rub_0_1.wav-de2ce83f131f0bf14a79727d58b60ca5.sample
+Completed load for: 'res://assets/motion/bov_rub_0_1.wav' remapped 'res://assets/motion/bov_rub_0_1.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_0_2.wav remapped: res://assets/motion/bov_rub_0_2.wav
+Loading resource: res://.godot/imported/bov_rub_0_2.wav-ab2391cc20343aab4bf069e02cbae0c4.sample remapped: res://.godot/imported/bov_rub_0_2.wav-ab2391cc20343aab4bf069e02cbae0c4.sample
+Completed load for: 'res://assets/motion/bov_rub_0_2.wav' remapped 'res://assets/motion/bov_rub_0_2.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_0_3.wav remapped: res://assets/motion/bov_rub_0_3.wav
+Loading resource: res://.godot/imported/bov_rub_0_3.wav-ed1084b24eb5c986e8776a28721d8b35.sample remapped: res://.godot/imported/bov_rub_0_3.wav-ed1084b24eb5c986e8776a28721d8b35.sample
+Completed load for: 'res://assets/motion/bov_rub_0_3.wav' remapped 'res://assets/motion/bov_rub_0_3.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_1_0.wav remapped: res://assets/motion/bov_step_1_0.wav
+Loading resource: res://.godot/imported/bov_step_1_0.wav-44dd99d96cd808db3e526454f09c871d.sample remapped: res://.godot/imported/bov_step_1_0.wav-44dd99d96cd808db3e526454f09c871d.sample
+Completed load for: 'res://assets/motion/bov_step_1_0.wav' remapped 'res://assets/motion/bov_step_1_0.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_1_1.wav remapped: res://assets/motion/bov_step_1_1.wav
+Loading resource: res://.godot/imported/bov_step_1_1.wav-d4baa82abc04fc8af450cca5ad8f34af.sample remapped: res://.godot/imported/bov_step_1_1.wav-d4baa82abc04fc8af450cca5ad8f34af.sample
+Completed load for: 'res://assets/motion/bov_step_1_1.wav' remapped 'res://assets/motion/bov_step_1_1.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_1_2.wav remapped: res://assets/motion/bov_step_1_2.wav
+Loading resource: res://.godot/imported/bov_step_1_2.wav-c790dc7f3d0576fc09e2c79a2d14b416.sample remapped: res://.godot/imported/bov_step_1_2.wav-c790dc7f3d0576fc09e2c79a2d14b416.sample
+Completed load for: 'res://assets/motion/bov_step_1_2.wav' remapped 'res://assets/motion/bov_step_1_2.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_1_3.wav remapped: res://assets/motion/bov_step_1_3.wav
+Loading resource: res://.godot/imported/bov_step_1_3.wav-0a9e99a142523442b819850c0f6a15b4.sample remapped: res://.godot/imported/bov_step_1_3.wav-0a9e99a142523442b819850c0f6a15b4.sample
+Completed load for: 'res://assets/motion/bov_step_1_3.wav' remapped 'res://assets/motion/bov_step_1_3.wav' at thread -1
+Loading resource: res://assets/motion/bov_step_1_4.wav remapped: res://assets/motion/bov_step_1_4.wav
+Loading resource: res://.godot/imported/bov_step_1_4.wav-4b76e1b744c937e95752d4231593c300.sample remapped: res://.godot/imported/bov_step_1_4.wav-4b76e1b744c937e95752d4231593c300.sample
+Completed load for: 'res://assets/motion/bov_step_1_4.wav' remapped 'res://assets/motion/bov_step_1_4.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_1_0.wav remapped: res://assets/motion/bov_rub_1_0.wav
+Loading resource: res://.godot/imported/bov_rub_1_0.wav-5b8a203b6e9fd4da57d5d84cc997f575.sample remapped: res://.godot/imported/bov_rub_1_0.wav-5b8a203b6e9fd4da57d5d84cc997f575.sample
+Completed load for: 'res://assets/motion/bov_rub_1_0.wav' remapped 'res://assets/motion/bov_rub_1_0.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_1_1.wav remapped: res://assets/motion/bov_rub_1_1.wav
+Loading resource: res://.godot/imported/bov_rub_1_1.wav-04a415563f83174b00fa060aa6e82437.sample remapped: res://.godot/imported/bov_rub_1_1.wav-04a415563f83174b00fa060aa6e82437.sample
+Completed load for: 'res://assets/motion/bov_rub_1_1.wav' remapped 'res://assets/motion/bov_rub_1_1.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_1_2.wav remapped: res://assets/motion/bov_rub_1_2.wav
+Loading resource: res://.godot/imported/bov_rub_1_2.wav-a426bcb6f449b0200504fdd158b6797c.sample remapped: res://.godot/imported/bov_rub_1_2.wav-a426bcb6f449b0200504fdd158b6797c.sample
+Completed load for: 'res://assets/motion/bov_rub_1_2.wav' remapped 'res://assets/motion/bov_rub_1_2.wav' at thread -1
+Loading resource: res://assets/motion/bov_rub_1_3.wav remapped: res://assets/motion/bov_rub_1_3.wav
+Loading resource: res://.godot/imported/bov_rub_1_3.wav-8f2dfe6d88a603678d4668622e44b2df.sample remapped: res://.godot/imported/bov_rub_1_3.wav-8f2dfe6d88a603678d4668622e44b2df.sample
+Completed load for: 'res://assets/motion/bov_rub_1_3.wav' remapped 'res://assets/motion/bov_rub_1_3.wav' at thread -1
+Loading resource: res://assets/motion/bov_idle.wav remapped: res://assets/motion/bov_idle.wav
+Loading resource: res://.godot/imported/bov_idle.wav-22ce6c2879bfda22cd50ae5d28a47545.sample remapped: res://.godot/imported/bov_idle.wav-22ce6c2879bfda22cd50ae5d28a47545.sample
+Completed load for: 'res://assets/motion/bov_idle.wav' remapped 'res://assets/motion/bov_idle.wav' at thread -1
+Loading resource: res://assets/motion/bov_roll.wav remapped: res://assets/motion/bov_roll.wav
+Loading resource: res://.godot/imported/bov_roll.wav-2ff4980f34048c6b5ea8003f7f0cd690.sample remapped: res://.godot/imported/bov_roll.wav-2ff4980f34048c6b5ea8003f7f0cd690.sample
+Completed load for: 'res://assets/motion/bov_roll.wav' remapped 'res://assets/motion/bov_roll.wav' at thread -1
+Loading resource: res://assets/motion/bov_pull.wav remapped: res://assets/motion/bov_pull.wav
+Loading resource: res://.godot/imported/bov_pull.wav-59db1e21bc44d124787c70d5870d7650.sample remapped: res://.godot/imported/bov_pull.wav-59db1e21bc44d124787c70d5870d7650.sample
+Completed load for: 'res://assets/motion/bov_pull.wav' remapped 'res://assets/motion/bov_pull.wav' at thread -1
+Loading resource: res://assets/motion/fold_car.wav remapped: res://assets/motion/fold_car.wav
+Loading resource: res://.godot/imported/fold_car.wav-c0f4c4d1b56dac9d085c6ec184111cf0.sample remapped: res://.godot/imported/fold_car.wav-c0f4c4d1b56dac9d085c6ec184111cf0.sample
+Completed load for: 'res://assets/motion/fold_car.wav' remapped 'res://assets/motion/fold_car.wav' at thread -1
+Loading resource: res://assets/motion/fold_bus.wav remapped: res://assets/motion/fold_bus.wav
+Loading resource: res://.godot/imported/fold_bus.wav-382e21f91927f9e98ebba6182fe6a250.sample remapped: res://.godot/imported/fold_bus.wav-382e21f91927f9e98ebba6182fe6a250.sample
+Completed load for: 'res://assets/motion/fold_bus.wav' remapped 'res://assets/motion/fold_bus.wav' at thread -1
+Loading resource: res://assets/borough/Portland.png remapped: res://assets/borough/Portland.png
+Loading resource: res://.godot/imported/Portland.png-7618f7ffb72dd49b66f3996603396ebe.ctex remapped: res://.godot/imported/Portland.png-7618f7ffb72dd49b66f3996603396ebe.ctex
+Completed load for: 'res://assets/borough/Portland.png' remapped 'res://assets/borough/Portland.png' at thread -1
+Loading resource: res://assets/borough/Portland_surface.res remapped: res://assets/borough/Portland_surface.res
+Completed load for: 'res://assets/borough/Portland_surface.res' remapped 'res://assets/borough/Portland_surface.res' at thread -1
+Loading resource: res://assets/borough/Stock.png remapped: res://assets/borough/Stock.png
+Loading resource: res://.godot/imported/Stock.png-ac8a9dd96ca688cc84b8a3f534e2722e.ctex remapped: res://.godot/imported/Stock.png-ac8a9dd96ca688cc84b8a3f534e2722e.ctex
+Completed load for: 'res://assets/borough/Stock.png' remapped 'res://assets/borough/Stock.png' at thread -1
+Loading resource: res://assets/borough/Stock_surface.res remapped: res://assets/borough/Stock_surface.res
+Completed load for: 'res://assets/borough/Stock_surface.res' remapped 'res://assets/borough/Stock_surface.res' at thread -1
+Loading resource: res://assets/borough/Slate.png remapped: res://assets/borough/Slate.png
+Loading resource: res://.godot/imported/Slate.png-d5109140f5a9ed5e13353f795b22a1cf.ctex remapped: res://.godot/imported/Slate.png-d5109140f5a9ed5e13353f795b22a1cf.ctex
+Completed load for: 'res://assets/borough/Slate.png' remapped 'res://assets/borough/Slate.png' at thread -1
+Loading resource: res://assets/borough/Slate_surface.res remapped: res://assets/borough/Slate_surface.res
+Completed load for: 'res://assets/borough/Slate_surface.res' remapped 'res://assets/borough/Slate_surface.res' at thread -1
+Loading resource: res://assets/motion/aux_accent_0.wav remapped: res://assets/motion/aux_accent_0.wav
+Loading resource: res://.godot/imported/aux_accent_0.wav-8794a1ec830f4c302aa92b377044b7e9.sample remapped: res://.godot/imported/aux_accent_0.wav-8794a1ec830f4c302aa92b377044b7e9.sample
+Completed load for: 'res://assets/motion/aux_accent_0.wav' remapped 'res://assets/motion/aux_accent_0.wav' at thread -1
+Loading resource: res://assets/motion/aux_accent_1.wav remapped: res://assets/motion/aux_accent_1.wav
+Loading resource: res://.godot/imported/aux_accent_1.wav-e1f10ed8604391518e1e485f2d054b71.sample remapped: res://.godot/imported/aux_accent_1.wav-e1f10ed8604391518e1e485f2d054b71.sample
+Completed load for: 'res://assets/motion/aux_accent_1.wav' remapped 'res://assets/motion/aux_accent_1.wav' at thread -1
+Loading resource: res://assets/motion/aux_accent_2.wav remapped: res://assets/motion/aux_accent_2.wav
+Loading resource: res://.godot/imported/aux_accent_2.wav-ca2b5a5c0c1ec54afef85c1173a0f7df.sample remapped: res://.godot/imported/aux_accent_2.wav-ca2b5a5c0c1ec54afef85c1173a0f7df.sample
+Completed load for: 'res://assets/motion/aux_accent_2.wav' remapped 'res://assets/motion/aux_accent_2.wav' at thread -1
+Loading resource: res://assets/motion/aux_accent_3.wav remapped: res://assets/motion/aux_accent_3.wav
+Loading resource: res://.godot/imported/aux_accent_3.wav-edc4fcc47e3408f9bd07b4463f74a032.sample remapped: res://.godot/imported/aux_accent_3.wav-edc4fcc47e3408f9bd07b4463f74a032.sample
+Completed load for: 'res://assets/motion/aux_accent_3.wav' remapped 'res://assets/motion/aux_accent_3.wav' at thread -1
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+MultiUmaBuffer '{DEBUG_ENABLED unavailable}' used a total of 0 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer '{DEBUG_ENABLED unavailable}' used a total of 0 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer '{DEBUG_ENABLED unavailable}' used a total of 0 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+RUN NVIDIA GeForce RTX 3060 Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (1920, 1080) 1.0 [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+START p30_try_drive false (1920, 1080) true true 0 false
+PASSAGE [145, 183, 225, 354, 3.55924844741821, 2.73286230862141, 0, 0, 0.68880730867386, -12.1964784093687, 10.7229487657557, 0.40962706841139, 0.04087501764297, 1, [0.81663888692856, 0.0, 0.96865832805634, 0.0, 1.0, 0.00662224227563, 0.99640911817551, 0.1137065961957], (5.045419, 0.0, 8.688292)]
+CHECK sequence true 
+CHECK single true 
+CHECK tilt true 
+CHECK flank true 
+CHECK p30_try_result true 
+CHECK p30_try_other true 
+DONE failures=0
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Freeing Default Tex_Blit Shader
+MultiUmaBuffer '{DEBUG_ENABLED unavailable}' used a total of 7 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer '{DEBUG_ENABLED unavailable}' used a total of 0 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer '{DEBUG_ENABLED unavailable}' used a total of 6 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer '{DEBUG_ENABLED unavailable}' used a total of 7 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer '{DEBUG_ENABLED unavailable}' used a total of 1 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+Accessibility: window 0 adapter destroyed.
+Updated PSO cache (364.3 MiB)

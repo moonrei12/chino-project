@@ -28,14 +28,28 @@ func place(g,slot:int,at:Vector3,normal:Vector3,depth:float):
 		instance.mesh=shapes[0 if slot==0 else (1+slot%3)]
 		instance.material_override=material
 		instance.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
-		instance.extra_cull_margin=2.4
+		if slot==0:
+			# The round nose bends beyond the source XZ bounds.
+			instance.extra_cull_margin=2.4
+		else:
+			# Straight piles contract in XZ. Lift <= 1.24 m + .085 m bounce.
+			var box=instance.mesh.get_aabb()
+			box.size.y+=1.4
+			instance.custom_aabb=box.grow(.05)
 		g.add_child(instance)
 		instance.global_transform=Transform3D(Basis(normal.cross(Vector3.UP),Vector3.UP,-normal),at+Vector3.UP*.091)
 		instance.set_instance_shader_parameter("seed_offset",float(slot)*.317)
 		instance.set_instance_shader_parameter("elapsed",0.)
 		if slot==0:instance.set_instance_shader_parameter("rounded",true)
 		piles[slot]=instance
-		instance.create_tween().tween_method(func(t):instance.set_instance_shader_parameter("elapsed",t),0.,1.65,1.65)
+		# Last chip settles at .37 * max(UV.x) + .71 <= 1.08 seconds.
+		var tween=instance.create_tween()
+		tween.tween_method(func(t):instance.set_instance_shader_parameter("elapsed",t),0.,1.1,1.1)
+		if slot!=0:
+			tween.tween_callback(func():
+				instance.custom_aabb=AABB()
+				instance.extra_cull_margin=.05
+			)
 	# Deeper openings uncover the rear of the same heap, never build a duplicate.
 	var pile=piles[slot]
 	pile.set_instance_shader_parameter("breach_depth",clampf(depth,.05,3.))

@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wren 차량 비교</title>
+<style>
+*{box-sizing:border-box}body{background:#101416;color:#e0e5e6;font:15px/1.6 system-ui,sans-serif;margin:2vh auto;padding:0 2vw;max-width:calc(159vh + 4vw)}header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}h1{font-size:19px;letter-spacing:1px;margin:0 auto 0 0}button{background:#21282a;border:1px solid #394346;color:inherit;padding:.5em 1em;border-radius:5px;cursor:pointer}button[aria-pressed=true]{color:#061511;background:#85d9bd}figure{position:relative;margin:15px 0 8px;aspect-ratio:16/9;--x:50%;overflow:hidden}figure img{width:100%;display:block;position:absolute}#old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}i{position:absolute;inset:0 auto 0 var(--x);width:1px;background:#fff8;pointer-events:none}input{width:100%;accent-color:#85d9bd;margin:0;cursor:ew-resize}b{color:#85d9bd;margin-left:auto}p{font-size:13px;color:#99aaaf;margin:8px 0}</style>
+<header><h1>WREN / Godot 4.8</h1><nav></nav></header>
+<figure><img id="now" alt="수정 후"><img id="old" alt="수정 전"><i></i></figure>
+<input type="range" aria-label="좌측 기존 차량의 표시 비율" value="50">
+<footer>기존 29,026삼각형<b>수정 후 15,418삼각형</b></footer>
+<p>슬라이더를 왼쪽 끝으로 밀면 수정본 전체가 보입니다. 확대 검수용 카메라와 기본 플레이 시점을 구분했습니다. 두 세션의 조명과 연기는 시점에 따라 조금 다릅니다.</p>
+<script>
+const q=s=>document.querySelector(s);
+for(const [id,title] of Object.entries({detail:'전면',rear:'후면',left:'좌측',right:'우측',start:'플레이 시점'})){
+ const b=document.createElement('button');b.textContent=title;q('nav').append(b);
+ b.onclick=()=>{for(const n of document.querySelectorAll('button'))n.setAttribute('aria-pressed',n===b);q('#now').src='p29_review_'+id+'.png';q('#old').src='p29_prior_'+id+'.png'}
+}
+q('input').oninput=e=>q('figure').style.setProperty('--x',e.target.value+'%');q('button').click()
+</script></html>

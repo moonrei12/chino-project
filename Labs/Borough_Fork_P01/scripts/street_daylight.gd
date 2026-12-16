@@ -11,10 +11,10 @@ func build(g):
 	sky_material=ProceduralSkyMaterial.new()
 	sky_material.sun_angle_max=4.
 	sky_material.sun_curve=.105
-	sky_material.sky_top_color=Color("121c31")
-	sky_material.sky_horizon_color=Color("354764")
+	sky_material.sky_top_color=Color("262b30")
+	sky_material.sky_horizon_color=Color("484846")
 	sky_material.ground_horizon_color=sky_material.sky_horizon_color
-	sky_material.ground_bottom_color=Color("161623")
+	sky_material.ground_bottom_color=Color("211e1c")
 	sky_material.sky_energy_multiplier=.53
 	sky_material.ground_energy_multiplier=.34
 	day_sky=PhysicalSkyMaterial.new()
@@ -92,19 +92,24 @@ func set_time(g,night):
 	if not environment:return
 	environment.sky.sky_material=sky_material if night else day_sky
 	street_haze.visible=not night
-	environment.tonemap_exposure=1.06 if night else .949
-	environment.ambient_light_sky_contribution=.47 if night else .57
-	environment.ambient_light_energy=.54 if night else 1.035
-	environment.ambient_light_color=Color("9badd2") if night else Color("86b0ea")
-	environment.volumetric_fog_density=.00068 if night else .00047
-	environment.volumetric_fog_albedo=Color("cac6c2") if night else Color("d1dae1")
-	environment.volumetric_fog_ambient_inject=0. if night else .2
+	environment.tonemap_exposure=1.025 if night else .949
+	environment.ambient_light_sky_contribution=.43 if night else .57
+	environment.ambient_light_energy=.67 if night else 1.035
+	environment.ambient_light_color=Color("a6b3c1") if night else Color("86b0ea")
+	environment.volumetric_fog_density=.0017 if night else .00047
+	environment.volumetric_fog_albedo=Color("aebbc3") if night else Color("d1dae1")
+	environment.volumetric_fog_ambient_inject=.07 if night else .2
 	environment.volumetric_fog_anisotropy=.31 if night else .16
-	environment.glow_bloom=.018 if night else .006
+	environment.glow_intensity=.32 if night else .315
+	environment.adjustment_enabled=night
+	environment.adjustment_saturation=.88 if night else 1.
+	environment.adjustment_contrast=.941 if night else 1.
+	g.night_street.apply(night)
+	environment.glow_bloom=.007 if night else .006
 	g.sun.rotation_degrees=Vector3(-36.,21.,0.) if night else Vector3(-34.,217.,0.)
 	g.sun.light_angular_distance=.72 if night else 1.12
-	g.sun.light_color=Color("a2c0ff") if night else Color("ffe6c9")
-	g.sun.light_energy=.235 if night else 2.4
+	g.sun.light_color=Color("c2d0df") if night else Color("ffe6c9")
+	g.sun.light_energy=.248 if night else 2.4
 	g.sun.light_specular=1. if night else .72
 	g.sun.light_volumetric_fog_energy=1. if night else 1.48
 	for probe in probes:

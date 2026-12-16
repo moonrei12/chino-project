@@ -1,0 +1,28 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+STREET CARS 8 TOTAL 18
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 296 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 72 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 18 cover 35
+CHECK intact true 
+CHECK pressure_only true 
+CHECK p49upper_glass_before true 
+CHECK direct true [3, 4, 10, 46]
+CHECK bounded true 
+CHECK one_direct true 
+CHECK p49upper_glass_rain true 
+CHECK p49upper_glass_fall true 
+CHECK p49upper_glass_ground true 
+CHECK released true 
+CHECK p49upper_glass_after true 
+CHECK expired true 
+CHECK no_replay true 
+CHECK structure true 
+CHECK shared_mask true 
+CHECK other_panes true 
+CHECK p49upper_glass_play true 
+CHECK p49upper_glass_gamefall true 
+CHECK three_effect_limit true 
+DONE failures=0

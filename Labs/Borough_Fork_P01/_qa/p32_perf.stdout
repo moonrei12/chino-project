@@ -1,0 +1,61 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 253 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 28, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (21.78801, 0.0, 27.39128) props 7 cover 35
+CHECK five cars true 
+RUN NVIDIA GeForce RTX 3060 Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (1920, 1080) 1.0 [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+CHECK p32_perf_start true 
+START p32_perf_drive false (1920, 1080) true true 0 false
+TOUCH 1 141 3.45925092697144 3.38447123765945
+TOUCH 2 284 10.4047775268555 3.00648048520088
+TOUCH 3 469 17.2777404785156 2.59684637188911
+TOUCH 4 618 24.1668281555176 2.97050289809704
+TOUCH 5 801 31.0063056945801 2.43146315217018
+CHECK progressive contact true 60
+CHIPS [1, 2, 3, 4, 5] 1014 160
+CHECK spray all true 
+PASSAGE [0, 1, 2, 3, 4] 5 42.5006103515625 1.83972135186195 0
+CHECK order true 
+CHECK clear true 
+P32 0 runs=[(-1.0, 0.000671, 0.080004, 0.849635)] extent=(-2.311478, 0.0, 0.0)/(2.311585, 0.0, 0.0) max=(0.844646, 0.0) final=(0.73927, 0.0) latch=1.0 folded=false peak=1.0
+CHECK side true 
+CHECK permanent crush true 
+P32 1 runs=[] extent=(0.0, 0.0, 0.0)/(0.0, 0.0, 0.0) max=(0.0, 1.09087) final=(0.0, 0.035) latch=0.0 folded=true peak=1.0
+CHECK boot true 
+CHECK centre spared true 
+CHECK permanent crush true 
+P32 2 runs=[(-1.0, -0.00098, -0.080011, 0.878013)] extent=(-2.310497, 0.0, 0.0)/(2.310654, 0.0, 0.0) max=(0.910267, 1.009645) final=(0.796026, 0.035) latch=-1.0 folded=true peak=1.0
+CHECK side true 
+CHECK permanent crush true 
+P32 3 runs=[] extent=(0.0, 0.0, 0.0)/(0.0, 0.0, 0.0) max=(0.0, 0.0) final=(0.0, 0.0) latch=0.0 folded=false peak=1.0
+CHECK permanent crush true 
+P32 4 runs=[(-0.987505, 0.157586, -0.560007, 0.856297)] extent=(-2.515121, 0.0, 0.0)/(2.334229, 0.0, 0.0) max=(0.144656, 0.98402) final=(0.09, 0.035) latch=-1.0 folded=true peak=1.0
+CHECK diagonal true 
+CHECK permanent crush true 
+CHECK p32_perf_exit true 
+CHECK p32_perf_roof true 
+CHECK p32_perf_print0 true 
+CHECK p32_perf_print2 true 
+CHECK p32_perf_print4 true 
+CHECK p32_perf_open true 
+CHECK p32_perf_night true 
+CHECK p32_perf_detail true 
+CHECK p32_perf_wheel true 
+WHEELS [0.37708285450935, 0.59560596942902, 0.35655996203423, 0.58852756023407] [0.01173219364136, 0.00702873338014, 0.01200000010431, 0.00712497485802]
+CHECK tyres true 
+WHEELS [0.35655996203423, 0.35655996203423, 0.35655996203423, 0.35655996203423] [0.01200000010431, 0.01200000010431, 0.01200000010431, 0.01200000010431]
+CHECK tyres true 
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 253 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 28, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (21.78801, 0.0, 27.39128) props 7 cover 35
+CHECK reset true 
+CHECK fresh true 
+CHECK fresh true 
+CHECK fresh true 
+CHECK fresh true 
+CHECK fresh true 
+DONE failures=0

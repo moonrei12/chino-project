@@ -1,0 +1,67 @@
+Rear curvature: symmetric, no inflections, verified (11, 41, 3)
+LOW 58 13902
+Seam -1 -1 max gap at panel anchors mm 0.00066
+Seam 1 -1 max gap at panel anchors mm 0.00066
+Seam -1 1 max gap at panel anchors mm 0.0
+Seam 1 1 max gap at panel anchors mm 0.0
+Wing-1 400
+FrontDoor-1 384
+RearDoor-1 520
+Quarter-1 320
+Wheel surround 144
+Wheel wells 144
+Sill 156
+Wing1 400
+FrontDoor1 384
+RearDoor1 520
+Quarter1 320
+Bonnet 580
+Bumper0 944
+Bumper1 1552
+Floor 12
+Crown 332
+Pane.Windscreen 168
+Windscreen 292
+Pane.Tailgate 240
+Tailgate 756
+Pane.FrontDoor-1 84
+Pane.RearDoor-1 84
+Pane.Sail-1 72
+Sail-1 204
+Mirror-1 142
+Pane.FrontDoor1 84
+Pane.RearDoor1 84
+Pane.Sail1 72
+Sail1 204
+Mirror1 142
+Spoiler 308
+Aerial 52
+Park 88
+Latch 46
+Grille 308
+Valance 332
+Diffuser 168
+HeadLamp-1 96
+Fog-1 40
+HeadLamp1 96
+Fog1 40
+TailLamp-1 96
+Reflector-1 40
+TailLamp1 96
+Reflector1 40
+Plinth 32
+Seat-1_0 100
+Seat-1_1 76
+Seat1_0 100
+Seat1_1 76
+Dash 12
+Console 36
+RHD 144
+Shelf 12
+Wheel.-1_-1.42 432
+Wheel.-1_1.42 432
+Wheel.1_-1.42 432
+Wheel.1_1.42 432
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

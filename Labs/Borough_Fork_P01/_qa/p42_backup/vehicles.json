@@ -1,0 +1,200 @@
+{
+  "saloon": {
+    "contact": {
+      "min_load": 0.56,
+      "max_height": 2.0,
+      "debris_height": 0.82,
+      "hp": 100,
+      "moving_kg": 1500,
+      "nose": 0.68,
+      "tail": 0.76,
+      "flank": 1.37,
+      "friction": 0.44
+    },
+    "double_deck": false,
+    "rows": 4,
+    "front_sign": -1,
+    "axle_z": 1.42,
+    "roof_stroke": 1.52,
+    "yield_scale": 0.91,
+    "base_strength": 0.92,
+    "slip": 0.54,
+    "spin": 0.21,
+    "slide_drag": 0.62,
+    "support_y": 0.61,
+    "support_extra": 0.145,
+    "visual": {
+      "door": "Open_door",
+      "hub_x": 0.897,
+      "tyre_radius": 0.342,
+      "sill_y": 0.98,
+      "deck_y": 0.39,
+      "stack": 0.235
+    }
+  },
+  "cab": {
+    "contact": {
+      "min_load": 0.75,
+      "max_height": 2.0,
+      "debris_height": 0.93,
+      "hp": 100,
+      "moving_kg": 1900,
+      "nose": 0.74,
+      "tail": 0.87,
+      "flank": 1.6,
+      "friction": 0.46
+    },
+    "double_deck": false,
+    "rows": 4,
+    "front_sign": -1,
+    "axle_z": 1.42,
+    "roof_stroke": 1.52,
+    "yield_scale": 0.91,
+    "base_strength": 0.92,
+    "slip": 0.54,
+    "spin": 0.21,
+    "slide_drag": 0.62,
+    "support_y": 0.61,
+    "support_extra": 0.145,
+    "visual": {
+      "door": "Open_door",
+      "hub_x": 0.897,
+      "tyre_radius": 0.342,
+      "sill_y": 0.98,
+      "deck_y": 0.39,
+      "stack": 0.235
+    }
+  },
+  "van": {
+    "contact": {
+      "min_load": 0.83,
+      "max_height": 2.0,
+      "debris_height": 0.89,
+      "hp": 220,
+      "moving_kg": 3200,
+      "nose": 0.78,
+      "tail": 2.36,
+      "flank": 2.28,
+      "friction": 0.49
+    },
+    "double_deck": false,
+    "rows": 6,
+    "front_sign": -1,
+    "axle_z": 1.74,
+    "roof_stroke": 1.32,
+    "yield_scale": 1.2,
+    "base_strength": 1.1,
+    "slip": 0.43,
+    "spin": 0.21,
+    "slide_drag": 0.88,
+    "support_y": 0.73,
+    "support_extra": 0.11,
+    "visual": {
+      "door": "Open_door",
+      "hub_x": 0.964,
+      "tyre_radius": 0.366,
+      "sill_y": 1.02,
+      "deck_y": 0.45,
+      "stack": 0.29
+    }
+  },
+  "bus": {
+    "contact": {
+      "min_load": 1.65,
+      "max_height": 0.0,
+      "debris_height": 1.45,
+      "hp": 320,
+      "moving_kg": 18000,
+      "nose": 3.85,
+      "tail": 4.1,
+      "flank": 4.2,
+      "friction": 0.58
+    },
+    "double_deck": true,
+    "rows": 8,
+    "front_sign": 1,
+    "axle_z": 3.54,
+    "roof_stroke": 2.16,
+    "yield_scale": 0.9,
+    "base_strength": 1.26,
+    "slip": 0.24,
+    "spin": 0.09,
+    "slide_drag": 1.55,
+    "support_y": 0.87,
+    "support_extra": 0.155,
+    "visual": {
+      "door": "Open_door",
+      "hub_x": 1.182,
+      "tyre_radius": 0.48,
+      "sill_y": 2.31,
+      "deck_y": 0.67,
+      "stack": 0.39
+    }
+  },
+  "suv": {
+    "contact": {
+      "min_load": 0.72,
+      "max_height": 2.0,
+      "debris_height": 0.81,
+      "hp": 135,
+      "moving_kg": 2200,
+      "nose": 0.83,
+      "tail": 1.62,
+      "flank": 1.58,
+      "friction": 0.47
+    },
+    "double_deck": false,
+    "rows": 5,
+    "front_sign": -1,
+    "axle_z": 1.52,
+    "roof_stroke": 1.45,
+    "yield_scale": 1.04,
+    "base_strength": 1.0,
+    "slip": 0.49,
+    "spin": 0.21,
+    "slide_drag": 0.72,
+    "support_y": 0.67,
+    "support_extra": 0.11,
+    "visual": {
+      "door": "Open_door",
+      "hub_x": 0.94,
+      "tyre_radius": 0.36,
+      "sill_y": 0.95,
+      "deck_y": 0.41,
+      "stack": 0.26
+    }
+  },
+  "truck": {
+    "contact": {
+      "min_load": 0.97,
+      "max_height": 2.0,
+      "debris_height": 0.96,
+      "hp": 275,
+      "moving_kg": 8500,
+      "nose": 0.89,
+      "tail": 2.88,
+      "flank": 2.82,
+      "friction": 0.54
+    },
+    "double_deck": false,
+    "rows": 7,
+    "front_sign": -1,
+    "axle_z": 2.32,
+    "roof_stroke": 1.38,
+    "yield_scale": 1.43,
+    "base_strength": 1.25,
+    "slip": 0.32,
+    "spin": 0.21,
+    "slide_drag": 1.23,
+    "support_y": 0.79,
+    "support_extra": 0.11,
+    "visual": {
+      "door": "Open_door",
+      "hub_x": 1.08,
+      "tyre_radius": 0.433,
+      "sill_y": 1.14,
+      "deck_y": 0.49,
+      "stack": 0.32
+    }
+  }
+}

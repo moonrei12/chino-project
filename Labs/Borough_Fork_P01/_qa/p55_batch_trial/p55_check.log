@@ -1,0 +1,101 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 18
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 296 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 72 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 18 cover 35
+ITEM paving @MeshInstance3D@240 ArrayMesh 1 mat -9223371926594909727 faces 306 mm 0 shadow 1 visi true
+ITEM PublicRealm Details BoxMesh 1 mat -9223371872773598802 faces 0 mm 318 shadow 1 visi true
+ITEM PublicRealm @MultiMeshInstance3D@1196 CylinderMesh 1 mat -9223371872773598802 faces 0 mm 122 shadow 1 visi true
+ITEM PublicRealm @MultiMeshInstance3D@1197 CylinderMesh 1 mat -9223371837289785022 faces 0 mm 14 shadow 1 visi true
+ITEM PublicRealm @MultiMeshInstance3D@1198 SphereMesh 1 mat -9223371872689712696 faces 0 mm 4 shadow 1 visi true
+ITEM PublicRealm @MultiMeshInstance3D@1199 SphereMesh 1 mat -9223371872773598802 faces 0 mm 8 shadow 1 visi true
+ITEM Apex Arcade_Portland ArrayMesh 1 mat -9223371921544967567 faces 13314 mm 0 shadow 1 visi false
+ITEM Apex Core_Interior ArrayMesh 1 mat -9223371921293309322 faces 800 mm 0 shadow 1 visi false
+ITEM Apex Core_Stock ArrayMesh 1 mat -9223371921075205509 faces 4 mm 0 shadow 1 visi false
+ITEM Apex Cornice_Iron ArrayMesh 1 mat -9223371920823547264 faces 1740 mm 0 shadow 1 visi false
+ITEM Apex Cornice_Portland ArrayMesh 1 mat -9223371921544967567 faces 11392 mm 0 shadow 1 visi false
+ITEM Apex Dormer_Glass ArrayMesh 1 mat -9223371920588666233 faces 48 mm 0 shadow 1 visi false
+ITEM Apex Dormer_Iron ArrayMesh 1 mat -9223371920823547264 faces 4924 mm 0 shadow 1 visi false
+ITEM Apex Dormer_Portland ArrayMesh 1 mat -9223371921544967567 faces 5820 mm 0 shadow 1 visi false
+ITEM Apex Dormer_Slate ArrayMesh 1 mat -9223371920370562420 faces 1440 mm 0 shadow 1 visi false
+ITEM Apex Dormer_Wood ArrayMesh 1 mat -9223371920622220670 faces 3568 mm 0 shadow 1 visi false
+ITEM Apex Fenestration_Portland ArrayMesh 1 mat -9223371921544967567 faces 6436 mm 0 shadow 1 visi false
+ITEM Apex Fenestration_Wood ArrayMesh 1 mat -9223371920622220670 faces 8152 mm 0 shadow 1 visi false
+ITEM Apex Intact_Clear ArrayMesh 1 mat -9223371920706106748 faces 64 mm 0 shadow 0 visi false
+ITEM Apex Masonry_Portland ArrayMesh 1 mat -9223371921544967567 faces 1136 mm 0 shadow 1 visi false
+ITEM Apex Masonry_Stock ArrayMesh 1 mat -9223371921075205509 faces 1146 mm 0 shadow 1 visi false
+ITEM Apex Quoins_Portland ArrayMesh 1 mat -9223371921544967567 faces 1432 mm 0 shadow 1 visi false
+ITEM Apex Rainwater_Iron ArrayMesh 1 mat -9223371920823547264 faces 1926 mm 0 shadow 1 visi false
+ITEM Apex Rear_Stock ArrayMesh 1 mat -9223371921075205509 faces 40 mm 0 shadow 1 visi false
+ITEM Apex Roof_Glass ArrayMesh 1 mat -9223371920588666233 faces 820 mm 0 shadow 1 visi false
+ITEM Apex Roof_Iron ArrayMesh 1 mat -9223371920823547264 faces 5128 mm 0 shadow 1 visi false
+ITEM Apex Roof_Litter ArrayMesh 1 mat -9223371920118904175 faces 8172 mm 0 shadow 1 visi false
+ITEM Apex Roof_Slate ArrayMesh 1 mat -9223371920370562420 faces 4121 mm 0 shadow 1 visi false
+ITEM Apex Shop_Clear ArrayMesh 1 mat -9223371920706106748 faces 156 mm 0 shadow 0 visi false
+ITEM Apex Showcase_Brass ArrayMesh 1 mat -9223371920085349741 faces 21140 mm 0 shadow 1 visi false
+ITEM Apex Showcase_Clear ArrayMesh 1 mat -9223371920706106748 faces 40 mm 0 shadow 0 visi false
+ITEM Apex Showcase_Display ArrayMesh 1 mat -9223371919867245928 faces 6984 mm 0 shadow 1 visi false
+ITEM Apex Showcase_Goods ArrayMesh 1 mat -9223371919649142115 faces 24520 mm 0 shadow 1 visi false
+ITEM Apex Showcase_Iron ArrayMesh 1 mat -9223371920823547264 faces 17558 mm 0 shadow 1 visi false
+ITEM Apex Showcase_Light ArrayMesh 1 mat -9223371919615587681 faces 3972 mm 0 shadow 1 visi false
+ITEM Apex Showcase_Portland ArrayMesh 1 mat -9223371921544967567 faces 818 mm 0 shadow 1 visi false
+ITEM Apex Showcase_Wood ArrayMesh 1 mat -9223371920622220670 faces 352 mm 0 shadow 1 visi false
+ITEM Apex Stacks_Iron ArrayMesh 1 mat -9223371920823547264 faces 1536 mm 0 shadow 1 visi false
+ITEM Apex Stacks_Portland ArrayMesh 1 mat -9223371921544967567 faces 240 mm 0 shadow 1 visi false
+ITEM Apex Stacks_Pot ArrayMesh 1 mat -9223371919582033247 faces 21168 mm 0 shadow 1 visi false
+ITEM Apex Stacks_Stock ArrayMesh 1 mat -9223371921075205509 faces 384 mm 0 shadow 1 visi false
+ITEM Apex Upper_Drape ArrayMesh 1 mat -9223371919531701596 faces 768 mm 0 shadow 1 visi false
+ITEM Apex Upper_Glass ArrayMesh 1 mat -9223371920588666233 faces 266 mm 0 shadow 1 visi false
+ITEM Apex Upper_Iron ArrayMesh 1 mat -9223371920823547264 faces 732 mm 0 shadow 1 visi false
+ITEM Apex Upper_Paper ArrayMesh 1 mat -9223371919481369946 faces 192 mm 0 shadow 1 visi false
+ITEM Apex Upper_Stock ArrayMesh 1 mat -9223371921075205509 faces 640 mm 0 shadow 1 visi false
+ITEM Apex Upper_Wood ArrayMesh 1 mat -9223371920622220670 faces 3108 mm 0 shadow 1 visi false
+ITEM Apex Annex_Slate ArrayMesh 1 mat -9223371923541456355 faces 24 mm 0 shadow 1 visi false
+ITEM Apex Annex_Stock ArrayMesh 1 mat -9223371924145436147 faces 168 mm 0 shadow 1 visi false
+ITEM Apex Annex_Trim ArrayMesh 1 mat -9223371924749415933 faces 7896 mm 0 shadow 1 visi false
+ITEM rows Row0_Detail ArrayMesh 1 mat -9223371923273020892 faces 96 mm 0 shadow 0 visi false
+ITEM rows Row0_Glaze ArrayMesh 1 mat -9223371922652263885 faces 24 mm 0 shadow 0 visi false
+ITEM rows Row0_Stock ArrayMesh 1 mat -9223371922736149968 faces 412 mm 0 shadow 0 visi false
+ITEM rows Row0_Trim ArrayMesh 1 mat -9223371922719372751 faces 31348 mm 0 shadow 0 visi false
+ITEM rows Row1_Detail ArrayMesh 1 mat -9223371923273020892 faces 120 mm 0 shadow 0 visi false
+ITEM rows Row1_Glaze ArrayMesh 1 mat -9223371922652263885 faces 24 mm 0 shadow 0 visi false
+ITEM rows Row1_Stock ArrayMesh 1 mat -9223371922736149968 faces 484 mm 0 shadow 0 visi false
+ITEM rows Row1_Trim ArrayMesh 1 mat -9223371922719372751 faces 31148 mm 0 shadow 0 visi false
+ITEM rows Row2_Detail ArrayMesh 1 mat -9223371923273020892 faces 136 mm 0 shadow 0 visi false
+ITEM rows Row2_Glaze ArrayMesh 1 mat -9223371922652263885 faces 24 mm 0 shadow 0 visi false
+ITEM rows Row2_Stock ArrayMesh 1 mat -9223371922736149968 faces 436 mm 0 shadow 0 visi false
+ITEM rows Row2_Trim ArrayMesh 1 mat -9223371922719372751 faces 34228 mm 0 shadow 0 visi false
+ITEM rows Row3_Detail ArrayMesh 1 mat -9223371923273020892 faces 96 mm 0 shadow 0 visi false
+ITEM rows Row3_Glaze ArrayMesh 1 mat -9223371922652263885 faces 24 mm 0 shadow 0 visi false
+ITEM rows Row3_Stock ArrayMesh 1 mat -9223371922736149968 faces 484 mm 0 shadow 0 visi false
+ITEM rows Row3_Trim ArrayMesh 1 mat -9223371922719372751 faces 29068 mm 0 shadow 0 visi false
+ITEM rows Row4_Detail ArrayMesh 1 mat -9223371923273020892 faces 120 mm 0 shadow 1 visi true
+ITEM rows Row4_Glaze ArrayMesh 1 mat -9223371922652263885 faces 24 mm 0 shadow 0 visi false
+ITEM rows Row4_Stock ArrayMesh 1 mat -9223371922736149968 faces 412 mm 0 shadow 1 visi true
+ITEM rows Row4_Trim ArrayMesh 1 mat -9223371922719372751 faces 32252 mm 0 shadow 1 visi true
+ITEM rows Row5_Detail ArrayMesh 1 mat -9223371923273020892 faces 136 mm 0 shadow 1 visi false
+ITEM rows Row5_Glaze ArrayMesh 1 mat -9223371922652263885 faces 24 mm 0 shadow 0 visi false
+ITEM rows Row5_Stock ArrayMesh 1 mat -9223371922736149968 faces 508 mm 0 shadow 1 visi true
+ITEM rows Row5_Trim ArrayMesh 1 mat -9223371922719372751 faces 37108 mm 0 shadow 1 visi true
+ITEM rows @MeshInstance3D@686 QuadMesh 1 mat -9223371906831348339 faces 0 mm 0 shadow 0 visi false
+ITEM rows Hall_Detail ArrayMesh 1 mat -9223371923273020892 faces 728 mm 0 shadow 1 visi false
+ITEM rows Hall_Glaze ArrayMesh 1 mat -9223371922652263885 faces 28 mm 0 shadow 0 visi false
+ITEM rows Hall_Stock ArrayMesh 1 mat -9223371924145436147 faces 72 mm 0 shadow 1 visi false
+ITEM rows Hall_Trim ArrayMesh 1 mat -9223371923004585430 faces 72434 mm 0 shadow 1 visi false
+ITEM rows @MeshInstance3D@1093 QuadMesh 1 mat -9223371894734974901 faces 0 mm 0 shadow 0 visi true
+TOTAL  [3, 3, 3] shapes 3 finishes 2
+TOTAL paving [1, 1, 1] shapes 1 finishes 1
+TOTAL PublicRealm [5, 5, 5] shapes 3 finishes 3
+TOTAL Apex [44, 0, 44] shapes 44 finishes 19
+TOTAL rows [138, 40, 138] shapes 30 finishes 8
+TOTAL LooseNotices [1, 1, 1] shapes 1 finishes 1
+TOTAL CornerPier [1, 1, 1] shapes 1 finishes 1
+TOTAL CornerPier2 [1, 1, 1] shapes 1 finishes 1
+TOTAL vehicles [81, 31, 81] shapes 21 finishes 27
+TOTAL Tank [30, 30, 30] shapes 16 finishes 3
+TOTAL RearVapour [1, 1, 1] shapes 1 finishes 1
+TOTAL StreetChips [1, 1, 1] shapes 1 finishes 1
+TOTAL AfterSmoke [1, 1, 1] shapes 1 finishes 1
+TOTAL SurfaceHits [3, 3, 3] shapes 3 finishes 3

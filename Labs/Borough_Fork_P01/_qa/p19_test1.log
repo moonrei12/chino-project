@@ -1,0 +1,33 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK clean_initial true 
+CHECK hall_only true 
+CHECK shared_Portland true 
+CHECK shared_Slate true 
+CHECK shared_Stock true 
+CHECK fade_cover_clean true 1.0
+CHECK live_mask_cover_clean true [0, 42, 0]
+CHECK p19_test1_cover_clean true 
+CHECK cut_material true 
+CHECK fade_restore_clean true 0.0
+CHECK live_mask_restore_clean true [0, 42, 0]
+CHECK p19_test1_restore_clean true 
+CHECK return_fast true 
+CHECK glass_only true 
+CHECK fade_cover_first true 1.0
+CHECK live_mask_cover_first true [0, 42, 0]
+CHECK p19_test1_cover_first true 
+CHECK fade_restore_broken true 0.0
+CHECK live_mask_restore_broken true [0, 42, 515]
+CHECK p19_test1_restore_broken true 
+CHECK preserve_first true 
+CHECK fade_second true 1.0
+CHECK live_mask_second true [0, 42, 515]
+CHECK p19_test1_second true 
+CHECK fade_end true 0.0
+CHECK live_mask_end true [0, 42, 515]
+CHECK p19_test1_end true 
+CHECK no_stale_material true 
+DONE failures=0

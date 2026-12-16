@@ -1,0 +1,73 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (2560, 1351) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK native true 
+CHECK empty true 
+CHECK renderer true true
+METRIC [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] scale 1.0 AA 1 1 2 48
+START p19_beforebig_junction false (2560, 1351) true true 0 false
+CHECK p19_beforebig_junction true 
+CHECK p19_beforebig_repeat true 
+FACADES [0, 1, 2, 25, 26, 15, 16]
+BAYS 29 groups 64
+CHECK damage true 
+START p19_beforebig_damage false (2560, 1351) true true 0 false
+CHECK p19_beforebig_damage true 
+PIECE Arcade_Portland 0.08 3.97 6810
+PIECE Core_Interior 0.04 8.29 400
+PIECE Core_Stock 0.0 8.23 2
+PIECE Cornice_Iron 8.23 8.31 870
+PIECE Cornice_Portland 0.06 8.24 5696
+PIECE Dormer_Glass 8.68 10.03 24
+PIECE Dormer_Iron 8.4 10.83 2462
+PIECE Dormer_Portland 8.45 10.92 2944
+PIECE Dormer_Slate 8.4 10.77 720
+PIECE Dormer_Wood 8.68 10.03 1784
+PIECE Fenestration_Portland 0.95 7.64 3218
+PIECE Fenestration_Wood 1.12 7.4 4076
+PIECE Masonry_Portland 4.43 8.21 568
+PIECE Masonry_Stock 4.43 8.21 584
+PIECE Quoins_Portland 4.57 7.61 732
+PIECE Rainwater_Iron 0.09 8.02 1068
+PIECE Rear_Stock 0.04 4.1 22
+PIECE Roof_Glass 11.32 11.35 444
+PIECE Roof_Iron 8.25 11.33 2604
+PIECE Roof_Litter 8.29 11.24 2724
+PIECE Roof_Slate 8.25 11.19 2053
+PIECE Shattered_Clear 0.7 3.42 42
+PIECE Shop_Clear 0.7 3.42 80
+PIECE Showcase_Brass 0.22 3.35 11100
+PIECE Showcase_Clear 0.76 2.58 20
+PIECE Showcase_Display 0.17 3.41 3784
+PIECE Showcase_Goods 0.75 2.4 12546
+PIECE Showcase_Iron 0.13 4.0 9072
+PIECE Showcase_Light 1.48 2.67 2208
+PIECE Showcase_Portland 0.09 3.91 420
+PIECE Showcase_Wood 0.18 2.02 194
+PIECE Stacks_Iron 10.49 11.38 768
+PIECE Stacks_Portland 12.02 12.72 120
+PIECE Stacks_Pot 12.29 13.36 10764
+PIECE Stacks_Stock 9.88 12.65 192
+PIECE Upper_Drape 4.88 6.21 384
+PIECE Upper_Glass 1.12 7.4 124
+PIECE Upper_Iron 1.01 4.82 366
+PIECE Upper_Paper 4.81 4.9 96
+PIECE Upper_Stock 4.92 7.32 320
+PIECE Upper_Wood 1.13 7.36 1554
+PIECE Annex_Slate 7.99 8.13 12
+PIECE Annex_Stock 0.0 9.44 84
+PIECE Annex_Trim 1.44 10.15 3876
+ROW Row0_Detail 2.14 11.57
+ROW Row0_Glaze 0.57 3.08
+ROW Row0_Slate 10.59 11.72
+ROW Row0_Stock 0.0 12.04
+ROW Row0_Trim 0.0 12.75
+CHECK p19_beforebig_start true 
+START p19_beforebig_drive false (2560, 1351) false true 0 false
+RESULT path=54.4362601650009 peak=36.0000944137573 overlap=0 hits=0 ticks=628 size=(2560, 1351)
+CHECK route true 
+CHECK camera true 
+CHECK p19_beforebig_end true 
+DONE failures=0

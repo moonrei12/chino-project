@@ -1,0 +1,110 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 18
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 296 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 72 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 18 cover 35
+CHECK arc true 
+CHECK rail true 
+CHECK upper true 
+CHECK foot true 
+CLICK (506.4109, -134.0925) (-10.37601, 1.28, -16.60471) (13.82343, 0.0, 13.28214)
+CHECK pistol_crack true 
+CHECK rifle_break true 
+CHECK return true 
+CHECK no_transfer true 
+HIT [1, 3, 11] last frame MG 11
+CHECK aux true 
+CHECK release true 
+CHECK upper_break true 
+CHECK frame_loss true 
+CHECK row true 
+CHECK row_break true 
+CHECK Vehicle_van_solid_panel true 
+CAR Vehicle_van car_glass body 6
+CHECK bus_overlays true 
+CHECK Vehicle_van_glass true 
+CHECK Vehicle_van_paint true 
+CHECK new_asset_override true 
+CAR Vehicle_estate car_glass body 2
+CHECK Vehicle_estate_glass true 
+CHECK Vehicle_estate_paint true 
+CHECK new_asset_override true 
+CAR Vehicle_suv car_glass body 6
+CHECK Vehicle_suv_glass true 
+CHECK Vehicle_suv_paint true 
+CHECK new_asset_override true 
+CAR @Node3D@1179 car_glass body 2
+CHECK @Node3D@1179_glass true 
+CHECK @Node3D@1179_paint true 
+CHECK new_asset_override true 
+CHECK Vehicle_truck_solid_panel true 
+CAR Vehicle_truck car_glass body 4
+CHECK Vehicle_truck_glass true 
+CHECK Vehicle_truck_paint true 
+CHECK new_asset_override true 
+CAR @Node3D@1180 car_glass body 2
+CHECK @Node3D@1180_glass true 
+CHECK @Node3D@1180_paint true 
+CHECK new_asset_override true 
+CHECK @Node3D@1181_solid_panel true 
+CAR @Node3D@1181 car_glass body 6
+CHECK @Node3D@1181_glass true 
+CHECK @Node3D@1181_paint true 
+CHECK new_asset_override true 
+CAR @Node3D@1182 car_glass body 2
+CHECK @Node3D@1182_glass true 
+CHECK @Node3D@1182_paint true 
+CHECK new_asset_override true 
+CAR @Node3D@1183 car_glass body 6
+CHECK @Node3D@1183_glass true 
+CHECK @Node3D@1183_paint true 
+CHECK new_asset_override true 
+CAR @Node3D@1184 car_glass body 2
+CHECK @Node3D@1184_glass true 
+CHECK @Node3D@1184_paint true 
+CHECK new_asset_override true 
+CHECK @Node3D@1185_solid_panel true 
+CAR @Node3D@1185 car_glass body 4
+CHECK @Node3D@1185_glass true 
+CHECK @Node3D@1185_paint true 
+CHECK new_asset_override true 
+CAR @Node3D@1186 car_glass body 2
+CHECK @Node3D@1186_glass true 
+CHECK @Node3D@1186_paint true 
+CHECK new_asset_override true 
+CAR @Node3D@1187 car_glass body 6
+CHECK @Node3D@1187_glass true 
+CHECK @Node3D@1187_paint true 
+CHECK new_asset_override true 
+CHECK @Node3D@1188_solid_panel true 
+CAR @Node3D@1188 car_glass body 6
+CHECK @Node3D@1188_glass true 
+CHECK @Node3D@1188_paint true 
+CHECK new_asset_override true 
+CAR @Node3D@1189 car_glass body 2
+CHECK @Node3D@1189_glass true 
+CHECK @Node3D@1189_paint true 
+CHECK new_asset_override true 
+CAR @Node3D@1190 car_glass body 2
+CHECK @Node3D@1190_glass true 
+CHECK @Node3D@1190_paint true 
+CHECK new_asset_override true 
+CAR @Node3D@1191 car_glass body 6
+CHECK @Node3D@1191_glass true 
+CHECK @Node3D@1191_paint true 
+CHECK new_asset_override true 
+CHECK Vehicle_bus_solid_panel true 
+CAR Vehicle_bus car_glass body 4
+CHECK Vehicle_bus_glass true 
+CHECK Vehicle_bus_paint true 
+CHECK new_asset_override true 
+SAMPLE car screen (727.6005, 584.5809) car_glass body
+CHECK auto_break true 
+CHECK auto_mark true 
+CHECK blend_pose true 
+CHECK tank_blocks_foot_click true 
+CHECK pool true 
+CHECK settled true 
+DONE failures=0

@@ -1,0 +1,24 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+RUN  Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (64, 64) camera [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0]
+START p34a_drive true (64, 64) true true 1 false
+MOTION 0 impact 5.38503183276183 car 0.89696870836209 slide 0.00881400012192 actual 2.23095573484898 drive 5.22818624540005 events 1 pressure true
+MOTION 3 impact 5.38503183276183 car 2.551966863254 slide 0.09502314920812 actual 1.50558158755302 drive 1.50559433661442 events 1 pressure true
+MOTION 6 impact 5.38503183276183 car 4.21162541976095 slide 0.26410628745244 actual 1.59390863031149 drive 1.59389433553768 events 1 pressure true
+MOTION 12 impact 5.38503183276183 car 5.26922496729702 slide 0.78023793752318 actual 1.77023660391569 drive 1.77024138496338 events 1 pressure false
+MOTION 24 impact 5.38503183276183 car 3.7449984617502 slide 1.6816602804279 actual 2.12179787456989 drive 2.12179714568671 events 1 pressure false
+MOTION 45 impact 5.38503183276183 car 1.07760207704326 slide 2.52561537471676 actual 2.7326387912035 drive 2.73262571176527 events 1 pressure false
+MOTION 72 impact 3.33659051660802 car 0.0 slide 2.60731948228397 actual 0.0 drive 0.0 events 2 pressure true
+MOTION 105 impact 3.33659051660802 car 0.0 slide 2.60731948228397 actual 0.0 drive 0.0 events 2 pressure true
+MOTION 144 impact 3.33659051660802 car 0.0 slide 2.60731948228397 actual 0.0 drive 0.0 events 2 pressure true
+MOTION 200 impact 3.33659051660802 car 0.0 slide 2.60731948228397 actual 0.90249733999372 drive -0.90249453524291 events 2 pressure false
+CHECK side push true [0.0, 0, 2.60731948228397, 2]
+RESULT 211 slides 2.60731948228397 min 0.0 overlaps 0 events 2 pressure false
+PANEL (0.383105, 0.0) hood 0.63639999940991 boot 0.99704492092133 rolls (0.08, 0.12)
+CHECK correct side true 
+CHECK lids true 
+DONE failures=0

@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (-4.119093, 0.0, -10.47771) props 3 cover 35
+CHECK real_shop_heat true { "heat": 2 }
+CHECK fixture_coverage true [137, []]
+CHECK p26_d_before true 
+CHECK lenses true 
+CHECK isolated_lens true 
+LAMP lens (4.414949, 0.818, -12.8845) (1318.117, 524.6328)
+LAMP taxi (-27.86247, 1.911, -8.212305)
+FOCUS (0.763336, 0.595209) (1465.605, 642.8262) (1465.605, 642.8262) true -1.72766208666714 -1.72766220569611
+FOCUS selected=lamp clear true
+ACTUAL mg true [0, 0, 5] { "heat": 3, "contact": 2 } frame
+CHECK mouse_aux true 
+CHECK p26_d_post true 
+CHECK foot true 
+CHECK p26_d_hit49 true 
+ACTUAL pendant true (777.1644, 351.8647) [1, 0, 5]
+CHECK foot_pendant true 
+CHECK p26_d_hit50 true 
+ACTUAL lantern true (872.7466, 255.3617) [1, 1, 5]
+CHECK foot_lantern true 
+CHECK p26_d_local true 
+CHECK vehicle_fire true 2
+CHECK p26_d_burn true 
+CHECK direct_blast true [1, { "heat": 5, "contact": 4, "blast": 7 }]
+CHECK short_heat true 
+CHECK heat true 
+CHECK idempotent true 
+CHECK all_dark true []
+CHECK bulb_mask true (16777215, 1023)
+CHECK bounded true 
+CHECK not_fire true 
+CHECK all_sockets true 237
+POWER 237 { "heat": 6, "contact": 224, "blast": 7 }
+CHECK p26_d_dark true 
+DONE failures=0

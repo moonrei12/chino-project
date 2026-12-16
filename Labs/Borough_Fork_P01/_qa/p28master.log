@@ -1,0 +1,41 @@
+Rear curvature: symmetric, no inflections, verified (15, 41, 3)
+LOW 67 27786
+Seam -1 -1 max gap at panel anchors mm 0.00066
+Seam 1 -1 max gap at panel anchors mm 0.00066
+Seam -1 1 max gap at panel anchors mm 0.0
+Seam 1 1 max gap at panel anchors mm 0.0
+PROJECTED HIGH 293600 triangles, patches 12
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+BAKED AO [0.28       0.98956621 1.        ] normal std 0.027785962
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+17:15:26 | INFO: Starting glTF 2.0 export
+17:15:26 | INFO: Extracting primitive: Wren_Body
+17:15:26 | INFO: Primitives created: 1
+17:15:26 | INFO: Extracting primitive: Wren_Glass
+17:15:26 | INFO: Primitives created: 1
+17:15:26 | INFO: Finished glTF 2.0 export in 0.05953240394592285 s
+00:33.032  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_panel_rear.png'
+00:48.032  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_panel_front.png'
+01:04.204  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_panel_side.png'
+01:15.688  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_body_rear.png'
+01:27.422  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_body_front.png'
+01:39.891  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_body_hatch.png'
+01:51.141  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_body_left.png'
+02:03.016  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_body_top.png'
+
+Info: Saved as "Wren28.blend"
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

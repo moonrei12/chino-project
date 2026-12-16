@@ -1,0 +1,58 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+--Main Shader--
+   13 | 
+   14 | #include "res://scripts/surface_wear.gdshaderinc"
+E  15-> 
+   16 | #include "res://scripts/wren_pressure.gdshaderinc"
+   17 | 
+--res://scripts/wren_pressure.gdshaderinc--
+    6 | instance uniform vec3 print_to=vec3(0.);
+    7 | instance uniform vec4 side_press=vec4(0.);
+E   8-> instance uniform vec4 panel_state=vec4(0.);
+    9 | 
+   10 | void read_strip(vec2 p,vec4 strip,float lo,float hi,inout vec4 best,int slot,inout int which){
+SHADER ERROR: Too many 'instance' uniforms in shader, maximum supported is 16.
+   at: (null) (res://scripts/wren_pressure.gdshaderinc:8)
+   GDScript backtrace (most recent call first):
+       [0] install (res://scripts/wren.gd:9)
+       [1] _vehicle (res://systems/southwark/props.gd:99)
+       [2] _make_map (res://scripts/fork.gd:160)
+       [3] _ready (res://scripts/main.gd:212)
+       [4] _ready (res://scripts/fork.gd:22)
+ERROR: Shader compilation failed.
+   at: shader_set_code (servers/rendering/dummy/storage/material_storage.cpp:192)
+   GDScript backtrace (most recent call first):
+       [0] install (res://scripts/wren.gd:9)
+       [1] _vehicle (res://systems/southwark/props.gd:99)
+       [2] _make_map (res://scripts/fork.gd:160)
+       [3] _ready (res://scripts/main.gd:212)
+       [4] _ready (res://scripts/fork.gd:22)
+STREET CARS 17 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (21.78801, 0.0, 27.39128) props 19 cover 35
+CHECK car count true 
+CHECK vehicle spacing true 0
+CHECK spawn true 
+RUN  Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (64, 64) 1.0 [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+PASSAGE 32.0109329223633 contacts 2 first 152 minimum 2.40361511707306 stopped 0
+CHECK approach true 
+STREET CARS 17 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (21.78801, 0.0, 27.39128) props 19 cover 35
+CHECK reset true 
+CHECK arm start true 
+CHECK arm travel true 62.5
+STREET CARS 17 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (21.78801, 0.0, 27.39128) props 19 cover 35
+CHECK reset true 
+CHECK arm start true 
+CHECK arm travel true 2.5
+DONE failures=0

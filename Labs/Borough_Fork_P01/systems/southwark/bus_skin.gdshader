@@ -1,12 +1,14 @@
 shader_type spatial;
-instance uniform float charred=0.;
+#include "res://scripts/vehicle_soot.gdshaderinc"
 #include "res://systems/southwark/buckle.gdshaderinc"
 uniform sampler2D skin : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D grit : filter_linear_mipmap;
 uniform vec2 offset;
 uniform float window=0.0;
 varying float drop;
-void vertex(){drop=UV2.x-VERTEX.y;}
+varying vec3 impact_rest;
+void vertex(){impact_rest=CUSTOM0.xyz;drop=UV2.x-VERTEX.y;}
+#include "res://scripts/surface_wear.gdshaderinc"
 void fragment(){
 	vec2 coords=offset+vec2(.99,.243)*UV;
 	vec3 c=texture(skin,coords).rgb;
@@ -21,6 +23,7 @@ void fragment(){
 	METALLIC=metal;
 	ROUGHNESS=rough;
 
+	float charred=panel_soot(impact_rest,w);
 	if(charred>0.){
 		float ash=clamp(w,0.,1.);
 		float stain=smoothstep(.08,.97,charred)*(.84+.14*ash);
@@ -28,4 +31,5 @@ void fragment(){
 		ROUGHNESS=mix(ROUGHNESS,.95,stain);
 		METALLIC*=1.-stain*.72;
 	}
+ if(worn_patch(impact_rest,ALBEDO,ROUGHNESS,METALLIC,NORMAL,mat3(VIEW_MATRIX*MODEL_MATRIX)))discard;
 }

@@ -120,10 +120,14 @@ func upstairs(detail:MeshInstance3D):
 			var slot=1+clampi(floori((x/frontage_width+.5)*modules*5.),0,modules*5-1)
 			bits=1<<slot
 			if k==2:bits|=1<<(1+floori((detail.position.x/frontage_width+.5)*modules*5.))
+		lamp.set_meta("room_panel",detail)
+		lamp.set_meta("room_bit",1<<(level*4+k))
 		lamp.set_meta("window_bits",bits)
+		lamp.set_meta("room_tint",(level+k+variant)%4)
 		room_lights.append(lamp)
 		add_child(lamp)
 	detail.set_instance_shader_parameter("rooms",float(plan))
+	detail.set_instance_shader_parameter("room_tint",variant%4)
 
 func solid_at(mid:Vector3,size:Vector3,layer:int):
 	var body=g._static(to_global(mid),size,layer)
@@ -147,6 +151,7 @@ func register(game,width:float,height:float,market:bool=false):
 	debris.shapes=apex.debris.shapes
 	debris.material=apex.debris.material
 	var top=solid_at(Vector3(0.,(H+height)*.5,centre),Vector3(width,height-H,front-back),g.HARD)
+	top.set_meta("upper_owner",get_instance_id())
 	mitre(top,-width*.5,width*.5,H,height,back,front)
 	face_id=g.facades.faces.size()
 	for i in count:
@@ -170,28 +175,38 @@ func register(game,width:float,height:float,market:bool=false):
 			panels.append(obj)
 			if not obj.name.ends_with("Glaze"):obj.set_instance_shader_parameter("bevel",bevel/obj.scale.x)
 			obj.set_instance_shader_parameter("shop_power",Vector3(power,blaze,0.))
-			obj.set_instance_shader_parameter("shop_layout",Vector3(obj.scale.x/width,obj.position.x/width+.5,count))
+			obj.set_instance_shader_parameter("shop_layout",Vector4(obj.scale.x/width,obj.position.x/width+.5,count,0.))
 		elif obj is Light3D:lights.append(obj)
 	if not hall:
 		for obj in panels:
 			if obj.name.ends_with("_Detail"):upstairs(obj)
 	sync_damage()
 
+var lit_mask=-1
+var lit_upper=-1
+
 func sync_damage():
 	var state=Vector4(mask,cracked,shattered,upper_broken)
 	for panel in panels:
-		if (mask!=0 or upper_broken!=0 or upper_cracks!=0) and panel.has_meta("damage_finish"):
+		var cuts_upper=(upper_broken|upper_cracks)!=0 and panel.name.ends_with("_Detail")
+		if panel.has_meta("damage_finish") and (cuts_upper or (mask!=0 and panel.mesh.get_aabb().position.y<=H)):
 			panel.material_override=panel.get_meta("damage_finish")
 			panel.remove_meta("damage_finish")
 		panel.set_instance_shader_parameter("shop_state",state)
 		panel.set_instance_shader_parameter("split_panes",float(upper_cracks))
-	for lamp in room_lights:
-		lamp.visible=(upper_broken&int(lamp.get_meta("window_bits")))==0
-	if flame:flame.visible=(mask&blaze)==0
+	if lit_upper!=upper_broken:
+		lit_upper=upper_broken
+		for lamp in room_lights:
+			lamp.visible=not lamp.has_meta("lamp_failed") and (upper_broken&int(lamp.get_meta("window_bits")))==0
+	if lit_mask==mask:return
+	lit_mask=mask
+	if flame:
+		flame.visible=(mask&blaze)==0
+		set_process(flame.visible)
 	for lamp in lights:
 		var idx=int((lamp.position.x/frontage_width+.5)*modules*5.)
-		lamp.visible=(mask&(1<<(idx+1)))==0
-		if lamp==hot and blaze:lamp.visible=(mask&blaze)==0
+		var bits=blaze if lamp==hot and blaze!=0 else (1<<(idx+1))
+		lamp.visible=not lamp.has_meta("lamp_failed") and (mask&bits)==0
 
 func break_pane(bay:Dictionary,state:int):
 	var bit=1<<int(bay.slot)
@@ -226,8 +241,10 @@ func damage(f:Dictionary,index:int,previous:float):
 		body.get_child(0).shape.size=Vector3(f.span,H,remain)
 	body.force_update_transform()
 	bay.rect=g._rect(bay.at+f.n*(D+d)*.5,f.n.abs()*remain+f.t.abs()*f.span)
-	mask|=1<<int(bay.slot)
-	sync_damage()
+	var bit=1<<int(bay.slot)
+	if (mask&bit)==0:
+		mask|=bit
+		sync_damage()
 	if bay.art==null:
 		var proto=g.get_node("Apex").ready_lining[1+index%2]
 		bay.art=proto.duplicate(0)
@@ -236,7 +253,7 @@ func damage(f:Dictionary,index:int,previous:float):
 		bay.art.show()
 		g.cover.add(bay.art,AABB(Vector3(-.15,0,-1.35),Vector3(3.2,3.55,2.7)),true)
 	bay.art.scale=Vector3(d/D,1.,f.span/2.7)
-	bay.art.get_node("Dust").restart()
+	g.facades.restart_dust(bay.art)
 	for k in range(maxi(0,index-1),mini(index+2,f.bays.size())):
 		var item=f.bays[k]
 		if item.art==null:continue

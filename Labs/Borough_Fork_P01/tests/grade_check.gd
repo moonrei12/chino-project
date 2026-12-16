@@ -32,7 +32,7 @@ func run():
 			if g.tank.position.z<10. or (stop and j>185): break
 		key(KEY_W,false)
 		print("SUMMARY ",c," min_z height angle max_dy stop roll ",[lowest,high,tilt,jump,stop,reverse])
-		check("course "+str(c), ((lowest<10. and high>.4 and not stop) if c in [1,2] else ((stop and lowest>35.9 and high<.08) if c==11 else (lowest>24. and reverse))) and jump<.16)
+		check("course "+str(c), ((lowest<10. and high>.4 and not stop) if c in [1,11,2] else (lowest>24. and reverse)) and jump<.16)
 	current_scene.queue_free()
 	await process_frame
 	OS.delay_msec(350)

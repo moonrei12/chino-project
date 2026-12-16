@@ -1,0 +1,30 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 18
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 296 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 72 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 18 cover 35
+WINDOW Vehicle_van  car [(1.55, -0.5), (1.55, -1.0), (1.8, -1.5)]
+WINDOW Vehicle_estate  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW Vehicle_suv  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW @Node3D@1179  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW Vehicle_truck  car [(1.55, -2.5), (1.55, -3.0)]
+WINDOW @Node3D@1180  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW @Node3D@1181  car [(1.55, -0.5), (1.55, -1.0), (1.8, -1.5)]
+WINDOW @Node3D@1182  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW @Node3D@1183  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW @Node3D@1184  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW @Node3D@1185  car [(1.55, -2.5), (1.55, -3.0)]
+WINDOW @Node3D@1186  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW @Node3D@1187  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW @Node3D@1188  car [(1.55, -0.5), (1.55, -1.0), (1.8, -1.5)]
+WINDOW @Node3D@1189  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW @Node3D@1190  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW @Node3D@1191  car [(1.25, 0.5), (1.25, -0.5), (1.25, 1.0)]
+WINDOW Vehicle_bus  bus [(3.2, 0.5), (1.25, -0.5), (1.25, -1.0)]
+CHECK single_actor true ["", 50.0]
+CHECK fall true ["", 0.0]
+CHECK distance true 
+CHECK return true 
+DONE failures=0

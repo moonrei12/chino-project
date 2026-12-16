@@ -1,0 +1,30 @@
+00:02.859  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+MESH {'Shell': 17604, 'Windows': 1212, 'LampGlass': 352, 'Wheel_FR': 624, 'Wheel_RR': 1008, 'Wheel_FL': 624, 'Wheel_RL': 1008} 22432 []
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+21:49:54 | INFO: Starting glTF 2.0 export
+21:49:54 | INFO: Extracting primitive: LampGlass
+21:49:54 | INFO: Primitives created: 1
+21:49:54 | INFO: Extracting primitive: Shell
+21:49:54 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+21:49:54 | INFO: Primitives created: 1
+21:49:54 | INFO: Extracting primitive: bus shared wheel 1 False
+21:49:54 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+21:49:54 | INFO: Primitives created: 1
+21:49:54 | INFO: Extracting primitive: bus shared wheel -1 False
+21:49:54 | INFO: Primitives created: 1
+21:49:54 | INFO: Extracting primitive: bus shared wheel 1 True
+21:49:54 | INFO: Primitives created: 1
+21:49:54 | INFO: Extracting primitive: bus shared wheel -1 True
+21:49:54 | INFO: Primitives created: 1
+21:49:54 | INFO: Extracting primitive: Windows
+21:49:54 | INFO: Primitives created: 1
+21:49:54 | INFO: Finished glTF 2.0 export in 0.1611497402191162 s
+00:11.812  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\RT41\bus_front.png'
+00:15.672  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\RT41\bus_rear.png'
+00:19.641  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\RT41\bus_side.png'
+
+Info: Saved as "bus.blend"
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

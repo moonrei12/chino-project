@@ -1,5 +1,6 @@
 shader_type spatial;
-instance uniform float charred=0.;
+#include "res://scripts/vehicle_soot.gdshaderinc"
+instance uniform int failed_lenses=0;
 #include "res://systems/southwark/buckle.gdshaderinc"
 instance uniform float foldable=0.0;
 varying float drop;
@@ -8,11 +9,14 @@ uniform sampler2D packed_orm : filter_linear_mipmap_anisotropic;
 uniform sampler2D relief : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D grime : filter_linear_mipmap, repeat_enable;
 uniform vec3 livery : source_color = vec3(1.);
+varying vec3 impact_rest;
 varying vec3 local_pos;
 void vertex(){
 	local_pos=VERTEX;
+	impact_rest=foldable>.5?CUSTOM0.xyz:VERTEX;
 	drop=foldable*(UV2.x-VERTEX.y)*(1.-UV2.y);
 }
+#include "res://scripts/surface_wear.gdshaderinc"
 void fragment(){
 	vec3 base=texture(enamel,UV).rgb;
 	vec3 orm=texture(packed_orm,UV).rgb;
@@ -46,11 +50,29 @@ void fragment(){
 		CLEARCOAT*=1.-d;
 	}
 
+	if(failed_lenses!=0){
+		int side=(impact_rest.x<0.?0:1)+(impact_rest.z<0.?0:2);
+		if((failed_lenses&(1<<side))!=0){
+			bool bus=(failed_lenses&16)!=0;
+			vec3 q=abs(impact_rest)- (bus?vec3(.88,.818,5.30):vec3(.625,.74,2.27));
+			vec3 bound=bus?vec3(.229,.12,.069):vec3(.207,.107,.112);
+			if(all(lessThan(abs(q),bound))){
+				float shards=fract(sin(dot(floor(impact_rest.xy*52.),vec2(7.77,19.6)))*4151.);
+				ALBEDO=ALBEDO*.035+vec3(.015,.014,.013)*shards;
+				METALLIC=.13;
+				ROUGHNESS=.74;
+				CLEARCOAT=0.;
+			}
+		}
+	}
+	float charred=panel_soot(impact_rest,weather);
 	if(charred>0.){
 		float ash=clamp(weather*.84+grit*.16,0.,1.);
 		float stain=smoothstep(.08,.97,charred)*(.84+.14*ash);
 		ALBEDO=mix(ALBEDO,vec3(.016,.012,.01)+vec3(.076,.054,.045)*ash*ash,stain);
 		ROUGHNESS=mix(ROUGHNESS,.95,stain);
 		METALLIC*=1.-stain*.72;
+		CLEARCOAT*=1.-stain;
 	}
+ if(worn_patch(impact_rest,ALBEDO,ROUGHNESS,METALLIC,NORMAL,mat3(VIEW_MATRIX*MODEL_MATRIX)))discard;
 }

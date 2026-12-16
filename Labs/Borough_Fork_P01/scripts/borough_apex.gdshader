@@ -1,22 +1,34 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform sampler2D stone:source_color,filter_linear_mipmap_anisotropic,repeat_enable;
-uniform sampler2D bump_map:hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
-uniform sampler2D orm:filter_linear_mipmap_anisotropic,repeat_enable;
+// Linear RGBA8: tangent normal XY, AO and roughness. Godot reconstructs Z.
+uniform sampler2D surface_data:filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D weather:filter_linear_mipmap,repeat_enable;
 instance uniform int weather_zone=0;
+instance uniform ivec2 failed_bulbs=ivec2(0);
+instance uniform int dim_displays=0;
+instance uniform ivec2 stock_loss=ivec2(0);
+instance uniform int dark_rooms=0;
 uniform sampler2D roof_age:filter_linear_mipmap_anisotropic,repeat_disable;
+#ifdef APEX_SURFACE
+const int surface_id=APEX_SURFACE;
+const bool tiled=surface_id>=1 && surface_id<=3;
+#else
 uniform bool tiled=false;
 uniform int surface_id=0;
+#endif
 uniform float rough=.67;
 uniform float metal=0.;
 uniform float glow=0.;
+uniform float night_mix=0.;
 uniform float relief=.65;
 uniform int breached=0;
 uniform int upper_broken=0;
 uniform int upper_cracks=0;
 uniform int cracked=0;
 uniform int missing_glass=0;
+#include "res://scripts/district.gdshaderinc"
+#include "res://scripts/facade_sky.gdshaderinc"
 varying vec3 building;
 // Building diffuse contrast in linear light. Keep each material's RGB ratios.
 const float FACADE_CONTRAST = 0.85;
@@ -26,10 +38,27 @@ vec3 facade_diffuse(vec3 albedo) {
     return albedo * (target / max(y, .001));
 }
 void vertex(){building=VERTEX;}
+#ifndef APEX_INTACT
+#include "res://scripts/surface_wear.gdshaderinc"
+#endif
+
 void fragment(){
+ vec2 filter_normal=vec2(.5);
  float y=building.y;
  float s=abs(building.x)*.5-building.z*.8660254;
  float spider=0.;
+ #ifndef APEX_INTACT
+ if ((stock_loss.x|stock_loss.y)!=0 && y>.749 && y<2.98){
+    int shelf=s<=.012 ? 0 : (building.x<0.?1:9)+int(clamp(floor(s/2.7),0.,7.));
+    int shelf_bit=1<<shelf;
+    if((stock_loss.x&shelf_bit)!=0){
+        float inset=2.12-(s<=.012 ? length(building.xz) : abs(building.x)*.8660254+building.z*.5);
+        bool cleared=(stock_loss.y&shelf_bit)!=0;
+        if(surface_id==0 && glow>0. && glow<1.)discard;
+        if(surface_id==7 && inset<1.18 && (cleared || y<1.294 && inset<.54))discard;
+        if(cleared && surface_id==6 && inset>.49 && inset<.56)discard;
+    }
+ }
  if ((breached|cracked|missing_glass)!=0 && y<3.48){
     int bay=s<=.012 ? 0 : (building.x<0.?1:9)+int(clamp(floor(s/2.7),0.,7.));
     int bit=1<<bay;
@@ -38,7 +67,8 @@ void fragment(){
         vec2 q=vec2(mod(s,2.7)-1.39,y-1.62);
         float phi=atan(q.y,q.x);
         float radial=length(q);
-        float rough_edge=texture(weather,building.xy*1.8+building.zz*.71).b;
+        // Fracture masks use the original texels at every camera distance.
+        float rough_edge=textureLod(weather,building.xy*1.8+building.zz*.71,0.).b;
         if((missing_glass & bit)!=0 && y>.72+.41*rough_edge && y<3.16-.29*rough_edge)discard;
         if((cracked & bit)!=0){
             float sp=abs(sin(phi*6.5+.13*sin(30.*radial)+rough_edge*.35));
@@ -57,7 +87,7 @@ void fragment(){
         vec2 grid=vec2(fract(UV.x)*columns,UV.y*4.);
         vec2 drift=fract(floor(grid)*mat2(vec2(.274,.739),vec2(.687,.439))+variation);
         vec2 cell=fract(grid)-.5-(drift-.5)*.54;
-        float noise=texture(weather,vec2(s*2.31,y*2.17)).r;
+        float noise=textureLod(weather,vec2(s*2.31,y*2.17),0.).r;
         float phase=variation*5.4+dot(floor(grid),vec2(5.31,3.74));
         float angle=atan(cell.y,cell.x+.0001);
         float r=length(cell);
@@ -72,6 +102,10 @@ void fragment(){
         spider=max(branch*.72,rim)*damage*(broken ? .91 : .53);
     }
  }
+ #endif
+ #ifdef APEX_TRANSPARENT
+ ALPHA=.16+.10*pow(1.-abs(dot(NORMAL,VIEW)),2.)+.80*spider;
+ #endif
  if(!FRONT_FACING) NORMAL=-NORMAL;
  vec3 paint=COLOR.rgb;
  // Keep weathering isotropic on horizontal surfaces as well as walls.
@@ -105,14 +139,22 @@ void fragment(){
  }
  float damp=smoothstep(.49,.87,drip+(.5-mottled.r)*.5);
  if(tiled){
-    vec3 maps=texture(orm,UV).rgb;
+    vec4 surface_sample=texture(surface_data,UV);
+    vec2 maps=surface_sample.ba;
     vec3 diffuse=texture(stone,UV).rgb;
     float grey=dot(diffuse,vec3(.25,.57,.18));
     paint*=mix(diffuse,vec3(grey),.12);
     ROUGHNESS=clamp(maps.g-.14*damp+.065*(grain.b-.5),.22,1.);
-    AO=maps.r;
+    float corner=clamp(atan(building.x,max(.001,building.z)),-1.04719755,1.04719755);
+    float unroll=corner*2.12+dot(building.xz,vec2(cos(corner),-sin(corner)));
+    float forward=dot(building.xz,vec2(sin(corner),cos(corner)))-2.12;
+    vec2 atlas=vec2(384.+16.*unroll,384.+16.*(y-3.));
+    float vis=sky_factor(atlas,y,float(surface_id!=3 && abs(forward)<.72 && abs(unroll)<23.85));
+    AO=maps.r*vis;
+    paint*=.66+.34*vis;
     AO_LIGHT_AFFECT=.6;
-    NORMAL_MAP=texture(bump_map,UV).rgb;
+    filter_normal=surface_sample.rg;
+    NORMAL_MAP=vec3(surface_sample.rg,1.);
     NORMAL_MAP_DEPTH=relief;
     if(surface_id==1){
         vec3 wn=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
@@ -149,17 +191,26 @@ void fragment(){
     if(key>=2. && y>4.35){
         vec3 local_view=transpose(mat3(MODEL_MATRIX))*mat3(INV_VIEW_MATRIX)*VIEW;
         vec2 rear=w+vec2(local_view.x*.27,local_view.y*.24);
+        float a=clamp(atan(building.x,max(.001,building.z)),-1.04719755,1.04719755);
+        vec3 eye=vec3(dot(local_view.xz,vec2(cos(a),-sin(a))),local_view.y,dot(local_view.xz,vec2(sin(a),cos(a))));
+        vec3 room_hit=window_ray(w,eye,seed);
+        rear=mix(rear,room_hit.xy,district_fx.w*.69);
         float bevel=smoothstep(.0,.13,min(min(w.x,1.-w.x),min(w.y,1.-w.y)));
         float room=smoothstep(.03,.22,min(rear.x,1.-rear.x))*(1.-smoothstep(.8,1.05,rear.y));
         float warm=smoothstep(.74,.98,seed);
         light=vec3(.145,.076,.028)*warm*room*(.52+.48*grain.r);
         light+=vec3(.045,.039,.028)*warm*exp(-42.*length(rear-vec2(.61,.47)));
+        light*=mix(1.,room_hit.z,district_fx.w);
+        int room_id=s<=.012 ? 0 : (building.x<0.?1:9)+int(clamp(floor(s/2.7),0.,7.));
+        if((dark_rooms&(1<<room_id))!=0)light=vec3(0.);
         dark*=.42+.58*bevel;
         paint*=.18+.25*room;
     }else{
         paint*=.41;
         dark=.57;
     }
+    reflected*=mix(vec3(1.),vec3(.40,.368,.32),night_mix);
+    light*=mix(vec3(1.),vec3(.81,1.02,1.42),night_mix);
     EMISSION=(reflected*(.34+.77*dark+.52*fresnel)+light)*(.75+.35*grain.r);
     ROUGHNESS=.165+.24*drip;
     SPECULAR=.28;
@@ -171,7 +222,7 @@ void fragment(){
     paint=mix(paint,vec3(.116,.088,.049),age*.52);
     ROUGHNESS=clamp(.21+age*.19+grain.b*.093,.19,.56);
     METALLIC=.78;
-    EMISSION=paint*(.12+.39*light_band+.22*max(refl.y,0.))*(1.-age*.5);
+    EMISSION=paint*(1.-.67*night_mix)*(.12+.39*light_band+.22*max(refl.y,0.))*(1.-age*.5);
     dirt=1.-.19*rain;
  }else if(surface_id==7){
     // Shared shelf atlas. Warm pooled pendant illumination behind the glass.
@@ -184,7 +235,7 @@ void fragment(){
     paint*=mix(ink,vec3(dot(ink,vec3(.22,.69,.09))),.146)*(.86+.21*grain.g)*fade*edge;
     dirt=1.-.13*base;
     ROUGHNESS=.46+.26*mottled.g;
-    EMISSION=paint*vec3(1.,.741,.455)*(.18+pool*(.29+.53*light));
+    EMISSION=paint*mix(vec3(1.,.741,.455),vec3(.57,.475,.354),night_mix)*(.18+pool*(.29+.53*light));
  }else if(surface_id==5){
     vec3 rw=mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL);
     vec2 mirror=vec2(atan(rw.x,rw.z),rw.y);
@@ -192,7 +243,7 @@ void fragment(){
     vec2 panes=abs(fract(mirror*vec2(6.,5.))-.5);
     float pane=1.-smoothstep(.4,.48,max(panes.x,panes.y));
     paint*=.18+.17*sky;
-    EMISSION=vec3(.20,.214,.23)*(.15+.85*sky)*(.47+.53*pane);
+    EMISSION=mix(vec3(.20,.214,.23),vec3(.062,.064,.065),night_mix)*(.15+.85*sky)*(.47+.53*pane);
 
     ROUGHNESS=.15+.13*drip;
     SPECULAR=.42;
@@ -239,9 +290,40 @@ void fragment(){
     SPECULAR=.29;
  }
  if(surface_id<4) EMISSION=paint*glow;
+ if(surface_id==0 && glow>0. && night_mix>0.){
+    int shop=s<=.012 ? 0 : (building.x<0.?1:9)+int(clamp(floor(s/2.7),0.,7.));
+    float value=dot(paint,vec3(.213,.715,.072));
+    vec3 hue=shop%4==0 ? vec3(1.,.75,.50) : (shop%4==1 ? vec3(1.,.83,.66) : (shop%4==2 ? vec3(1.,.82,.58) : vec3(1.,.67,.41)));
+    EMISSION=glow>1. ? mix(paint,vec3(value)*hue,.72)*2.65 : paint*.27;
+ }
  bool facade=(surface_id>=1 && surface_id<=3) || (surface_id==0 && metal<.1 && glow<.001);
  vec3 diffuse_finish=paint*dirt;
  if(facade)diffuse_finish=facade_diffuse(diffuse_finish);
+ if(facade){
+    diffuse_finish*=street_sky((MODEL_MATRIX*vec4(building,1.)).xyz,mottled.r);
+    if(tiled)ROUGHNESS=stable_roughness(ROUGHNESS,filter_normal);
+ }
  ALBEDO=mix(diffuse_finish,vec3(.77,.8,.81),spider);
+ // The local bulb number is baked into the lamp mesh's unused colour alpha.
+ if(surface_id==0 && glow>1.){
+    int lamp_number=int(round(COLOR.a*255.));
+    int bank=lamp_number<24 ? failed_bulbs.x : failed_bulbs.y;
+    if((bank&(1<<(lamp_number%24)))!=0){
+        ALBEDO=vec3(.31,.298,.262);
+        ROUGHNESS=.31;
+        EMISSION=vec3(0.);
+    }
+ }
+ if(dim_displays!=0 && (surface_id==7 || (surface_id==0 && glow>0. && glow<1.))){
+    int shop_id=s<=.012 ? 0 : (building.x<0.?1:9)+int(clamp(floor(s/2.7),0.,7.));
+    if((dim_displays&(1<<shop_id))!=0)EMISSION*=.045;
+ }
  EMISSION+=vec3(.29,.31,.32)*spider;
+#ifndef APEX_INTACT
+ if(worn_patch(building,ALBEDO,ROUGHNESS,METALLIC,NORMAL,mat3(VIEW_MATRIX*MODEL_MATRIX)))discard;
+#ifdef APEX_TRANSPARENT
+ if(chip_a.w>0.) ALPHA=max(ALPHA,smoothstep(.14,.54,ALBEDO.b)*.94);
+#endif
+
+#endif
 }

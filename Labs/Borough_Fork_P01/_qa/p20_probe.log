@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK native true 
+LIGHTS false { "SpotLight3D-false": 19, "OmniLight3D-false": 104 } { "Portland": [true, 13314], "Interior": [true, 800], "Stock": [true, 4], "Iron": [true, 1740], "Glass": [true, 48], "Slate": [true, 1440], "Wood": [true, 3568], "Litter": [true, 8172], "Brass": [true, 21140], "Display": [true, 6984], "Goods": [true, 24520], "Light": [true, 3972], "Pot": [true, 21168], "Drape": [true, 768], "Paper": [true, 192], "Trim": [true, 7896], "Detail": [true, 96] }
+GPU false full (1.114899, 10.17384, 537.0)
+CHECK p20_probe_day_full true 
+GPU false lamps (1.125294, 10.1483, 530.0)
+GPU false shadow (1.063487, 8.211649, 162.0)
+GPU false row (1.231109, 9.425966, 362.0)
+GPU false apex (1.236126, 10.067, 433.0)
+GPU false ground (1.286361, 9.965058, 523.0)
+GPU false other (1.242462, 10.09633, 455.0)
+GPU false again (1.174647, 10.15834, 537.0)
+LIGHTS true { "SpotLight3D-false": 21, "OmniLight3D-false": 104 } { "Portland": [true, 13314], "Interior": [true, 800], "Stock": [true, 4], "Iron": [true, 1740], "Glass": [true, 48], "Slate": [true, 1440], "Wood": [true, 3568], "Litter": [true, 8172], "Brass": [true, 21140], "Display": [true, 6984], "Goods": [true, 24520], "Light": [true, 3972], "Pot": [true, 21168], "Drape": [true, 768], "Paper": [true, 192], "Trim": [true, 7896], "Detail": [true, 96] }
+GPU true full (1.226428, 10.2976, 554.0)
+CHECK p20_probe_night_full true 
+GPU true lamps (0.988681, 9.692681, 545.0)
+GPU true shadow (0.817916, 7.474663, 162.0)
+GPU true row (1.007218, 9.236815, 349.0)
+GPU true apex (1.074437, 9.962445, 464.0)
+GPU true ground (1.121967, 10.11338, 540.0)
+GPU true other (1.129781, 10.29566, 471.0)
+GPU true again (1.102706, 10.53764, 554.0)
+DONE failures=0

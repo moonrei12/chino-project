@@ -1,0 +1,42 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (2560, 1351) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK native true 
+CHECK empty true 
+CHECK renderer true true
+METRIC [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] scale 1.0 AA 1 1 2 48
+START p22_cross_junction true (2560, 1351) true true 0 false
+CHECK p22_cross_junction true 
+CHECK p22_cross_repeat true 
+FACADES [0, 1, 2, 25, 26, 15, 16]
+BAYS 29 groups 64
+CHECK damage true 
+TEST groups 66 28
+START p22_cross_0 true (2560, 1351) true true 0 false
+GPU 0 (1.390037, 12.17894, 704.0)
+START p22_cross_1 true (2560, 1351) true true 0 false
+GPU 1 (1.420167, 11.93763, 704.0)
+START p22_cross_2 true (2560, 1351) true true 0 false
+GPU 2 (1.477778, 12.23392, 712.0)
+START p22_cross_3 true (2560, 1351) true true 0 false
+GPU 3 (1.450666, 11.96482, 712.0)
+START p22_cross_3 true (2560, 1351) true true 0 false
+GPU 3 (1.743287, 12.22811, 712.0)
+START p22_cross_2 true (2560, 1351) true true 0 false
+GPU 2 (1.470509, 12.30474, 712.0)
+START p22_cross_1 true (2560, 1351) true true 0 false
+GPU 1 (1.438195, 12.12511, 704.0)
+START p22_cross_0 true (2560, 1351) true true 0 false
+GPU 0 (1.501398, 12.63209, 704.0)
+START p22_cross_1 true (2560, 1351) true true 0 false
+GPU 1 (1.648, 12.30955, 704.0)
+START p22_cross_3 true (2560, 1351) true true 0 false
+GPU 3 (1.772861, 12.57407, 712.0)
+START p22_cross_0 true (2560, 1351) true true 0 false
+GPU 0 (1.408185, 12.50495, 704.0)
+START p22_cross_2 true (2560, 1351) true true 0 false
+GPU 2 (1.39912, 12.21399, 712.0)
+GPU RESULTS [(1.433207, 12.43866, 704.0), (1.50212, 12.1241, 704.0), (1.449136, 12.25088, 712.0), (1.655605, 12.25567, 712.0)]
+DONE failures=0

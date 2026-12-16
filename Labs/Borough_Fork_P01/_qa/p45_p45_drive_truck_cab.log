@@ -1,0 +1,35 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 19 cover 35
+RUN  Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (64, 64) camera [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] scale 1.0
+CHECK RT41 bus true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK RT41 truck true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK RT41 truck true 
+CHECK RT41 suv true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK spacing true { "bus": 1, "van": 3, "saloon": 8, "suv": 4, "truck": 2, "cab": 1 }
+CHECK idle true 
+START p45_truck_cab true (64, 64) true true 1 false
+FIRST 202 v 5.14259994302609 angle SIDE ride false
+STROKE 0 dist=0.00122362019254 value=0.21830460429192 pressure=true force=95850.3838946914 open=(0.0, 0.018657) peak=0.0
+STROKE 25 dist=0.84709669230641 value=0.34558391571045 pressure=true force=100805.118294474 open=(0.0, 1.065104) peak=0.0
+STROKE 50 dist=1.72314188035737 value=0.40645697712898 pressure=true force=100900.3886527 open=(0.0, 1.017954) peak=0.0
+STROKE 90 dist=2.97808827042045 value=0.45860925316811 pressure=true force=101159.39155111 open=(0.0, 1.019157) peak=0.0
+STROKE 165 dist=3.67461766334379 value=0.46589004993439 pressure=true force=0.0 open=(0.0, 1.019157) peak=0.0
+STROKE 230 dist=3.67461766334379 value=0.46589004993439 pressure=true force=0.0 open=(0.0, 1.019157) peak=0.0
+RESULT truck cab move 11.5852088928223 slide 3.67461766334379 flank (0.46589, 0.0) peak 0.0 pin 0.0 marks 125 by wheel [38, 37, 26, 24] overlap 0 secondary 0.0 secondary peak 0.0
+CHECK progressive true [0.21830460429192, 0.45860925316811]
+CHECK near cab true (-2.06911, 0.0)
+CHECK stationary true 
+CHECK hull clear true 
+CHECK contact true 
+DONE failures=0

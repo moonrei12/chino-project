@@ -1,0 +1,363 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 18
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 296 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 72 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 18 cover 35
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+ERROR: Cannot set a buffer on a Multimesh that is a different size from the Multimesh's existing buffer.
+   at: set_buffer (scene/resources/multimesh.cpp:206)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/p55_tiles.gd:29)
+exclusion us 40 runs median 6444.0 min 6322 max 6745
+exclusion us 40 runs median 1683.0 min 1651 max 2050
+CHECK geometry true 
+DONE failures=0

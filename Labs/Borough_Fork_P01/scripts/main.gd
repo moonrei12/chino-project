@@ -18,6 +18,7 @@ var load_ratio:float:
 	get: return inertia.mass_kg/Motion.BASE_KG
 var blocked_impacts:=0
 var coaches=[]
+var tyre_scrub=preload("res://scripts/tyre_scrub.gd").new()
 const VEHICLE_LANE=["van","saloon","suv","truck","bus"]
 const ENTRY=["FRONT","REAR","SIDE"]
 var vehicle_lane=-1
@@ -101,6 +102,7 @@ var props: Array = []
 var walls: Array = []
 var blocks: Array = []
 var fragments: Array = []
+var wren_chips=preload("res://scripts/wren_chips.gd").new()
 var rng = RandomNumberGenerator.new()
 var speed = 0.0
 var measured = 0.0
@@ -142,10 +144,15 @@ var breach=preload("res://scripts/breach_art.gd").new()
 var pan_target=0.0
 var walker: Node3D
 var movement: AnimationPlayer
+var officer
+var board_note=""
+var board_time=0.0
 var cooldown = 0.0
 var on_foot = false
 var night = false
 var pending_fire = false
+var surface_hits
+var fixture_damage
 var coax=preload("res://scripts/coax.gd").new()
 var pending_bench = false
 var pending_mount = false
@@ -179,6 +186,9 @@ var flash: OmniLight3D
 var flash_time = 0.0
 
 func _ready() -> void:
+	add_child(wren_chips)
+	add_child(tyre_scrub)
+	roadbed.surface_changed.connect(tyre_scrub.surface_changed.bind(roadbed))
 	inertia=Motion.new(mass_kg)
 	if "fleet" in OS.get_cmdline_user_args() and not get_tree().has_meta("lab_course"):
 		get_tree().set_meta("lab_course",30)
@@ -739,7 +749,7 @@ func _make_foot() -> void:
 	foot=CharacterBody3D.new()
 	foot.name="PlayerOnFoot"
 	foot.collision_layer=0
-	foot.collision_mask=Shared.WORLD
+	foot.collision_mask=Shared.WORLD | (Shared.TANK if fork_mode else 0)
 	foot.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
 	add_child(foot)
 	var shape=CapsuleShape3D.new()
@@ -750,6 +760,12 @@ func _make_foot() -> void:
 	col.position.y=common.hull_center_y
 	foot.add_child(col)
 	foot_col=col
+	foot.hide()
+	foot.position=Vector3(0,-100,0)
+	if fork_mode:
+		officer=preload("res://scripts/officer.gd").new()
+		officer.setup(self)
+		return
 	walker=preload("res://assets/people/crew_young_man.glb").instantiate()
 	foot.add_child(walker)
 	movement=walker.find_children("*","AnimationPlayer",true,false)[0]
@@ -837,12 +853,18 @@ func _held(code:Key)->bool:
 	return Input.is_physical_key_pressed(code)
 
 func _input(event:InputEvent):
+	if surface_hits and event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and not event.pressed:
+		surface_hits.held=false
 	# Release must also reach us over UI controls.
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT and not event.pressed:
+		if officer:officer.aiming=false
 		coax.held=false
 
 func _notification(what):
-	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and coax:coax.cancel()
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if coax:coax.cancel()
+		if surface_hits:surface_hits.cancel()
+		if officer:officer.reset_input()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if get_tree().has_meta("recorded_keys") and event.device!=61: return
@@ -854,7 +876,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		pointer_uv=event.position/get_viewport().get_visible_rect().size
 		mouse_active=true
 	if event is InputEventKey and event.pressed and not event.echo:
-		if fork_mode and event.physical_keycode not in [KEY_R,KEY_F11,KEY_N,KEY_F3,KEY_M,KEY_C]:return
+		if surface_hits and on_foot and event.physical_keycode in [KEY_1,KEY_2]:
+			surface_hits.select_mode(event.physical_keycode-KEY_1)
+			return
+		if fork_mode and event.physical_keycode not in [KEY_F,KEY_R,KEY_F11,KEY_N,KEY_F3,KEY_M,KEY_C,KEY_Z]:return
 		if fork_mode and event.physical_keycode==KEY_R:
 			pending_reset=true
 			return
@@ -925,8 +950,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_C:
 				if "capture_side" in OS.get_cmdline_user_args(): inspect_side=not inspect_side
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+		if surface_hits and on_foot:
+			surface_hits.press()
+			return
 		pending_fire=true
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_RIGHT:
+		if officer and on_foot:
+			officer.aiming=not view_panel.panel.visible
+			return
 		coax.pending=true
 		coax.held=true
 
@@ -958,12 +989,29 @@ func _physics_process(dt: float) -> void:
 		crowd.toggle()
 	if pending_mount:
 		pending_mount=false
-		if not bench and not brake_trial:
+		if not bench and not brake_trial and not view_panel.panel.visible:
+			var was_mounted=not on_foot
 			_mount()
+			if officer:
+				if was_mounted==on_foot:
+					officer.mount_change()
+					board_time=0.
+				else:
+					board_time=1.6
+					board_note="MOVE CLOSER TO TANK" if on_foot else "EXIT BLOCKED"
+	board_time=maxf(0.,board_time-dt)
 	concrete.step(self,dt)
+	# The player pose and mass do not change during passive prop updates.
+	var check_entry:bool=not on_foot and not balance.rigid
+	var at:=tank.position
+	var forward:=-tank.basis.z
+	var ratio:=load_ratio
+	var allowance:=minf(.22,.19*ratio)
+	var nose:float=terrain.climb_limit(true,allowance)
+	var tail:float=terrain.climb_limit(false,allowance)
 	for coach in coaches:
 		coach.step(self,dt)
-		coach.prepare(self)
+		if check_entry:coach.prepare(self,at,forward,nose,tail,ratio)
 	cooldown=maxf(0,cooldown-dt)
 	var contact_yaw=tank.rotation.y
 	var old_base=tank.global_position
@@ -977,6 +1025,9 @@ func _physics_process(dt: float) -> void:
 		speed=0.
 		measured=0.
 		_update_suspension(dt,0.,0.)
+	elif on_foot and officer:
+		officer.update(dt)
+		measured=0.
 	elif on_foot:
 		var v=Vector3(float(_held(KEY_D))-float(_held(KEY_A)),0,float(_held(KEY_S))-float(_held(KEY_W)))
 		foot.velocity=v.normalized()*4.6
@@ -984,7 +1035,7 @@ func _physics_process(dt: float) -> void:
 		var clip="idle" if v.is_zero_approx() else "run"
 		if movement.current_animation!=clip: movement.play(clip,0.15)
 		if not v.is_zero_approx(): walker.rotation.y=lerp_angle(walker.rotation.y,atan2(v.x,v.z),dt*14.)
-		walker.position.y=.24 if absf(foot.position.x+20)<9 and absf(foot.position.z-20)<9 else .06+roadbed.height_at(foot.position)
+		walker.position.y=roadbed.paving_height(foot.position)+roadbed.height_at(foot.position)+.06 if fork_mode else .24 if absf(foot.position.x+20)<9 and absf(foot.position.z-20)<9 else .06+roadbed.height_at(foot.position)
 		measured=0
 	else:
 		_drive(dt)
@@ -998,6 +1049,7 @@ func _physics_process(dt: float) -> void:
 	if bench or on_foot or balance.rigid:
 		articulation.low_hold=false
 		articulation.readout.hide()
+	if surface_hits:surface_hits.step(dt)
 	coax.step(self,dt,not (bench or on_foot or life.disabled or balance.rigid or view_panel.panel.visible))
 	_advance_shots(dt)
 	pending_fire=false
@@ -1010,6 +1062,7 @@ func _physics_process(dt: float) -> void:
 	matter.step(self,dt)
 	bits.step(dt,self)
 	_step_fragments(dt)
+	wren_chips.advance(dt)
 	concrete.pieces.catcher.transform=tank.transform
 	if dirty_grid:
 		_rebuild_grid()
@@ -1189,11 +1242,12 @@ func _drive(dt: float) -> void:
 		_touch_props(start,travel,old_yaw,angle)
 	concrete.feed(self,start,old_yaw,travel,angle,dt)
 	inertia.load_factor=maxf(inertia.load_factor,concrete.resistance)
-	var plastic_work=_resolve_vehicles(travel,angle,dt)
+	var extra=Vector2(balance.travel(1.,throttle,dt),balance.travel(-1.,throttle,dt))
+	var plastic_work=_resolve_vehicles(travel,angle,dt,extra)
 	var dist=-travel.dot(tank.basis.z)/cos(terrain.grade)
 	signed_travel=dist/dt
-	belt_motion=Vector2(dist-angle*1.42+balance.travel(1.,throttle,dt),
-		dist+angle*1.42+balance.travel(-1.,throttle,dt))
+	belt_motion=Vector2(dist-angle*1.42+extra.x,
+		dist+angle*1.42+extra.y)
 	belt_uv=(belt_uv+belt_motion/3.2).posmod(1.)
 	for track in tracks:
 		var mat=track[0]
@@ -1212,15 +1266,18 @@ func _drive(dt: float) -> void:
 		if tank.position.z<=-23.0 or bench_elapsed>10.0:
 			_finish_bench()
 
-func _resolve_vehicles(travel:Vector3,angle:float,dt:float)->float:
+func _resolve_vehicles(travel:Vector3,angle:float,dt:float,extra:Vector2)->float:
 	var ds=travel.length()
 	var stroke=ds+absf(angle)*2.4
+	burden.folding_car=false
 	var work=0.
 	for p in wrecks:
 		var cf=p.profile
 		if not cf.pending and p.node.position.distance_squared_to(tank.position)>120: continue
 		var rel=tank.transform.affine_inverse()*p.node.transform
+		var old_push=cf.pushed
 		var cost=cf.press(rel,hull_col.shape.size*.5,stroke,dt)
+		if cf.panel_motion and cost>.000001:burden.folding_car=true
 		var bus=p.kind=="bus"
 		if cost>0 and ds>.00001:
 			# Tyre slip ends as the structure bottoms out. Limit the motion by
@@ -1234,6 +1291,7 @@ func _resolve_vehicles(travel:Vector3,angle:float,dt:float)->float:
 				var candidate=p.node.position+offset
 				var rot=p.yaw+yaw_delta
 				if _prop_room(candidate,rot,cf.half):
+					tyre_scrub.record(self,p,p.node.transform,Transform3D(Basis(Vector3.UP,rot),candidate),measured)
 					p.node.position=candidate
 					p.node.rotation.y=rot
 					p.origin=candidate
@@ -1242,16 +1300,25 @@ func _resolve_vehicles(travel:Vector3,angle:float,dt:float)->float:
 					p.yaw=rot
 					cf.pushed+=shove
 					work+=shove*cf.spec.slide_drag
+		if cf.panel_motion:cf.panel_motion.rub(extra,cf.pushed-old_push+absf(angle)*.48)
 		work+=cost*sqrt(p.mass_kg/1500.)
 		if cf.just_broke: motors.fold(bus,speed)
 		for point in cf.shattered:
-			point.x*=1.35
+			point.x*=1.17 if cf.panel_motion else 1.35
 			point.y=1.76 if bus else minf(1.55,cf.half.y*1.24)
-			coaches[p.actor_id].throw_trim(self,p.node.to_global(point),measured,travel.normalized())
+			if cf.fleet:point.y=cf.half.y*1.46
+			elif cf.wren:point.y=1.19 if absf(point.x)>.35 else 1.31
+			if cf.panel_motion:
+				var hit_pt=p.node.to_global(point)
+				wren_chips.spray(hit_pt,travel.normalized(),measured,true,roadbed.height_at(hit_pt))
+			else:coaches[p.actor_id].throw_trim(self,p.node.to_global(point),measured,travel.normalized())
 		cf.shattered.clear()
 		for point in cf.torn:
 			var outward=p.node.basis.x*signf(point.x)
 			var origin=p.node.to_global(point)+Vector3.UP*.64+outward*.35
+			if cf.panel_motion:
+				wren_chips.spray(origin,outward,measured,false,roadbed.height_at(origin))
+				continue
 			_burst(origin,2,Color("4d5051"),false,outward)
 			_burst(origin,1,Color("9e2e28") if bus else Color("a6aaa3"),false,outward)
 		cf.torn.clear()
@@ -1266,15 +1333,40 @@ func _prop_room(pos:Vector3,rot:float,sz:Vector3)->bool:
 	query.collision_mask=Shared.DRIVE
 	return get_world_3d().direct_space_state.intersect_shape(query,1).is_empty()
 
-func _support_height(p:Vector3,inside:bool=false)->float:
+# All wheel, pad and centre heights in one solve see the same wreck poses.
+# Refill at every align, after vehicles move. Standalone queries stay uncached.
+class DeckSample:
+	var origin:Vector3
+	var inverse_yaw:Basis
+	var width:float
+	var length:float
+	var profile
+	var node:Node3D
+	func bind(car:Dictionary):
+		node=car.node
+		origin=node.position
+		inverse_yaw=Basis(Vector3.UP,-car.yaw)
+		width=car.width
+		length=car.length
+		profile=car.profile
+
+var decks_in_pass:Array[DeckSample]=[]
+var single_deck:=DeckSample.new()
+
+func _prepare_support():
+	while decks_in_pass.size()<wrecks.size():decks_in_pass.append(DeckSample.new())
+	for i in wrecks.size():decks_in_pass[i].bind(wrecks[i])
+
+func _support_height(p:Vector3,inside:bool=false,prepared:bool=false)->float:
 	# Match the low visual sidewalk, never add a physical lip.
-	var y=.06*smoothstep(8.85,9.12,absf(p.x))*smoothstep(6.85,7.12,absf(p.z))
-	if fork_mode:y=roadbed.paving_height(p)
+	var y:float=roadbed.paving_height(p) if fork_mode else .06*smoothstep(8.85,9.12,absf(p.x))*smoothstep(6.85,7.12,absf(p.z))
 	if roadbed.active:y+=roadbed.height_at(p)
-	for wreck in wrecks:
-		var q=(p-wreck.node.position).rotated(Vector3.UP,-wreck.yaw)
-		var margin=.20 if not inside else .06
-		var edge=maxf(absf(q.x)-wreck.width-margin,absf(q.z)-wreck.length)
+	for i in wrecks.size():
+		var wreck:=decks_in_pass[i] if prepared else single_deck
+		if not prepared:wreck.bind(wrecks[i])
+		var q:=wreck.inverse_yaw*(p-wreck.origin)
+		var margin:=.20 if not inside else .06
+		var edge:=maxf(absf(q.x)-wreck.width-margin,absf(q.z)-wreck.length)
 		if edge>.50: continue
 		var height=wreck.profile.support(q)
 		if roadbed.active:height+=wreck.node.to_global(Vector3(q.x,0.,q.z)).y
@@ -1295,18 +1387,25 @@ var stance=preload("res://scripts/stance.gd").new()
 func _update_suspension(dt:float,a:float,w:float):
 	suspension.align(self)
 	var decks=[stance.left,stance.right]
+	var frame:=tank.transform
 	for j in 11:
-		var p=tank.position+tank.basis.z*((j-5)*.52)
+		var p=frame.origin+frame.basis.z*((j-5)*.52)
 		var ramp=.105 if j==0 or j==10 else 0.
-		var middle=_support_height(p,true) if not wrecks.is_empty() or roadbed.active else 0.
+		var middle=_support_height(p,true,true) if not wrecks.is_empty() or roadbed.active else 0.
 		if roadbed.active and middle<=roadbed.height_at(p)+.001:
 			stance.centre[j]=middle-.26
 		else:stance.centre[j]=maxf(0.,middle-ramp)
 		for side in 2:
-			var h=_support_height(p+tank.basis.x*(1.38 if side else -1.38))
-			var pad=suspension.pad_response(side*11+j,h)
+			var index:=side*11+j
+			var pad=suspension.pad_response(index,suspension.pads[index].support_y)
 			decks[side][j]=minf(pad,0.)+maxf(0.,pad-ramp)
-	stance.solve()
+	var bank_limit=stance.BANK
+	for wreck in wrecks:
+		if not wreck.profile.wren:continue
+		var rel=wreck.node.to_local(tank.position)
+		var nearby=1.-smoothstep(5.4,6.2,rel.length())
+		bank_limit=maxf(bank_limit,lerpf(stance.BANK,.216,nearby))
+	stance.solve(bank_limit)
 	var target=stance.attitude
 	if terrain.near_ground:
 		terrain.current(tank.transform)
@@ -1325,6 +1424,8 @@ func _update_suspension(dt:float,a:float,w:float):
 	tank_mesh.position.y=inertia.spring.y
 	var k=1-exp(-dt*16)
 	var wheel_id=0
+	var roll_tan:=tan(inertia.spring.z)
+	var pitch_tan:=tan(inertia.spring.x)
 	for wv in wheels:
 		if not wv[3]: continue
 		var rest:Vector3=wv[2]
@@ -1333,7 +1434,7 @@ func _update_suspension(dt:float,a:float,w:float):
 		var local_ground=lerpf(strip[int(t)],strip[int(t)+1],t-int(t))
 		local_ground=suspension.wheel_response(wheel_id,local_ground)
 		wheel_id+=1
-		var plane=inertia.spring.y+rest.x*tan(inertia.spring.z)-rest.z*tan(inertia.spring.x)
+		var plane=inertia.spring.y+rest.x*roll_tan-rest.z*pitch_tan
 		var offset=wheel_travel_gain*clampf(local_ground-plane,-.062,.084)
 		wv[0].position.y=lerpf(wv[0].position.y,rest.y+offset,k)
 	for flex in track_rigs: flex.sync()
@@ -1566,10 +1667,20 @@ func _advance_shots(dt:float):
 		var dir:Vector3=s.dir
 		# Solid scenery participates from the very first tick.
 		var h=flights.trace(self,a,dir,distance,s.actor_gap)
+		if fixture_damage:
+			var fixture=fixture_damage.along(a,dir,h.range)
+			if fixture:
+				h.point=fixture.point
+				h.range=a.distance_to(h.point)
+				h.vehicle=null
+				h.wall={}
+				h.id=-1
+				h.group=null
+				h.fixture=true
 		s.actor_gap=maxf(0.,s.actor_gap-distance)
 		s.left-=distance
 		s.p=a+dir*distance
-		if h and (h.id>=0 or h.wall or h.vehicle):
+		if h and (h.id>=0 or h.wall or h.vehicle or h.has("fixture")):
 			shots.remove_at(j)
 			if h.wall and h.wall.collider.has_meta("map_edge"): continue
 			guide.streak(a,h.point)
@@ -1596,6 +1707,7 @@ func _detonate(h:Dictionary):
 	p.cloud.show()
 	scene_fx.emit_at(self,p.cloud.position,h.dir,true)
 	if not motors.muted: boom_sound.play()
+	if fixture_damage:fixture_damage.explosion(h.point,h.dir)
 	var count=flights.area(self,h.point,h.dir)
 	var broken=blast.apply(self,h)
 	life.area(self,h)
@@ -1688,8 +1800,8 @@ func _mount() -> void:
 		return
 	if terrain.plane.y>.08 or balance.rigid: return
 	var original=foot.transform
-	for side in [1.0,-1.0]:
-		var t=Transform3D(Basis.IDENTITY,tank.position+tank.global_transform.basis.x*side*2.55)
+	for exit in ([Vector2(1,0),Vector2(-1,0),Vector2(1,1.5),Vector2(-1,1.5),Vector2(1,-1.5),Vector2(-1,-1.5)] if officer else [Vector2(1,0),Vector2(-1,0)]):
+		var t=Transform3D(Basis.IDENTITY,tank.position+tank.global_transform.basis.x*exit.x*2.55+tank.global_transform.basis.z*exit.y)
 		if _clear(foot,foot_col,t):
 			foot.transform=t
 			foot.reset_physics_interpolation()
@@ -1707,7 +1819,7 @@ func _set_night(value: bool) -> void:
 	env.ambient_light_energy=0.2 if night else 0.63
 	env.background_color=Color("192438") if night else Color("8292a5")
 	for light in lights:
-		light.visible=night and not life.disabled
+		light.visible=night and not life.disabled and not light.has_meta("lamp_failed")
 
 func _begin_bench() -> void:
 	shots.clear()
@@ -1845,8 +1957,12 @@ func _process(dt: float) -> void:
 		speed_label.text="%02d  KM/H"%roundi(measured*3.6)
 		hud.visible=diagnostic
 		if fork_mode:
-			population.text="P01   /   WASD   DRIVE      SPACE   BRAKE      R   RESET      C   CAMERA      N   LIGHT"
-			if wave:population.text="STRESS   /   %d IN VIEW    %d ALIVE    R RESET   C CAMERA   F3 FPS"%[on_screen,alive]
+			population.text="P56   /   WASD   DRIVE     F   EXIT     SPACE   BRAKE     R   RESET     C   CAMERA     N   LIGHT"
+			if on_foot:
+				population.text="MOUSE   TURN     W   FORWARD     S   BACK     A / D   STRAFE     SHIFT   RUN     F   BOARD     Z   CROWD"
+				speed_label.text="ON FOOT"
+			if board_time>0.:population.text=board_note
+			if wave and not on_foot:population.text="STRESS   /   %d IN VIEW    %d ALIVE    R RESET   C CAMERA   F3 FPS"%[on_screen,alive]
 			hud.text="BOROUGH FORK   /   P01     %d FPS"%Engine.get_frames_per_second()
 		title.visible=not diagnostic
 		title.get_node("../Accent").visible=not diagnostic

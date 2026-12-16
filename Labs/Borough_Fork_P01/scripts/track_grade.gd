@@ -8,6 +8,11 @@ var grade:=0.
 var blocked:=false
 var slipping:=false
 var grip:=.60
+# Gameplay clearance. Keep mesh-space wheel centres and normal ride height intact.
+const CLIMB_SCALE:=1.30
+func climb_limit(forward:bool,allowance:float=0.)->float:
+	return ((front if forward else rear)+allowance)*CLIMB_SCALE
+
 var front:=.74
 var rear:=.58
 var front_z:=3.02
@@ -39,8 +44,15 @@ func setup(g,code:int):
 	rear=g.tank_mesh.find_child("Idler_L",true,false).position.y
 	stations[0]=-rear_z
 	stations[-1]=front_z
-	clearance[0]=rear
-	clearance[-1]=front
+	clearance[0]=climb_limit(false)
+	clearance[-1]=climb_limit(true)
+	# Spread the extra reach over the end rollers. A single raised sample
+	# otherwise makes a step snap the support plane in just one frame.
+	for i in range(1,stations.size()-1):
+		var u=stations[i]
+		var lead=clearance[-1]-(front_z-u)*1.12
+		var trail=clearance[0]-(rear_z+u)*1.12
+		clearance[i]=maxf(clearance[i],maxf(lead,trail))
 	underside=g.common.underbody
 	if code>=21 or g.fork_mode: return
 	if code==14:
@@ -184,7 +196,7 @@ func dividers(g):
 		var low=rb.transform*rb.feet[4-k]
 		var bend=rb.transform*rb.feet[5-3*k]
 		var high=rb.transform*rb.feet[k]
-		var toe=front if t.basis.z.dot(toward)>0. else rear
+		var toe=climb_limit(t.basis.z.dot(toward)>0.)
 		if low.y>toe or low.y<.05 or high.y<=low.y: continue
 		# Require actual tread overlap at the leading edge.
 		var p=rb.position+toward*(low-rb.position).dot(toward)
@@ -349,9 +361,9 @@ func allowed(t:Transform3D,trial:Transform3D)->bool:
 				if s.run>0.:
 					var local=s.axis.transposed()*(t*r-s.origin)
 					if local.x<=s.half and local.x>=-s.half-s.get("apron",0.): continue
-				var toe=front if u==front_z else (rear if u==-rear_z else .12)
+				var toe=climb_limit(u==front_z,.012) if u==front_z or u==-rear_z else .132
 				var y=plane.y+tan(plane.x)*u+tan(plane.z)*r.x
-				if b>y+toe+.012: return false
+				if b>y+toe: return false
 	return true
 
 func sweep(t:Transform3D,motion:Vector3)->Vector3:

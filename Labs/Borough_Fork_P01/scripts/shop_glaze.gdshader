@@ -1,12 +1,14 @@
 shader_type spatial;
+uniform float night_mix=0.;
 render_mode cull_disabled, depth_draw_never;
-uniform sampler2D weather:filter_linear_mipmap,repeat_enable;
-instance uniform vec3 shop_layout;
+uniform sampler2D weather:filter_linear,repeat_enable;
+instance uniform vec4 shop_layout;
 instance uniform vec4 shop_state;
 instance uniform float split_panes;
 instance uniform vec3 shop_power;
 varying vec3 p;
 void vertex(){p=VERTEX;}
+#include "res://scripts/surface_wear.gdshaderinc"
 void fragment(){
  int bit=1<<(1+int(clamp(floor((p.x*shop_layout.x+shop_layout.y)*shop_layout.z),0.,shop_layout.z-1.)));
  if((int(shop_state.x)&bit)!=0)discard;
@@ -28,8 +30,10 @@ void fragment(){
     if(broken)seam+=1.-smoothstep(.0,.013,r-.487-.076*spokes);
  }
  ALBEDO=vec3(.044,.067,.071);
- EMISSION=vec3(.085,.112,.14)*(.5+.58*sky-.31*crossbar)+vec3(.24)*seam;
+ EMISSION=mix(vec3(.085,.112,.14),vec3(.033,.035,.036),night_mix)*(.5+.58*sky-.31*crossbar)+vec3(.24)*seam;
  ALPHA=clamp(.13+.14*sky+.23*dirt+.11*rim+.58*seam,.08,.87);
  ROUGHNESS=.175+.32*dirt;
  SPECULAR=.27;
+ if(worn_patch(p,ALBEDO,ROUGHNESS,METALLIC,NORMAL,mat3(VIEW_MATRIX*MODEL_MATRIX)))discard;
+ if(chip_a.w>0.) ALPHA=max(ALPHA,smoothstep(.14,.54,ALBEDO.b)*.94);
 }

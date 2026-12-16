@@ -1,0 +1,31 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK pruned true [1080, 1572]
+CHECK tile_map true [1080, 0, 4]
+CHECK p18_check3_baseline true 
+CHECK p18_check3_flat true 
+CHECK flat true [0.72177106142044, 0.0124010881409, (0.2784, 0.1804, 0.9412, 1.0), (0.6627, 0.5961, 0.5255, 1.0)]
+CHECK p18_check3_paving true 
+CHECK paving true [0.70029377937317, 0.0, (0.4941, 0.2392, 0.2549, 1.0), (0.2863, 0.1882, 0.9373, 1.0)]
+CHECK curb_dent true 
+CHECK p18_check3_hole true 
+CHECK p18_check3_dent true 
+CHECK dent true [0.68055880069733, 0.0, (0.0784, 0.1059, 0.8471, 1.0), (0.6667, 0.6, 0.5216, 1.0)]
+CHECK paving_protected true 0.0900000333786
+CHECK center true 
+CHECK overlap true 
+CHECK arm true 
+CHECK arm true 
+CHECK arm true 
+CHECK arm true 
+CHECK arm true 
+CHECK arm true 
+CHECK arm true 
+CHECK arm true 
+CHECK tile_map true [1049, 31, 4]
+CHECK compact_once true [1080, 31, 1049]
+CHECK surface_1682 true 0.00000736862421
+CHECK depth_limit true -0.53999996185303
+DONE failures=0

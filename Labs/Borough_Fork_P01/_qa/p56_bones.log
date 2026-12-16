@@ -1,0 +1,32 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+anim ["crouch_run", "firing_rifle", "grab_rifle_and_put_back", "idle", "jump_down", "pistol_aim", "pistol_idle", "pistol_jump", "pistol_jump_b", "pistol_kneel_idle", "pistol_kneel_to_stand", "pistol_reload", "pistol_run", "pistol_run_backward", "pistol_shoot", "pistol_sprint", "pistol_stand_to_kneel", "pistol_strafe", "pistol_strafe_b", "pistol_walk", "pistol_walk_backward", "rifle_aiming_idle", "rifle_hit", "rifle_idle", "rifle_idle_1", "rifle_jump", "rifle_reload", "rifle_run", "rifle_run_backward", "rifle_run_stop", "rifle_sprint", "rifle_strafe_b", "rifle_turn", "rifle_turn_left", "rifle_turn_right_45", "rifle_walk", "rifle_walk_backward", "run", "run_stairs_up", "run_stop_a", "run_stop_b", "sprint", "strafe", "strafe_left", "strafe_right", "throw_run", "throw_stand", "walk"]
+bones Root,Hips,HipSocket_R,LeftUpperLeg,LeftLowerLeg,LeftFoot,LeftToes,LeftUpperLegTwist,RightUpperLeg,RightLowerLeg,RightFoot,RightToes,RightUpperLegTwist,Spine,Chest,UpperChest,BackSocket,LeftShoulder,LeftArmpitHelper,LeftDeltoidHelper,LeftUpperArm,LeftLowerArm,LeftHand,LeftIndexProximal,LeftIndexIntermediate,LeftIndexDistal,LeftLittleProximal,LeftLittleIntermediate,LeftLittleDistal,LeftMiddleProximal,LeftMiddleIntermediate,LeftMiddleDistal,LeftRingProximal,LeftRingIntermediate,LeftRingDistal,LeftThumbMetacarpal,LeftThumbDistal,WeaponSocket_L,LeftLowerArmTwist,Neck,Head,Ponytail_1,Ponytail_2,Ponytail_3,RightShoulder,RightArmpitHelper,RightDeltoidHelper,RightUpperArm,RightLowerArm,RightHand,RightIndexProximal,RightIndexIntermediate,RightIndexDistal,RightLittleProximal,RightLittleIntermediate,RightLittleDistal,RightMiddleProximal,RightMiddleIntermediate,RightMiddleDistal,RightRingProximal,RightRingIntermediate,RightRingDistal,RightThumbMetacarpal,RightThumbDistal,WeaponSocket_R,RightLowerArmTwist
+skeleton [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 0.0, 0.0)] node [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 0.0, 0.0)]
+idle 4.0 61 CM_Skeleton_Human/Skeleton3D:Hips
+Head(-0.033, 1.455, 0.001) RightFoot(-0.108, 0.094, -0.029) RightToes(-0.13, 0.035, 0.08) WeaponSocket_R(-0.207, 0.787, 0.07) WeaponSocket_L(0.159, 0.809, 0.086) RightHand(-0.238, 0.851, 0.039) LeftHand(0.185, 0.875, 0.052) RightIndexProximal(-0.231, 0.785, 0.079) LeftIndexProximal(0.195, 0.804, 0.098) 
+[X: (-0.97591, 0.2023, 0.081705), Y: (-0.163791, -0.92672, 0.338174), Z: (0.144131, 0.316645, 0.93753)]
+pistol_idle 8.30000019073486 61 CM_Skeleton_Human/Skeleton3D:Hips
+Head(-0.018, 1.4, 0.007) RightFoot(-0.201, 0.103, 0.0) RightToes(-0.288, 0.034, 0.057) WeaponSocket_R(-0.088, 1.048, 0.366) WeaponSocket_L(-0.013, 1.021, 0.407) RightHand(-0.121, 1.036, 0.297) LeftHand(0.005, 1.021, 0.331) RightIndexProximal(-0.113, 1.051, 0.373) LeftIndexProximal(0.024, 1.02, 0.414) 
+[X: (-0.993877, 0.013765, -0.109631), Y: (-0.109992, -0.029014, 0.993509), Z: (0.010495, 0.999484, 0.03035)]
+pistol_aim 2.0 61 CM_Skeleton_Human/Skeleton3D:Hips
+Head(0.002, 1.446, 0.034) RightFoot(-0.154, 0.097, -0.057) RightToes(-0.16, 0.034, 0.052) WeaponSocket_R(-0.004, 1.496, 0.559) WeaponSocket_L(0.037, 1.473, 0.551) RightHand(-0.045, 1.484, 0.494) LeftHand(0.051, 1.483, 0.475) RightIndexProximal(-0.028, 1.5, 0.568) LeftIndexProximal(0.064, 1.499, 0.557) 
+[X: (-0.998978, 0.045188, 0.000039), Y: (0.00004, 0.00002, 1.0), Z: (0.045189, 0.998978, -0.000022)]
+pistol_shoot 0.36666667461395 61 CM_Skeleton_Human/Skeleton3D:Hips
+Head(0.002, 1.446, 0.03) RightFoot(-0.154, 0.097, -0.057) RightToes(-0.16, 0.034, 0.052) WeaponSocket_R(-0.004, 1.518, 0.538) WeaponSocket_L(0.037, 1.494, 0.534) RightHand(-0.045, 1.496, 0.476) LeftHand(0.051, 1.492, 0.457) RightIndexProximal(-0.028, 1.524, 0.546) LeftIndexProximal(0.064, 1.521, 0.536) 
+[X: (-0.998979, 0.044618, -0.007067), Y: (-0.0, 0.156434, 0.987688), Z: (0.045174, 0.98668, -0.156274)]
+rifle_idle 8.56666660308838 61 CM_Skeleton_Human/Skeleton3D:Hips
+Head(-0.047, 1.424, -0.079) RightFoot(-0.128, 0.095, -0.119) RightToes(-0.193, 0.036, -0.029) WeaponSocket_R(-0.065, 1.12, 0.165) WeaponSocket_L(0.155, 1.075, 0.272) RightHand(-0.142, 1.11, 0.165) LeftHand(0.155, 1.063, 0.195) RightIndexProximal(-0.069, 1.122, 0.19) LeftIndexProximal(0.171, 1.041, 0.275) 
+[X: (-0.515438, -0.039402, 0.85602), Y: (0.855443, -0.082429, 0.511296), Z: (0.050415, 0.995818, 0.076193)]
+rifle_aiming_idle 3.09999990463257 61 CM_Skeleton_Human/Skeleton3D:Hips
+Head(-0.022, 1.398, 0.02) RightFoot(-0.064, 0.094, -0.166) RightToes(-0.157, 0.036, -0.105) WeaponSocket_R(-0.134, 1.315, 0.272) WeaponSocket_L(-0.074, 1.368, 0.532) RightHand(-0.162, 1.276, 0.21) LeftHand(-0.049, 1.336, 0.466) RightIndexProximal(-0.16, 1.319, 0.275) LeftIndexProximal(-0.07, 1.335, 0.548) 
+[X: (-0.98343, -0.100323, -0.151), Y: (-0.17645, 0.33853, 0.924264), Z: (-0.041607, 0.935592, -0.350622)]
+firing_rifle 0.73333334922791 61 CM_Skeleton_Human/Skeleton3D:Hips
+Head(-0.022, 1.398, 0.022) RightFoot(-0.063, 0.095, -0.164) RightToes(-0.156, 0.036, -0.103) WeaponSocket_R(-0.134, 1.312, 0.274) WeaponSocket_L(-0.084, 1.376, 0.529) RightHand(-0.162, 1.271, 0.213) LeftHand(-0.05, 1.34, 0.469) RightIndexProximal(-0.159, 1.316, 0.277) LeftIndexProximal(-0.077, 1.345, 0.549) 
+[X: (-0.983545, -0.100411, -0.150189), Y: (-0.176931, 0.367262, 0.913134), Z: (-0.03653, 0.924682, -0.378984)]
+pistol_run 0.73333334922791 61 CM_Skeleton_Human/Skeleton3D:Hips
+Head(-0.031, 1.285, 0.105) RightFoot(-0.042, 0.11, -0.255) RightToes(-0.102, 0.037, -0.172) WeaponSocket_R(-0.083, 1.27, 0.578) WeaponSocket_L(-0.06, 1.19, 0.578) RightHand(-0.108, 1.237, 0.512) LeftHand(-0.024, 1.157, 0.518) RightIndexProximal(-0.107, 1.279, 0.577) LeftIndexProximal(-0.026, 1.193, 0.595) 
+[X: (-0.947429, 0.110743, -0.300189), Y: (-0.239361, 0.37728, 0.894632), Z: (0.21233, 0.919454, -0.330939)]
+rifle_run 0.73333334922791 61 CM_Skeleton_Human/Skeleton3D:Hips
+Head(-0.03, 1.282, 0.136) RightFoot(-0.046, 0.111, -0.241) RightToes(-0.106, 0.037, -0.158) WeaponSocket_R(-0.09, 1.179, 0.392) WeaponSocket_L(-0.044, 1.218, 0.67) RightHand(-0.119, 1.142, 0.331) LeftHand(-0.02, 1.185, 0.604) RightIndexProximal(-0.115, 1.184, 0.396) LeftIndexProximal(-0.04, 1.184, 0.686) 
+[X: (-0.987979, -0.071877, -0.13686), Y: (-0.153155, 0.334927, 0.929713), Z: (-0.020987, 0.939498, -0.34191)]

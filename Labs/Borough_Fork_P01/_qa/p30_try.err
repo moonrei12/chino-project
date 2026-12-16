@@ -1,0 +1,5 @@
+ERROR: GENERAL - Message Id Number: 0 | Message Id Name: Loader Message
+	loader_get_json: Failed to open JSON file C:\Program Files\Rockstar Games\Social Club\SocialClubVulkanLayer.json
+	Objects - 1
+		Object[0] - VK_OBJECT_TYPE_INSTANCE, Handle 2174743207888
+   at: _debug_messenger_callback (drivers/vulkan/rendering_context_driver_vulkan.cpp:660)

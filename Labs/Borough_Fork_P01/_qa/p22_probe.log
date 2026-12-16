@@ -1,0 +1,47 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (2560, 1351) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK native true 
+CHECK empty true 
+CHECK renderer true true
+METRIC [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] scale 1.0 AA 1 1 2 48
+START p22_probe_junction true (2560, 1351) true true 0 false
+CHECK p22_probe_junction true 
+CHECK p22_probe_repeat true 
+FACADES [0, 1, 2, 25, 26, 15, 16]
+BAYS 29 groups 64
+CHECK damage true 
+START p22_probe_damage true (2560, 1351) true true 0 false
+CHECK p22_probe_damage true 
+TEST TRIS { "exposed": 667533, "glass": 552, "lintels": 37760, "sides": 208712, "heaps": 134036 }
+START p22_probe_control true (2560, 1351) true true 0 false
+GPU control 0 (1.314205, 12.02485, 704.0)
+CHECK p22_probe_control true 
+START p22_probe_sides true (2560, 1351) true true 0 false
+GPU sides 38 (1.244669, 11.36872, 641.0)
+START p22_probe_heaps true (2560, 1351) true true 0 false
+GPU heaps 14 (1.28722, 11.78584, 682.0)
+START p22_probe_lintels true (2560, 1351) true true 0 false
+GPU lintels 29 (1.259181, 12.07743, 665.0)
+START p22_probe_glass true (2560, 1351) true true 0 false
+GPU glass 37 (1.572803, 12.53425, 691.0)
+START p22_probe_static true (2560, 1351) true true 0 false
+GPU static 0 (1.337071, 11.87402, 704.0)
+CHECK p22_probe_static true 
+START p22_probe_thin true (2560, 1351) true true 0 false
+GPU thin 0 (1.374646, 11.89425, 708.0)
+CHECK p22_probe_thin true 
+START p22_probe_base true (2560, 1351) true true 0 false
+GPU base 0 (1.400205, 12.60029, 704.0)
+CHECK p22_probe_base true 
+START p22_probe_static true (2560, 1351) true true 0 false
+GPU static 0 (1.357653, 12.31001, 704.0)
+CHECK p22_probe_static true 
+START p22_probe_thin true (2560, 1351) true true 0 false
+GPU thin 0 (1.41411, 12.30056, 708.0)
+CHECK p22_probe_thin true 
+START p22_probe_control2 true (2560, 1351) true true 0 false
+GPU control2 0 (1.491024, 12.02545, 704.0)
+DONE failures=0

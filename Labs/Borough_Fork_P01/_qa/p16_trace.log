@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (1920, 1080) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK native true 
+CHECK empty true 
+CHECK renderer true true
+METRIC [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] scale 1.0 AA 1 1 2 48
+START p16_trace_junction true (1920, 1080) true true 0 false
+CHECK p16_trace_junction true 
+CHECK p16_trace_repeat true 
+CHECK p16_trace_start true 
+START p16_trace_drive true (1920, 1080) true true 0 false
+TEST 1 frame 708049 pos (11.82773, 0.0, 14.86949) mix [] 55.0 23.0 254.0
+TEST 726 frame 27604 pos (-8.151369, 0.0, -4.554669) mix ["@Node3D@782"] 64.0 23.0 254.0
+TEST 755 frame 8911 pos (-10.53071, 0.0, -5.762146) mix ["@Node3D@660", "@Node3D@782"] 64.0 23.0 254.0
+TEST 807 frame 8188 pos (-14.63575, 0.0, -7.835701) mix ["@Node3D@660"] 64.0 23.0 254.0
+TEST 843 frame 8449 pos (-17.31356, 0.0, -9.18824) mix ["@Node3D@660", "@Node3D@684"] 65.0 23.0 254.0
+TEST 930 frame 9084 pos (-23.95291, 0.0, -12.54172) mix ["@Node3D@684", "@Node3D@711"] 65.0 23.0 254.0
+TEST 1054 frame 8922 pos (-30.3521, 0.0, -15.77392) mix ["@Node3D@711"] 65.0 23.0 254.0
+RESULT path=54.4362601650009 peak=36.0000944137573 overlap=0 hits=0 ticks=628 size=(1920, 1080)
+CHECK route true 
+CHECK camera true 
+CHECK p16_trace_end true 
+DONE failures=0

@@ -1,0 +1,35 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 232 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 8 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 2 cover 35
+CHECK surface_mask true 
+CHECK surface_mask true 
+CHECK width_38.5 true 14.99951171875
+CHECK surface_mask true 
+CHECK surface_mask true 
+CHECK width_62.5 true 11.9998168945313
+CHECK surface_mask true 
+CHECK surface_mask true 
+CHECK width_2.5 true 13.4991455078125
+TRAVEL curb 0 dist 16.9755942098127 min relative 1.0 curb ticks 0 height 0.0 overlap 0
+CHECK side0 true 
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 232 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 8 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 2 cover 35
+TRAVEL curb -1 dist 16.9755928144132 min relative 0.99992155202367 curb ticks 50 height 0.0900000333786 overlap 0
+CHECK side-1 true 
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 232 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 8 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 2 cover 35
+TRAVEL curb 1 dist 16.9755834816206 min relative 0.9999222938485 curb ticks 50 height 0.0900000333786 overlap 0
+CHECK side1 true 
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 232 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 8 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 2 cover 35
+CHECK reset true 
+DONE failures=0

@@ -10,14 +10,32 @@ var door_bind:Transform3D
 var door_fall:=0.0
 var door_speed:=0.0
 var skin:Dictionary
+var fleet:=false
+var wren:=false
+var panel_motion
+# _refresh owns the absolute weights. Incremental dents invalidate this cache.
+var applied_depth:=PackedFloat32Array()
 func _init(root:Node3D,original:Array):
 	var kind=root.get_meta("crush_type")
 	configure(root.get_meta("size"),TABLE.data[kind])
-	skin=spec.visual
+	wren=root.has_meta("wren")
+	skin=spec.visual.duplicate() if wren else spec.visual
+	fleet=root.has_meta("fleet42")
+	if fleet:
+		track_contact=not heavy
+		parts=original
+		panel_motion=preload("res://scripts/fleet_motion.gd").new(parts,root.position)
+		return
+	if wren:
+		skin.hub_x=.836
+		track_contact=true
 	door=root.get_node_or_null(skin.door)
 	if door: door_bind=door.transform
 	for n in original:
 		if not (n.mesh is ArrayMesh): continue
+		if wren and n.mesh.get_blend_shape_count()==2*points.size():
+			parts.append(n)
+			continue
 		var frame=root.global_transform.affine_inverse()*n.global_transform
 		var key=str([n.mesh.get_instance_id(),hash(spec),half,frame])
 		if not library.has(key):
@@ -71,6 +89,16 @@ func _init(root:Node3D,original:Array):
 		if n is Label3D or n is Light3D or (n is MeshInstance3D and n.mesh is QuadMesh):
 			fittings.append([n,n.position])
 
+	if wren:panel_motion=preload("res://scripts/wren_pressure.gd").new(parts,root.position)
+
+# The thin Wren roof and bonnet need shorter edges to carry a folded silhouette.
+# Score shared edges by midpoint, independent of which triangle owns them.
+func _edge_score(a:Vector3,b:Vector3)->float:
+	var m=(a+b)*.5
+	var sheet=wren and absf(m.x)<.81 and (m.y>1.35 or (m.y>.71 and m.z<-.90))
+	var limit=.0225 if sheet else (.218 if wren else (.088 if heavy else .069))
+	return a.distance_squared_to(b)/limit
+
 # Split long triangles at shared edge midpoints, keeping original UV seams.
 func _make(data:Array,frame:Transform3D)->ArrayMesh:
 	var v:Array=Array(data[0])
@@ -87,10 +115,10 @@ func _make(data:Array,frame:Transform3D)->ArrayMesh:
 		var a=todo.pop_back()
 		var b=todo.pop_back()
 		var c=todo.pop_back()
-		var ab=v[a].distance_squared_to(v[b])
-		var bc=v[b].distance_squared_to(v[c])
-		var ca=v[c].distance_squared_to(v[a])
-		if maxf(ab,maxf(bc,ca))<(.088 if heavy else .069):
+		var ab=_edge_score(v[a],v[b])
+		var bc=_edge_score(v[b],v[c])
+		var ca=_edge_score(v[c],v[a])
+		if maxf(ab,maxf(bc,ca))<1.:
 			idx.append(c)
 			idx.append(b)
 			idx.append(a)
@@ -117,9 +145,11 @@ func _make(data:Array,frame:Transform3D)->ArrayMesh:
 				for j in 4: tan.append(tan[a*4+j])
 		var m=mids[edge]
 		todo.append_array([c,b,m,c,m,a])
+	var tags=preload("res://scripts/wren_tags.gd").tag(v,idx,normals,uv,cols,tan,rims) if wren else PackedByteArray()
 	var base=[]
 	base.resize(Mesh.ARRAY_MAX)
 	base[0]=PackedVector3Array(v)
+	base[Mesh.ARRAY_CUSTOM0]=base[0].to_byte_array().to_float32_array()
 	base[Mesh.ARRAY_INDEX]=idx
 	base[Mesh.ARRAY_NORMAL]=PackedVector3Array(normals)
 	base[Mesh.ARRAY_TEX_UV]=PackedVector2Array(uv)
@@ -158,7 +188,14 @@ func _make(data:Array,frame:Transform3D)->ArrayMesh:
 		upper.append(inverse*(mid-q))
 		lower.append(inverse*(end-mid))
 		rest.append(Vector2(q.y,1.0 if rims[k] else 0.0))
-		weights.append(_weights(q))
+		if wren and rims[k]:
+			# Keep the hub, tread and rim on a single axle. Do not interpolate
+			# across the centreline or the next door's pressure sample.
+			var wheel=PackedFloat32Array()
+			wheel.resize(points.size())
+			wheel[(0 if q.z<0. else points.size()-2)+int(q.x>0.)]=1.
+			weights.append(wheel)
+		else:weights.append(_weights(q))
 	base[Mesh.ARRAY_TEX_UV2]=rest
 	for stage in 2:
 		var shifts=lower if stage else upper
@@ -173,7 +210,24 @@ func _make(data:Array,frame:Transform3D)->ArrayMesh:
 			delta[Mesh.ARRAY_NORMAL]=zeros
 			if tan.size(): delta[Mesh.ARRAY_TANGENT]=tz
 			shapes.append(delta)
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,base,shapes)
+	var flags=Mesh.ARRAY_CUSTOM_RGB_FLOAT<<Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
+	if wren:
+		# A zero relative normal delta cannot be stored as a unit normal.
+		# Retain the rest frame once per vertex, independent of active weights.
+		var packed_n=PackedByteArray()
+		var packed_t=PackedByteArray()
+		for k in v.size():
+			for axis in 3:
+				packed_n.append(clampi(roundi(normals[k][axis]*127.)+128,1,255))
+				if tan.size():packed_t.append(clampi(roundi(tan[k*4+axis]*127.)+128,1,255))
+			packed_n.append(tags[k])
+			if tan.size():packed_t.append(255 if tan[k*4+3]>0. else 0)
+		base[Mesh.ARRAY_CUSTOM1]=packed_n
+		flags|=Mesh.ARRAY_CUSTOM_RGBA8_UNORM<<Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT
+		if tan.size():
+			base[Mesh.ARRAY_CUSTOM2]=packed_t
+			flags|=Mesh.ARRAY_CUSTOM_RGBA8_UNORM<<Mesh.ARRAY_FORMAT_CUSTOM2_SHIFT
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,base,shapes,{},flags)
 	return mesh
 
 # First the canopy folds; then the sill, running gear and bulkheads yield.
@@ -193,6 +247,22 @@ func _fold(q:Vector3,tyre:bool,final:bool)->Vector3:
 	kink+=.054*sin(1.65*z+q.x*.52) if bus else 0.0
 	var out=q
 	if tyre:
+		if wren:
+			# Suspension collapse first, then the hub tips and the footprint widens.
+			var hub_d=absf(q.x)-.836
+			var radial=y-.343
+			var along=z-signf(z)*1.42
+			var at_floor=1.-smoothstep(.025,.22,y)
+			var rubber=smoothstep(.231,.307,Vector2(radial,along).length())
+			if final:
+				out.x+=side*(.192+radial*.62+at_floor*rubber*.053)
+				out.y=maxf(.012,.158+radial*.49-hub_d*.39)
+				out.z+=.075*signf(z)+hub_d*.23+along*at_floor*rubber*.38
+			else:
+				out.y=maxf(.009,.285+radial*.89-hub_d*.065)
+				out.x+=side*(.039+radial*.09+.027*rubber*at_floor)
+				out.z+=along*at_floor*rubber*.17
+			return out
 		if not final: return q
 		var radius=skin.tyre_radius
 		var hub=skin.hub_x
@@ -202,6 +272,8 @@ func _fold(q:Vector3,tyre:bool,final:bool)->Vector3:
 		out.y=maxf(.018,radius*.71+dy*.61-(absf(q.x)-hub)*.36)
 		out.z+=signf(z)*.078+(absf(q.x)-hub)*.37
 		return out
+	if wren:
+		return _hatch_fold(q,final)
 	var crumple=clampf((y-sill)/maxf(.1,h-sill),0,1)
 	if not final:
 		out.y=minf(y,sill)+maxf(0,y-sill)*(.24 if bus else .37)+kink*upper
@@ -222,6 +294,41 @@ func _fold(q:Vector3,tyre:bool,final:bool)->Vector3:
 	out.z+=lower*(.046*sin(q.x*3.3+z*2.85)+clampf(z,-1,1)*(.08+.04*hinge))
 	return out
 
+# Authored in the same coordinates for panels, pillars, glass and collision cells.
+# Two successive modes close the greenhouse, then buckle the sill and deck.
+func _hatch_fold(q:Vector3,final:bool)->Vector3:
+	var z=q.z
+	var x=q.x
+	var y=q.y
+	var edge=smoothstep(.35,.88,absf(x))
+	var lower=smoothstep(.12,.8,y)
+	var roof=smoothstep(.94,1.48,y)
+	var pillar=smoothstep(.91,1.16,y)*(1.-smoothstep(1.16,1.48,y))
+	# Localised creases terminate at the windscreen and rear pillars.
+	var dent=Vector2((x+.23)*1.15,(z+.21)*1.51).length()
+	var front=absf(z+1.34-.28*x)
+	var rear=absf(z-1.12+.16*x)
+	var ridge=-.064*(1.-smoothstep(.14,.96,dent))
+	ridge+=.038*(1.-smoothstep(.02,.32,front))*smoothstep(-.92,.38,x)
+	ridge+=.042*(1.-smoothstep(.03,.28,rear))*(1.-smoothstep(-.26,.86,x))
+	var hinge=smoothstep(.22,.58,y)-1.65*smoothstep(.61,.95,y)
+	var side=signf(x)
+	var engine=hardness(z)
+	var out=q
+	var bridge=smoothstep(.46,1.48,y)
+	if not final:
+		out.y=y-.14*lower-maxf(0.,y-.89)*.63+ridge*bridge
+		out.x+=side*edge*(.035*lower+.131*pillar-.06*roof+ridge*bridge)
+		out.z+=roof*(.091+.046*x)+.024*lower*clampf(z,-1.,1.)
+		return out
+	var rail=clampf(y/.94,0.,1.)
+	var cap=clampf((y-.94)/.61,0.,1.2)
+	out.y=.75*minf(y,.21)+.32*maxf(0.,minf(y,.94)-.21)+.165*cap
+	out.y+=rail*(.165*engine+ridge*.72)+roof*(ridge+.048*absf(x))
+	out.x+=side*edge*(.16*rail+.095*hinge*lower+.12*pillar-.12*roof+ridge)
+	out.z+=lower*(.094*clampf(z,-1.,1.)+.046*edge*hinge)+.115*roof
+	return out
+
 func _is_tyre(q:Vector3)->bool:
 	var bus=heavy
 	var r=skin.tyre_radius
@@ -234,6 +341,9 @@ func _weights(p:Vector3)->PackedFloat32Array:
 	# Roof load is carried across the vehicle. Keep the outer sill firm.
 	var bend=smoothstep(.88,half.y*2,p.y)
 	x=lerpf(x,smoothstep(.18,.82,x),bend*.84)
+	if wren:
+		# Collapse the cabin as a connected shell while retaining the far door.
+		x=lerpf(clampf(.5+p.x/(half.x*1.97),0,1),smoothstep(-.79,.79,p.x),bend*.42)
 	var z=clampf((p.z/(half.z*(1.-1./rows))+1)*.5,0,1)*(rows-1)
 	var w=PackedFloat32Array()
 	for j in rows:
@@ -244,9 +354,28 @@ func _weights(p:Vector3)->PackedFloat32Array:
 
 func press(relative:Transform3D,extent:Vector3,step:float,dt:float)->float:
 	var cost=integrate(relative,extent,step,dt)
-	if changed: _refresh()
+	if changed and not panel_motion:_refresh()
 	_tick_door(dt)
+	if panel_motion:
+		panel_motion.step(self,relative,extent,step,dt)
+		if changed:_refresh()
+		pending=pending or panel_motion.active
 	return cost
+
+func tread_sink(q:Vector3)->float:
+	if not panel_motion or panel_motion.runs.is_empty():return 0.
+	var row=clampf((q.z/half.z+1.)*rows*.5-.5,0.,rows-1.)
+	var k=mini(int(row),rows-2)*2
+	var mix_x=smoothstep(-.72,.72,q.x)
+	var load=lerpf(lerpf(depth[k],depth[k+1],mix_x),lerpf(depth[k+2],depth[k+3],mix_x),row-float(k)*.5)
+	if load<=.37:return 0.
+	return .079*panel_motion.depression(q,true)*smoothstep(.37,.89,load)
+
+func support(q:Vector3)->float:
+	var h=super.support(q)
+	if panel_motion and not panel_motion.runs.is_empty():
+		h-=.109*panel_motion.depression(q)*smoothstep(.20,.85,peak)+tread_sink(q)
+	return h
 
 func _tick_door(dt:float):
 	pending=false
@@ -262,13 +391,24 @@ func _tick_door(dt:float):
 	pending=f<1.
 
 func _refresh():
+	if fleet:
+		panel_motion.refresh(self)
+		if form:form.refresh(self)
+		return
+	var cached:=applied_depth.size()==depth.size()
 	for k in points.size():
+		# Both sides drive each pair of roof/rail weights.
+		if cached and depth[k]==applied_depth[k] and depth[k^1]==applied_depth[k^1]:continue
 		var other=depth[k^1]
 		var roof=maxf(smoothstep(0,.56,depth[k]),smoothstep(.15,.95,other)*(.68 if heavy else .48))
 		var rails=smoothstep(.36,1,depth[k])
+		if wren:
+			roof=maxf(smoothstep(.025,.50,depth[k]),.73*smoothstep(.19,.84,other))
+			rails=maxf(smoothstep(.34,.94,depth[k]),.095*smoothstep(.55,1.,other))
 		for n in parts:
 			n.set_blend_shape_value(k,roof)
 			n.set_blend_shape_value(k+points.size(),rails)
+	applied_depth=depth.duplicate()
 	for item in fittings:
 		var w=_weights(item[1])
 		var d=0.0
@@ -276,10 +416,17 @@ func _refresh():
 		item[0].position.y=item[1].y*lerpf(1.0,.36,d)
 		item[0].visible=maxf(d,.34*peak)<.12
 
+	if wren:
+		var loss=0
+		for i in broken_glass.size():
+			if broken_glass[i]:loss|=1<<i
+		for n in parts:
+			if n.name=="Wren_Glass":n.set_instance_shader_parameter("lost_panes",loss)
 	if form: form.refresh(self)
 
 # A blocked coach never enters the roll-over pressure solver.
 func dent(point:Vector3,direction:Vector3,amount:float):
+	applied_depth.clear()
 	var side=absf(direction.x)>.65
 	var stage=0 if side else points.size()
 	for j in points.size():
@@ -293,9 +440,17 @@ func dent(point:Vector3,direction:Vector3,amount:float):
 		var value=clampf(depth[j]+amount*k,0.,1.)
 		var delta=value-depth[j]
 		depth[j]=value
+		if fleet:
+			if value>.17:broken_glass[j]=true
+			for s in 3:probes[3*j+s]=value
 		peak=maxf(peak,value)
+		if fleet:continue
 		for n in parts:
 			n.set_blend_shape_value(stage+j,n.get_blend_shape_value(stage+j)+delta)
+	if fleet:
+		if side:panel_motion.push_side(signf(point.x),point.z,amount*.46,amount*5.)
+		_refresh()
+		return
 	for item in fittings:
 		var at=item[1]
 		if (side and at.x*point.x>0.) or (not side and at.z*point.z>0. and absf(at.z)>half.z*.8):
@@ -316,5 +471,5 @@ func scar(point:Vector3,severity:float,tall:bool):
 			total+=probes[id]
 		depth[k]=total/3.
 		peak=maxf(peak,depth[k])
-		broken_glass[k]=depth[k]>=.19
+		if depth[k]>=.19:broken_glass[k]=true
 	_refresh()

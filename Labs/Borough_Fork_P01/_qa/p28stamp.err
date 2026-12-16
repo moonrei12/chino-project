@@ -1,0 +1,4 @@
+D:\work space\tank\Borough_Fork_P01\Borough_Source\Hatch28\stamp.py:50: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new(k);mat.use_nodes=True;mats[k]=mat
+D:\work space\tank\Borough_Fork_P01\Borough_Source\Hatch28\stamp.py:515: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world=bpy.data.worlds.new('Soft grey');scene.world.use_nodes=True

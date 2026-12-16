@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded,cull_disabled,depth_draw_never;
-uniform sampler2D weather:filter_linear_mipmap,repeat_enable;
+uniform sampler2D weather:filter_linear,repeat_enable;
 void fragment(){
  float y=1.-UV.y;
  vec2 v=vec2(UV.x,y);

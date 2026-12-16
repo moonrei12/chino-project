@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+STREET CARS 8 TOTAL 18
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 296 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 72 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 18 cover 35
+LOAD base1 us scene+first/second 5212536 128080
+CHECK p52_start_base1 true 
+CHECK warmup retired true 
+RUN base1 (1920, 1080) camera [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] scale 1.0 count 18 crowd false
+CHECK setup true 
+CLOCK base1 9879289 1797349240275000 9879292
+START p52_base1 true (1920, 1080) true true 0 false
+CLOCK base1 17632259 1797349248027000 17632262
+DRIVE base1 26.06111945677 24.8971154093742 overlap 0 pos (-4.395654, 0.0, -5.526087)
+CHECK travel true 
+DAMAGE 0 piles 0
+CHECK p52_base1 true 
+DONE failures=0

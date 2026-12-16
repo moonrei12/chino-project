@@ -1,0 +1,42 @@
+{
+ "suv": {
+  "master": 334272,
+  "blender": 20188,
+  "glb": 20188,
+  "vertices": 16685,
+  "surfaces": 9,
+  "normal_surfaces": 7,
+  "embedded_images": 6,
+  "reduction": 93.96
+ },
+ "van": {
+  "master": 419864,
+  "blender": 18506,
+  "glb": 18506,
+  "vertices": 15523,
+  "surfaces": 9,
+  "normal_surfaces": 7,
+  "embedded_images": 6,
+  "reduction": 95.59
+ },
+ "truck": {
+  "master": 151649,
+  "blender": 12787,
+  "glb": 12787,
+  "vertices": 11645,
+  "surfaces": 7,
+  "normal_surfaces": 5,
+  "embedded_images": 6,
+  "reduction": 91.57
+ },
+ "bus": {
+  "master": 398808,
+  "blender": 22432,
+  "glb": 22432,
+  "vertices": 22337,
+  "surfaces": 7,
+  "normal_surfaces": 5,
+  "embedded_images": 6,
+  "reduction": 94.38
+ }
+}

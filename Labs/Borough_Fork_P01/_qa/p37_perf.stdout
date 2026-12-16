@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+RUN NVIDIA GeForce RTX 3060 Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (1920, 1080) 1.0 [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+CHECK ignition true car
+CHECK ignition true bus
+CHECK p37_perf_burn true 
+START p37_perf_drive false (1920, 1080) true true 0 false
+CHECK just before true 9.98333333333341
+CHECK at ten true [10.0, 7.99999999999998]
+CHECK removed true 
+CHECK p37_perf_out true 
+CHECK second ten true 10.0
+CHECK second removed true 
+DONE failures=0

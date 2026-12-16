@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
-uniform sampler2D weather:filter_linear_mipmap,repeat_enable;
+uniform sampler2D weather:filter_linear,repeat_enable;
 instance uniform float seed_offset=0.;
 instance uniform float elapsed=2.;
 instance uniform float breach_depth=3.;
@@ -9,11 +9,17 @@ varying vec3 coord;
 void vertex(){
  vec3 p=VERTEX;
  float magnitude=smoothstep(.0,3.,breach_depth);
- float t=clamp((elapsed-.37*max(UV.x,0.))/.71,0.,1.);
- float settle=smoothstep(.04,.65,t);
- float lift=(UV.x<0.?0.:.32+UV.x*.92)*(1.-t*t);
+ // Keep one shared double-sided batch for partial and full openings.
+ float settle=1.;
+ float displacement=0.;
+ if(elapsed<1.09){
+    float t=clamp((elapsed-.37*max(UV.x,0.))/.71,0.,1.);
+    settle=smoothstep(.04,.65,t);
+    float lift=(UV.x<0.?0.:.32+UV.x*.92)*(1.-t*t);
+    displacement=lift+max(0.,sin(t*18.8))*t*(1.-t)*.34;
+ }
  p.y*=mix(.46,1.,magnitude)*(.16+.84*settle);
- p.y+=lift+max(0.,sin(t*18.8))*t*(1.-t)*.34;
+ p.y+=displacement;
  p.z*=p.z<0.?min(1.,(breach_depth+.12)/1.95):(.56+.44*magnitude)*(.57+.43*settle);
  if(rounded){
     float theta=p.x/2.12;

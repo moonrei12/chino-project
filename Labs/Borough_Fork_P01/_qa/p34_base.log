@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+RUN  Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (64, 64) camera [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0]
+START p34_base_drive true (64, 64) true true 1 false
+MOTION 0 impact 5.38503183276183 car 5.24656688124395 slide 0.06751305741032 actual 5.26374489068985 drive 5.22818624540005 events 1 pressure true
+MOTION 3 impact 5.38503183276183 car 5.31804933745959 slide 0.33162707642974 actual 5.30898526310921 drive 5.30898400991486 events 1 pressure true
+MOTION 6 impact 5.38503183276183 car 5.38946363661026 slide 0.59931562459397 actual 5.3895328938961 drive 5.38952788954202 events 1 pressure true
+MOTION 12 impact 5.38503183276183 car 5.53172294128859 slide 1.14538082967826 actual 5.52931576967239 drive 5.53472525442121 events 1 pressure true
+MOTION 24 impact 5.38503183276183 car 5.81407901085589 slide 2.28000913672738 actual 5.79721033573151 drive 5.81407901085589 events 1 pressure true
+MOTION 45 impact 5.38503183276183 car 6.30099482684689 slide 4.40041985248854 actual 6.28194093704224 drive 6.30099482684689 events 1 pressure true
+MOTION 72 impact 5.38503183276183 car 6.91274871594118 slide 7.37413161268116 actual 6.915353089571 drive 6.91535683843891 events 1 pressure true
+MOTION 105 impact 5.38503183276183 car 7.47594608740741 slide 11.3715448116677 actual 7.43905037641525 drive 7.43904981136943 events 1 pressure true
+MOTION 144 impact 5.38503183276183 car 4.81395807455557 slide 15.398402614207 actual 4.81685936450958 drive 4.81685826425053 events 1 pressure true
+MOTION 200 impact 5.38503183276183 car 1.13524583610123 slide 18.2858716002882 actual 1.1448784545064 drive 1.14487126892016 events 1 pressure true
+CHECK side push true [5.25514796376228, 0, 18.2858716002882, 1]
+RESULT 211 slides 18.2858716002882 min 5.25514796376228 overlaps 0 events 1 pressure true
+DONE failures=0

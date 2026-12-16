@@ -1,0 +1,60 @@
+{
+  "type": "truck",
+  "dimensions": [
+    2.4,
+    7.38,
+    3.13
+  ],
+  "groups": [
+    "Frame",
+    "Front wheel R",
+    "Rear wheel R",
+    "Front wheel L",
+    "Rear wheel L",
+    "Cab lower",
+    "Bumper front",
+    "Engine grille",
+    "Glasshouse",
+    "Upper frame",
+    "Screen hardware",
+    "Mirror -1",
+    "Mirror 1",
+    "Wind deflector",
+    "Load box",
+    "Roller door"
+  ],
+  "evaluated_mesh_triangles": 109050,
+  "profile": {
+    "contact": {
+      "min_load": 0.97,
+      "max_height": 2.0,
+      "debris_height": 0.96,
+      "hp": 275,
+      "moving_kg": 8500,
+      "nose": 0.89,
+      "tail": 2.88,
+      "flank": 2.82,
+      "friction": 0.54
+    },
+    "double_deck": false,
+    "rows": 7,
+    "front_sign": -1,
+    "axle_z": 2.32,
+    "roof_stroke": 1.38,
+    "yield_scale": 1.43,
+    "base_strength": 1.25,
+    "slip": 0.32,
+    "spin": 0.21,
+    "slide_drag": 1.23,
+    "support_y": 0.79,
+    "support_extra": 0.11,
+    "visual": {
+      "door": "Open_door",
+      "hub_x": 1.08,
+      "tyre_radius": 0.433,
+      "sill_y": 1.14,
+      "deck_y": 0.49,
+      "stack": 0.32
+    }
+  }
+}

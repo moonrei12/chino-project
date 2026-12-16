@@ -50,6 +50,10 @@ func step(g,dt:float,enabled:bool):
 	var origin:Vector3=g.tank.global_position+Vector3.UP*1.28+dir*1.48
 	var solid=g.flights.trace(g,origin,dir,REACH,0.,false)
 	var end:float=solid.range
+	var light_hit={}
+	if g.fixture_damage:
+		light_hit=g.fixture_damage.aux_target(origin,dir,end)
+		if light_hit:end=origin.distance_to(light_hit.point)
 	if end<.02:return
 	shots+=1
 	last_count=0
@@ -79,6 +83,13 @@ func step(g,dt:float,enabled:bool):
 		kills+=1
 		if last_count==capacity:end=entry.d
 	visual_target=origin+dir*end
+	if g.surface_hits and last_count<capacity:
+		if light_hit:
+			g.surface_hits.apply(light_hit,g.surface_hits.Mode.AUX)
+			visual_target=light_hit.point
+		else:visual_target=g.surface_hits.aux_contact(solid,origin,visual_target)
+		if g.fixture_damage:
+			g.fixture_damage.aux_splash(origin,visual_target,not light_hit.is_empty() or not solid.wall.is_empty() or solid.vehicle!=null)
 	if not g.motors.muted:
 		sound.pitch_scale=.99+.012*(shots%3)
 		sound.play()

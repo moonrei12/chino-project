@@ -208,7 +208,7 @@ func open(id:int,index:int,depth:float):
 				g.cover.breach(root,id*100+index,cut)
 		if bay.art==null:bay.art=lining(at,n,f.span,index)
 		bay.art.scale.x=depth/DEPTH
-		bay.art.get_node("Dust").restart()
+		restart_dust(bay.art)
 		for k in range(maxi(0,index-1),mini(index+2,f.bays.size())):
 			var near:Dictionary=f.bays[k]
 			if near.art==null:continue
@@ -216,6 +216,13 @@ func open(id:int,index:int,depth:float):
 			near.art.get_node("Right").visible=k==f.bays.size()-1 or f.bays[k+1].depth<near.depth-.01
 	g.concrete.pieces.masonry(g,at+n*old,n,f.span,depth-old)
 	g.dirty_grid=true
+
+func restart_dust(art:Node3D):
+	# Duplicated bays do not inherit signal connections. Arm each on first use.
+	var dust:CPUParticles3D=art.get_node("Dust")
+	if not dust.finished.is_connected(dust.hide):dust.finished.connect(dust.hide)
+	dust.show()
+	dust.restart()
 
 func lining(at:Vector3,n:Vector3,width:float,index:int,register_view:bool=true)->Node3D:
 	var kit=g.kit

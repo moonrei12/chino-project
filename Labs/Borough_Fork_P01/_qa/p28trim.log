@@ -1,0 +1,12 @@
+Rear curvature: symmetric, no inflections, verified (15, 41, 3)
+LOW 67 27786
+Seam -1 -1 max gap at panel anchors mm 0.04363
+Seam 1 -1 max gap at panel anchors mm 0.04363
+Seam -1 1 max gap at panel anchors mm 0.04367
+Seam 1 1 max gap at panel anchors mm 0.04367
+00:09.204  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_trimQ.png'
+00:14.579  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_trimH.png'
+00:19.500  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\_qa\p28_trimS.png'
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+
+Blender quit

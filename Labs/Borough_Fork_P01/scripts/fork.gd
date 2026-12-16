@@ -8,6 +8,8 @@ const SPINE=32.5
 const PILOT=2.12
 const WIDTHS=preload("res://scripts/roadbed.gd").FORK_HALF
 var plaza:Node3D
+var terrace_shadows=preload("res://scripts/terrace_shadows.gd").new()
+var night_street=preload("res://scripts/borough_night.gd").new()
 var street_daylight=preload("res://scripts/street_daylight.gd").new()
 var streets=preload("res://scripts/borough_rows.gd").new()
 var vapour=preload("res://scripts/rear_vapour.gd").new()
@@ -19,7 +21,11 @@ func _ready():
 	fork_mode=true
 	super._ready()
 	get_node("Apex").prepare_lining()
+	night_street.build(self)
 	street_daylight.build(self)
+	preload("res://scripts/escape_marks.gd").new().setup(self)
+	terrace_shadows.collect(self)
+	preload("res://scripts/district_visuals.gd").new().setup(self)
 	if "street_review" in OS.get_cmdline_user_args():_street_review()
 	if "window_review" in OS.get_cmdline_user_args():
 		var shop=get_node("Apex")
@@ -32,9 +38,20 @@ func _ready():
 	if "fork_swarm" in OS.get_cmdline_user_args():
 		preload("res://scripts/fork_swarm.gd").spawn(self,600)
 	title.text="[color=#ffbf6e][font_size=15]DAY 01    /    SOUTHWARK[/font_size][/color]\n[font_size=23]BOROUGH   ·   SE1[/font_size]"
+	surface_hits=preload("res://scripts/surface_hits.gd").new()
+	add_child(surface_hits)
+	surface_hits.setup(self)
+	fixture_damage=preload("res://scripts/fixture_damage.gd").new()
+	add_child(fixture_damage)
+	fixture_damage.setup(self)
 	print("BOROUGH READY ",view_panel.values," pose ",tank.position," props ",props.size()," cover ",cover.groups.size())
 
+func _process(dt:float)->void:
+	super._process(dt)
+	terrace_shadows.update(self)
+
 func _set_night(value:bool):
+	terrace_shadows.refresh_probes()
 	super._set_night(value)
 	street_daylight.set_time(self,value)
 
@@ -42,7 +59,9 @@ func _make_tank():
 	super._make_tank()
 	preload("res://scripts/vehicle_lamps.gd").new().build(self)
 	add_child(vapour)
-	tank.transform=Transform3D(Basis(Vector3.UP,deg_to_rad(APPROACH)),point(0,19))
+	tank.transform=Transform3D(Basis(Vector3.UP,deg_to_rad(APPROACH)),point(0,35. if "wren_line" in OS.get_cmdline_user_args() or "wren_streets" in OS.get_cmdline_user_args() else 19.))
+	if "wren_wall" in OS.get_cmdline_user_args():
+		tank.transform=Transform3D(Basis(Vector3.UP,deg_to_rad(APPROACH-90.)),point(-6.,30.8))
 	turret.rotation.y=0.
 	pan_target=tank.rotation.y
 	tank.reset_physics_interpolation()
@@ -54,13 +73,22 @@ func _make_map():
 	surf.set_shader_parameter("fracture",preload("res://assets/borough/Fracture.png"))
 	surf.set_shader_parameter("weather",preload("res://assets/borough/Variation.png"))
 	surf.set_shader_parameter("tar",preload("res://assets/southwark/asphalt.png"))
-	surf.set_shader_parameter("road_normal",preload("res://assets/southwark/asphalt_normal.png"))
-	surf.set_shader_parameter("road_orm",preload("res://assets/southwark/asphalt_orm.png"))
+	surf.set_shader_parameter("road_surface",preload("res://assets/borough/AsphaltSurface.res"))
 	surf.set_shader_parameter("slab",preload("res://textures/paving_albedo.png"))
 	add_child(roadbed)
 	roadbed.fork_layout=true
 	roadbed.setup(surf)
-	sidewalks(surf)
+	# Flat tiles and pavements never encode damage. Retired tiles use the original
+	# material via roadbed.mat, including the full fracture and debris channels.
+	var clean:ShaderMaterial=surf.duplicate()
+	var shader=Shader.new()
+	shader.code="#define FLAT_TERRAIN\n"+surf.shader.code
+	clean.shader=shader
+	# Draw the ground after the large opaque occluders. Depth, not distance,
+	# still decides which surface is visible. This does not affect physics.
+	clean.render_priority=11
+	roadbed.flat.mesh.material=clean
+	sidewalks(clean)
 	sun.rotation_degrees=Vector3(-36,21,0)
 	sun.light_color=Color("ffe2bf")
 	sun.light_energy=1.58
@@ -108,9 +136,9 @@ func _make_map():
 		add_child(pier)
 		pier.build(self,seam,axis,ang,heel,streets.finishes)
 		for s in [6.,14.,24.,34.,44.]:
-			post(point(side*(outer-2.41),-s,a),a,s==14.)
+			post(point(side*(outer-2.41),-s,a),a,s==14.,false,-side)
 		for s in [5.,14.,26.,35.]:
-			post(point(side*(WIDTHS.x+.62),s),APPROACH,s==14.)
+			post(point(side*(WIDTHS.x+.62),s),APPROACH,s==14.,false,-side)
 		for s in [18.3,24.,32.,40.]:
 			post(point(-side*(WIDTHS.y+1.11 if side<0 else WIDTHS.z+.61),-s,a),a,false,true)
 		for s in [3.,9.,17.,27.,39.]:
@@ -120,13 +148,59 @@ func _make_map():
 	street.actors=self
 	street.smoke_material=ShaderMaterial.new()
 	street.smoke_material.shader=preload("res://systems/southwark/plume.gdshader")
-	for v in [[WIDTHS.z-1.03,18.,EAST,"bus",.025],[.44-WIDTHS.y,15.,WEST,"estate",-.23],[.48-WIDTHS.y,28.,WEST,"taxi",.12]]:
-		street._vehicle(point(v[0],-v[1],v[2]),deg_to_rad(v[2])+v[4],v[3])
+	var mixed="fleet_streets" in OS.get_cmdline_user_args()
+	var trial_streets=mixed or "wren_streets" in OS.get_cmdline_user_args()
+	var lineup=["van","estate","suv","estate","truck","estate","van","estate","suv","estate","truck","estate","suv","van","estate","estate","suv"]
+	var parked_index=0
+	if trial_streets:
+		for section in [
+			[APPROACH,[[5.69,34.,-3.],[-5.54,30.8,179.],[-1.25,25.9,178.],[5.23,20.2,14.],[-5.85,16.3,3.],[2.93,10.7,99.],[-4.8,5.2,154.]]],
+			[WEST,[[-3.75,-10.8,167.],[3.56,-17.,-3.],[-1.54,-21.4,59.],[3.99,-30.4,183.],[-3.57,-36.5,-12.]]],
+			[EAST,[[3.59,-7.85,32.],[-3.53,-16.3,175.],[-4.27,-25.8,-6.],[2.35,-29.2,102.],[.85,-37.,186.]]]
+		]:
+			for slot in section[1]:
+				street._vehicle(point(slot[0],slot[1],section[0]),deg_to_rad(section[0]+slot[2]),lineup[parked_index] if mixed else "estate")
+				parked_index+=1
+	for v in [[WIDTHS.z-1.03,18.,EAST,"bus",.025],[.44-WIDTHS.y,15.,WEST,"estate",-.23]]:
+		if trial_streets:
+			if v[3]=="bus":
+				street._vehicle(point(4.96,-v[1],v[2]),deg_to_rad(v[2])+v[4],v[3])
+		elif v[3]=="estate" and "wren_wall" in OS.get_cmdline_user_args():
+			street._vehicle(point(6.2,30.8),deg_to_rad(APPROACH),"estate")
+		elif v[3]=="estate" and "wren_side" in OS.get_cmdline_user_args():
+			var broadside=-90. if "wren_right" in OS.get_cmdline_user_args() else 90.
+			street._vehicle(point(0.,6.5),deg_to_rad(APPROACH+broadside),"estate")
+		elif v[3]=="estate" and "wren_line" in OS.get_cmdline_user_args():
+			# Independent pressure profiles along the straight approach. The two
+			# normal side streets and the saved camera remain available.
+			for slot in [Vector3(-1.46,180.,26.7),Vector3(0.,180.,19.8),Vector3(1.46,180.,12.9),Vector3(0.,0.,6.),Vector3(-.82,171.,-.9)]:
+				street._vehicle(point(slot.x,slot.z),deg_to_rad(APPROACH+slot.y),"estate")
+		elif v[3]=="estate" and "wren_review" in OS.get_cmdline_user_args():
+			var trial="wren_offset" in OS.get_cmdline_user_args()
+			var offset=-1.46 if trial else 0.
+			if "wren_mirror" in OS.get_cmdline_user_args():offset=1.46
+			street._vehicle(point(offset,10.35),deg_to_rad(APPROACH)+PI,"estate")
+		else:street._vehicle(point(v[0],-v[1],v[2]),deg_to_rad(v[2])+v[4],v[3])
+	# Finish vehicle overlays before their deformable surfaces are registered.
+	kit.flush()
+	var colors=[Vector3(.41,.42,.43),Vector3(.23,.033,.025),Vector3.ZERO,Vector3(.044,.05,.055),Vector3(.11,.145,.132),Vector3(.32,.294,.257),Vector3(.105,.125,.16)]
+	var paints={}
+	var car_idx=0
 	for n in get_children():
 		if n.is_in_group("street_props"):
 			for txt in n.find_children("*","Label3D",true,false):txt.hide()
 			var sz=n.get_meta("size")
 			_register_prop(n.get_meta("kind"),n,sz.x*.5,sz.z*.5,false)
+			if trial_streets and n.has_meta("wren"):
+				var body=n.get_node("Wren_Body")
+				var tint=colors[car_idx%colors.size()]
+				if not paints.has(tint):
+					var material=body.material_override.duplicate(false)
+					material.set_shader_parameter(&"paint_variant",tint)
+					paints[tint]=material
+				body.material_override=paints[tint]
+				car_idx+=1
+	if trial_streets:print("STREET CARS ",car_idx," TOTAL ",props.size())
 	for c in [[APPROACH,42.,1],[EAST,43.,-1],[WEST,43.,-1]]:
 		var at=point(0,c[1]*c[2],c[0])
 		var count=7 if c[0]==APPROACH else 6
@@ -139,7 +213,7 @@ func _make_map():
 			kit.box(plaza,t+Vector3.UP*.74,Vector3(1.4,.32,.54),"af4329" if j%2 else "ded7b6",Vector3(0,stop.rotation.y,0))
 	kit.flush()
 
-func post(p:Vector3,deg:float,is_signal=false,short=false):
+func post(p:Vector3,deg:float,is_signal=false,short=false,road_side:float=0.):
 	var h=.92 if short else (3.25 if is_signal else 4.65)
 	kit.cyl(plaza,p+Vector3.UP*h*.5,.082,h,"273033")
 	kit.cyl(plaza,p+Vector3.UP*.31,.138,.62,"262d2e")
@@ -150,6 +224,7 @@ func post(p:Vector3,deg:float,is_signal=false,short=false):
 		for i in 3:
 			kit.part(plaza,kit.globe,p+Vector3.UP*(3.23-i*.38)+point(0,.157,deg),Vector3(.235,.235,.08),"!ed4220" if i==0 else "3c4040",Vector3(0,deg_to_rad(deg),0))
 	else:
+		night_street.post(self,p,point(road_side,0.,deg))
 		kit.cyl(plaza,p+Vector3.UP*(h+.09),.164,.43,"!ffcc83")
 		kit.cyl(plaza,p+Vector3.UP*(h+.34),.245,.105,"273033")
 
@@ -272,9 +347,13 @@ func sidewalks(surf:ShaderMaterial):
 			if i>0 and j!=0:
 				for p in [b[0],b[i],b[j]]:st.add_vertex(p)
 		st.generate_normals()
+		# Weld exact attribute matches only after the kerb normals are split.
+		st.index()
 		var walkway=MeshInstance3D.new()
 		walkway.mesh=st.commit()
 		walkway.material_override=surf
+		walkway.layers|=roadbed.PAVING_RECEIVER
+		roadbed.exclude_under_paving(b)
 		add_child(walkway)
 		var shape=ConvexPolygonShape3D.new()
 		shape.points=points

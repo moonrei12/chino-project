@@ -4,7 +4,8 @@ func run():
 	await boot(1)
 	# Parameter sweep on the same surface, without art. Compare from both ends.
 	var s=g.terrain.surfaces[0]
-	for h in [.46,.65,.9]:
+	print("LIMITS ",g.terrain.front," ",g.terrain.rear," new ",g.terrain.climb_limit(true)," ",g.terrain.climb_limit(false))
+	for h in [.46,.65,.90,1.04]:
 		for rev in [false,true]:
 			s.height=h
 			var code=KEY_S if rev else KEY_W
@@ -24,7 +25,7 @@ func run():
 				last=g.tank.position.z
 				if last<24.: break
 			key(code,false)
-			var passable=h<(.58 if rev else .74)
+			var passable=h<(.77 if rev else .98)
 			check("step %.2f rev=%s"%[h,rev],(min_z<24. and not blocked) if passable else (min_z>35.94 and blocked and drift<.0001),[min_z,peak,drift,blocked])
 			if not passable:
 				var out_key=KEY_W if rev else KEY_S

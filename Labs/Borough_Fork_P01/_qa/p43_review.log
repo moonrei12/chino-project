@@ -1,0 +1,28 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+STREET CARS 8 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 19 cover 35
+RUN NVIDIA GeForce RTX 3060 Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (1920, 1080) camera [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] scale 1.0
+CHECK reflectance true 0.5
+CHECK white tint true (0.98, 0.98, 0.98, 1.0)
+REACH 0.9309999370575 -> 1.21029991817474 back 0.7689999961853 -> 0.99969999504089
+CHECK previous corner true 1.15690380561226
+CHECK new corner true 1.15690380561226
+CHECK door push true 
+CHECK p43_before true 
+ROOF (713.1422, 468.3076)
+ROOF mean 0.85867328943312 clipped 0
+CHECK p43_after true 
+ROOF (713.1422, 468.3076)
+ROOF mean 0.87972179058194 clipped 0
+CHECK p43_glare_old true 
+GLARE (806.8799, 166.5203)
+CHECK p43_glare_new true 
+GLARE (806.8799, 166.5203)
+START p43_street true (1920, 1080) true true 0 false
+CHECK p43_street true 
+DONE failures=0

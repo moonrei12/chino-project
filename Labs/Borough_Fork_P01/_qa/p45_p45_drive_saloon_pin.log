@@ -1,0 +1,28 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STREET CARS 8 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 19 cover 35
+RUN  Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (64, 64) camera [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] scale 1.0
+CHECK RT41 bus true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK RT41 truck true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK RT41 truck true 
+CHECK RT41 suv true 
+CHECK RT41 van true 
+CHECK RT41 suv true 
+CHECK spacing true { "bus": 1, "van": 3, "saloon": 8, "suv": 4, "truck": 2, "cab": 1 }
+CHECK idle true 
+START p45_saloon_pin true (64, 64) true true 1 false
+FIRST 205 v 5.22366181176406 angle SIDE ride false
+RESULT saloon pin move 9.33951950073242 slide 1.189807203835 flank (0.57, 0.485) peak 0.31406450271606 pin 1.0 marks 28 by wheel [7, 7, 7, 7] overlap 0 secondary 0.01910906637605 secondary peak 0.22612644731998
+CHECK stationary true 
+CHECK hull clear true 
+CHECK contact true 
+CHECK pinned true 
+DONE failures=0

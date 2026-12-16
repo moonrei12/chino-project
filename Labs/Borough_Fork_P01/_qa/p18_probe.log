@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK native true 
+WEATHER (1024, 1024) 4 false
+GPU base 12.3476486528242
+CHECK p18_probe_base true 
+GPU trim 11.9159797333382
+CHECK p18_probe_trim true 
+GPU road 11.6601892290889
+CHECK p18_probe_road true 
+GPU exterior 10.9003175915899
+CHECK p18_probe_exterior true 
+GPU weather 10.2956081145519
+CHECK p18_probe_weather true 
+GPU both 9.88256762478803
+CHECK p18_probe_both true 
+GPU repeat 12.3846283861109
+CHECK p18_probe_repeat true 
+DONE failures=0

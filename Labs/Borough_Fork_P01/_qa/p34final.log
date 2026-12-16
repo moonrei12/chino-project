@@ -1,0 +1,33 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+RUN NVIDIA GeForce RTX 3060 Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (1920, 1080) camera [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0]
+CHECK p34final_start true 
+START p34final_drive true (1920, 1080) true true 0 false
+MOTION 0 impact 5.38503183276183 car 0.89696870836209 slide 0.00881400012192 actual 2.23095573484898 drive 5.22818624540005 events 1 pressure true
+MOTION 3 impact 5.38503183276183 car 2.55119563789207 slide 0.0950167223301 actual 2.57153861224651 drive 5.30898400991486 events 1 pressure true
+MOTION 6 impact 5.38503183276183 car 4.20535441035709 slide 0.26393119734881 actual 4.04213860630989 drive 5.38952788954202 events 1 pressure true
+MOTION 12 impact 5.38503183276183 car 5.39276950523592 slide 0.78001393389541 actual 5.43463513255119 drive 5.43463442480709 events 1 pressure true
+MOTION 24 impact 5.38503183276183 car 5.54620112359849 slide 1.87392920190087 actual 5.51956191658974 drive 5.54620112359849 events 1 pressure true
+MOTION 45 impact 5.38503183276183 car 5.8110891563719 slide 3.86159472087384 actual 5.80217912793159 drive 5.8110891563719 events 1 pressure true
+MOTION 72 impact 5.38503183276183 car 6.14456613957045 slide 6.55192649455662 actual 6.15831792354584 drive 6.1583143489697 events 1 pressure true
+MOTION 105 impact 5.38503183276183 car 4.21494392357137 slide 9.58420838502155 actual 4.26384821534157 drive 4.21494392357137 events 1 pressure true
+MOTION 144 impact 5.38503183276183 car 0.83598336357817 slide 11.1499023459553 actual 0.8718740567565 drive 0.87187340755248 events 1 pressure true
+MOTION 200 impact 5.38503183276183 car 0.0 slide 11.2535908107848 actual 0.50160510465503 drive -0.50160399539686 events 1 pressure false
+CHECK side push true [1.6422276198864, 0, 11.2535908107848, 1]
+RESULT 211 slides 11.2535908107848 min 1.6422276198864 overlaps 0 events 1 pressure false
+PANEL (0.323668, 0.0) hood 0.63639999940991 boot 0.99704492092133 rolls (0.08, 0.12)
+CHECK correct side true 
+CHECK lids true 
+CHECK p34final_game true 
+CHECK mapped bay true 
+BAY tris 556
+CHECK p34final_flat_game true 
+CHECK p34final_dent0 true 
+CHECK p34final_flat true 
+CHECK p34final_dent1 true 
+DONE failures=0

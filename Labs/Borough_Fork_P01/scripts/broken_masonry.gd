@@ -4,6 +4,7 @@ extends RefCounted
 var st:SurfaceTool
 var rng=RandomNumberGenerator.new()
 var mat:ShaderMaterial
+var straight:ShaderMaterial
 var salt=0.
 const CLAY=["925840","a76549","784133","95523a","8d5344","b57754","804b39","9f674b"]
 const STONE=["cabda5","b6a794","a79b89","dbcaab","b0a08b"]
@@ -41,8 +42,13 @@ func finish(root:Node3D,label:String):
 	st.index()
 	var piece=MeshInstance3D.new()
 	piece.name=label
-	piece.mesh=st.commit()
-	piece.material_override=mat
+	# Only the round nose has open strips and a displaced vertex pass.
+	if not straight:
+		piece.mesh=st.commit()
+		piece.material_override=mat
+	else:
+		piece.mesh=preload("res://scripts/masonry_depth.gd").build(st.commit_to_arrays())
+		piece.material_override=straight
 	piece.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
 	root.add_child(piece)
 func strip(x,y,z,u,v,w,c,kind):
@@ -60,6 +66,16 @@ func assemble(g,node,width,idx):
 	mat.shader=preload("res://scripts/torn_wall.gdshader")
 	mat.set_shader_parameter("weather",preload("res://assets/borough/Variation.png"))
 	mat.set_shader_parameter("fracture",preload("res://assets/borough/Fracture.png"))
+	if idx!=0:
+		# All copies reuse the same solid material and double-sided cut variant.
+		straight=g.get_meta("solid_return",mat)
+		if straight==mat:
+			straight=mat.duplicate()
+			var shader=Shader.new()
+			shader.code="#define SOLID_RETURN\n"+mat.shader.code
+			straight.shader=shader
+			g.set_meta("solid_return",straight)
+			g.cover.variants[straight.get_instance_id()]=g.cover.variant(mat)
 	var half=width*.5
 	for side in [-1.,1.]:
 		var end=g.kit.root(node,"Left" if side<0 else "Right",Vector3(0.,0.,side*half))

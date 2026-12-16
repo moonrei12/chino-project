@@ -1,0 +1,24 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+suv Bonnet [P: (-0.819793, 0.944452, -2.284978), S: (1.639586, 0.207548, 0.99387)] triangles 1212 -> 1464 1 groups, seat tris 0
+suv LampGlass [P: (-0.99362, 0.749, -2.36707), S: (1.98724, 0.351, 4.744184)] triangles 536 -> 572 2 groups, seat tris 0
+suv Shell [P: (-1.257822, 0.199, -2.48784), S: (2.515643, 1.681097, 4.92584)] triangles 14284 -> 19971 4 groups, seat tris 0
+suv Windows [P: (-0.987006, 1.109, -1.17792), S: (1.974012, 0.6, 3.493169)] triangles 1200 -> 1370 4 groups, seat tris 0
+suv axle (0.93547, 0.36, 1.52) (0.28306, 0.72, 0.72)
+suv axle (0.93547, 0.36, -1.52) (0.28306, 0.72, 0.72)
+van Bonnet [P: (-0.851819, 0.992764, -2.594099), S: (1.703637, 0.249236, 0.626704)] triangles 1232 -> 1272 1 groups, seat tris 0
+van LampGlass [P: (-1.00325, 0.792, -2.616411), S: (2.006499, 0.906, 5.254925)] triangles 572 -> 572 1 groups, seat tris 0
+van Shell [P: (-1.278856, 0.196, -2.812977), S: (2.555053, 2.34, 5.566943)] triangles 13226 -> 25264 5 groups, seat tris 0
+van Windows [P: (-1.029949, 1.236, -1.87596), S: (2.059898, 0.915, 1.51896)] triangles 520 -> 596 3 groups, seat tris 0
+van axle (0.9559, 0.366, 1.74) (0.3322, 0.732, 0.732)
+van axle (0.9559, 0.366, -1.74) (0.3322, 0.732, 0.732)
+truck LampGlass [P: (-1.077434, 0.611, -3.810385), S: (2.154867, 0.629, 7.596847)] triangles 556 -> 556 1 groups, seat tris 0
+truck Shell [P: (-1.4465, 0.07, -3.894312), S: (2.893, 3.0575, 7.667313)] triangles 8891 -> 25722 4 groups, seat tris 0
+truck Windows [P: (-1.179, 1.465, -3.718097), S: (2.358, 0.996, 2.052097)] triangles 76 -> 178 3 groups, seat tris 0
+truck axle (0.97301, 0.433, 2.32) (0.57798, 0.866, 0.866)
+truck axle (1.06782, 0.433, -2.32) (0.38836, 0.866, 0.866)
+bus LampGlass [P: (-1.137985, 0.461, 5.149986), S: (2.275971, 0.332, 0.131899)] triangles 352 -> 352 1 groups, seat tris 0
+bus Shell [P: (-2.094321, 0.163333, -5.341396), S: (3.67382, 4.210667, 10.6714)] triangles 17604 -> 20568 83 groups, seat tris 1292
+bus Windows [P: (-1.288, 0.212, -5.3), S: (2.553, 3.766, 10.6)] triangles 1212 -> 1312 7 groups, seat tris 1292
+bus axle (1.17611, 0.48, 3.54) (0.30178, 0.96, 0.96)
+bus axle (1.081855, 0.48, -3.54) (0.49029, 0.96, 0.96)

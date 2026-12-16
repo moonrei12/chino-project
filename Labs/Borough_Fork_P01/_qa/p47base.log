@@ -1,0 +1,59 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+STREET CARS 8 TOTAL 19
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 301 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 76, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 19 cover 35
+CAM [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+CHECK p47base_start true 
+CHECK native true 
+CHECK p47base_junction true 
+GROUP Row0_Trim 15546 [P: (-5.1925, 0.0, -10.0), S: (10.3925, 12.75154, 12.86654)]
+GROUP Row0_Stock 170 [P: (-5.185, 0.0, -10.0), S: (10.37, 12.04, 10.17)]
+GROUP Row0_Detail 48 [P: (-4.765, 2.143, -3.482), S: (9.53, 9.423489, 4.101)]
+GROUP Row0_Glaze 12 [P: (-4.955, 0.57, 0.259), S: (9.91, 2.514, 0.042)]
+GROUP Row0_Slate 36 [P: (-5.19, 10.591, -10.0), S: (10.38, 1.129174, 10.0)]
+GROUP ground 4
+CHECK ground true 
+GROUP apex 46
+CHECK apex true 
+GROUP rows 173
+CHECK rows true 
+GROUP props 90
+GROUP Trim 34
+CHECK Trim true 
+GROUP Stock 34
+CHECK Stock true 
+GROUP Detail 34
+CHECK Detail true 
+GROUP Glaze 34
+CHECK Glaze true 
+GROUP Slate 33
+CHECK Slate true 
+START p47base_full true (1920, 1080) true true 0 false
+TEST full (1920, 1080)
+START p47base_Trim true (1920, 1080) true true 0 false
+TEST Trim (1920, 1080)
+START p47base_Stock true (1920, 1080) true true 0 false
+TEST Stock (1920, 1080)
+START p47base_Slate true (1920, 1080) true true 0 false
+TEST Slate (1920, 1080)
+START p47base_Detail true (1920, 1080) false true 0 false
+TEST Detail (1920, 1080)
+START p47base_Glaze true (1920, 1080) false true 0 false
+TEST Glaze (1920, 1080)
+START p47base_ground true (1920, 1080) false true 0 false
+TEST ground (1920, 1080)
+START p47base_rows true (1920, 1080) false true 0 false
+TEST rows (1920, 1080)
+START p47base_apex true (1920, 1080) false true 0 false
+TEST apex (1920, 1080)
+START p47base_props true (1920, 1080) false true 0 false
+TEST props (1920, 1080)
+START p47base_both true (1920, 1080) false true 0 false
+TEST both (1920, 1080)
+START p47base_control true (1920, 1080) false true 0 false
+TEST control (1920, 1080)
+DONE failures=0

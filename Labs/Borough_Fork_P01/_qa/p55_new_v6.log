@@ -1,0 +1,274 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+STREET CARS 8 TOTAL 18
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 296 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 72 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 18 cover 35
+GPU PROFILE (total 7.767ms): 
+	-Prepare Render Frame: 0.02049205795167ms
+	-Setup Sky: 0.23358726501465ms
+	-Render Depth Pre-Pass: 1.57619064573258ms
+	-Resolve Depth Pre-Pass (MSAA): 0.17814285036117ms
+	-Setup Shadows: 0.03698412955753ms
+	-Render Directional/SpotLight Shadows: 1.59611051044767ms
+	-Prepare Depth for SSAO/SSIL: 0.03163491922712ms
+	-Process SSAO: 0.27906348213317ms
+	-Process SSIL: 0.71863501412528ms
+	-Process SSR: 0.73293649582636ms
+	-Render 3D Cluster Elements: 0.0151745970287ms
+	-Pack 3D Cluster Elements: 0.01166667635479ms
+	-Render FogVolumes: 0.02038094732496ms
+	-Render Fog: 0.1052698861985ms
+	-Filter Fog: 0.045047627555ms
+	-Integrate Fog: 0.03839681640504ms
+	-Render Opaque Pass: 5.09060329861111ms
+	-Render Sky: 0.10142869797964ms
+	-Resolve MSAA: 0.07420634466504ms
+	-Copy Depth Texture: 0.06368255615234ms
+	-Render 3D Transparent Pass: 0.18569843352787ms
+	-Resolve Color: 0.1422063131181ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.17404760633196ms
+	-Tonemap: 0.35900003947909ms
+	-Glow: 0.3074763767303ms
+	-Render CanvasItems: 0.03384128071013ms
+	-Post-Process ReflectionProbe, Step 1: 0.01003174649345ms
+	-Post-Process ReflectionProbe, Step 5: 0.01733333534665ms
+GPU PROFILE (total 7.126ms): 
+	-Prepare Render Frame: 0.01271970615242ms
+	-Render Depth Pre-Pass: 0.82000813339696ms
+	-Resolve Depth Pre-Pass (MSAA): 0.11808331807454ms
+	-Setup Shadows: 0.02776516928817ms
+	-Render Directional/SpotLight Shadows: 0.69759149262399ms
+	-Prepare Depth for SSAO/SSIL: 0.02604546510812ms
+	-Process SSAO: 0.18850760026412ms
+	-Process SSIL: 0.49530306729403ms
+	-Process SSR: 0.50440926985307ms
+	-Render 3D Cluster Elements: 0.011568185958ms
+	-Render FogVolumes: 0.01790908791802ms
+	-Render Fog: 0.07387121518453ms
+	-Filter Fog: 0.03494695461158ms
+	-Integrate Fog: 0.03126513957977ms
+	-Render Opaque Pass: 3.3028266213157ms
+	-Render Sky: 0.02452271093022ms
+	-Resolve MSAA: 0.06883331501123ms
+	-Copy Depth Texture: 0.05079552260312ms
+	-Render 3D Transparent Pass: 0.13342419537631ms
+	-Resolve Color: 0.07268178824222ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.13502269802671ms
+	-Tonemap: 0.31067426276929ms
+	-Glow: 0.26139415394176ms
+	-Render CanvasItems: 0.0140833439249ms
+CHECK native true 
+CHECK setup true 
+RUN new_v6 camera [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] GPU NVIDIA GeForce RTX 3060 CPU Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz mode forward_plus AA 1 1
+Cached normal false combined true
+START p55_new_v6 true (1920, 1080) true true 0 false
+GPU PROFILE (total 6.99ms): 
+	-Prepare Render Frame: 0.01325384561832ms
+	-Render Depth Pre-Pass: 0.82616183941181ms
+	-Resolve Depth Pre-Pass (MSAA): 0.12189229084895ms
+	-Setup Shadows: 0.02474615757282ms
+	-Render Directional/SpotLight Shadows: 0.71506916926457ms
+	-Prepare Depth for SSAO/SSIL: 0.02950001679934ms
+	-Process SSAO: 0.22387698246883ms
+	-Process SSIL: 0.49237711979793ms
+	-Process SSR: 0.5067383986253ms
+	-Render 3D Cluster Elements: 0.01083077100607ms
+	-Render FogVolumes: 0.01714614538046ms
+	-Render Fog: 0.06506156187791ms
+	-Filter Fog: 0.03970768268292ms
+	-Integrate Fog: 0.03600770143362ms
+	-Render Opaque Pass: 3.38480741060697ms
+	-Render Sky: 0.01814613342285ms
+	-Resolve MSAA: 0.06392303613516ms
+	-Copy Depth Texture: 0.05838469358591ms
+	-Render 3D Transparent Pass: 0.1404845897968ms
+	-Resolve Color: 0.07438457195575ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.13186915471004ms
+	-Tonemap: 0.29496938265287ms
+	-Glow: 0.24765384380634ms
+	-Render CanvasItems: 0.01346154304651ms
+GPU PROFILE (total 9.566ms): 
+	-Prepare Render Frame: 0.01336799526215ms
+	-Render Depth Pre-Pass: 0.87596807861328ms
+	-Resolve Depth Pre-Pass (MSAA): 0.11550398254395ms
+	-Setup Shadows: 0.02462401008606ms
+	-Render Directional/SpotLight Shadows: 0.75306414794922ms
+	-Prepare Depth for SSAO/SSIL: 0.02928801727295ms
+	-Process SSAO: 0.20307205200195ms
+	-Process SSIL: 0.54798388671875ms
+	-Process SSR: 0.55079998779297ms
+	-Render 3D Cluster Elements: 0.01077599906921ms
+	-Render FogVolumes: 0.01690399551392ms
+	-Render Fog: 0.07057598114014ms
+	-Filter Fog: 0.0417679901123ms
+	-Integrate Fog: 0.0310959777832ms
+	-Render Opaque Pass: 3.50067236328125ms
+	-Render Sky: 0.01531998443604ms
+	-Resolve MSAA: 0.07044795227051ms
+	-Copy Depth Texture: 0.06147208023071ms
+	-Render 3D Transparent Pass: 0.13955996704102ms
+	-Resolve Color: 0.07916796875ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.14731993103027ms
+	-Tonemap: 0.33156820678711ms
+	-Glow: 0.2569201965332ms
+	-Render CanvasItems: 0.01983200263977ms
+GPU PROFILE (total 8.553ms): 
+	-Prepare Render Frame: 0.0125669316044ms
+	-Render Depth Pre-Pass: 0.86495244784618ms
+	-Resolve Depth Pre-Pass (MSAA): 0.1088425193246ms
+	-Setup Shadows: 0.024448832189ms
+	-Render Directional/SpotLight Shadows: 0.72329147218719ms
+	-Prepare Depth for SSAO/SSIL: 0.03333859556303ms
+	-Process SSAO: 0.19741734181802ms
+	-Process SSIL: 0.53602377823957ms
+	-Process SSR: 0.5361653725932ms
+	-Render 3D Cluster Elements: 0.01109448849686ms
+	-Render FogVolumes: 0.0171810942372ms
+	-Render Fog: 0.0903621733658ms
+	-Filter Fog: 0.04175589779231ms
+	-Integrate Fog: 0.03108658940773ms
+	-Render Opaque Pass: 3.36806193674643ms
+	-Render Sky: 0.02999212234978ms
+	-Resolve MSAA: 0.06776373405156ms
+	-Copy Depth Texture: 0.05528353893851ms
+	-Render 3D Transparent Pass: 0.16395277488889ms
+	-Resolve Color: 0.07202361700103ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.16499202457939ms
+	-Tonemap: 0.32818918903982ms
+	-Glow: 0.25030727837029ms
+	-Render CanvasItems: 0.02637007855994ms
+GPU PROFILE (total 7.506ms): 
+	-Prepare Render Frame: 0.01458399486542ms
+	-Render Depth Pre-Pass: 0.86604797363281ms
+	-Resolve Depth Pre-Pass (MSAA): 0.12160801696777ms
+	-Setup Shadows: 0.02481601333618ms
+	-Render Directional/SpotLight Shadows: 0.77984851074219ms
+	-Prepare Depth for SSAO/SSIL: 0.03633603668213ms
+	-Process SSAO: 0.20030403137207ms
+	-Process SSIL: 0.50123196411133ms
+	-Process SSR: 0.57493634033203ms
+	-Render 3D Cluster Elements: 0.01255199623108ms
+	-Pack 3D Cluster Elements: 0.01079200458527ms
+	-Render FogVolumes: 0.01800799942017ms
+	-Render Fog: 0.07237601470947ms
+	-Filter Fog: 0.03724000549316ms
+	-Integrate Fog: 0.03114398956299ms
+	-Render Opaque Pass: 3.41152807617188ms
+	-Render Sky: 0.0108159942627ms
+	-Resolve MSAA: 0.06352796173096ms
+	-Copy Depth Texture: 0.05517605209351ms
+	-Render 3D Transparent Pass: 0.17267195129395ms
+	-Resolve Color: 0.07674404144287ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.14454388427734ms
+	-Tonemap: 0.33832012939453ms
+	-Glow: 0.25496006774902ms
+	-Render CanvasItems: 0.02449600219727ms
+GPU PROFILE (total 7.167ms): 
+	-Prepare Render Frame: 0.01414843741804ms
+	-Render Depth Pre-Pass: 0.84921103715897ms
+	-Resolve Depth Pre-Pass (MSAA): 0.1255234181881ms
+	-Setup Shadows: 0.0276093930006ms
+	-Render Directional/SpotLight Shadows: 0.76719522476196ms
+	-Prepare Depth for SSAO/SSIL: 0.0317031443119ms
+	-Process SSAO: 0.19269531965256ms
+	-Process SSIL: 0.50993740558624ms
+	-Process SSR: 0.51146882772446ms
+	-Render 3D Cluster Elements: 0.01264063082635ms
+	-Pack 3D Cluster Elements: 0.01580468565226ms
+	-Render FogVolumes: 0.01897656545043ms
+	-Render Fog: 0.07916404306889ms
+	-Filter Fog: 0.03706248477101ms
+	-Integrate Fog: 0.03127342835069ms
+	-Render Opaque Pass: 3.36282730102539ms
+	-Render Sky: 0.02780467644334ms
+	-Resolve MSAA: 0.06549996137619ms
+	-Copy Depth Texture: 0.05224225670099ms
+	-Render 3D Transparent Pass: 0.16068752110004ms
+	-Resolve Color: 0.07557033747435ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.13858592510223ms
+	-Tonemap: 0.3186249434948ms
+	-Glow: 0.24230465292931ms
+	-Render CanvasItems: 0.01883593760431ms
+GPU PROFILE (total 8.357ms): 
+	-Prepare Render Frame: 0.01274590414079ms
+	-Render Depth Pre-Pass: 0.89509000934538ms
+	-Resolve Depth Pre-Pass (MSAA): 0.12565576053057ms
+	-Setup Shadows: 0.02531968374721ms
+	-Render Directional/SpotLight Shadows: 0.7979673166744ms
+	-Prepare Depth for SSAO/SSIL: 0.0269754284718ms
+	-Process SSAO: 0.20384430494465ms
+	-Process SSIL: 0.50540179893619ms
+	-Process SSR: 0.54297556642626ms
+	-Render 3D Cluster Elements: 0.01331148968368ms
+	-Render FogVolumes: 0.01889344512439ms
+	-Render Fog: 0.07067212902132ms
+	-Filter Fog: 0.04118030579364ms
+	-Integrate Fog: 0.03135243791049ms
+	-Render Opaque Pass: 3.57167203309106ms
+	-Render Sky: 0.0343852434002ms
+	-Resolve MSAA: 0.06845897924705ms
+	-Copy Depth Texture: 0.05059842594334ms
+	-Render 3D Transparent Pass: 0.16760655700183ms
+	-Resolve Color: 0.07312295475944ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.16256543456531ms
+	-Tonemap: 0.31136075004202ms
+	-Glow: 0.25611488154677ms
+	-Render CanvasItems: 0.03782789824439ms
+GPU PROFILE (total 7.642ms): 
+	-Prepare Render Frame: 0.01116527703183ms
+	-Render Depth Pre-Pass: 0.90554544748354ms
+	-Resolve Depth Pre-Pass (MSAA): 0.12873555017897ms
+	-Setup Shadows: 0.02875207672434ms
+	-Render Directional/SpotLight Shadows: 0.81823106245561ms
+	-Prepare Depth for SSAO/SSIL: 0.03556200689521ms
+	-Process SSAO: 0.17826455486707ms
+	-Process SSIL: 0.5079256483346ms
+	-Process SSR: 0.54560335017433ms
+	-Render 3D Cluster Elements: 0.02150413615644ms
+	-Pack 3D Cluster Elements: 0.01037189980184ms
+	-Render FogVolumes: 0.0196776862972ms
+	-Render Fog: 0.07256197338262ms
+	-Filter Fog: 0.0357686034904ms
+	-Integrate Fog: 0.03123965342183ms
+	-Render Opaque Pass: 3.64756106542162ms
+	-Render Sky: 0.01536362230285ms
+	-Resolve MSAA: 0.07179338281805ms
+	-Copy Depth Texture: 0.05049592010246ms
+	-Render 3D Transparent Pass: 0.17329751952621ms
+	-Resolve Color: 0.07271073081277ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.16995029607095ms
+	-Tonemap: 0.30236371883676ms
+	-Glow: 0.25645467269519ms
+	-Render CanvasItems: 0.01859505117432ms
+GPU PROFILE (total 8.292ms): 
+	-Render Depth Pre-Pass: 0.94155160311995ms
+	-Resolve Depth Pre-Pass (MSAA): 0.12905171821857ms
+	-Setup Shadows: 0.02475000044395ms
+	-Render Directional/SpotLight Shadows: 0.84085359244511ms
+	-Prepare Depth for SSAO/SSIL: 0.0337155379098ms
+	-Process SSAO: 0.19076732109333ms
+	-Process SSIL: 0.48839671036293ms
+	-Process SSR: 0.61925848599138ms
+	-Render 3D Cluster Elements: 0.02172414598794ms
+	-Pack 3D Cluster Elements: 0.0124310337264ms
+	-Render FogVolumes: 0.02464654322328ms
+	-Render Fog: 0.07123271350203ms
+	-Filter Fog: 0.03480173390487ms
+	-Integrate Fog: 0.03434481086402ms
+	-Render Opaque Pass: 3.87406105830752ms
+	-Render Sky: 0.02530172569998ms
+	-Resolve MSAA: 0.0652068647845ms
+	-Copy Depth Texture: 0.05058626470895ms
+	-Render 3D Transparent Pass: 0.19350002551901ms
+	-Resolve Color: 0.08781895144232ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.14708615993631ms
+	-Tonemap: 0.28807761751372ms
+	-Glow: 0.26241379770739ms
+	-Render CanvasItems: 0.03012069134877ms
+CLOCK new_v6 18085240
+DRIVE new_v6 26.06111945677 overlap 0 pos (-4.395654, 0.0, -5.526087)
+CHECK travel true 
+DONE failures=0

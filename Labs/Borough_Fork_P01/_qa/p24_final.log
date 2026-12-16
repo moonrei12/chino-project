@@ -1,0 +1,27 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (-4.119093, 0.0, -10.47771) props 3 cover 35
+CHECK lut true 
+CHECK mode true 
+CHECK p24_final_day1 true 
+DISTRICT quality 0 night false GI false
+CHECK mode true 
+CHECK p24_final_day0 true 
+DISTRICT quality 2 night false GI true
+CHECK mode true 
+CHECK p24_final_day2 true 
+CHECK GI_switch true 
+CHECK cookie true 
+CHECK p24_final_night2 true 
+DISTRICT quality 1 night true GI false
+CHECK GI_switch true 
+CHECK cookie true 
+CHECK p24_final_night1 true 
+CHECK tracks true 10
+CHECK p24_final_tracks true 
+CHECK trail_limit true 
+CHECK moving_sky true 
+CHECK cut true 
+DONE failures=0

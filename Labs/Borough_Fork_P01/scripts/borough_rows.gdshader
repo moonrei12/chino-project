@@ -1,19 +1,32 @@
 shader_type spatial;
+#ifdef CLOSED_ROW_TRIM
+render_mode cull_back;
+#else
 render_mode cull_disabled;
+#endif
 uniform sampler2D finish_map:source_color,filter_linear_mipmap_anisotropic,repeat_enable;
-uniform sampler2D relief:hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
-uniform sampler2D orm:filter_linear_mipmap_anisotropic,repeat_enable;
+// Linear RGBA8: tangent normal XY, AO and roughness.
+uniform sampler2D surface_data:filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D weather:filter_linear_mipmap,repeat_enable;
 uniform sampler2D fascia:filter_linear_mipmap_anisotropic,repeat_disable;
 instance uniform vec3 shop_power=vec3(0.);
 instance uniform float bevel=0.;
+#ifdef ROW_KIND
+const int kind=ROW_KIND;
+#else
 uniform int kind=0;
-instance uniform vec3 shop_layout=vec3(0.);
+#endif
+instance uniform vec4 shop_layout=vec4(0.);
 instance uniform vec4 shop_state=vec4(0.);
 instance uniform float split_panes=0.;
 instance uniform float rooms=0.;
+instance uniform int room_tint=0;
+uniform float night_mix=0.;
+#include "res://scripts/district.gdshaderinc"
+#include "res://scripts/facade_sky.gdshaderinc"
+instance uniform int sky_chart=-1;
 varying vec3 p;
-varying float salt;
+varying flat float salt;
 // Building diffuse contrast in linear light. Keep each material's RGB ratios.
 const float FACADE_CONTRAST = 0.85;
 vec3 facade_diffuse(vec3 albedo) {
@@ -38,7 +51,12 @@ void vertex(){
  }
  salt=fract(dot(MODEL_MATRIX[3].xz,vec2(.34,.23)));
 }
+#ifndef INTACT
+#include "res://scripts/surface_wear.gdshaderinc"
+#endif
+
 void fragment(){
+ vec2 filter_normal=vec2(.5);
  int section=1+int(clamp(floor((p.x*shop_layout.x+shop_layout.y)*shop_layout.z),0.,max(0.,shop_layout.z-1.)));
  int bit=1<<section;
  if(kind==3 && p.y>4. && floor(UV.x)==1.){
@@ -47,6 +65,21 @@ void fragment(){
  }
  #ifndef INTACT
  if(p.y<3.48 && (int(shop_state.x)&bit)!=0)discard;
+ if(kind==0 && shop_layout.w>0. && p.y<2.68 && UV.x<1.){
+    int damage=int(shop_layout.w);
+    float inner=abs(fract((p.x*shop_layout.x+shop_layout.y)*shop_layout.z)-.5);
+    #ifdef MARKET_METAL
+    if((damage&bit)!=0 && abs(p.x)>3.14 && abs(p.x)<4.56 && p.y<1.45 && p.z>-.34 && p.z<1.32)discard;
+    #endif
+    #ifdef MARKET_METAL
+    vec2 shelf_yz=p.yz+vec2(.41,1.2);
+    #else
+    vec2 shelf_yz=p.yz;
+    #endif
+    if((damage&bit)!=0 && inner<.45 && shelf_yz.x>.59 && shelf_yz.x<2.206 && shelf_yz.y<.102 && shelf_yz.y>-1.65){
+        if(shelf_yz.y>-.955 || (damage&(bit<<11))!=0)discard;
+    }
+ }
  #endif
  if(!FRONT_FACING) NORMAL=-NORMAL;
  vec2 planar=vec2(p.x+p.z*.69,p.y-p.z*.62);
@@ -64,6 +97,7 @@ void fragment(){
  float rain=smoothstep(.33,.73,.45*scale.g+.37*flakes.r+.18*flakes.b);
  float recess_ao=smoothstep(-.19,.105,p.z);
  ROUGHNESS=.64+.18*age;
+ #ifdef MARKET_METAL
  if(kind==0 && UV.x>79.){
     // Market Hall. UV tags on the trim identify the substrate and rolled edges.
     bool brass=UV.x>99.;
@@ -92,13 +126,24 @@ void fragment(){
     AO=.92+.08*grain;
     base*=.81+.33*grain;
     NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(fleck.b-.5,oxide.b-.5,flakes.b-.5)*.064);
- }else if(kind<=2){
+ }else
+ #endif
+ if(kind<=2){
     vec2 tile=kind==0 ? vec2(p.x+.49*p.z,p.y-.78*p.z)*.53 : UV;
     vec3 tex=texture(finish_map,tile).rgb;
-    vec3 maps=texture(orm,tile).rgb;
-    AO=maps.r;
+    vec4 surface_sample=texture(surface_data,tile);
+    vec2 maps=surface_sample.ba;
+    float vis=1.;
+    // sky_factor is exactly one outside the baked storeys. Explicit LOD makes this branch derivative-safe.
+    if(kind<2 && sky_chart>=0 && abs(p.z)<.72 && p.y>3.6 && p.y<14.6 && district_fx.w>0.){
+        vec2 atlas=vec2(float(sky_chart%4),float(sky_chart/4))*192.+vec2(96.+16.*p.x,16.*(p.y-3.));
+        vis=sky_factor(atlas,p.y,1.);
+    }
+    AO=maps.r*vis;
+    base*=.66+.34*vis;
     AO_LIGHT_AFFECT=.53;
-    NORMAL_MAP=texture(relief,tile).rgb;
+    filter_normal=surface_sample.rg;
+    NORMAL_MAP=vec3(surface_sample.rg,1.);
     NORMAL_MAP_DEPTH=kind==0?.31:1.12;
     ROUGHNESS=clamp(maps.g+.16*(age-.5),.42,.96);
     float dirt=clamp(.728+age*.544,.71,1.17);
@@ -187,13 +232,15 @@ void fragment(){
     float sheen=smoothstep(-.62,.43,sky.y+.29*cloud);
     float bars=smoothstep(.31,.48,abs(fract(sky.x*6.+.23*cloud)-.5));
     vec3 mirror=mix(vec3(.014,.013,.011),vec3(.079,.094,.107),sheen)*(.71+.49*cloud-.09*bars);
+    mirror*=mix(vec3(1.),vec3(.52,.49,.46),night_mix);
     float key=fract(sin(floor(p.x/2.57)*31.+floor((p.y-4.)/3.19)*23.2+salt)*217.7);
     ROUGHNESS=.17+.21*age;
     SPECULAR=.32;
     if(mode<1.5){
         // The seed is constant across a whole window. Pane reflections move with the view.
         vec3 eye=normalize(transpose(mat3(MODEL_MATRIX))*mat3(INV_VIEW_MATRIX)*VIEW);
-        vec2 back=uv-eye.xy*vec2(.157,-.116);
+        vec3 room_hit=window_ray(uv,eye,key);
+        vec2 back=mix(uv-eye.xy*vec2(.157,-.116),room_hit.xy,district_fx.w*.27);
         vec2 grid=uv*vec2(3.,4.);
         vec2 cell=floor(grid);
         float pane=fract(sin(dot(cell,vec2(13.43,19.13))+key*31.)*861.);
@@ -212,10 +259,14 @@ void fragment(){
         float warm=(p.y>4. && (int(rooms)&(1<<address))!=0 && (int(shop_state.w)&bit)==0)?1.:0.;
         float textile=cloth*(.3+.7*fold)+blind*slat;
         vec3 room=mix(vec3(.004,.005,.007),vec3(.067,.055,.044),textile);
-        float silhouette=smoothstep(.746,.753,back.y+.026*key)*(1.-smoothstep(.21,.215,abs(back.x-.34)));
+        float silhouette=smoothstep(.746,.753,mix(back.y,room_hit.y,district_fx.w*.53)+.026*key)*(1.-smoothstep(.21,.215,abs(back.x-.34)));
         float vase=(1.-smoothstep(.038,.045,abs(back.x-.39)))*smoothstep(.657,.671,back.y)*(1.-smoothstep(.76,.79,back.y));
-        room+=warm*vec3(.51,.198,.059)*(.59+.72*textile)*pool;
+        // Same floor, sash and module key as the matching point light.
+        int lamp_id=(address/4+address%4+room_tint)%4;
+        vec3 bulb=lamp_id==0 ? vec3(.315,.203,.114) : (lamp_id==1 ? vec3(.245,.195,.14) : (lamp_id==2 ? vec3(.15,.164,.158) : vec3(.312,.224,.14)));
+        room+=warm*mix(vec3(.51,.198,.059),bulb,night_mix)*(.59+.72*textile)*pool;
         room*=1.-step(.46,key)*max(silhouette,vase)*.82*(1.-.68*cloth);
+        room*=mix(1.,room_hit.z,district_fx.w*(1.-.77*cloth));
         float smear=smoothstep(.24,.77,scale.r*.37+.63*flakes.b);
         // The local probe and SSR carry reflections. Only dirt and indoor light are emissive.
         float dirt=smoothstep(.48,.78,.47*flakes.g+.53*scale.r);
@@ -224,7 +275,7 @@ void fragment(){
         ROUGHNESS=.085+.112*dirt+.078*pane+.1*(1.-recess);
         SPECULAR=.43+.16*pane+.14*fresnel;
     }else if(mode<3.5){
-        if((int(shop_power.x)&bit)!=0){EMISSION=base*2.85;}else{base=vec3(.076,.068,.055);}
+        if((int(shop_power.x)&bit)!=0){EMISSION=mix(base*2.85,mix(base,vec3(dot(base,vec3(.213,.715,.072))),.48)*1.94,night_mix);}else{base=vec3(.295,.278,.234);ROUGHNESS=.32;}
     }else if(mode<4.5){
         float foil=texture(fascia,uv).r;
         if(mode==4. && p.y>5.4){
@@ -234,7 +285,7 @@ void fragment(){
         }else{
         base=mix(base*.84,vec3(.81,.58,.247),foil);
         METALLIC=foil*.63;
-        EMISSION=vec3(.39,.21,.065)*foil;
+        EMISSION=mix(vec3(.39,.21,.065),vec3(.152,.11,.066),night_mix)*foil*(1.-shop_power.z);
         ROUGHNESS=.43;
         }
     }else{
@@ -273,9 +324,12 @@ void fragment(){
         }
         if(((cracked|broken)&bit)!=0){
             vec2 q=vec2(fract(UV.x)-.48,UV.y-.54);
-            float radial=length(q)+.17*(flakes.b-.5);
-            float spoke=abs(sin(atan(q.y,q.x)*5.+radial*3.+.77*flakes.r));
-            if((broken&bit)!=0 && radial<.36+.19*scale.g+.07*spoke)discard;
+             // Keep the same broken silhouette when zooming or switching cover.
+            vec2 edge_grain=textureLod(weather,planar*.54+salt,0.).rb;
+            vec2 edge_scale=textureLod(weather,vec2(planar.x*.223,p.y*.113+p.z*.13)+salt,0.).rb;
+            float radial=length(q)+.17*(edge_grain.y-.5);
+            float spoke=abs(sin(atan(q.y,q.x)*5.+radial*3.+.77*edge_grain.x));
+            if((broken&bit)!=0 && radial<.36+.19*dot(edge_scale,vec2(.72,.28))+.07*spoke)discard;
             float seam=(1.-smoothstep(.015,.062,spoke))*(1.-smoothstep(.16,.61,radial));
             base=mix(base,vec3(.62,.7,.73),seam);
             EMISSION+=.19*vec3(seam);
@@ -285,5 +339,11 @@ void fragment(){
  #endif
  // Stock brick, slate, window joinery and stone trim. Exclude shop goods and metal.
  bool facade=kind==1 || kind==2 || (kind==0 && UV.x>19. && UV.x<79.);
+ if(kind<=2)ROUGHNESS=stable_roughness(ROUGHNESS,filter_normal);
+ if(facade)base*=street_sky((MODEL_MATRIX*vec4(p,1.)).xyz,scale.r);
  ALBEDO=facade ? facade_diffuse(base) : base;
+#ifndef INTACT
+ if(worn_patch(p,ALBEDO,ROUGHNESS,METALLIC,NORMAL,mat3(VIEW_MATRIX*MODEL_MATRIX)))discard;
+
+#endif
 }

@@ -1,0 +1,31 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0] pose (14.4778, 0.0, 27.83942) props 3 cover 35
+RUN NVIDIA GeForce RTX 3060 Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz (1920, 1080) camera [42.0, 33.0, 62.66792334, 28.00917671, 0.0, 0.0]
+CHECK p34building_start true 
+START p34building_drive true (1920, 1080) true true 0 false
+MOTION 0 impact 5.27756442805753 car 0.54564243968745 slide 0.00131092335615 actual 4.65314984321594 drive 5.12384895927942 events 1 pressure true
+MOTION 3 impact 5.27756442805753 car 2.16814471462446 slide 0.06915428760292 actual 2.19584427773952 drive 5.20496885603712 events 1 pressure true
+MOTION 6 impact 5.27756442805753 car 3.79057691413579 slide 0.21812304080455 actual 3.71660023927689 drive 5.28583885984989 events 1 pressure true
+MOTION 12 impact 5.27756442805753 car 5.28258060755963 slide 0.70994934670725 actual 5.32425284385681 drive 5.32426877802214 events 1 pressure true
+MOTION 24 impact 5.27756442805753 car 5.43811961933113 slide 1.78203777141135 actual 5.43070301413536 drive 5.43811961933113 events 1 pressure true
+WALL @StaticBody3D@1124:<StaticBody3D#156900528152> 3.50430912060947 44
+MOTION 45 impact 5.27756442805753 car 0.0 slide 3.50430912060947 actual 0.0 drive 0.0 events 1 pressure true
+MOTION 72 impact 5.27756442805753 car 0.0 slide 3.50430912060947 actual 0.01344035379589 drive 0.01338333061779 events 1 pressure true
+MOTION 105 impact 5.27756442805753 car 0.0 slide 3.50430912060947 actual 0.06418105680496 drive 0.06413315454636 events 1 pressure true
+MOTION 144 impact 5.27756442805753 car 0.0 slide 3.50430912060947 actual 0.0 drive 0.0 events 1 pressure true
+CHECK p34building_pinned true 
+MOTION 200 impact 5.27756442805753 car 0.0 slide 3.50430912060947 actual 0.15270454343408 drive -0.15272053788851 events 1 pressure false
+CHECK side push true [0.0, 0, 3.50430912060947, 1]
+RESULT 207 slides 3.50430912060947 min 0.0 overlaps 0 events 1 pressure false
+PANEL (0.51, 0.42) hood 0.64503407113254 boot 0.90166765451431 rolls (0.106164, 0.532644)
+PIN 2.21666666666666 depth 1.0 final 1.0 car (26.76812, 0.0, 18.06325)
+CHECK pin and release true 
+CHECK p34building_game true 
+CHECK p34building_dent0 true 
+CHECK p34building_dent1 true 
+DONE failures=0

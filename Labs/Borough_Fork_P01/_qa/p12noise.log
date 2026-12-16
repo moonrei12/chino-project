@@ -1,0 +1,29 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+RUN 4.8-stable (official) forward_plus NVIDIA GeForce RTX 3060 (1920, 1080) Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+ORIGINAL 1 1 1.0 0.20000000298023 0.0
+RESULT current (1920, 1080) 0.20000000298023 0.0
+CHECK p12noise_current true 
+CHECK p12noise_current_again true 
+RESULT softer (1920, 1080) 1.54999995231628 0.0
+CHECK p12noise_softer true 
+CHECK p12noise_softer_again true 
+RESULT balanced (1920, 1080) 1.54999995231628 0.51999998092651
+CHECK p12noise_balanced true 
+CHECK p12noise_balanced_again true 
+RESULT hard (1920, 1080) 0.20000000298023 0.0
+CHECK p12noise_hard true 
+CHECK p12noise_hard_again true 
+RESULT screens (1920, 1080) 0.20000000298023 0.0
+CHECK p12noise_screens true 
+CHECK p12noise_screens_again true 
+RESULT temporal (1920, 1080) 1.54999995231628 0.0
+CHECK p12noise_temporal true 
+CHECK p12noise_temporal_again true 
+RESULT current2 (1920, 1080) 0.20000000298023 0.0
+CHECK p12noise_current2 true 
+CHECK p12noise_current2_again true 
+CHECK fixed true 
+DONE failures=0

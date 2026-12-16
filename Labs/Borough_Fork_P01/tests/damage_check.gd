@@ -51,7 +51,7 @@ func run():
 		if code!=17:
 			g.pending_fire=true
 			await ticks(15)
-		check(label+" wreck",prop.destroyed and prop.hp==0. and g.last_impact.vehicles==(2 if code==18 else 1) and prop.flare!=null and prop.deform.size()>0 and prop.deform[0].get_instance_shader_parameter("charred")==1.,g.last_impact)
+		check(label+" wreck",prop.destroyed and prop.hp==0. and g.last_impact.vehicles==(2 if code==18 else 1) and prop.flare!=null and prop.deform.size()>0 and prop.deform[0].get_instance_shader_parameter("ash_sites").x>0.,g.last_impact)
 		if code==18:
 			check('adjacent wreck',adjacent.destroyed and adjacent.flare!=null and adjacent.hp==0.,adjacent.hp)
 		for light in prop.node.find_children("*","Light3D",true,false):

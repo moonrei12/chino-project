@@ -7,8 +7,10 @@ var total:=0.0
 var force:=0.0
 var count:=0
 var active:=false
+var folding_car:=false
 
 func clear():
+	folding_car=false
 	climb=0.
 	work=0.0
 	total=0.0
@@ -38,5 +40,8 @@ func apply(previous:float,requested:float,dt:float)->float:
 	var v=absf(requested)
 	var drive=maxf(0.,v-absf(previous))/dt
 	var available=lerpf(drive*.35,force,smoothstep(2.3,6.7,v))
+	if folding_car:
+		# A moving car can consume drive work. Preserve crawl and braking authority.
+		available=lerpf(drive*.47,force,smoothstep(1.15,3.25,v))
 	var drag=minf(available,force)
 	return signf(requested)*maxf(0,v-drag*dt)

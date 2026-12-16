@@ -1,0 +1,31 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (-4.119093, 0.0, -10.47771) props 3 cover 35
+CHECK p25_d_before true 
+SCAN 0 1.28 ["pane.Clear", "pane.Clear", "stone.Portland", "stone.Portland", "frame.Iron", "pane.Clear", "pane.Clear", "pane.Clear", "pane.Clear", "pane.Clear", "frame.Iron", "pane.Clear", "pane.Clear", "pane.Clear", "pane.Clear", "pane.Clear", "frame.Iron", "stone.Portland", "stone.Portland", "pane.Clear", "pane.Clear"]
+SCAN 0 5.62 ["stone.Portland", "stone.Portland", "stone.Portland", "stone.Portland", "stone.Portland", "frame.Wood", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "stone.", "frame.Wood", "stone.Portland", "stone.Portland", "stone.Portland", "stone.Portland", "stone.Portland"]
+SCAN 1 1.28 ["stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Portland", "frame.Wood", "pane.Glass", "pane.Glass", "pane.Glass", "frame.Wood", "pane.Glass", "pane.Glass", "pane.Glass", "frame.Wood", "stone.Portland", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock"]
+SCAN 1 5.62 ["stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Portland", "frame.Wood", "frame.Wood", "upper.Glass", "upper.Glass", "frame.Wood", "upper.Glass", "upper.Glass", "frame.Wood", "frame.Wood", "stone.Portland", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock"]
+SCAN 3 1.28 ["-.", "stone.Stock", "frame.Trim", "frame.Trim", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze", "frame.Trim", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze", "frame.Trim", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze", "pane.Glaze"]
+SCAN 3 5.62 ["-.", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock", "stone.Stock", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "frame.Trim", "stone.Trim"]
+CAR Vehicle_bus ["body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body"]
+CAR Vehicle_estate ["body", "body", "body", "body", "body", "body", "car_glass", "car_glass", "car_glass", "car_glass", "car_glass", "body", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]
+CAR Vehicle_taxi ["body", "body", "body", "body", "body", "body", "car_glass", "car_glass", "car_glass", "car_glass", "car_glass", "car_glass", "car_glass", "body", "body", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]
+CHECK arc true 
+CHECK rail true 
+CHECK upper true 
+CHECK foot true 
+CLICK (797.0259, 392.6225) (-10.37601, 1.28, -16.60471) (-5.156271, 0.0, -12.80725)
+CHECK p25_d_crack true 
+FIRST [1, 0, 0] pane 1
+SECOND [1, 4, 0] stone 1
+CHECK p25_d_after true 
+CHECK return true 
+HIT [1, 4, 11] last pane MG 11
+CHECK p25_d_coax true 
+SAMPLE Vehicle_bus [["auto", [P: (-1.383, -0.386017, -5.3605), S: (2.766, 4.590717, 10.721)]]]
+SAMPLE Vehicle_estate [["auto", [P: (-1.084, -0.592839, -2.362261), S: (2.168, 2.134879, 4.724523)]]]
+SAMPLE Vehicle_taxi [["auto", [P: (-1.084, -0.670705, -2.362261), S: (2.168, 2.482745, 4.724523)]]]
+DONE failures=0

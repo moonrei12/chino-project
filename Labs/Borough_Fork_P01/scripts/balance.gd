@@ -78,7 +78,8 @@ func paint_strip(g,rect:Rect2):
 	var m=StandardMaterial3D.new()
 	m.albedo_texture=preload("res://assets/southwark/asphalt.png")
 	m.normal_enabled=true
-	m.normal_texture=preload("res://assets/southwark/asphalt_normal.png")
+	# Only the separate grip test needs this source normal.
+	m.normal_texture=load("res://assets/southwark/asphalt_normal.png")
 	m.normal_scale=.35
 	m.albedo_color=Color(.33,.44,.53,1.)
 	if course==27:

@@ -67,6 +67,7 @@ func _vehicle(p: Vector3, yaw: float, kind: String) -> void:
 	var model := "bus" if bus else ("van" if van else ("cab" if taxi else "saloon"))
 	if truck or suv: model=kind
 	b.set_meta("crush_type",model)
+	if (suv or van or truck or bus) and preload("res://scripts/fleet42.gd").install(b,model):return
 	if suv:
 		var wagon=fleet.place(b,"cab",skin)
 		wagon.scale=Vector3(1.06,1.025,1.07)
@@ -95,6 +96,8 @@ func _vehicle(p: Vector3, yaw: float, kind: String) -> void:
 			k.box(b,Vector3(0,3.145,-1.18+j*.55),Vector3(2.36,.036,.042),"~b2b7b4")
 			k.box(b,Vector3(0,.97+j*.25,3.70),Vector3(2.31,.018,.04),"~989f99")
 		k.box(b,Vector3(0,.42,3.76),Vector3(2.32,.18,.19),"~34383c")
+	elif kind=="estate":
+		preload("res://scripts/wren.gd").install(b)
 	else:
 		fleet.place(b,model,skin,PI if bus else 0.)
 	if bus:

@@ -14,6 +14,7 @@ class VerticalContact extends RigidBody3D:
 	var touched:=false
 	var contacts:=0
 	var height:=0.
+	var support_y:=0.
 	var rebase:=true
 	func _integrate_forces(state:PhysicsDirectBodyState3D):
 		var x=state.transform
@@ -88,10 +89,16 @@ func make(g,base:Vector3,shape:Shape3D,offset:float)->VerticalContact:
 	return b
 
 func align(g,reset:bool=false):
+	# Immutable for this pass. The visual stance consumes exactly the same
+	# pad samples below, before any body or terrain can move again.
+	var frame:Transform3D=g.tank.transform
+	var yaw:float=g.tank.rotation.y
+	g._prepare_support()
 	for b in bodies:
-		var p=g.tank.transform*b.base
-		b.goal=p+Vector3.UP*(b.offset+g._support_height(p))
-		b.yaw=g.tank.rotation.y
+		var p:=frame.origin+frame.basis.z*b.base.z+frame.basis.x*b.base.x
+		b.support_y=g._support_height(p,false,true)
+		b.goal=p+Vector3.UP*(b.offset+b.support_y)
+		b.yaw=yaw
 		if reset:
 			b.rebase=true
 			b.travel=0.

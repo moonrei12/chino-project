@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+DISTRICT quality 1 night false GI false
+BULB_BINDINGS 34/34
+FIXTURES 237 { "pendant": 19, "counter": 5, "lantern": 10, "apex_room": 17, "room": 67, "fascia": 33, "shop": 48, "market": 5, "street": 14, "signal": 4, "headlamp": 2, "vehicle_lens": 12, "vehicle_sign": 1 } sources 2
+BOROUGH READY [32.0, 34.5, 47.0, 12.5, 0.0, 0.0] pose (11.82778, 0.0, 14.86955) props 3 cover 35
+CHECK batch true 
+CHECK lenses true 
+POS (6.443027, 0.0, 8.099995) (11.82778, 0.0, 14.86955) (824.1662, 355.8619) [32.0, 34.5, 47.0, 12.5, 0.0, 0.0]
+CHECK p28_b_start true 
+CHECK p28_b_detail true 
+CHECK glass true car_glass
+CHECK door true body
+CHECK p28_b_roll true 
+CHECK p28_b_glass true 
+ROLL [140, 178, 0.58814823627472, 0, 1.0, 1, 15.0636301040649, 20.8016332983971, 12.3007797896862, "FRONT", 255, 1.0]
+CHECK progress true 
+CHECK clearance true 
+CHECK wear true 
+CHECK p28_b_end true 
+CHECK p28_b_bent true 
+DONE failures=0

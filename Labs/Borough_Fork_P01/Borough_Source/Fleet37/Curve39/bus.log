@@ -1,0 +1,9 @@
+00:02.657  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:03.375  reports          | WARNING Path 'C:\Windows\Fonts\arialbd.ttf' cannot be made relative for Font 'Arial Bold'
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:35:40)
+00:09.250  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve39\SE1_bus_front.png'
+00:13.860  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve39\SE1_bus_rear.png'
+00:21.922  render           | Saved: 'D:\work space\tank\Borough_Fork_P01\Borough_Source\Fleet37\Curve39\SE1_bus_low.png'
+Info: Saved as "SE1_bus.blend"
+
+Blender quit
