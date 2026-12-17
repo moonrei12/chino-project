@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "rates": {
+    "general": {
+      "drawer": {"gun": 0.3, "throwable": 3},
+      "chest": {"gun": 1, "throwable": 5},
+      "shelf": {"gun": 0.5, "throwable": 4}
+    },
+    "workshop": {"gun": 2, "throwable": 8},
+    "medical": {"gun": 0, "throwable": 2},
+    "police": {"gun": 15, "throwable": 12},
+    "military": {"gun": 25, "throwable": 20},
+    "settlement": {"gun": 5, "throwable": 8}
+  },
+  "grade_weights": {"일반": 55, "고급": 28, "희귀": 12, "영웅": 4, "전설": 1},
+  "condition_weights": {"고물": 55, "일반": 30, "고급": 12, "전설": 3},
+  "fault_percent": {"고물": 7, "일반": 3, "고급": 1, "전설": 0},
+  "guns": {
+    "일반": {"권총":"pistol","더블배럴 샷건":"shotgun"},
+    "고급": {"리볼버":"pistol","펌프식 샷건":"shotgun","볼트액션 소총":"bolt_action"},
+    "희귀": {"기관단총":"rifle","돌격소총":"rifle","반자동 정밀소총":"rifle","신호탄 발사기":"utility"},
+    "영웅": {"반자동 샷건":"shotgun","소음 억제 권총":"pistol"},
+    "전설": {"경기관총":"rifle"}
+  },
+  "throwables": {
+    "일반": ["빈 유리병","돌멩이","야광봉"],
+    "고급": ["소음 발생기","조명탄","화염병"],
+    "희귀": ["연막탄","섬광탄","수류탄","악취 유인제"],
+    "영웅": ["감염자 기피제"]
+  }
+}

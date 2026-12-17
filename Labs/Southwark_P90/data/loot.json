@@ -1,0 +1,84 @@
+{
+  "ordinary_rate": 0.5,
+  "first_melee_percent": 20,
+  "furniture": {
+    "drawer": {
+      "title": "철제 서랍장",
+      "slots": 3,
+      "count_weights": [
+        82,
+        16,
+        2
+      ],
+      "repeat_percent": 26,
+      "empty_percent": 45
+    },
+    "chest": {
+      "title": "운반 상자",
+      "slots": 4,
+      "count_weights": [
+        71,
+        25,
+        4
+      ],
+      "repeat_percent": 32,
+      "empty_percent": 30
+    },
+    "shelf": {
+      "title": "보관 선반",
+      "slots": 6,
+      "count_weights": [
+        76,
+        21,
+        3
+      ],
+      "repeat_percent": 24,
+      "empty_percent": 36
+    }
+  },
+  "pools": {
+    "general": {
+      "물병": 20,
+      "붕대": 14,
+      "단백질 바": 18,
+      "통조림": 14,
+      "탄약": 18,
+      "커피": 8,
+      "장갑": 8
+    },
+    "workshop": {
+      "엔진 오일": 15,
+      "근접 무기": 18,
+      "손전등": 12,
+      "장갑": 12,
+      "탄약": 22,
+      "에너지 바": 11,
+      "물병": 10
+    },
+    "medical": {
+      "의약품": 20,
+      "항생제": 20,
+      "물병": 20,
+      "붕대": 22,
+      "단백질 바": 18
+    }
+  },
+  "rounds": {
+    "pistol": [
+      2,
+      7
+    ],
+    "rifle": [
+      4,
+      12
+    ],
+    "shotgun": [
+      2,
+      5
+    ]
+  },
+  "bandages": [
+    1,
+    2
+  ]
+}

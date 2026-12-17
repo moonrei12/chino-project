@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="CM_CallumReid_v02.glb" id="1"]
+[ext_resource type="Script" path="curl_layer.gd" id="2"]
+
+[node name="CallumReidPreview" type="Node3D"]
+
+[node name="CallumModel" parent="." instance=ExtResource("1")]
+
+[node name="CurlLayer" type="Node" parent="."]
+script=ExtResource("2")

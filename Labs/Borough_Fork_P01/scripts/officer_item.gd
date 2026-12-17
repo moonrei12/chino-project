@@ -16,6 +16,8 @@ func build(hand:BoneAttachment3D,slot:int):
 		block(Vector3(0,-.022,-.02),Vector3(.042,.055,.115),trim)
 	else:
 		block(Vector3(0,.095,.063),Vector3(.078,.46,.094),ink)
+		# Close the empty space visibly crossing the avatar's palm.
+		block(Vector3(0,-.009,-.031),Vector3(.033,.040,.097),ink)
 		block(Vector3(0,-.196,.032),Vector3(.063,.185,.11),trim)
 		block(Vector3(0,.171,.106),Vector3(.047,.31,.022),edge)
 		block(Vector3(0,.406,.074),Vector3(.034,.23,.033),edge)

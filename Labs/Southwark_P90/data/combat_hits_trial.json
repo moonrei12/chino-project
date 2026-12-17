@@ -1,0 +1,40 @@
+{
+  "status": "trial_only",
+  "target": "walker",
+  "walker_hp": 100,
+  "damage": {
+    "shotgun": {"head": 100, "torso": 60, "limb": 40}
+  },
+  "shotgun_hp_cases": [
+    [["head"], [0]],
+    [["torso","torso"], [40,0]],
+    [["limb","limb","limb"], [60,20,0]],
+    [["limb","torso"], [60,0]],
+    [["torso","limb"], [40,0]]
+  ],
+  "hits_required": {
+    "pistol": {"head": 1, "torso": 3, "limb": 4},
+    "rifle": {"head": 1, "torso": 2, "limb": 3},
+    "shotgun": {"head": 1, "torso": 2, "limb": 3}
+  },
+  "rules": {
+    "pistol": {"profile": "pistol", "mode": "single", "limit": 1},
+    "rifle": {"profile": "rifle", "mode": "single", "limit": 1},
+    "shotgun": {"profile": "shotgun", "mode": "area", "limit": null},
+    "bolt_action": {"profile": "rifle", "mode": "line", "limit": 3, "starter_limit": 2}
+  },
+  "cases": [
+    ["pistol", [["a","torso"]], {"a":3}],
+    ["pistol", [["a","limb"]], {"a":4}],
+    ["rifle", [["a","torso"],["b","head"]], {"a":2}],
+    ["rifle", [["a","limb"]], {"a":3}],
+    ["shotgun", [["a","torso"],["a","torso"],["b","head"],["c","torso"]], {"a":2,"b":1,"c":2}],
+    ["shotgun", [["a","torso"],["a","head"]], {"a":1}],
+    ["shotgun", [["a","limb"]], {"a":3}],
+    ["shotgun", [["a","limb"],["a","limb"],["b","torso"],["c","head"]], {"a":3,"b":2,"c":1}],
+    ["bolt_action", [["a","head"],["b","torso"],["c","head"],["d","torso"]], {"a":1,"b":2,"c":1}],
+    ["bolt_action", [["a","limb"],["a","limb"],["b","limb"]], {"a":3,"b":3}],
+    ["bolt_action", [["a","torso"],["b","torso"]], {"a":2,"b":2}],
+    ["bolt_action", [], {}]
+  ]
+}

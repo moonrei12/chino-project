@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "trial_only",
+  "default_gameplay_enabled": false,
+  "scenarios": {
+    "control": ["walker_v02"],
+    "demo_trial": ["walker"],
+    "mixed_trial": ["walker", "runner"]
+  },
+  "sound_radius_m": {
+    "run": 12,
+    "car_horn": 25,
+    "engine_idle": 40,
+    "engine_drive": 70,
+    "main_gun": 100,
+    "runner_call": 24
+  },
+  "wall_sound_multiplier": 0.5,
+  "profiles": {
+    "walker_v02": {
+      "chase_speed_mps": 2.6, "sight_m": 14, "full_fov_deg": 120,
+      "hearing_cap_m": 30, "hearing_multiplier": 1.0, "sound_action": "investigate"
+    },
+    "walker": {
+      "chase_speed_mps": 2.6, "sight_m": 10, "full_fov_deg": 90,
+      "hearing_cap_m": 100, "hearing_multiplier": 1.0, "sound_action": "investigate",
+      "priority_multiplier": {"player_direct": 1.25},
+      "empty_search": {"inspect_s": 1.5, "player_memory_s": 6.0, "ignore_same_source_s": 8.0},
+      "recognition_s": {"still": 0.8, "walk": 0.6, "run": 0.4}
+    },
+    "runner": {
+      "chase_speed_mps": 5.0, "sight_m": 14, "full_fov_deg": 150,
+      "hearing_cap_m": 18, "hearing_multiplier": 0.35, "sound_action": "turn_only",
+      "recognition_s": {"still": 1.5, "walk": 0.65, "run": 0.2},
+      "vision_required_to_chase": true,
+      "on_lost_sight": "investigate_last_seen",
+      "alert": {
+        "cue_s": 0.35, "sound": "runner_call", "cooldown_s": 12,
+        "once_per_visual_acquisition": true, "trigger": "visual_only"
+      },
+      "sprint": {
+        "min_speed_mps": 3.5, "turn_deg_per_s": 105,
+        "impact": {
+          "surfaces": ["vehicle", "wall"],
+          "oblique_min_normal_mps": 1.5, "frontal_min_normal_mps": 3.5,
+          "oblique_delay_s": [0.15, 0.35], "frontal_delay_s": [0.4, 0.8],
+          "once_until_separated": true
+        }
+      }
+    }
+  },
+  "cases": {
+    "empty_search": [
+      {"elapsed_s":1,"player_age_s":2,"expected":"inspect"},
+      {"elapsed_s":1.5,"player_age_s":3,"expected":"last_heard"},
+      {"elapsed_s":2,"player_age_s":null,"expected":"wander"},
+      {"elapsed_s":2,"player_age_s":6.1,"expected":"wander"},
+      {"elapsed_s":3,"player_age_s":0.1,"repeat_same":true,"expected":"last_heard"},
+      {"elapsed_s":3,"player_age_s":null,"repeat_same":true,"expected":"wander"},
+      {"elapsed_s":10,"player_age_s":null,"repeat_same":true,"expected":"inspect"},
+      {"elapsed_s":1,"player_age_s":null,"visible":true,"expected":"chase"}
+    ],
+    "priority": [
+      {"sources":[["decoy", 0.6], ["player_direct", 0.6]], "expected":"player_direct"},
+      {"sources":[["glass", 0.7], ["player_direct", 0.6]], "expected":"player_direct"},
+      {"sources":[["object", 0.8], ["player_direct", 0.7]], "expected":"player_direct"},
+      {"sources":[["decoy", 0.9], ["player_direct", 0.2]], "expected":"decoy"},
+      {"sources":[["player_direct", 0.0], ["glass", 0.1]], "expected":"glass"},
+      {"sources":[["player_direct", 0.0]], "expected":null}
+    ],
+    "sound": [
+      {"sound":"engine_drive","distance_m":50,"blocked":false,"expected":["ignore","investigate","ignore"]},
+      {"sound":"engine_idle","distance_m":50,"blocked":false,"expected":["ignore","ignore","ignore"]},
+      {"sound":"car_horn","distance_m":12,"blocked":false,"expected":["investigate","investigate","ignore"]},
+      {"sound":"car_horn","distance_m":8,"blocked":false,"expected":["investigate","investigate","turn_only"]},
+      {"sound":"runner_call","distance_m":20,"blocked":false,"expected":["investigate","investigate","ignore"]},
+      {"sound":"runner_call","distance_m":6,"blocked":false,"expected":["investigate","investigate","turn_only"]},
+      {"sound":"runner_call","distance_m":13,"blocked":true,"expected":["ignore","ignore","ignore"]},
+      {"sound":"main_gun","distance_m":80,"blocked":false,"expected":["ignore","investigate","ignore"]},
+      {"sound":"main_gun","distance_m":80,"blocked":true,"expected":["ignore","ignore","ignore"]}
+    ],
+    "sight": [
+      {"distance_m":8,"off_axis_deg":60,"blocked":false,"expected":[true,false,true]},
+      {"distance_m":8,"off_axis_deg":-75,"blocked":false,"expected":[false,false,true]},
+      {"distance_m":10,"off_axis_deg":45,"blocked":false,"expected":[true,true,true]},
+      {"distance_m":12,"off_axis_deg":0,"blocked":false,"expected":[true,false,true]},
+      {"distance_m":5,"off_axis_deg":0,"blocked":true,"expected":[false,false,false]}
+    ],
+    "recognition": [
+      {"motion":"still","visible_s":0.3,"expected":[false,false]},
+      {"motion":"walk","visible_s":0.62,"expected":[true,false]},
+      {"motion":"run","visible_s":0.3,"expected":[false,true]},
+      {"motion":"still","visible_s":1.5,"expected":[true,true]}
+    ],
+    "impact": [
+      {"surface":"vehicle","speed_mps":5,"normal_mps":5,"same_contact":false,"expected_s":0.8},
+      {"surface":"wall","speed_mps":5,"normal_mps":3.5,"same_contact":false,"expected_s":0.4},
+      {"surface":"vehicle","speed_mps":5,"normal_mps":2.5,"same_contact":false,"expected_s":0.25},
+      {"surface":"wall","speed_mps":5,"normal_mps":0.7,"same_contact":false,"expected_s":0},
+      {"surface":"wall","speed_mps":5,"normal_mps":5,"same_contact":true,"expected_s":0},
+      {"surface":"vehicle","speed_mps":2,"normal_mps":2,"same_contact":false,"expected_s":0}
+    ]
+  }
+}

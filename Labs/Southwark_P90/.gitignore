@@ -1,0 +1,8 @@
+.godot/
+*.log
+*.zip
+qa/*.json
+qa/*.png
+qa/*.csv
+qa/*.log
+qa/*.txt

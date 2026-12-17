@@ -8,6 +8,7 @@ const AIM=["pistol_aim","rifle_aiming_idle"]
 const FIRE=["pistol_shoot","firing_rifle"]
 var g
 var avatar:Node3D
+var pose_driver=preload("res://scripts/officer_pose.gd").new()
 var anim:AnimationPlayer
 var overlay:AnimationPlayer
 var gear=[]
@@ -33,6 +34,7 @@ func setup(game):
 	anim=avatar.find_children("*","AnimationPlayer",true,false)[0]
 	g.movement=anim
 	var rig:Skeleton3D=avatar.find_children("*","Skeleton3D",true,false)[0]
+	pose_driver.setup(rig)
 	var hand=BoneAttachment3D.new()
 	hand.name="HeldItem"
 	rig.add_child(hand)
@@ -76,6 +78,7 @@ func setup(game):
 func apply_overlay():
 	if (moving or crew.reloading>=0) and overlay.is_playing() and g.on_foot:
 		overlay.advance(anim.get_process_delta_time())
+	if g.on_foot:pose_driver.finish(self,anim.get_process_delta_time())
 
 func reload_mag():
 	if g.view_panel.panel.visible or g.life.disabled:return
@@ -96,6 +99,7 @@ func reset_input():
 	g.pending_fire=false
 
 func mount_change():
+	pose_driver.reset()
 	crew.show_card=false
 	reset_input()
 	g.foot.velocity=Vector3.ZERO
@@ -176,6 +180,7 @@ func update(dt):
 	# The imported character looks down local +Z. Its right side is local -X.
 	if not blocked and g.mouse_active:aim_at_pointer()
 	avatar.rotation.y=atan2(face.x,face.z)
+	pose_driver.motion(avatar.rotation.y,axis,dt)
 	var dir=face.cross(Vector3.UP)*axis.x-face*axis.y
 	var engaged=crew.reloading>=0 or aiming or grace>0. or g.surface_hits.queued or g.surface_hits.held
 	var fast=not engaged and g._held(KEY_SHIFT)
@@ -191,18 +196,18 @@ func update(dt):
 	if moving:
 		var prefix="pistol_" if mode==0 else "rifle_"
 		label=prefix+("run" if fast else "walk")
-		rate=1.36 if fast else (.78 if mode==0 else 1.28)
+		rate=1.23 if fast else (.52 if mode==0 else 1.38)
 		if axis.y>0.:
 			label+="_backward"
-			rate=(1.33 if mode==0 else 1.65) if fast else (1.12 if mode==0 else 1.45)
+			rate=(1.33 if mode==0 else 1.65) if fast else (.94 if mode==0 else 1.25)
 		elif is_zero_approx(axis.y):
 			if mode==0:
 				label="pistol_strafe_b" if axis.x>0. else "pistol_strafe"
-				rate=(1.65 if fast else .68)
+				rate=1.65 if fast else (.55 if axis.x>0. else .62)
 			else:
 				# Only a left strafe is available on the rifle rig.
 				label="rifle_strafe_b"
-				rate=-axis.x*(1.62 if fast else .59)
+				rate=-axis.x*(1.62 if fast else .51)
 	elif engaged:
 		label=AIM[mode]
 	if crew.reloading>=0:

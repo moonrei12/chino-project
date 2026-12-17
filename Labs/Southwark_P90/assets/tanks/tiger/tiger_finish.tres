@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://assets/tanks/tiger/tiger_finish.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/tanks/tiger/tiger_Tiger131_Color.png" id="2_color"]
+[ext_resource type="Texture2D" path="res://assets/tanks/tiger/tiger_Tiger131_Normal.png" id="3_normal"]
+[ext_resource type="Texture2D" path="res://assets/tanks/tiger/tiger_Tiger131_ORM.png" id="4_orm"]
+[ext_resource type="Texture2D" path="res://assets/tanks/tiger/tiger_Tiger131_Wear.png" id="5_wear"]
+
+[resource]
+resource_name = "Tiger 131 | Aged ochre"
+shader = ExtResource("1_shader")
+shader_parameter/paint_map = ExtResource("2_color")
+shader_parameter/detail_normal = ExtResource("3_normal")
+shader_parameter/orm_map = ExtResource("4_orm")
+shader_parameter/wear_map = ExtResource("5_wear")
+shader_parameter/paint_value = 1.0
+shader_parameter/chroma = 0.91
+shader_parameter/sun_fade = 0.70
+shader_parameter/oxidation = 0.9
+shader_parameter/edge_steel = 1.0
+shader_parameter/normal_strength = 1.09
+shader_parameter/contact_strength = 0.91
+shader_parameter/direct_occlusion = 0.3
+shader_parameter/finish_bias = 0.025
